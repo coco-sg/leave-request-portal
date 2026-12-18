@@ -1,52 +1,353 @@
 <!DOCTYPE html>
 <!-- Nhớ tăng APP_VERSION + APP_BUILD ở cuối file mỗi lần sửa -->
-<html lang="vi">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leave Request Portal (v2-min)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leave Request Portal (v9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Oswald:wght@600&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background:#f3f4f6; margin:0; padding:24px; color:#111827; }
-  .card { max-width:480px; margin:0 auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
-  h1 { font-size:20px; margin:0 0 16px; }
-  label { display:block; margin:12px 0 4px; font-weight:600; font-size:14px; }
-  input, select, textarea { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #d1d5db; border-radius:8px; font:inherit; }
-  button { margin-top:16px; padding:10px 20px; border:0; border-radius:8px; background:#0e7490; color:#fff; font:inherit; font-weight:600; cursor:pointer; }
-  button:disabled { opacity:.6; cursor:wait; }
-  #msg { margin-top:14px; padding:10px; border-radius:8px; font-size:14px; display:none; white-space:pre-wrap; }
-  #msg.ok { display:block; background:#dcfce7; color:#166534; }
-  #msg.err { display:block; background:#fee2e2; color:#991b1b; }
-  #ver { text-align:center; margin-top:14px; font-size:12px; color:#6b7280; }
+  :root {
+    --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --accent: #fbbf24; --accent2: #fbbf24; --on-accent: #1f1300; --ok: #3ecf8e; --bad: #f2677a; --warn: #e8b04a;
+    --radius: 24px;
+  }
+  [data-theme="dark"] {
+    --bg1:#0e1013; --bg2:#14171c;
+    --blob1:#3b4a66; --blob2:#2b3446; --blob3:#33414f;
+    --glass: rgba(255,255,255,.055); --glass-strong: rgba(255,255,255,.09);
+    --border: rgba(255,255,255,.10); --hi: rgba(255,255,255,.14);
+    --text:#e9ecf1; --muted:#8b93a1; --input: rgba(255,255,255,.05);
+    --shadow: 0 8px 30px rgba(0,0,0,.35); --pop: #1b1f26; --track: rgba(255,255,255,.10);
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg1:#eef0f4; --bg2:#f6f7f9;
+    --blob1:#cfd8ea; --blob2:#e3e0ef; --blob3:#d4e4e8;
+    --glass: rgba(255,255,255,.62); --glass-strong: rgba(255,255,255,.85);
+    --border: rgba(255,255,255,.9); --hi: rgba(255,255,255,1);
+    --text:#1a1f2b; --muted:#667085; --input: rgba(255,255,255,.75);
+    --shadow: 0 6px 24px rgba(40,50,80,.10); --pop: #ffffff; --track: rgba(20,30,50,.09);
+    --accent:#e8890c; --accent2:#e8890c; --ok:#16a06a; --bad:#d9364f; --warn:#c88a1a;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; }
+  body {
+    font-family: var(--font); color: var(--text); min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2)) fixed;
+    padding: max(16px, env(safe-area-inset-top)) 16px 28px; position: relative; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(100px); opacity: .5; z-index: 0; pointer-events: none; animation: float 22s ease-in-out infinite; }
+  .b1 { width: 46vw; height: 46vw; left: -12vw; top: -14vw; background: var(--blob1); }
+  .b2 { width: 42vw; height: 42vw; right: -10vw; top: 18vh; background: var(--blob2); animation-delay: -7s; }
+  .b3 { width: 38vw; height: 38vw; left: 28vw; bottom: -16vw; background: var(--blob3); animation-delay: -13s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3vw,-2vw) scale(1.08); } }
+  .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; }
+
+  .glass {
+    position: relative; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius);
+    -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+    box-shadow: var(--shadow), inset 0 1px 0 var(--hi), inset 0 -1px 0 rgba(255,255,255,.04);
+  }
+  .glass::before { content:""; position:absolute; inset:0; border-radius: inherit; pointer-events:none;
+    background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 40%); opacity:.5; }
+  .glass > * { position: relative; }
+
+  header.top { display:flex; align-items:center; gap:14px; padding: 12px 18px; margin-bottom: 18px; border-radius: 999px; }
+  .brandlogo { display:flex; align-items:center; gap:12px; }
+  .badge { font-family:'Oswald', var(--font); font-weight:600; letter-spacing:.5px; text-transform:uppercase; background:#fbbf24; color:#1f1300; padding:4px 12px; border-radius:6px; font-size:19px; white-space:nowrap; transform:rotate(-2deg); box-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .logo { width:40px; height:40px; border-radius: 14px; display:grid; place-items:center; font-size:20px; color:#fff;
+    background: var(--accent); }
+  .brand { white-space:nowrap; font-weight:800; letter-spacing:.02em; font-size:17px; }
+  .brand small { display:block; font-weight:500; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:1px; }
+  .spacer { flex:1; }
+  .hello { color:var(--muted); font-size:14px; }
+  .hello b { color: var(--text); }
+  .iconbtn { border:1px solid var(--border); background: var(--glass-strong); color: var(--text); width:42px; height:42px; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer; font-size:21px; transition: transform .15s; }
+  .iconbtn:hover { transform: scale(1.07); }
+  header.top { z-index: 40; }
+  .avwrap { position:relative; }
+  button.avatar { cursor:pointer; font-family: inherit; }
+  .about { position:absolute; right:0; top: calc(100% + 12px); width: 270px; padding:16px; border-radius:18px; background: var(--pop); border:1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.35); display:none; z-index:70; }
+  .about.show { display:block; }
+  .ab-t { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; margin-bottom:10px; } .ab-t i { font-size:20px; color: var(--accent); }
+  .about dl { margin:0; display:grid; grid-template-columns: auto 1fr; gap:8px 14px; font-size:13px; }
+  .about dt { color: var(--muted); } .about dd { margin:0; font-weight:600; text-align:right; word-break:break-all; }
+  .avatar { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px; color:#fff;
+    background: var(--glass-strong); color: var(--text); border:1px solid var(--border); }
+
+  .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: stretch; }
+  .span-all { grid-column: 1 / -1; }
+  .grid > * { min-width: 0; }
+  .p-create { z-index: 20; container-type: inline-size; }
+  @container (max-width: 470px) { .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; } }
+  .panel { padding: 22px; }
+  .ptitle { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:700; margin:0 0 16px; }
+  .ptitle i { color: var(--muted); font-size:24px; }
+  .ptitle .count { color: var(--muted); font-weight:600; }
+
+  /* balance */
+  .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .donut { position:relative; width:128px; height:128px; flex:none; }
+  .donut svg { width:100%; height:100%; transform: rotate(-90deg); }
+  .donut .pct { position:absolute; inset:0; display:grid; place-items:center; font-size:24px; font-weight:800; }
+  .balcols { flex:1; min-width:170px; display:grid; gap:14px; }
+  .balrow .hd { display:flex; justify-content:space-between; align-items:baseline; }
+  .balrow .lbl { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+  .balrow .big { font-size:34px; font-weight:800; line-height:1; }
+  .balrow ul { list-style:none; margin:6px 0 0; padding:0; color:var(--muted); font-size:13px; display:grid; gap:3px; }
+  .balrow li i { width:26px; display:inline-block; font-size:17px; vertical-align:-2px; }
+  .used .lbl, .used .big { color: var(--muted); } .avail .lbl, .avail .big { color: var(--text); }
+  .note { margin:16px 0 0; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); font-style:italic; }
+
+  /* form */
+  .field { display:grid; grid-template-columns: 110px 1fr; align-items:start; gap:10px; margin-bottom:12px; }
+  .field > * { min-width:0; }
+  .field label { font-size:13px; font-weight:600; line-height:44px; }
+  .ctl { width:100%; font: inherit; font-size:14px; color:var(--text); background: var(--input); border:1px solid var(--border);
+    border-radius:14px; padding:11px 14px; outline:none; transition: border-color .15s, box-shadow .15s; }
+  .ctl:focus, .ctl.open { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  select.ctl { appearance:none; -webkit-appearance:none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size:5px 5px; background-repeat:no-repeat; padding-right:34px; }
+  select.ctl option { color:#0f172a; }
+  .dd { position:relative; }
+  .ddbtn { display:flex; align-items:center; gap:11px; cursor:pointer; text-align:left; }
+  .ddbtn > i:first-child { font-size:20px; color: var(--accent); }
+  .ddbtn .ddl { flex:1; min-width:0; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ddbtn .chev { font-size:14px; color: var(--muted); transition: transform .2s; }
+  .ddbtn.open .chev { transform: rotate(180deg); }
+  .ddm { position:absolute; z-index:60; left:0; right:0; top: calc(100% + 8px); padding:6px; border-radius:18px; background: var(--pop);
+    border:1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.3); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); display:none; }
+  .ddm.show { display:block; }
+  .ddi { display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:12px; cursor:pointer; font-size:14px; }
+  .ddi:hover { background: var(--glass-strong); }
+  .ddi.sel { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .ddi i { font-size:20px; color: var(--muted); width:24px; text-align:center; }
+  .ddi .code { font-weight:700; min-width:46px; } .ddi .nm { color: var(--muted); flex:1; } .ddi .ck { color: var(--accent); font-size:16px; }
+  .p-hist { z-index: 15; }
+  textarea.ctl { resize:vertical; min-height:84px; }
+  .rangebtn { display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer; }
+  .rangebtn i { color: var(--accent); font-size:19px; }
+  .rangebtn .ph { color: var(--muted); }
+  .rangebtn #rangeText { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .durnote { margin:8px 2px 0; font-size:12.5px; font-weight:700; color: var(--accent); }
+  .durnote i { margin-right:6px; }
+  .rangebtn .dur { margin-left:auto; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); white-space:nowrap; }
+  .pickwrap { position:relative; }
+  .pop { position:absolute; z-index:50; left:0; top: calc(100% + 8px); width: min(330px, 100%); min-width: 290px; padding:14px; border-radius:20px;
+    background: var(--pop); border:1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.4); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); display:none; }
+  .pop.show { display:block; }
+  .calhd { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-weight:700; font-size:14px; }
+  .calhd button { background:none; border:0; color:var(--text); width:36px; height:36px; border-radius:10px; cursor:pointer; font-size:18px; }
+  .calhd button:hover { background: var(--glass-strong); }
+  .cal { display:grid; grid-template-columns: repeat(7,1fr); gap:2px; text-align:center; }
+  .cal .dow { font-size:11px; color:var(--muted); font-weight:700; padding:4px 0; }
+  .cal .d { height:36px; display:grid; place-items:center; font-size:13px; cursor:pointer; border-radius:12px; position:relative; user-select:none; }
+  .cal .d:hover { background: var(--glass-strong); }
+  .cal .d.we { color: var(--muted); }
+  .cal .d.out { opacity:.0; pointer-events:none; }
+  .cal .d.today { box-shadow: inset 0 0 0 1px var(--accent); }
+  .cal .d.inr { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius:0; }
+  .cal .d.s, .cal .d.e { background: var(--accent); color: var(--on-accent); font-weight:700; }
+  .cal .d.s { border-radius:12px 0 0 12px; } .cal .d.e { border-radius:0 12px 12px 0; } .cal .d.s.e { border-radius:12px; }
+  .popft { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px; color:var(--muted); }
+  .popft button { border:0; border-radius:10px; padding:7px 14px; font:inherit; font-weight:700; cursor:pointer; background: var(--accent); color: var(--on-accent); }
+  .popft .clr { background:none; color: var(--muted); padding:7px 8px; }
+  .checkrow { display:flex; align-items:center; gap:8px; margin: -2px 0 14px 120px; font-size:13px; color:var(--muted); }
+  .actions { display:flex; gap:10px; margin-left:120px; flex-wrap:wrap; }
+  .btn i { font-size:17px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; font:inherit; font-weight:700; font-size:14px; border-radius:14px; padding:11px 22px; cursor:pointer; border:1px solid var(--border); color: var(--text); background: var(--glass-strong); }
+  .btn.primary { border:0; color: var(--on-accent); background: var(--accent); }
+  .btn:disabled { opacity:.6; cursor:wait; }
+  .btn:hover:not(:disabled) { filter: brightness(1.08); }
+
+  /* history */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 14px; }
+  .chip { width:48px; padding:6px 0; text-align:center; border-radius:12px; background: var(--input); border:1px solid var(--border); }
+  .chip small { display:block; font-size:9px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
+  .chip b { font-size:16px; }
+  .bars { display:flex; align-items:flex-end; gap:10px; height:84px; margin-bottom:12px; padding:0 2px; }
+  .bar { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; font-size:11px; color:var(--muted); height:100%; }
+  .bar .col { width:100%; max-width:34px; border-radius:8px 8px 3px 3px; background: var(--accent); opacity:.85; min-height:4px; }
+  .bar b { color: var(--text); font-size:12px; }
+  .legend { display:grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap:6px 10px; margin-top:6px; border-top:1px solid var(--border); padding-top:14px; }
+  .lg { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
+  .lg i { font-size:21px; width:24px; text-align:center; flex:none; }
+  .lg b { font-weight:800; }
+  .lg span { color: var(--muted); white-space:nowrap; }
+  .lg.sel { background: var(--input); border-color: var(--border); }
+  .empty { color: var(--muted); font-size:13px; padding:10px 0; text-align:center; width:100%; }
+
+  /* table */
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:560px; }
+  th { text-align:left; color:var(--muted); font-size:12px; font-weight:700; padding:8px 12px; border-bottom:1px solid var(--border); }
+  td { padding:12px; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+  tr:last-child td { border-bottom:0; }
+  .tp { display:inline-flex; align-items:center; gap:10px; font-weight:700; } .tp i { font-size:20px; color: var(--muted); }
+  .st { display:inline-flex; align-items:center; gap:7px; font-weight:600; }
+  .st::before { content:""; width:8px; height:8px; border-radius:50%; background: var(--muted); }
+  .st.ok::before { background: var(--ok); } .st.bad::before { background: var(--bad); } .st.wait::before { background: var(--warn); }
+
+  footer { text-align:center; color: var(--muted); font-size:12px; margin-top:20px; }
+  #toast { position:fixed; left:50%; bottom:24px; transform: translate(-50%,30px); opacity:0; z-index:100; max-width: min(92vw,520px); padding:12px 18px; border-radius:16px;
+    background: var(--pop); border:1px solid var(--border); box-shadow: var(--shadow); font-size:14px; transition: all .25s; white-space: pre-wrap; display:flex; gap:10px; align-items:flex-start; }
+  #toast.show { opacity:1; transform: translate(-50%,0); }
+  #toast.ok i { color: var(--ok); } #toast.err i { color: var(--bad); }
+
+  /* responsive */
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } .grid .p-hist { grid-column: 1 / -1; } .p-hist .histbody { display:grid; grid-template-columns: 1fr 1fr; gap:0 24px; } .p-hist .legend { border-top:0; margin-top:0; padding-top:0; } }
+  @media (max-width: 560px) { .hello { display:none; } .badge { font-size:16px; padding:4px 10px; } .brandlogo svg { width:34px; height:34px; } }
+  @media (max-width: 760px) {
+    body { padding-left:12px; padding-right:12px; }
+    .grid { grid-template-columns: 1fr; gap:14px; }
+    .p-hist .histbody { display:block; } .p-hist .legend { border-top:1px solid var(--border); padding-top:14px; margin-top:6px; }
+    header.top { padding:10px 12px; } .hello .hi { display:none; }
+    .panel { padding:18px; }
+    .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
+    .actions .btn { flex:1; justify-content:center; }
+    .pop { width:100%; min-width:0; }
+  }
+  
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>Leave Request <span id="hello" style="font-weight:400;font-size:14px;color:#6b7280"></span></h1>
-  <label for="type">Request Type</label>
-  <select id="type">
-    <option>PTO</option><option>SL</option><option>WFH</option><option>MAR</option>
-    <option>MAT</option><option>PAT</option><option>BVM</option><option>NPTO</option><option>COM</option>
-  </select>
-  <label for="start">Start Date *</label>
-  <input type="date" id="start">
-  <label for="end">End Date</label>
-  <input type="date" id="end">
-  <label for="note">Message</label>
-  <textarea id="note" rows="3"></textarea>
-  <button id="submit">Submit</button>
-  <div id="msg"></div>
-  <div id="ver"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+  <header class="top glass">
+    <div class="brandlogo">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cb8cf"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+        <path d="M5 23C5 13 13.5 5 24 5s19 8 19 18z" fill="url(#lg)"/>
+        <path d="M24 23v14.5a4.5 4.5 0 0 1-9 0" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M4 43c4-3 8-3 12 0s8 3 12 0 8-3 12 0" fill="none" stroke="#2cb8cf" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="badge">Leave Request</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="hello"><span class="hi">Hello, </span><b id="helloName">User</b></div>
+    <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
+    <div class="avwrap">
+      <button class="avatar" id="avatar" type="button" title="About" aria-haspopup="dialog">?</button>
+      <div class="about" id="about" role="dialog" aria-label="About this app">
+        <div class="ab-t"><i class="bi bi-info-circle"></i>Leave Request Portal</div>
+        <dl>
+          <dt>Version</dt><dd id="abVer">-</dd>
+          <dt>Build</dt><dd id="abBuild">-</dd>
+          <dt>Signed in</dt><dd id="abUser">Not signed in</dd>
+          <dt>Environment</dt><dd id="abEnv">-</dd>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Balance -->
+    <section class="glass panel">
+      <h2 class="ptitle"><i class="bi bi-check-circle"></i>Current PTO Balance</h2>
+      <div class="bal">
+        <div class="donut">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="12"/>
+            <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 314"/>
+            
+          </svg>
+          <div class="pct" id="pct">--</div>
+        </div>
+        <div class="balcols">
+          <div class="balrow used">
+            <div class="hd"><span class="lbl">Used</span><span class="big" id="bUsed">-</span></div>
+            <ul><li><i class="bi bi-airplane"></i>Taken: <b id="bTaken">-</b></li><li><i class="bi bi-x-circle"></i>Expired: <b id="bExp">-</b></li></ul>
+          </div>
+          <div class="balrow avail">
+            <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
+            <ul><li><i class="bi bi-arrow-counterclockwise"></i>Last year: <b id="bLast">-</b></li><li><i class="bi bi-exclamation-triangle"></i>Expires soon: <b id="bSoon">-</b></li></ul>
+          </div>
+        </div>
+      </div>
+      <p class="note">Last year PTO will expire at the end of June this year.</p>
+    </section>
+
+    <!-- Create -->
+    <section class="glass panel p-create">
+      <h2 class="ptitle"><i class="bi bi-calendar-event"></i>Create New Request <span class="spacer"></span><i class="bi bi-info-circle" style="color:var(--muted);font-size:15px" title="Select leave type and dates"></i></h2>
+      <div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
+      <div class="field">
+        <label>Duration *</label>
+        <div class="pickwrap">
+          <div class="ctl rangebtn" id="rangeBtn" tabindex="0" role="button" aria-haspopup="dialog">
+            <i class="bi bi-calendar-range"></i><span id="rangeText" class="ph">Select a date or date range</span>
+          </div>
+          <div class="durnote" id="durChip" hidden></div>
+          <div class="pop" id="pop" role="dialog" aria-label="Select date range">
+            <div class="calhd"><button type="button" id="prevM" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="monthLbl"></span><button type="button" id="nextM" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
+            <div class="cal" id="cal"></div>
+            <div class="popft"><span id="popHint">Select a start date, then an end date</span><span><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="5" placeholder="Reason / notes (optional)"></textarea></div>
+      <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
+      <div class="actions">
+        <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
+        <button class="btn" id="refresh"><i class="bi bi-arrow-clockwise"></i>Refresh</button>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="glass panel p-hist">
+      <h2 class="ptitle"><i class="bi bi-clock-history"></i>History <span class="count" id="hCount">( 0 )</span></h2>
+      <div class="histbody">
+        <div>
+          <div class="dd" id="hType"></div>
+          <div class="chips" id="chips"></div>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="glass panel span-all">
+      <h2 class="ptitle"><i class="bi bi-hourglass-split"></i>Pending Request Approval <span class="count" id="pCount">( 0 )</span></h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <footer id="foot"></footer>
 </div>
+<div id="toast"><i class="bi"></i><span></span></div>
 
 <script>
-  const APP_VERSION = "v2-min";
-  const APP_BUILD   = "2026-12-18";
+  // ===== CONFIG =====
+  const APP_VERSION = "v9";
+  const APP_BUILD   = "2026-12-18i";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
+  const READ_URL    = "";   // flow đọc balance/history (chưa có thì để trống)
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID   = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES      = ["User.Read"];
 
-  // MSAL: thử file cùng repo trước, rồi lần lượt các CDN
+  const TYPES = [
+    { c:"PTO",  n:"Paid Time Off",    i:"bi-airplane" },
+    { c:"SL",   n:"Sick Leave",       i:"bi-heart-pulse" },
+    { c:"WFH",  n:"Work From Home",   i:"bi-house" },
+    { c:"MAR",  n:"Marital Leave",    i:"bi-gem" },
+    { c:"MAT",  n:"Maternity Leave",  i:"bi-balloon-heart" },
+    { c:"PAT",  n:"Paternity Leave",  i:"bi-balloon" },
+    { c:"BVM",  n:"Bereavement Leave",i:"bi-flower1" },
+    { c:"NPTO", n:"Non-paid Time Off",i:"bi-slash-circle" }
+  ];
+  const typeOf = c => TYPES.find(t => t.c === c) || { c, n:c, i:"bi-calendar" };
+
+  // ===== loaders (CDN dự phòng) =====
   const MSAL_SOURCES = [
     "./msal-browser.min.js",
     "https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js",
@@ -55,92 +356,306 @@
     "https://cdnjs.cloudflare.com/ajax/libs/msal-browser/2.38.3/msal-browser.min.js"
   ];
   const TEAMS_SDK = "https://res.cdn.office.net/teams-js/2.31.0/js/MicrosoftTeams.min.js";
-
-  const $ = id => document.getElementById(id);
-  $("ver").textContent = APP_VERSION + " · build " + APP_BUILD;
-  function show(text, ok) { const m = $("msg"); m.className = ok ? "ok" : "err"; m.textContent = text; }
-
-  function loadScript(src) {
-    return new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = src; s.onload = res; s.onerror = () => rej(new Error("load fail: " + src));
-      document.head.appendChild(s);
-    });
-  }
+  const ICON_CSS = [
+    "./bootstrap-icons/bootstrap-icons.min.css",
+    "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+  ];
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); }); }
+  (async function loadIcons() {
+    for (const href of ICON_CSS) {
+      const ok = await new Promise(r => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = () => r(true); l.onerror = () => { l.remove(); r(false); }; document.head.appendChild(l); });
+      if (ok) return;
+    }
+    console.warn("Không tải được Bootstrap Icons");
+  })();
   async function loadMsal() {
     if (window.msal) return;
     const tried = [];
-    for (const src of MSAL_SOURCES) {
-      try { await loadScript(src); if (window.msal) { console.log("MSAL loaded from", src); return; } }
-      catch (e) { tried.push(src); }
-    }
-    throw new Error("Không tải được MSAL từ: \n" + tried.join("\n"));
+    for (const src of MSAL_SOURCES) { try { await loadScript(src); if (window.msal) return; } catch (e) { tried.push(src); } }
+    throw new Error("Could not load MSAL from:\n" + tried.join("\n"));
   }
 
-  let inTeams = false, loginHint = "", msalApp = null;
+  // ===== helpers =====
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parseISO = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fmtDate = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit", year:"numeric" }) : ""; };
+  const fmtDT = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit" }) + ", " + d.toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit" }) : ""; };
+  function parseDate(s) { if (!s) return null; if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return parseISO(s); const d = new Date(s); return isNaN(d) ? null : d; }
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+  let toastT;
+  function toast(msg, ok) {
+    const t = $("toast"); t.className = (ok ? "ok" : "err");
+    t.querySelector("i").className = "bi " + (ok ? "bi-check-circle" : "bi-exclamation-octagon");
+    t.querySelector("span").textContent = msg;
+    requestAnimationFrame(() => t.classList.add("show"));
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ok ? 4000 : 9000);
+  }
+  window.addEventListener("error", e => toast("Error: " + e.message, false));
+  window.addEventListener("unhandledrejection", e => toast("Error: " + (e.reason && e.reason.message || e.reason), false));
+
+  // ===== theme =====
+  let userChoseTheme = false;
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    $("themeBtn").innerHTML = '<i class="bi ' + (t === "dark" ? "bi-sun" : "bi-moon-stars") + '"></i>';
+    try { localStorage.setItem("lrp-theme", t); } catch (_) {}
+  }
+  (function () {
+    let saved = null; try { saved = localStorage.getItem("lrp-theme"); } catch (_) {}
+    if (saved === "dark" || saved === "light") { userChoseTheme = true; applyTheme(saved); }
+    else applyTheme(matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  })();
+  $("themeBtn").onclick = () => { userChoseTheme = true; applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
+
+  // ===== type selects + legend =====
+  function makeDD(id, init) {
+    const el = $(id); let val = init;
+    el.innerHTML = '<button type="button" class="ctl ddbtn"><i class="bi"></i><span class="ddl"></span><i class="bi bi-chevron-down chev"></i></button><div class="ddm"></div>';
+    const btn = el.querySelector(".ddbtn"), menu = el.querySelector(".ddm");
+    function paint() {
+      const t = typeOf(val);
+      btn.querySelector("i").className = "bi " + t.i; btn.querySelector(".ddl").textContent = t.c + " - " + t.n;
+      menu.innerHTML = TYPES.map(x => `<div class="ddi ${x.c === val ? "sel" : ""}" data-c="${x.c}"><i class="bi ${x.i}"></i><span class="code">${x.c}</span><span class="nm">${x.n}</span>${x.c === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
+    }
+    Object.defineProperty(el, "value", { get: () => val, set: v => { val = v; paint(); } });
+    const close = () => { menu.classList.remove("show"); btn.classList.remove("open"); };
+    btn.onclick = () => { const o = menu.classList.contains("show"); document.querySelectorAll(".ddm.show").forEach(m => m.classList.remove("show")); document.querySelectorAll(".ddbtn.open").forEach(b => b.classList.remove("open")); if (!o) { menu.classList.add("show"); btn.classList.add("open"); } };
+    menu.onclick = e => { const it = e.target.closest(".ddi"); if (!it) return; val = it.dataset.c; paint(); close(); el.dispatchEvent(new Event("change")); };
+    document.addEventListener("click", e => { if (!e.composedPath().includes(el)) close(); });
+    paint();
+  }
+  makeDD("type", "PTO"); makeDD("hType", "PTO");
+  $("foot").textContent = "Leave Request Portal · " + APP_VERSION + " · build " + APP_BUILD;
+
+  // ===== date range picker =====
+  let rs = null, re = null, viewY, viewM, picking = false, hover = null;
+  const today = new Date(); viewY = today.getFullYear(); viewM = today.getMonth();
+  const pop = $("pop"), rangeBtn = $("rangeBtn");
+  const workdays = (a, b) => { let n = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) n++; } return n; };
+  function renderRange() {
+    const txt = $("rangeText"), chip = $("durChip");
+    if (!rs) { txt.textContent = "Select a date or date range"; txt.className = "ph"; chip.hidden = true; return; }
+    const a = parseISO(rs), b = parseISO(re || rs);
+    txt.className = ""; const sh = x => parseISO(x).toLocaleDateString("en-US", { month:"short", day:"numeric" }); txt.textContent = rs === (re || rs) ? fmtDate(rs) : sh(rs) + " → " + sh(re) + ", " + parseISO(re).getFullYear();
+    const days = Math.round((b - a) / 864e5) + 1;
+    chip.hidden = false; const wd = workdays(a, b); chip.textContent = days + (days > 1 ? " days" : " day") + " · " + wd + (wd === 1 ? " working day" : " working days");
+  }
+  function renderCal() {
+    const first = new Date(viewY, viewM, 1);
+    $("monthLbl").textContent = first.toLocaleDateString("en-US", { month:"long", year:"numeric" });
+    const off = (first.getDay() + 6) % 7, dim = new Date(viewY, viewM + 1, 0).getDate();
+    let h = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(x => `<div class="dow">${x}</div>`).join("");
+    for (let i = 0; i < off; i++) h += '<div class="d out"></div>';
+    const lo = rs, hi = picking ? (hover && hover >= rs ? hover : rs) : (re || rs);
+    for (let d = 1; d <= dim; d++) {
+      const dt = new Date(viewY, viewM, d), s = iso(dt), w = dt.getDay();
+      let c = "d" + (w === 0 || w === 6 ? " we" : "") + (s === iso(today) ? " today" : "");
+      if (lo && s === lo) c += " s"; if (hi && s === hi) c += " e";
+      if (lo && hi && s > lo && s < hi) c += " inr";
+      h += `<div class="${c}" data-d="${s}">${d}</div>`;
+    }
+    $("cal").innerHTML = h;
+    $("popHint").textContent = picking ? "Select an end date" : (rs ? "Click again to pick a new range" : "Select a start date, then an end date");
+  }
+  function openPop() { if (rs) { const d = parseISO(rs); viewY = d.getFullYear(); viewM = d.getMonth(); } pop.classList.add("show"); rangeBtn.classList.add("open"); renderCal(); }
+  function closePop() { picking = false; hover = null; pop.classList.remove("show"); rangeBtn.classList.remove("open"); }
+  rangeBtn.onclick = () => pop.classList.contains("show") ? closePop() : openPop();
+  rangeBtn.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rangeBtn.click(); } };
+  $("prevM").onclick = () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderCal(); };
+  $("nextM").onclick = () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCal(); };
+  $("cal").onclick = e => {
+    const el = e.target.closest(".d[data-d]"); if (!el) return; const s = el.dataset.d;
+    if (!picking) { rs = s; re = s; picking = true; }
+    else { if (s < rs) { re = rs; rs = s; } else re = s; picking = false; hover = null; renderRange(); syncAuto(); }
+    renderCal(); if (!picking) renderRange();
+  };
+  $("cal").onmouseover = e => { if (!picking) return; const el = e.target.closest(".d[data-d]"); if (el && el.dataset.d !== hover) { hover = el.dataset.d; renderCal(); } };
+  $("clrBtn").onclick = () => { rs = re = null; picking = false; renderRange(); renderCal(); };
+  $("okBtn").onclick = () => { if (picking) { re = rs; picking = false; } renderRange(); syncAuto(); closePop(); };
+  document.addEventListener("click", e => { if (!e.composedPath().some(el => el.classList && el.classList.contains("pickwrap"))) closePop(); });
+  renderRange();
+
+  // ===== auto-filled message =====
+  const BODY = {
+    PTO:  "I would like to request Paid Time Off {when} ({wd}). I will hand over my ongoing tasks beforehand and remain reachable for anything urgent.",
+    SL:   "I am unwell and would like to take Sick Leave {when} ({wd}). I will keep you updated on my recovery and can provide supporting documents if required.",
+    WFH:  "I would like to work from home {when} ({wd}). I will stay available on Teams and email throughout working hours.",
+    MAR:  "I would like to request Marital Leave {when} ({wd}) for my wedding. I will arrange a handover for my tasks before I leave.",
+    MAT:  "I would like to request Maternity Leave {when} ({wd}). I will prepare a handover plan with the team before my leave begins.",
+    PAT:  "I would like to request Paternity Leave {when} ({wd}). I will make sure my tasks are covered during my absence.",
+    BVM:  "I regret to inform you that I need to take Bereavement Leave {when} ({wd}) due to a loss in my family. Thank you for your understanding.",
+    NPTO: "I would like to request Non-paid Time Off {when} ({wd}) for personal reasons. I will coordinate with the team to minimize any impact."
+  };
+  function sampleMsg() {
+    const t = $("type").value; let when = "on [date]", wd = "[n] working days";
+    if (rs) {
+      const a = parseISO(rs), b = parseISO(re || rs), n = workdays(a, b);
+      when = rs === (re || rs) ? "on " + fmtDate(rs) : "from " + fmtDate(rs) + " to " + fmtDate(re);
+      wd = n + (n === 1 ? " working day" : " working days");
+    }
+    return BODY[t].replace("{when}", when).replace("{wd}", wd) + " Thank you for your consideration.";
+  }
+  function syncAuto() { if ($("auto").checked) $("note").value = sampleMsg(); }
+  $("auto").onchange = () => { if ($("auto").checked) $("note").value = sampleMsg(); };
+  $("type").onchange = syncAuto;
+
+  // ===== about popover =====
+  $("avatar").onclick = e => {
+    e.stopPropagation();
+    $("abVer").textContent = APP_VERSION; $("abBuild").textContent = APP_BUILD;
+    $("abUser").textContent = (typeof me !== "undefined" && me.email) || (loginHint) || "Not signed in";
+    $("abEnv").textContent = inTeams ? "Microsoft Teams" : "Web browser";
+    $("about").classList.toggle("show");
+  };
+  document.addEventListener("click", e => { if (!e.composedPath().includes($("about"))) $("about").classList.remove("show"); });
+
+  // ===== data panels =====
+  let HISTORY = [];
+  function renderBalance(b) {
+    if (!b) return;
+    const total = (b.used || 0) + (b.available || 0), pct = total ? Math.round((b.used || 0) / total * 100) : 0;
+    $("pct").textContent = pct + "%"; $("ring").setAttribute("stroke-dasharray", (314 * pct / 100) + " 314");
+    $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
+    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-";
+  }
+  function renderLegend() {
+    const sel = $("hType").value;
+    $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === sel ? "sel" : ""}" data-c="${t.c}"><i class="bi ${t.i}"></i><b>${t.c}</b><span>${t.n}</span></div>`).join("");
+  }
+  function renderHistory() {
+    const sel = $("hType").value, rows = HISTORY.filter(h => h.type === sel).sort((a, b) => (parseDate(b.start) || 0) - (parseDate(a.start) || 0));
+    $("hCount").textContent = "( " + rows.length + " )";
+    $("chips").innerHTML = rows.length ? rows.slice(0, 10).map(r => { const d = parseDate(r.start); return d ? `<div class="chip"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>` : ""; }).join("") : '<div class="empty">No data yet</div>';
+    const byM = {}; rows.forEach(r => { const d = parseDate(r.start); if (d) byM[d.getMonth()] = (byM[d.getMonth()] || 0) + 1; });
+    const ms = Object.keys(byM).map(Number).sort((a, b) => a - b), mx = Math.max(1, ...Object.values(byM));
+    $("bars").innerHTML = ms.map(m => `<div class="bar"><b>${byM[m]}</b><div class="col" style="height:${Math.max(8, byM[m] / mx * 100)}%"></div>${new Date(2000, m, 1).toLocaleDateString("en-US", { month:"short" })}</div>`).join("");
+    renderLegend();
+  }
+  function renderTable() {
+    const rows = [...HISTORY].sort((a, b) => (parseDate(b.created) || 0) - (parseDate(a.created) || 0)).slice(0, 8);
+    const pend = HISTORY.filter(h => /wait|open|pending/i.test(h.status || "")).length;
+    $("pCount").textContent = "( " + pend + " )";
+    $("tbody").innerHTML = rows.length ? rows.map(r => {
+      const t = typeOf(r.type), s = String(r.status || ""), cls = /approv/i.test(s) ? "ok" : /rej|den/i.test(s) ? "bad" : "wait";
+      return `<tr><td><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td><td><span class="st ${cls}">${esc(s)}</span></td><td>${fmtDT(r.created)}</td><td style="color:var(--muted)">${esc(r.message)}</td></tr>`;
+    }).join("") : '<tr><td colspan="6" class="empty">No requests yet</td></tr>';
+  }
+  function renderAll() { renderHistory(); renderTable(); }
+  $("hType").onchange = renderHistory;
+  $("legend").onclick = e => { const el = e.target.closest(".lg"); if (el) { $("hType").value = el.dataset.c; renderHistory(); } };
+
+  function demoData() {
+    const d = (y, m, dd) => y + "-" + pad(m) + "-" + pad(dd);
+    return {
+      balance: { used:14, taken:14, expired:0, available:3, lastYear:5, expiresSoon:0 },
+      history: [
+        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00" },
+        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip" },
+        { type:"PTO", start:d(2026,12,30), end:d(2026,12,30), status:"Approved", created:"2026-12-03T09:11:00" },
+        { type:"PTO", start:d(2026,12,31), end:d(2026,12,31), status:"Waiting for Approval", created:"2026-12-03T09:10:00" },
+        { type:"PTO", start:d(2026,12,9), end:d(2026,12,9), status:"Approved", created:"2026-12-01T10:00:00" },
+        { type:"PTO", start:d(2026,8,31), end:d(2026,8,31), status:"Approved", created:"2026-08-20T10:00:00" },
+        { type:"PTO", start:d(2026,6,30), end:d(2026,6,30), status:"Approved", created:"2026-06-20T10:00:00" },
+        { type:"PTO", start:d(2026,5,11), end:d(2026,5,11), status:"Approved", created:"2026-05-02T10:00:00" }
+      ]
+    };
+  }
+  function applyData(data) { renderBalance(data.balance); HISTORY = data.history || []; renderAll(); }
+
+  // ===== auth =====
+  let inTeams = false, loginHint = "", msalApp = null, cached = { token:null, exp:0 };
+  const baseUrl = () => location.origin + location.pathname.replace(/[^/]*$/, "");
   async function initTeams() {
     try {
-      await loadScript(TEAMS_SDK);
-      await microsoftTeams.app.initialize();
+      await loadScript(TEAMS_SDK); await microsoftTeams.app.initialize();
       const ctx = await microsoftTeams.app.getContext();
-      inTeams = true;
-      loginHint = ctx.user?.loginHint || ctx.user?.userPrincipalName || "";
+      inTeams = true; loginHint = ctx.user?.loginHint || ctx.user?.userPrincipalName || "";
+      setUser(ctx.user?.displayName || "", loginHint);
+      if (!userChoseTheme && ctx.app?.theme) applyTheme(ctx.app.theme === "default" ? "light" : "dark");
+      microsoftTeams.app.registerOnThemeChangeHandler(th => { if (!userChoseTheme) applyTheme(th === "default" ? "light" : "dark"); });
     } catch (e) { inTeams = false; }
   }
   const teamsReady = initTeams();
-
+  function setUser(name, email) {
+    const n = name || (email ? email.split("@")[0].replace(/\./g, " ") : "");
+    if (!n) return;
+    $("helloName").textContent = n.replace(/\b\w/g, c => c.toUpperCase());
+    $("avatar").textContent = n.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  }
   async function getMsal() {
     await loadMsal();
     if (!msalApp) {
-      msalApp = new msal.PublicClientApplication({
-        auth: {
-          clientId: CLIENT_ID,
-          authority: "https://login.microsoftonline.com/" + TENANT_ID,
-          redirectUri: location.origin + location.pathname.replace(/[^/]*$/, "") + "index.html"
-        },
-        cache: { cacheLocation: "sessionStorage" }
-      });
+      msalApp = new msal.PublicClientApplication({ auth:{ clientId:CLIENT_ID, authority:"https://login.microsoftonline.com/" + TENANT_ID, redirectUri: baseUrl() + "index.html" }, cache:{ cacheLocation:"sessionStorage" } });
       if (typeof msalApp.initialize === "function") await msalApp.initialize();
     }
     return msalApp;
   }
-
+  const jwtExp = t => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (_) { return Date.now() + 3e5; } };
   async function getToken() {
+    if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token;
     await teamsReady;
     const app = await getMsal();
+    let token = null;
     if (inTeams) {
-      try { return (await app.ssoSilent({ scopes: SCOPES, loginHint })).accessToken; }
-      catch (e) { console.warn("ssoSilent fail", e); }
-      const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "auth.html?loginHint=" + encodeURIComponent(loginHint);
-      return await microsoftTeams.authentication.authenticate({ url, width: 600, height: 535 });
-    }
-    return (await app.loginPopup({ scopes: SCOPES })).accessToken;
+      try { token = (await app.ssoSilent({ scopes:SCOPES, loginHint })).accessToken; } catch (e) { console.warn("ssoSilent fail", e); }
+      if (!token) token = await microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint), width:600, height:535 });
+    } else token = (await app.loginPopup({ scopes:SCOPES })).accessToken;
+    cached = { token, exp: jwtExp(token) };
+    fetchMe(token);
+    return token;
   }
+
+  let me = { name:"", email:"" };
+  async function fetchMe(token) {
+    try {
+      const r = await fetch("https://graph.microsoft.com/v1.0/me?$select=displayName,mail,userPrincipalName", { headers:{ Authorization:"Bearer " + token } });
+      if (!r.ok) return;
+      const j = await r.json();
+      me = { name: j.displayName || "", email: j.mail || j.userPrincipalName || "" };
+      setUser(me.name, me.email);
+    } catch (_) {}
+  }
+  async function postJSON(url, body) {
+    const r = await fetch(url, { method:"POST", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(body) });
+    const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
+    if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
+    return j;
+  }
+  async function refresh(silent) {
+    if (new URLSearchParams(location.search).has("demo")) { applyData(demoData()); return; }
+    if (!READ_URL) { if (!silent) toast("READ_URL is not configured (read flow)", false); return; }
+    const token = await getToken();
+    const j = await postJSON(READ_URL, { accessToken: token, clientVersion: APP_VERSION });
+    if (j.name || j.email) setUser(j.name, j.email);
+    applyData(j);
+  }
+  $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; try { await refresh(false); } catch (e) { toast("Refresh failed: " + e.message, false); } finally { b.disabled = false; } };
 
   $("submit").onclick = async () => {
     const btn = $("submit");
-    const startDate = $("start").value, endDate = $("end").value || $("start").value;
-    if (!startDate) return show("Vui lòng chọn Start Date", false);
-    if (endDate < startDate) return show("End Date phải >= Start Date", false);
-    if (FLOW_URL.startsWith("PASTE_")) return show("Chưa dán FLOW_URL vào index.html", false);
-    btn.disabled = true; show("Đang gửi...", true);
+    if (!rs) return toast("Please select your leave dates", false);
+    if (FLOW_URL.startsWith("PASTE_")) return toast("FLOW_URL has not been set in index.html", false);
+    const startDate = rs, endDate = re || rs;
+    btn.disabled = true;
     try {
       const accessToken = await getToken();
-      const r = await fetch(FLOW_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION })
-      });
-      const txt = await r.text();
-      let j = {}; try { j = JSON.parse(txt); } catch (_) {}
-      if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
-      if (j.name) $("hello").textContent = "· " + j.name;
-      show("Đã gửi yêu cầu" + (j.email ? " (" + j.email + ")" : "") + " ✔", true);
-    } catch (e) {
-      console.error(e);
-      show("Gửi thất bại: " + (e && e.message ? e.message : e), false);
-    } finally { btn.disabled = false; }
+      const j = await postJSON(FLOW_URL, { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
+      if (j.name || j.email) setUser(j.name, j.email);
+      toast("Request submitted" + ((j.email || me.email) ? " (" + (j.email || me.email) + ")" : ""), true);
+      rs = re = null; renderRange(); $("note").value = ""; $("auto").checked = false;
+      if (READ_URL) refresh(true).catch(() => {});
+    } catch (e) { console.error(e); toast("Submit failed: " + (e && e.message ? e.message : e), false); }
+    finally { btn.disabled = false; }
   };
+
+  // ===== init =====
+  renderLegend(); renderTable(); renderHistory();
+  if (new URLSearchParams(location.search).has("demo")) applyData(demoData());
+  else if (READ_URL) teamsReady.then(() => refresh(true)).catch(() => {});
 </script>
 </body>
 </html>
