@@ -69,14 +69,33 @@
   const $ = id => document.getElementById(id);
   const here = u => new URL(u, location.href).href;
 
-  const msalApp = new msal.PublicClientApplication({
-    auth: {
-      clientId: CLIENT_ID,
-      authority: "https://login.microsoftonline.com/" + TENANT_ID,
-      redirectUri: here("index.html")            // phải đăng ký trong Entra (loại SPA)
-    },
-    cache: { cacheLocation: "sessionStorage" }
-  });
+  // Hiện mọi lỗi JavaScript ngay trên trang để dễ chẩn đoán
+  function showFatal(msg) {
+    const out = $("result");
+    out.className = "msg err";
+    out.textContent = msg;
+  }
+  window.addEventListener("error", e => showFatal("Lỗi script: " + (e.message || e.error)));
+  window.addEventListener("unhandledrejection", e => showFatal("Lỗi: " + (e.reason && e.reason.message ? e.reason.message : e.reason)));
+  $("userName").title = "build 2026-12-18 msal"; // dấu hiệu để biết đã nạp đúng phiên bản mới
+
+  // Tạo MSAL khi cần, báo lỗi rõ nếu thư viện không tải được (CDN bị chặn)
+  let msalApp = null;
+  function getMsal() {
+    if (msalApp) return msalApp;
+    if (typeof msal === "undefined") {
+      throw new Error("Không tải được thư viện đăng nhập MSAL (alcdn.msauth.net bị chặn?). Hãy kiểm tra mạng/extension chặn quảng cáo.");
+    }
+    msalApp = new msal.PublicClientApplication({
+      auth: {
+        clientId: CLIENT_ID,
+        authority: "https://login.microsoftonline.com/" + TENANT_ID,
+        redirectUri: here("index.html")          // phải đăng ký trong Entra (loại SPA)
+      },
+      cache: { cacheLocation: "sessionStorage" }
+    });
+    return msalApp;
+  }
 
   let inTeams = false;
   let loginHint = "";
@@ -103,6 +122,7 @@
 
   async function getToken() {
     if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token;
+    const msalApp = getMsal();
     if (typeof msalApp.initialize === "function") await msalApp.initialize();
 
     let token = null;
