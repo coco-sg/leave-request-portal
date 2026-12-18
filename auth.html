@@ -1,33 +1,62 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Đăng nhập</title>
-  <script src="https://res.cdn.office.net/teams-js/2.31.0/js/MicrosoftTeams.min.js"></script>
-  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+  <meta name="color-scheme" content="light dark">
+  <title>Sign in</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; padding: 24px; }
+    #err { color: #d9364f; white-space: pre-wrap; margin-top: 12px; font-size: 13px; }
+  </style>
 </head>
-<body style="font-family:Segoe UI,system-ui,sans-serif">
-<p>Đang đăng nhập...</p>
+<body>
+<p id="status">Signing in...</p>
+<div id="err"></div>
+<!-- auth v2: nhớ giữ CLIENT_ID/TENANT_ID khớp với index.html -->
 <script>
-  // Trang này chạy trong cửa sổ đăng nhập do Teams mở (microsoftTeams.authentication.authenticate).
-  // Dùng cùng CLIENT_ID / TENANT_ID với index.html. Redirect URI của trang này (auth.html) cũng phải đăng ký trong Entra (SPA).
+  const AUTH_VERSION = "v2";
   const CLIENT_ID = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES = ["User.Read"];
 
-  const app = new msal.PublicClientApplication({
-    auth: {
-      clientId: CLIENT_ID,
-      authority: "https://login.microsoftonline.com/" + TENANT_ID,
-      redirectUri: location.origin + location.pathname,
-      navigateToLoginRequestUrl: false
-    },
-    cache: { cacheLocation: "sessionStorage" }
-  });
+  const MSAL_SOURCES = [
+    "./msal-browser.min.js",
+    "https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js",
+    "https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js",
+    "https://unpkg.com/@azure/msal-browser@2.38.3/lib/msal-browser.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/msal-browser/2.38.3/msal-browser.min.js"
+  ];
+  const TEAMS_SDK = "https://res.cdn.office.net/teams-js/2.31.0/js/MicrosoftTeams.min.js";
+
+  const load = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); });
+  async function loadMsal() {
+    const tried = [];
+    for (const src of MSAL_SOURCES) { try { await load(src); if (window.msal) return; } catch (e) { tried.push(src); } }
+    throw new Error("Could not load MSAL from:\n" + tried.join("\n"));
+  }
+  function fail(e) {
+    const msg = String(e && e.message ? e.message : e);
+    document.getElementById("status").textContent = "Sign-in failed";
+    document.getElementById("err").textContent = msg;
+    try { microsoftTeams.authentication.notifyFailure(msg.slice(0, 500)); } catch (_) {}
+  }
+  window.addEventListener("error", e => fail(e.message));
+  window.addEventListener("unhandledrejection", e => fail(e.reason));
 
   (async () => {
     try {
+      await load(TEAMS_SDK);
       await microsoftTeams.app.initialize();
+      await loadMsal();
+      const app = new msal.PublicClientApplication({
+        auth: {
+          clientId: CLIENT_ID,
+          authority: "https://login.microsoftonline.com/" + TENANT_ID,
+          redirectUri: location.origin + location.pathname,
+          navigateToLoginRequestUrl: false
+        },
+        cache: { cacheLocation: "sessionStorage" }
+      });
       if (typeof app.initialize === "function") await app.initialize();
 
       const result = await app.handleRedirectPromise();
@@ -37,9 +66,7 @@
       }
       const hint = new URLSearchParams(location.search).get("loginHint") || undefined;
       await app.loginRedirect({ scopes: SCOPES, loginHint: hint });
-    } catch (e) {
-      microsoftTeams.authentication.notifyFailure(String(e && e.message ? e.message : e));
-    }
+    } catch (e) { fail(e); }
   })();
 </script>
 </body>
