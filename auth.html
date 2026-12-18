@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Đăng nhập</title>
+  <script src="https://res.cdn.office.net/teams-js/2.31.0/js/MicrosoftTeams.min.js"></script>
+  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+</head>
+<body style="font-family:Segoe UI,system-ui,sans-serif">
+<p>Đang đăng nhập...</p>
+<script>
+  // Trang này chạy trong cửa sổ đăng nhập do Teams mở (microsoftTeams.authentication.authenticate).
+  // Dùng cùng CLIENT_ID / TENANT_ID với index.html. Redirect URI của trang này (auth.html) cũng phải đăng ký trong Entra (SPA).
+  const CLIENT_ID = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
+  const TENANT_ID = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
+  const SCOPES = ["User.Read"];
+
+  const app = new msal.PublicClientApplication({
+    auth: {
+      clientId: CLIENT_ID,
+      authority: "https://login.microsoftonline.com/" + TENANT_ID,
+      redirectUri: location.origin + location.pathname,
+      navigateToLoginRequestUrl: false
+    },
+    cache: { cacheLocation: "sessionStorage" }
+  });
+
+  (async () => {
+    try {
+      await microsoftTeams.app.initialize();
+      if (typeof app.initialize === "function") await app.initialize();
+
+      const result = await app.handleRedirectPromise();
+      if (result && result.accessToken) {
+        microsoftTeams.authentication.notifySuccess(result.accessToken);
+        return;
+      }
+      const hint = new URLSearchParams(location.search).get("loginHint") || undefined;
+      await app.loginRedirect({ scopes: SCOPES, loginHint: hint });
+    } catch (e) {
+      microsoftTeams.authentication.notifyFailure(String(e && e.message ? e.message : e));
+    }
+  })();
+</script>
+</body>
+</html>
