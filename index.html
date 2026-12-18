@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v15)</title>
+<title>Leave Request Portal (v16)</title>
 <script>
   // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
   (function () { var q = new URLSearchParams(location.search).get("theme");
@@ -16,7 +16,7 @@
 <style>
   :root {
     --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --accent: #fbbf24; --accent2: #fbbf24; --on-accent: #1f1300; --teal: #2dd4bf; --ok: #3ecf8e; --bad: #f2677a; --warn: #e8b04a;
+    --accent: #fbbf24; --accent2: #fbbf24; --on-accent: #1f1300; --teal: #2dd4bf; --c-past:#7d8596; --used:rgba(160,170,190,.42); --pink:#f472b6; --ok: #3ecf8e; --bad: #f2677a; --warn: #e8b04a;
     --radius: 24px;
   }
   [data-theme="dark"] {
@@ -35,7 +35,7 @@
     --border: rgba(255,255,255,.9); --hi: rgba(255,255,255,1);
     --text:#1a1f2b; --muted:#667085; --input: rgba(255,255,255,.75);
     --shadow: 0 6px 24px rgba(40,50,80,.10); --pop: #ffffff; --track: rgba(20,30,50,.09);
-    --accent:#e8890c; --accent2:#e8890c; --teal:#0d9488; --ok:#16a06a; --bad:#d9364f; --warn:#c88a1a;
+    --accent:#e8890c; --accent2:#e8890c; --teal:#0d9488; --c-past:#98a2b3; --used:rgba(100,116,139,.32); --pink:#db2777; --ok:#16a06a; --bad:#d9364f; --warn:#c88a1a;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -99,16 +99,21 @@
 
   /* balance */
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-  .donut { position:relative; width:128px; height:128px; flex:none; }
-  .donut svg { width:100%; height:100%; transform: rotate(-90deg); }
-  .donut .pct { position:absolute; inset:0; display:grid; place-items:center; font-size:24px; font-weight:800; }
+  .donut { position:relative; flex:none; }
+  .donut { width:140px; height:140px; }
+  .donut svg { width:100%; height:100%; transform: rotate(-90deg); overflow:visible; }
+  .arc { fill:none; stroke-width:12; stroke-linecap:round; transition: stroke-dasharray .9s ease, stroke-dashoffset .9s ease, stroke-width .15s, filter .15s; pointer-events:stroke; cursor:pointer; }
+  .arc:hover { stroke-width:16; filter: brightness(1.15); }
+  .arc.used { stroke: var(--used); } .arc.avail { stroke: var(--teal); }
+  .donut .pct { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; line-height:1.1; }
+  .donut .pct b { font-size:28px; font-weight:800; } .donut .pct small { font-size:11px; color: var(--muted); font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:2px; }
   .balcols { flex:1; min-width:170px; display:grid; gap:14px; }
-  .balrow .hd { display:flex; justify-content:space-between; align-items:baseline; }
+  .balrow .hd { display:flex; justify-content:space-between; align-items:center; }
   .balrow .lbl { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
   .balrow .big { font-size:34px; font-weight:800; line-height:1; }
   .balrow ul { list-style:none; margin:6px 0 0; padding:0; color:var(--muted); font-size:13px; display:grid; gap:3px; }
   .balrow li i { width:26px; display:inline-block; font-size:17px; vertical-align:-2px; }
-  .used .lbl, .used .big { color: var(--muted); } .avail .lbl, .avail .big { color: var(--text); }
+  .used .lbl, .used .big { color: var(--muted); } .avail .lbl, .avail .big { color: var(--teal); }
   .note { margin:16px 0 0; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); font-style:italic; }
 
   /* form */
@@ -181,15 +186,30 @@
   .bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted); cursor:default; }
   .bar .track { width:100%; height:64px; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); }
   .bar .col { width:100%; max-width:34px; border-radius:8px 8px 0 0; background: var(--accent); opacity:.85; transition: opacity .15s, filter .15s; }
+  .bar.past .col { background: var(--c-past); } .bar.fut .col { background: var(--accent); }
   .bar.cur .col { background: var(--teal); opacity:1; }
   .bar.cur small { color: var(--teal); font-weight:800; }
+  .bar.zero b { visibility:hidden; } .bar.zero .col { display:none; } .bar small { font-size:10px; }
+  .bars { gap:6px; }
+  .chip.past { color: var(--c-past); } .chip.past small { color: var(--c-past); }
+  .chip.fut { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .chip.cur { border-color: color-mix(in srgb, var(--teal) 60%, transparent); background: color-mix(in srgb, var(--teal) 14%, transparent); }
+  .chip.cur small { color: var(--teal); }
   .bar:hover .col { opacity:1; filter: brightness(1.1); }
   .bar b { color: var(--text); font-size:12px; }
   .chip { cursor:default; transition: transform .12s; } .chip:hover { transform: translateY(-2px); border-color: var(--accent); }
   .lgmore { grid-column: 1 / -1; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px; border-radius:12px; border:1px dashed var(--border); background:none; color: var(--muted); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
   .lgmore:hover { color: var(--text); background: var(--input); }
-  .durchip { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); white-space:nowrap; }
-  .msgi { font-size:18px; color: var(--muted); cursor:help; } .msgi:hover { color: var(--accent); }
+  .durchip { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
+  .durchip.d1 { background: color-mix(in srgb, var(--c-past) 22%, transparent); color: var(--muted); }
+  .durchip.d3 { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+  .durchip.dl { background: color-mix(in srgb, var(--pink) 18%, transparent); color: var(--pink); }
+  .msgtxt { display:inline-block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--muted); }
+  tbody tr { transition: background .15s; } tbody tr:hover td { background: var(--glass-strong); }
+  tbody tr:hover td:first-child { border-radius:12px 0 0 12px; } tbody tr:hover td:last-child { border-radius:0 12px 12px 0; }
+  .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; } .phead .ptitle { margin:0; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; } .filters .dd { width:210px; } .filters .ctl { padding:8px 12px; font-size:13px; } .filters .ddm { left:auto; right:0; min-width:230px; }
+  @media (max-width: 560px) { .filters, .filters .dd { width:100%; } .filters .ddm { left:0; right:0; } }
   td.nw, th.nw { white-space:nowrap; }
   #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
   #tip.show { opacity:1; }
@@ -272,20 +292,19 @@
       <div class="bal">
         <div class="donut">
           <svg viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="12"/>
-            <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 314"/>
-            
+            <circle class="arc used" id="arcUsed" cx="60" cy="60" r="48" stroke-dasharray="0 302"/>
+            <circle class="arc avail" id="arcAvail" cx="60" cy="60" r="48" stroke-dasharray="0 302"/>
           </svg>
-          <div class="pct" id="pct">--</div>
+          <div class="pct"><b id="pctNum">--</b><small>used</small></div>
         </div>
         <div class="balcols">
           <div class="balrow used">
             <div class="hd"><span class="lbl">Used</span><span class="big" id="bUsed">-</span></div>
-            <ul><li><i class="bi bi-airplane"></i>Taken: <b id="bTaken">-</b></li><li><i class="bi bi-x-circle"></i>Expired: <b id="bExp">-</b></li></ul>
+            <ul><li data-tip="Days of leave already taken"><i class="bi bi-calendar-check"></i>Taken: <b id="bTaken">-</b></li><li data-tip="Days that expired unused"><i class="bi bi-x-circle"></i>Expired: <b id="bExp">-</b></li></ul>
           </div>
           <div class="balrow avail">
             <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
-            <ul><li><i class="bi bi-arrow-counterclockwise"></i>Last year: <b id="bLast">-</b></li><li><i class="bi bi-exclamation-triangle"></i>Expires soon: <b id="bSoon">-</b></li></ul>
+            <ul><li data-tip="Unused PTO days carried over from the previous year"><i class="bi bi-arrow-counterclockwise"></i>Last year: <b id="bLast">-</b></li><li data-tip="Carried-over days that expire at the end of June if unused"><i class="bi bi-exclamation-triangle"></i>Expires soon: <b id="bSoon">-</b></li></ul>
           </div>
         </div>
       </div>
@@ -333,7 +352,10 @@
 
     <!-- Table -->
     <section class="glass panel span-all">
-      <h2 class="ptitle"><i class="bi bi-hourglass-split"></i>History Requests <span class="count" id="pCount">( 0 )</span></h2>
+      <div class="phead">
+        <h2 class="ptitle"><i class="bi bi-hourglass-split"></i>History Requests <span class="count" id="pCount">( 0 )</span></h2>
+        <div class="filters"><div class="dd" id="fType"></div><div class="dd" id="fStatus"></div></div>
+      </div>
       <div class="tablewrap"><table>
         <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
         <tbody id="tbody"></tbody>
@@ -348,16 +370,16 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v15";
-  const APP_BUILD   = "2026-12-18o";
+  const APP_VERSION = "v16";
+  const APP_BUILD   = "2026-12-18p";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
-  const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";   // flow đọc balance/history (chưa có thì để trống)
+  const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";   
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID   = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES      = ["User.Read"];
 
   const TYPES = [
-    { c:"PTO",  n:"Paid Time Off",    i:"bi-airplane" },
+    { c:"PTO",  n:"Paid Time Off",    i:"bi-sun" },
     { c:"SL",   n:"Sick Leave",       i:"bi-heart-pulse" },
     { c:"WFH",  n:"Work From Home",   i:"bi-house" },
     { c:"MAR",  n:"Marital Leave",    i:"bi-gem" },
@@ -447,23 +469,27 @@
   $("themeBtn").onclick = () => { userChoseTheme = true; applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", !QP_THEME && !inTeams); };
 
   // ===== type selects + legend =====
-  function makeDD(id, init) {
+  const ITEMS_TYPE = TYPES.map(t => ({ v:t.c, c:t.c, n:t.n, i:t.i }));
+  const ITEMS_FTYPE = [{ v:"", c:"", n:"All types", i:"bi-grid" }].concat(ITEMS_TYPE);
+  const ITEMS_STATUS = [{ v:"", c:"", n:"All statuses", i:"bi-funnel" }, { v:"approved", c:"", n:"Approved", i:"bi-check-circle" }, { v:"pending", c:"", n:"Pending", i:"bi-hourglass-split" }, { v:"rejected", c:"", n:"Rejected", i:"bi-x-circle" }];
+  function makeDD(id, items, init) {
     const el = $(id); let val = init;
     el.innerHTML = '<button type="button" class="ctl ddbtn"><i class="bi"></i><span class="ddl"></span><i class="bi bi-chevron-down chev"></i></button><div class="ddm"></div>';
     const btn = el.querySelector(".ddbtn"), menu = el.querySelector(".ddm");
+    const lab = t => t.c ? t.c + " - " + t.n : t.n;
     function paint() {
-      const t = typeOf(val);
-      btn.querySelector("i").className = "bi " + t.i; btn.querySelector(".ddl").textContent = t.c + " - " + t.n;
-      menu.innerHTML = TYPES.map(x => `<div class="ddi ${x.c === val ? "sel" : ""}" data-c="${x.c}"><i class="bi ${x.i}"></i><span class="code">${x.c}</span><span class="nm">${x.n}</span>${x.c === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
+      const t = items.find(x => x.v === val) || items[0];
+      btn.querySelector("i").className = "bi " + t.i; btn.querySelector(".ddl").textContent = lab(t);
+      menu.innerHTML = items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}"><i class="bi ${x.i}"></i>${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
     }
     Object.defineProperty(el, "value", { get: () => val, set: v => { val = v; paint(); } });
     const close = () => { menu.classList.remove("show"); btn.classList.remove("open"); };
     btn.onclick = () => { const o = menu.classList.contains("show"); document.querySelectorAll(".ddm.show").forEach(m => m.classList.remove("show")); document.querySelectorAll(".ddbtn.open").forEach(b => b.classList.remove("open")); if (!o) { menu.classList.add("show"); btn.classList.add("open"); } };
-    menu.onclick = e => { const it = e.target.closest(".ddi"); if (!it) return; val = it.dataset.c; paint(); close(); el.dispatchEvent(new Event("change")); };
+    menu.onclick = e => { const it = e.target.closest(".ddi"); if (!it) return; val = it.dataset.v; paint(); close(); el.dispatchEvent(new Event("change")); };
     document.addEventListener("click", e => { if (!e.composedPath().includes(el)) close(); });
     paint();
   }
-  makeDD("type", "PTO"); makeDD("hType", "PTO");
+  makeDD("type", ITEMS_TYPE, "PTO"); makeDD("hType", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
   $("foot").textContent = "Leave Request Portal · " + APP_VERSION + " · build " + APP_BUILD;
 
   // ===== date range picker =====
@@ -550,10 +576,17 @@
 
   // ===== data panels =====
   let HISTORY = [], REQUESTS = [];
+  const ARC_C = 2 * Math.PI * 48;
   function renderBalance(b) {
     if (!b) return;
-    const total = (b.used || 0) + (b.available || 0), pct = total ? Math.round((b.used || 0) / total * 100) : 0;
-    $("pct").textContent = pct + "%"; $("ring").setAttribute("stroke-dasharray", (314 * pct / 100) + " 314");
+    const used = Number(b.used) || 0, avail = Number(b.available) || 0, total = used + avail, f = total ? used / total : 0, pct = Math.round(f * 100);
+    const gap = used > 0 && avail > 0 ? 15 : 0, uLen = Math.max(0, f * ARC_C - gap), aLen = Math.max(0, (1 - f) * ARC_C - gap);
+    const au = $("arcUsed"), aa = $("arcAvail");
+    au.setAttribute("stroke-dasharray", uLen + " " + ARC_C); au.setAttribute("stroke-dashoffset", -(gap / 2));
+    aa.setAttribute("stroke-dasharray", aLen + " " + ARC_C); aa.setAttribute("stroke-dashoffset", -(f * ARC_C + gap / 2));
+    au.dataset.tip = "Used: " + used + (used === 1 ? " day" : " days") + " (" + pct + "%)";
+    aa.dataset.tip = "Available: " + avail + (avail === 1 ? " day" : " days") + " (" + (100 - pct) + "%)";
+    $("pctNum").textContent = pct + "%";
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
     $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-";
   }
@@ -567,41 +600,60 @@
               : `<button type="button" class="lgmore" id="lgToggle">Show more (${TYPES.length - LEGEND_MIN}) <i class="bi bi-chevron-down"></i></button>`);
   }
   const fullDate = d => d.toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", year:"numeric" });
+  const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const mkey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1);
+  const curKey = mkey(today);
+  // màu theo trạng thái: tháng hiện tại = teal, đã nghỉ (quá khứ) = xám, đã duyệt nhưng chưa nghỉ (tương lai) = vàng
+  const dayCls = d => mkey(d) === curKey ? "cur" : (d < startOfToday ? "past" : "fut");
   function renderHistory() {
     const sel = $("hType").value, rows = HISTORY.filter(h => h.type === sel).sort((a, b) => (parseDate(b.start) || 0) - (parseDate(a.start) || 0));
     $("hCount").textContent = "( " + rows.length + " )";
     $("chips").innerHTML = rows.length ? rows.slice(0, 10).map(r => {
-      const d = parseDate(r.start), e = parseDate(r.end) || d; if (!d) return "";
-      const n = dayDiff(d, e), tip = (n > 1 ? fullDate(d) + " → " + fullDate(e) + "\n" + n + " days" : fullDate(d)) + "\n" + r.type + (r.status ? " · " + r.status : "");
-      return `<div class="chip" data-tip="${esc(tip)}"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>`;
+      const d = parseDate(r.start); if (!d) return "";
+      return `<div class="chip ${dayCls(d)}" data-tip="${esc(fullDate(d))}"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>`;
     }).join("") : '<div class="empty">No data yet</div>';
-    // chart: gom theo năm-tháng; chiều cao cột = giá trị / max (chính xác theo tỷ lệ); tháng hiện tại màu teal
-    const byM = {}; rows.forEach(r => { const d = parseDate(r.start); if (d) { const k = d.getFullYear() + "-" + pad(d.getMonth() + 1); byM[k] = (byM[k] || 0) + 1; } });
-    const keys = Object.keys(byM).sort(), mx = Math.max(1, ...Object.values(byM)), curKey = today.getFullYear() + "-" + pad(today.getMonth() + 1);
+    // chart: từ tháng 1 năm hiện tại đến tháng cuối có request (tối thiểu tháng hiện tại); cao cột = giá trị / max
+    const byM = {}; rows.forEach(r => { const d = parseDate(r.start); if (d && d.getFullYear() >= today.getFullYear()) { const k = mkey(d); (byM[k] = byM[k] || []).push(d.getDate()); } });
+    let last = curKey; Object.keys(byM).forEach(k => { if (k > last) last = k; });
+    const keys = []; for (let y = today.getFullYear(), m = 1; ; m++) { if (m > 12) { m = 1; y++; } const k = y + "-" + pad(m); keys.push(k); if (k === last) break; if (keys.length > 36) break; }
+    const mx = Math.max(1, ...keys.map(k => (byM[k] || []).length));
     $("bars").innerHTML = keys.map(k => {
-      const [y, m] = k.split("-").map(Number), lbl = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"short" }), full = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"long", year:"numeric" });
-      const n = byM[k], tip = full + "\n" + n + (n === 1 ? " request" : " requests") + " · " + sel + (k === curKey ? "\n(current month)" : "");
-      return `<div class="bar ${k === curKey ? "cur" : ""}" data-tip="${esc(tip)}"><b>${n}</b><div class="track"><div class="col" style="height:${(n / mx * 100).toFixed(2)}%"></div></div><small>${lbl}</small></div>`;
+      const [y, m] = k.split("-").map(Number), days = (byM[k] || []).sort((a, b) => a - b), n = days.length;
+      const lbl = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"short" }), full = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"long", year:"numeric" });
+      const cls = k === curKey ? "cur" : (k < curKey ? "past" : "fut");
+      const tip = full + (n ? " · " + n + (n === 1 ? " day" : " days") + "\nDays: " + days.join(", ") : "\nNo leave");
+      return `<div class="bar ${cls} ${n ? "" : "zero"}" data-tip="${esc(tip)}"><b>${n}</b><div class="track"><div class="col" style="height:${(n / mx * 100).toFixed(2)}%"></div></div><small>${lbl}</small></div>`;
     }).join("");
     renderLegend();
   }
+  const statusCat = s => /approv/i.test(s) ? "approved" : /rej|den/i.test(s) ? "rejected" : "pending";
+  function fmtCreated(v) {
+    const d = parseDate(v); if (!d) return "";
+    const h = d.getHours(), h12 = h % 12 || 12;
+    return d.toLocaleDateString("en-US", { month:"short" }) + " " + pad(d.getDate()) + ", " + d.getFullYear() + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + (h < 12 ? "AM" : "PM");
+  }
   function renderTable() {
-    const key = r => { const c = parseDate(r.created); return c ? c.getTime() : 0; }, skey = r => { const d = parseDate(r.start); return d ? d.getTime() : 0; };
-    const all = [...REQUESTS].sort((a, b) => (key(b) - key(a)) || (skey(b) - skey(a)));      // mới nhất ở trên cùng
+    const ft = $("fType").value, fs = $("fStatus").value;
+    const skey = r => { const d = parseDate(r.start); return d ? d.getTime() : 0; }, ckey = r => { const c = parseDate(r.created); return c ? c.getTime() : 0; };
+    const all = REQUESTS.filter(r => (!ft || r.type === ft) && (!fs || statusCat(String(r.status || "")) === fs))
+      .sort((a, b) => (skey(b) - skey(a)) || (ckey(b) - ckey(a)));      // Start Date giảm dần
     const rows = showAllRows ? all : all.slice(0, 10);
-    $("pCount").textContent = "( " + all.length + " )";
+    $("pCount").textContent = "( " + all.length + (all.length !== REQUESTS.length ? " / " + REQUESTS.length : "") + " )";
     $("tbody").innerHTML = rows.length ? rows.map(r => {
-      const t = typeOf(r.type), s = String(r.status || ""), cls = /approv/i.test(s) ? "ok" : /rej|den/i.test(s) ? "bad" : "wait";
+      const t = typeOf(r.type), st = String(r.status || ""), cls = { approved:"ok", rejected:"bad", pending:"wait" }[statusCat(st)];
       const a = parseDate(r.start), b = parseDate(r.end) || a;
       let dur = "-", durTip = "";
-      if (a && b) { const n = dayDiff(a, b); let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; } dur = `<span class="durchip">${n} ${n === 1 ? "day" : "days"}</span>`; durTip = wd + " working " + (wd === 1 ? "day" : "days"); }
-      const msg = r.message ? `<i class="bi bi-info-circle msgi" data-tip="${esc(r.message)}"></i>` : "";
-      return `<tr><td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td><td class="nw">${fmtDate(r.start)}</td><td class="nw">${fmtDate(r.end || r.start)}</td><td class="nw" ${durTip ? `data-tip="${esc(durTip)}"` : ""}>${dur}</td><td class="nw"><span class="st ${cls}">${esc(s)}</span></td><td class="nw">${fmtDT(r.created)}</td><td>${msg}</td></tr>`;
+      if (a && b) {
+        const n = dayDiff(a, b); let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
+        dur = `<span class="durchip ${n <= 1 ? "d1" : n <= 3 ? "d3" : "dl"}">${n} ${n === 1 ? "day" : "days"}</span>`; durTip = wd + " working " + (wd === 1 ? "day" : "days");
+      }
+      const msg = r.message ? `<span class="msgtxt" data-tip="${esc(r.message)}">${esc(r.message)}</span>` : "";
+      return `<tr><td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td><td class="nw">${fmtDate(r.start)}</td><td class="nw">${fmtDate(r.end || r.start)}</td><td class="nw" ${durTip ? `data-tip="${esc(durTip)}"` : ""}>${dur}</td><td class="nw"><span class="st ${cls}">${esc(st)}</span></td><td class="nw">${fmtCreated(r.created)}</td><td>${msg}</td></tr>`;
     }).join("") : '<tr><td colspan="7" class="empty">No requests yet</td></tr>';
     const sa = $("showAll"); sa.hidden = all.length <= 10; sa.textContent = showAllRows ? "Show less" : "Show all (" + all.length + ")";
   }
   function renderAll() { renderHistory(); renderTable(); }
-  $("hType").onchange = renderHistory;
+  $("hType").onchange = renderHistory; $("fType").onchange = () => { showAllRows = false; renderTable(); }; $("fStatus").onchange = () => { showAllRows = false; renderTable(); };
   $("legend").onclick = e => {
     if (e.target.closest("#lgToggle")) { legendOpen = !legendOpen; renderLegend(); return; }
     const el = e.target.closest(".lg"); if (el) { $("hType").value = el.dataset.c; renderHistory(); }
@@ -611,20 +663,24 @@
   // ===== tooltip dùng chung (data-tip) =====
   (function () {
     const tip = $("tip"); let cur = null;
-    function show(el) { cur = el; tip.textContent = el.dataset.tip; tip.classList.add("show");
-      const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
-      let x = r.left + r.width / 2 - tw / 2, y = r.top - th - 10; if (y < 8) y = r.bottom + 10;
-      x = Math.max(8, Math.min(x, innerWidth - tw - 8)); tip.style.left = x + "px"; tip.style.top = y + "px"; }
+    function place(el, ev) {
+      const tw = tip.offsetWidth, th = tip.offsetHeight; let x, y;
+      if (el.classList && el.classList.contains("arc") && ev) { x = ev.clientX - tw / 2; y = ev.clientY - th - 14; }
+      else { const r = el.getBoundingClientRect(); x = r.left + r.width / 2 - tw / 2; y = r.top - th - 10; if (y < 8) y = r.bottom + 10; }
+      if (y < 8) y = 8; x = Math.max(8, Math.min(x, innerWidth - tw - 8)); tip.style.left = x + "px"; tip.style.top = y + "px";
+    }
+    function show(el, ev) { cur = el; tip.textContent = el.dataset.tip; tip.classList.add("show"); place(el, ev); }
     function hide() { cur = null; tip.classList.remove("show"); }
-    document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el); else if (!el) hide(); });
-    document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el); else if (!el) hide(); });   // cảm ứng
+    document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el, e); else if (!el) hide(); });
+    document.addEventListener("mousemove", e => { if (cur && cur.classList && cur.classList.contains("arc")) place(cur, e); });
+    document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el, e); else if (!el) hide(); });   // cảm ứng
     window.addEventListener("scroll", hide, true);
   })();
 
   function demoData() {
     const d = (y, m, dd) => y + "-" + pad(m) + "-" + pad(dd);
-    return {
-      balance: { used:14, taken:14, expired:0, available:3, lastYear:5, expiresSoon:0 },
+    const out = {
+      balance: { used:14, taken:14, expired:0, available:3, lastYear:5, expiresSoon:2 },
       history: [
         { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00" },
         { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip" },
@@ -633,9 +689,12 @@
         { type:"PTO", start:d(2026,12,9), end:d(2026,12,9), status:"Approved", created:"2026-12-01T10:00:00" },
         { type:"PTO", start:d(2026,8,31), end:d(2026,8,31), status:"Approved", created:"2026-08-20T10:00:00" },
         { type:"PTO", start:d(2026,6,30), end:d(2026,6,30), status:"Approved", created:"2026-06-20T10:00:00" },
-        { type:"PTO", start:d(2026,5,11), end:d(2026,5,11), status:"Approved", created:"2026-05-02T10:00:00" }
+        { type:"PTO", start:d(2026,5,11), end:d(2026,5,11), status:"Approved", created:"2026-05-02T10:00:00" },
+        { type:"PTO", start:d(2027,2,1), end:d(2027,2,1) }, { type:"PTO", start:d(2027,2,2), end:d(2027,2,2) }, { type:"PTO", start:d(2027,2,3), end:d(2027,2,3) }, { type:"PTO", start:d(2026,1,19), end:d(2026,1,19) }, { type:"PTO", start:d(2026,1,20), end:d(2026,1,20) }
       ]
     };
+    out.requests = out.history.filter(h => h.created);
+    return out;
   }
   function applyData(data) { renderBalance(data.balance); HISTORY = data.history || []; REQUESTS = data.requests || data.history || []; renderAll(); }
 
