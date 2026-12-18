@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v18)</title>
+<title>Leave Request Portal (v19)</title>
 <script>
   // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
   (function () { var q = new URLSearchParams(location.search).get("theme");
@@ -116,7 +116,11 @@
   .balrow ul { list-style:none; margin:6px 0 0; padding:0; color:var(--muted); font-size:13px; display:grid; gap:3px; }
   .balrow li i { width:26px; display:inline-block; font-size:17px; vertical-align:-2px; }
   .used .lbl, .used .big { color: var(--muted); } .avail .lbl, .avail .big { color: var(--teal); }
-  .note { margin:16px 0 0; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); font-style:italic; }
+  .grid > .panel:not(.span-all) { display:flex; flex-direction:column; }
+  .note { margin:auto 0 0; padding-top:12px; display:flex; align-items:center; gap:8px; min-height:44px; box-sizing:content-box; font-size:12px; line-height:1.4; color:var(--muted); }
+  .grid > .panel:not(.span-all) > .note { margin-top:auto; box-shadow: 0 -1px 0 var(--border); }
+  .note i { font-size:14px; flex:none; color: var(--accent); }
+  .p-create .actions { margin-bottom:16px; } .p-hist .histbody, .p-bal .balbody { margin-bottom:16px; }
 
   /* form */
   .field { display:grid; grid-template-columns: 110px 1fr; align-items:start; gap:10px; margin-bottom:12px; }
@@ -180,7 +184,7 @@
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
   /* history */
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 14px; }
+  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:8px; margin: 12px 0 14px; height:108px; overflow-y:auto; scrollbar-width:thin; }
   .chip { width:42px; padding:5px 0; text-align:center; border-radius:12px; background: var(--input); border:0; }
   .chip small { display:block; font-size:9px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
   .chip b { font-size:16px; }
@@ -210,7 +214,7 @@
   .msgtxt { display:inline-block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--muted); }
   tbody tr { transition: background .15s; } tbody tr:hover td { background: var(--glass-strong); }
   .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; } .phead .ptitle { margin:0; }
-  .filters { display:flex; flex-wrap:wrap; gap:10px; } .filters .dd { width:210px; } .filters .ctl { padding:8px 12px; font-size:13px; } .filters .ddm { left:auto; right:0; min-width:230px; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; } .filters .dd { width:auto; min-width:0; } .filters .ctl { padding:6px 10px; font-size:12.5px; border-radius:11px; } .filters .ddbtn { gap:7px; } .filters .ddbtn > i:first-child { font-size:16px; } .filters .ddbtn .chev { font-size:11px; } .filters .ddm { left:auto; right:0; min-width:190px; }
   @media (max-width: 560px) { .filters, .filters .dd { width:100%; } .filters .ddm { left:0; right:0; } }
   td.nw, th.nw { white-space:nowrap; }
   #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
@@ -221,7 +225,7 @@
   .lg i { font-size:19px; width:22px; text-align:center; flex:none; }
   .lg b { font-weight:800; }
   .lg span { color: var(--muted); white-space:nowrap; }
-  .lg.sel { background: var(--input); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .lg.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
   .empty { color: var(--muted); font-size:13px; padding:10px 0; text-align:center; width:100%; }
 
   /* table */
@@ -274,9 +278,9 @@
     <div class="hello"><span class="hi">Hello, </span><b id="helloName">User</b></div>
     <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
     <div class="avwrap">
-      <button class="avatar" id="avatar" type="button" title="About" aria-haspopup="dialog">?</button>
+      <button class="avatar" id="avatar" type="button" title="About" aria-haspopup="dialog"><i class="bi bi-person"></i></button>
       <div class="about" id="about" role="dialog" aria-label="About this app">
-        <div class="ab-t"><i class="bi bi-info-circle"></i>Leave Request Portal</div>
+        <div class="ab-t">Leave Request Portal</div>
         <dl>
           <dt>Version</dt><dd id="abVer">-</dd>
           <dt>Build</dt><dd id="abBuild">-</dd>
@@ -290,7 +294,7 @@
   <main class="grid">
     <!-- Balance -->
     <section class="glass panel">
-      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/7955/7955803.png" alt="" onerror="this.style.visibility='hidden'">Current PTO Balance</h2>
+      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/16090/16090739.png" alt="" onerror="this.style.visibility='hidden'">Current PTO Balance</h2>
       <div class="bal">
         <div class="donut">
           <svg viewBox="0 0 120 120">
@@ -306,11 +310,11 @@
           </div>
           <div class="balrow avail">
             <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
-            <ul><li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/724/724863.png" alt="" onerror="this.style.visibility='hidden'">Last year: <b id="bLast">-</b></li><li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li></ul>
+            <ul><li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Last year: <b id="bLast">-</b></li><li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li></ul>
           </div>
         </div>
       </div>
-      <p class="note">Last year PTO will expire at the end of June this year.</p>
+      <p class="note"><i class="bi bi-info-circle"></i>Last year PTO will expire at the end of June this year.</p>
     </section>
 
     <!-- Create -->
@@ -337,6 +341,7 @@
         <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
         <button class="btn" id="refresh"><i class="bi bi-arrow-clockwise"></i>Refresh</button>
       </div>
+      <p class="note"><i class="bi bi-info-circle"></i>Please also log the record in the RETAIL-ALL Locator.</p>
     </section>
 
     <!-- History -->
@@ -350,6 +355,7 @@
         </div>
         <div class="legend" id="legend"></div>
       </div>
+      <p class="note"><i class="bi bi-info-circle"></i>Select a leave type to filter the calendar and chart.</p>
     </section>
 
     <!-- Table -->
@@ -372,8 +378,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v18";
-  const APP_BUILD   = "2026-12-18r";
+  const APP_VERSION = "v19";
+  const APP_BUILD   = "2026-12-18s";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";  
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -382,7 +388,7 @@
 
   const TYPES = [
     { c:"PTO",  n:"Paid Time Off",    i:"bi-sun" },
-    { c:"SL",   n:"Sick Leave",       i:"bi-heart-pulse" },
+    { c:"SL",   n:"Sick Leave",       i:"bi-emoji-frown" },
     { c:"WFH",  n:"Work From Home",   i:"bi-house" },
     { c:"MAR",  n:"Marital Leave",    i:"bi-gem" },
     { c:"MAT",  n:"Maternity Leave",  i:"bi-balloon-heart" },
