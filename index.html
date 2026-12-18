@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v19)</title>
+<title>Leave Request Portal (v21)</title>
 <script>
   // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
   (function () { var q = new URLSearchParams(location.search).get("theme");
@@ -62,8 +62,6 @@
     background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,0) 40%); opacity:.5; }
   .glass > * { position: relative; }
 
-  header.top { display:flex; align-items:center; gap:14px; padding: 12px 18px; margin-bottom: 18px; border-radius: 999px; }
-  .brandlogo { display:flex; align-items:center; gap:12px; }
   .badge { font-family:'Oswald', var(--font); font-weight:600; letter-spacing:.5px; text-transform:uppercase; background:#fbbf24; color:#1f1300; padding:4px 12px; border-radius:6px; font-size:19px; white-space:nowrap; transform:rotate(-2deg); box-shadow:0 2px 0 rgba(0,0,0,.25); }
   .logo { width:40px; height:40px; border-radius: 14px; display:grid; place-items:center; font-size:20px; color:#fff;
     background: var(--accent); }
@@ -72,10 +70,11 @@
   .spacer { flex:1; }
   .hello { color:var(--muted); font-size:14px; }
   .hello b { color: var(--text); }
-  .iconbtn { border:1px solid var(--border); background: var(--glass-strong); color: var(--text); width:42px; height:42px; border-radius:50%;
-    display:grid; place-items:center; cursor:pointer; font-size:21px; transition: transform .15s; }
+  .iconbtn { border:0; background:none; color: var(--muted); padding:4px; display:grid; place-items:center; cursor:pointer; font-size:19px; transition: transform .15s, color .15s; }
+  .iconbtn:hover { color: var(--accent); }
   .iconbtn:hover { transform: scale(1.07); }
-  header.top { z-index: 40; }
+  .userbar { grid-column:1; grid-row:1; display:flex; align-items:center; gap:12px; padding:6px 10px 6px 20px; border-radius:999px; position:relative; z-index:40; min-height:46px; }
+  .grid > .panel.p-bal { grid-column:1; grid-row:2; } .grid > .p-create { grid-column:2; grid-row:1 / span 2; } .grid > .p-hist { grid-column:3; grid-row:1 / span 2; }
   .avwrap { position:relative; }
   .avatar.photo { background:none; } .avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
   button.avatar { cursor:pointer; font-family: inherit; }
@@ -84,7 +83,7 @@
   .ab-t { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; margin-bottom:10px; } .ab-t i { font-size:20px; color: var(--accent); }
   .about dl { margin:0; display:grid; grid-template-columns: auto 1fr; gap:8px 14px; font-size:13px; }
   .about dt { color: var(--muted); } .about dd { margin:0; font-weight:600; text-align:right; white-space:nowrap; }
-  .avatar { width:40px; height:40px; min-width:40px; padding:0; overflow:hidden; appearance:none; -webkit-appearance:none; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px; color:#fff;
+  .avatar { width:30px; height:30px; min-width:30px; padding:0; overflow:hidden; appearance:none; -webkit-appearance:none; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:12px; color:#fff;
     background: var(--glass-strong); color: var(--text); border:1px solid var(--border); }
 
   .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: stretch; }
@@ -104,8 +103,8 @@
   .donut { position:relative; flex:none; }
   .donut { width:140px; height:140px; }
   .donut svg { width:100%; height:100%; transform: rotate(-90deg); overflow:visible; }
-  .arc { fill:none; stroke-width:12; stroke-linecap:round; transition: stroke-dasharray .9s ease, stroke-dashoffset .9s ease, stroke-width .15s, filter .15s; pointer-events:stroke; cursor:pointer; }
-  .arc:hover { stroke-width:16; filter: brightness(1.15); }
+  .arc { fill:none; stroke-width:19; stroke-linecap:round; transition: stroke-dasharray .9s ease, stroke-dashoffset .9s ease, stroke-width .15s, filter .15s; pointer-events:stroke; cursor:pointer; }
+  .arc:hover { stroke-width:22; filter: brightness(1.15); }
   .arc.used { stroke: var(--used); } .arc.avail { stroke: var(--teal); }
   .donut .pct { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; line-height:1.1; }
   .donut .pct b { font-size:28px; font-weight:800; } .donut .pct small { font-size:11px; color: var(--muted); font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:2px; }
@@ -113,7 +112,7 @@
   .balrow .hd { display:flex; justify-content:space-between; align-items:center; }
   .balrow .lbl { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
   .balrow .big { font-size:34px; font-weight:800; line-height:1; }
-  .balrow ul { list-style:none; margin:6px 0 0; padding:0; color:var(--muted); font-size:13px; display:grid; gap:3px; }
+  .balrow ul { list-style:none; margin:10px 0 0; padding:0; color:var(--muted); font-size:13px; display:grid; gap:10px; }
   .balrow li i { width:26px; display:inline-block; font-size:17px; vertical-align:-2px; }
   .used .lbl, .used .big { color: var(--muted); } .avail .lbl, .avail .big { color: var(--teal); }
   .grid > .panel:not(.span-all) { display:flex; flex-direction:column; }
@@ -147,7 +146,7 @@
   .ddi i { font-size:20px; color: var(--muted); width:24px; text-align:center; }
   .ddi .code { font-weight:700; min-width:46px; } .ddi .nm { color: var(--muted); flex:1; } .ddi .ck { color: var(--accent); font-size:16px; }
   .p-hist { z-index: 15; }
-  textarea.ctl { resize:vertical; min-height:84px; }
+  textarea.ctl { resize:vertical; min-height:62px; }
   .rangebtn { display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer; }
   .rangebtn i { color: var(--accent); font-size:19px; }
   .rangebtn .ph { color: var(--muted); }
@@ -184,10 +183,10 @@
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
   /* history */
-  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:8px; margin: 12px 0 14px; height:108px; overflow-y:auto; scrollbar-width:thin; }
-  .chip { width:42px; padding:5px 0; text-align:center; border-radius:12px; background: var(--input); border:0; }
-  .chip small { display:block; font-size:9px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
-  .chip b { font-size:16px; }
+  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 12px 0 14px; min-height:76px; }
+  .chip { width:33px; padding:3px 0; border-radius:9px; text-align:center; border-radius:12px; background: var(--input); border:0; }
+  .chip small { display:block; font-size:7.5px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
+  .chip b { font-size:13px; }
   .bars { display:flex; align-items:flex-end; gap:10px; margin-bottom:12px; padding:18px 2px 0; min-height:40px; }
   .bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted); cursor:default; }
   .bar .track { width:100%; height:64px; position:relative; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); }
@@ -198,6 +197,10 @@
   .bar.cur small { color: var(--teal); font-weight:800; }
   .bar.zero b { visibility:hidden; } .bar.zero .col { display:none; } .bar small { font-size:10px; }
   .bars { gap:6px; }
+  @keyframes colGrow { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  @keyframes numIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .bar .col { transform-origin:bottom; animation: colGrow .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 55ms); }
+  .bar .track b { animation: numIn .5s ease both; animation-delay: calc(var(--i,0) * 55ms + .35s); }
   .chip.past { color: var(--c-past); } .chip.past small { color: var(--c-past); }
   .chip.fut { background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .chip.cur { background: color-mix(in srgb, var(--teal) 14%, transparent); }
@@ -214,15 +217,16 @@
   .msgtxt { display:inline-block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--muted); }
   tbody tr { transition: background .15s; } tbody tr:hover td { background: var(--glass-strong); }
   .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; } .phead .ptitle { margin:0; }
-  .filters { display:flex; flex-wrap:wrap; gap:10px; } .filters .dd { width:auto; min-width:0; } .filters .ctl { padding:6px 10px; font-size:12.5px; border-radius:11px; } .filters .ddbtn { gap:7px; } .filters .ddbtn > i:first-child { font-size:16px; } .filters .ddbtn .chev { font-size:11px; } .filters .ddm { left:auto; right:0; min-width:190px; }
-  @media (max-width: 560px) { .filters, .filters .dd { width:100%; } .filters .ddm { left:0; right:0; } }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; } .filters .dd { width:auto; min-width:0; } .filters .ctl { padding:6px 10px; font-size:12.5px; border-radius:11px; } .filters .ddbtn { gap:7px; } .filters .ddbtn > i:first-child { font-size:16px; } .filters .ddbtn .chev { font-size:11px; } .filters .ddm { left:auto; right:0; width:max-content; min-width:100%; padding:4px; border-radius:14px; } .filters .ddi { padding:6px 10px; gap:10px; font-size:13px; white-space:nowrap; } .filters .ddi i { font-size:17px; width:20px; } .filters .ddi .code { min-width:40px; } .filters .ddi .nm { white-space:nowrap; padding-right:6px; }
+  @media (max-width: 560px) { .filters, .filters .dd { width:100%; } .filters .ddm { left:0; right:0; width:auto; } }
   td.nw, th.nw { white-space:nowrap; }
   #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
   #tip.show { opacity:1; }
   .showall { display:block; margin:12px auto 0; background:none; border:0; color: var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; } .showall:hover { color: var(--text); }
-  .legend { display:grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap:6px; margin-top:6px; border-top:1px solid var(--border); padding-top:14px; }
-  .lg { display:flex; align-items:center; gap:7px; padding:6px 8px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
-  .lg i { font-size:19px; width:22px; text-align:center; flex:none; }
+  .legend { display:grid; grid-template-columns: repeat(4, 1fr); gap:2px 4px; margin-top:6px; border-top:1px solid var(--border); padding-top:14px; }
+  .legend { align-content:start; align-self:start; }
+  .lg { display:flex; align-items:center; justify-content:center; gap:5px; padding:4px 4px; font-size:11.5px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
+  .lg i { font-size:15px; width:auto; text-align:center; flex:none; }
   .lg b { font-weight:800; }
   .lg span { color: var(--muted); white-space:nowrap; }
   .lg.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -245,14 +249,22 @@
   #toast.show { opacity:1; transform: translate(-50%,0); }
   #toast.ok i { color: var(--ok); } #toast.err i { color: var(--bad); }
 
+  @keyframes shimmer { from { background-position:-200% 0; } to { background-position:200% 0; } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .panel .ld { display:none; }
+  body.loading .panel::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--text) 9%, transparent) 50%, transparent 70%); background-size:200% 100%; animation: shimmer 1.3s linear infinite; }
+  body.loading #pctNum, body.loading .balrow .big, body.loading .balrow li b, body.loading #chips, body.loading #bars, body.loading #tbody { opacity:.35; transition: opacity .3s; }
+  body.loading .arc { stroke-dasharray: 0 302 !important; }
+  #refresh.busy i { animation: spin .8s linear infinite; }
+
   /* responsive */
-  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } .grid .p-hist { grid-column: 1 / -1; } .p-hist .histbody { display:grid; grid-template-columns: 1fr 1fr; gap:0 24px; } .p-hist .legend { border-top:0; margin-top:0; padding-top:0; } }
-  @media (max-width: 560px) { .hello { display:none; } .badge { font-size:16px; padding:4px 10px; } .brandlogo svg { width:34px; height:34px; } }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } .userbar { grid-column:1 / -1; grid-row:auto; } .grid > .panel.p-bal, .grid > .p-create { grid-column:auto; grid-row:auto; } .grid > .p-hist { grid-column: 1 / -1; grid-row:auto; } .p-hist .histbody { display:grid; grid-template-columns: 1fr 1fr; gap:0 24px; } .p-hist .legend { border-top:0; margin-top:0; padding-top:0; } }
   @media (max-width: 760px) {
     body { padding-left:12px; padding-right:12px; }
     .grid { grid-template-columns: 1fr; gap:14px; }
     .p-hist .histbody { display:block; } .p-hist .legend { border-top:1px solid var(--border); padding-top:14px; margin-top:6px; }
-    header.top { padding:10px 12px; } .hello .hi { display:none; }
+    .userbar, .grid > .panel.p-bal, .grid > .p-create, .grid > .p-hist { grid-column:1; grid-row:auto; }
     .panel { padding:18px; }
     .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
     .actions .btn { flex:1; justify-content:center; }
@@ -264,19 +276,12 @@
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <div class="wrap">
-  <header class="top glass">
-    <div class="brandlogo">
-      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cb8cf"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
-        <path d="M5 23C5 13 13.5 5 24 5s19 8 19 18z" fill="url(#lg)"/>
-        <path d="M24 23v14.5a4.5 4.5 0 0 1-9 0" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
-        <path d="M4 43c4-3 8-3 12 0s8 3 12 0 8-3 12 0" fill="none" stroke="#2cb8cf" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <span class="badge">Leave Request</span>
-    </div>
-    <div class="spacer"></div>
-    <div class="hello"><span class="hi">Hello, </span><b id="helloName">User</b></div>
-    <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
+
+  <main class="grid">
+    <div class="userbar glass">
+      <div class="hello"><span class="hi">Hello, </span><b id="helloName">User</b></div>
+      <div class="spacer"></div>
+      <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
     <div class="avwrap">
       <button class="avatar" id="avatar" type="button" title="About" aria-haspopup="dialog"><i class="bi bi-person"></i></button>
       <div class="about" id="about" role="dialog" aria-label="About this app">
@@ -289,12 +294,10 @@
         </dl>
       </div>
     </div>
-  </header>
-
-  <main class="grid">
+    </div>
     <!-- Balance -->
-    <section class="glass panel">
-      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/16090/16090739.png" alt="" onerror="this.style.visibility='hidden'">Current PTO Balance</h2>
+    <section class="glass panel p-bal">
+      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/8968/8968525.png" alt="" onerror="this.style.visibility='hidden'">Current PTO Balance</h2>
       <div class="bal">
         <div class="donut">
           <svg viewBox="0 0 120 120">
@@ -335,7 +338,7 @@
           </div>
         </div>
       </div>
-      <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="5" placeholder="Reason / notes (optional)"></textarea></div>
+      <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="3" placeholder="Reason / notes (optional)"></textarea></div>
       <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
       <div class="actions">
         <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
@@ -355,7 +358,6 @@
         </div>
         <div class="legend" id="legend"></div>
       </div>
-      <p class="note"><i class="bi bi-info-circle"></i>Select a leave type to filter the calendar and chart.</p>
     </section>
 
     <!-- Table -->
@@ -378,8 +380,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v19";
-  const APP_BUILD   = "2026-12-18s";
+  const APP_VERSION = "v21";
+  const APP_BUILD   = "2026-12-18u";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";  
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -549,7 +551,7 @@
 
   // ===== auto-filled message =====
   const BODY = {
-    PTO:  "I would like to request Paid Time Off {when} ({wd}). I will hand over my ongoing tasks beforehand and remain reachable for anything urgent.",
+    PTO:  "I would like to request PTO {when} ({wd}). I will hand over my ongoing tasks beforehand and remain reachable for anything urgent.",
     SL:   "I am unwell and would like to take Sick Leave {when} ({wd}). I will keep you updated on my recovery and can provide supporting documents if required.",
     WFH:  "I would like to work from home {when} ({wd}). I will stay available on Teams and email throughout working hours.",
     MAR:  "I would like to request Marital Leave {when} ({wd}) for my wedding. I will arrange a handover for my tasks before I leave.",
@@ -587,7 +589,7 @@
   function renderBalance(b) {
     if (!b) return;
     const used = Number(b.used) || 0, avail = Number(b.available) || 0, total = used + avail, f = total ? used / total : 0, pct = Math.round(f * 100);
-    const gap = used > 0 && avail > 0 ? 15 : 0, uLen = Math.max(0, f * ARC_C - gap), aLen = Math.max(0, (1 - f) * ARC_C - gap);
+    const gap = used > 0 && avail > 0 ? 24 : 0, uLen = Math.max(0, f * ARC_C - gap), aLen = Math.max(0, (1 - f) * ARC_C - gap);
     const au = $("arcUsed"), aa = $("arcAvail");
     au.setAttribute("stroke-dasharray", uLen + " " + ARC_C); au.setAttribute("stroke-dashoffset", -(gap / 2));
     aa.setAttribute("stroke-dasharray", aLen + " " + ARC_C); aa.setAttribute("stroke-dashoffset", -(f * ARC_C + gap / 2));
@@ -620,12 +622,12 @@
     let last = curKey; Object.keys(byM).forEach(k => { if (k > last) last = k; });
     const keys = []; for (let y = today.getFullYear(), m = 1; ; m++) { if (m > 12) { m = 1; y++; } const k = y + "-" + pad(m); keys.push(k); if (k === last) break; if (keys.length > 36) break; }
     const mx = Math.max(1, ...keys.map(k => (byM[k] || []).length));
-    $("bars").innerHTML = keys.map(k => {
+    $("bars").innerHTML = keys.map((k, ix) => {
       const [y, m] = k.split("-").map(Number), days = (byM[k] || []).sort((a, b) => a - b), n = days.length;
       const lbl = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"short" }), full = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"long", year:"numeric" });
       const cls = k === curKey ? "cur" : (k < curKey ? "past" : "fut");
       const tip = full + (n ? " · " + n + (n === 1 ? " day" : " days") + "\nDays: " + days.join(", ") : "\nNo leave");
-      return `<div class="bar ${cls} ${n ? "" : "zero"}" data-tip="${esc(tip)}"><div class="track"><b style="bottom:${(n / mx * 100).toFixed(2)}%">${n}</b><div class="col" style="height:${(n / mx * 100).toFixed(2)}%"></div></div><small>${lbl}</small></div>`;
+      return `<div class="bar ${cls} ${n ? "" : "zero"}" style="--i:${ix}" data-tip="${esc(tip)}"><div class="track"><b style="bottom:${(n / mx * 100).toFixed(2)}%">${n}</b><div class="col" style="height:${(n / mx * 100).toFixed(2)}%"></div></div><small>${lbl}</small></div>`;
     }).join("");
     renderLegend();
   }
@@ -762,7 +764,11 @@
     if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
     return j;
   }
+  const setLoading = on => document.body.classList.toggle("loading", on);
   async function refresh(silent) {
+    setLoading(true); try { await refresh0(silent); } finally { setLoading(false); }
+  }
+  async function refresh0(silent) {
     if (new URLSearchParams(location.search).has("demo")) { applyData(demoData()); return; }
     if (!READ_URL) { if (!silent) toast("READ_URL is not configured (read flow)", false); return; }
     const token = await getToken();
@@ -770,7 +776,7 @@
     if (j.name || j.email) setUser(j.name, j.email);
     applyData(j);
   }
-  $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; try { await refresh(false); } catch (e) { toast("Refresh failed: " + e.message, false); } finally { b.disabled = false; } };
+  $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; b.classList.add("busy"); try { await refresh(false); } catch (e) { toast("Refresh failed: " + e.message, false); } finally { b.disabled = false; b.classList.remove("busy"); } };
 
   $("submit").onclick = async () => {
     const btn = $("submit");
@@ -792,7 +798,7 @@
   // ===== init =====
   renderLegend(); renderTable(); renderHistory();
   if (new URLSearchParams(location.search).has("demo")) applyData(demoData());
-  else if (READ_URL) teamsReady.then(() => { if (inTeams) return refresh(true); }).catch(e => toast("Load failed: " + (e && e.message || e), false));   // trên web: bấm Refresh để đăng nhập (tránh popup bị chặn)
+  else if (READ_URL) { setLoading(true); teamsReady.then(() => { if (inTeams) return refresh(true); setLoading(false); }).catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); }); }   // trên web: bấm Refresh để đăng nhập (tránh popup bị chặn)
 </script>
 </body>
 </html>
