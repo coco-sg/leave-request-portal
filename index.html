@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v12)</title>
+<title>Leave Request Portal (v14)</title>
 <script>
   // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
   (function () { var q = new URLSearchParams(location.search).get("theme");
@@ -16,7 +16,7 @@
 <style>
   :root {
     --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --accent: #fbbf24; --accent2: #fbbf24; --on-accent: #1f1300; --ok: #3ecf8e; --bad: #f2677a; --warn: #e8b04a;
+    --accent: #fbbf24; --accent2: #fbbf24; --on-accent: #1f1300; --teal: #2dd4bf; --ok: #3ecf8e; --bad: #f2677a; --warn: #e8b04a;
     --radius: 24px;
   }
   [data-theme="dark"] {
@@ -35,7 +35,7 @@
     --border: rgba(255,255,255,.9); --hi: rgba(255,255,255,1);
     --text:#1a1f2b; --muted:#667085; --input: rgba(255,255,255,.75);
     --shadow: 0 6px 24px rgba(40,50,80,.10); --pop: #ffffff; --track: rgba(20,30,50,.09);
-    --accent:#e8890c; --accent2:#e8890c; --ok:#16a06a; --bad:#d9364f; --warn:#c88a1a;
+    --accent:#e8890c; --accent2:#e8890c; --teal:#0d9488; --ok:#16a06a; --bad:#d9364f; --warn:#c88a1a;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -176,10 +176,23 @@
   .chip { width:48px; padding:6px 0; text-align:center; border-radius:12px; background: var(--input); border:1px solid var(--border); }
   .chip small { display:block; font-size:9px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
   .chip b { font-size:16px; }
-  .bars { display:flex; align-items:flex-end; gap:10px; height:84px; margin-bottom:12px; padding:0 2px; }
-  .bar { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; font-size:11px; color:var(--muted); height:100%; }
-  .bar .col { width:100%; max-width:34px; border-radius:8px 8px 3px 3px; background: var(--accent); opacity:.85; min-height:4px; }
+  .bars { display:flex; align-items:flex-end; gap:10px; margin-bottom:12px; padding:0 2px; min-height:40px; }
+  .bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted); cursor:default; }
+  .bar .track { width:100%; height:64px; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); }
+  .bar .col { width:100%; max-width:34px; border-radius:8px 8px 0 0; background: var(--accent); opacity:.85; transition: opacity .15s, filter .15s; }
+  .bar.cur .col { background: var(--teal); opacity:1; }
+  .bar.cur small { color: var(--teal); font-weight:800; }
+  .bar:hover .col { opacity:1; filter: brightness(1.1); }
   .bar b { color: var(--text); font-size:12px; }
+  .chip { cursor:default; transition: transform .12s; } .chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .lgmore { grid-column: 1 / -1; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px; border-radius:12px; border:1px dashed var(--border); background:none; color: var(--muted); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .lgmore:hover { color: var(--text); background: var(--input); }
+  .durchip { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); white-space:nowrap; }
+  .msgi { font-size:18px; color: var(--muted); cursor:help; } .msgi:hover { color: var(--accent); }
+  td.nw, th.nw { white-space:nowrap; }
+  #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
+  #tip.show { opacity:1; }
+  .showall { display:block; margin:12px auto 0; background:none; border:0; color: var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; } .showall:hover { color: var(--text); }
   .legend { display:grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap:6px 10px; margin-top:6px; border-top:1px solid var(--border); padding-top:14px; }
   .lg { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
   .lg i { font-size:21px; width:24px; text-align:center; flex:none; }
@@ -319,21 +332,23 @@
 
     <!-- Table -->
     <section class="glass panel span-all">
-      <h2 class="ptitle"><i class="bi bi-hourglass-split"></i>Pending Request Approval <span class="count" id="pCount">( 0 )</span></h2>
+      <h2 class="ptitle"><i class="bi bi-hourglass-split"></i>History Requests <span class="count" id="pCount">( 0 )</span></h2>
       <div class="tablewrap"><table>
-        <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
+        <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
         <tbody id="tbody"></tbody>
       </table></div>
+      <button class="showall" id="showAll" type="button" hidden></button>
     </section>
   </main>
   <footer id="foot"></footer>
 </div>
+<div id="tip"></div>
 <div id="toast"><i class="bi"></i><span></span></div>
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v13";
-  const APP_BUILD   = "2026-12-18l";
+  const APP_VERSION = "v14";
+  const APP_BUILD   = "2026-12-18n";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";   // flow đọc balance/history (chưa có thì để trống)
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -388,7 +403,17 @@
   const parseISO = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const fmtDate = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit", year:"numeric" }) : ""; };
   const fmtDT = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit" }) + ", " + d.toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit" }) : ""; };
-  function parseDate(s) { if (!s) return null; if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return parseISO(s); const d = new Date(s); return isNaN(d) ? null : d; }
+  function parseDate(s) {
+    if (s === null || s === undefined || s === "") return null;
+    if (typeof s === "number" || /^\d+(\.\d+)?$/.test(String(s).trim())) {          // Excel serial (vd 46374.375)
+      const u = new Date(Math.round((Number(s) - 25569) * 864e5));
+      return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes(), u.getUTCSeconds());
+    }
+    s = String(s).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return parseISO(s);
+    const d = new Date(s); return isNaN(d) ? null : d;
+  }
+  const dayDiff = (a, b) => Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5) + 1;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 
   let toastT;
@@ -523,7 +548,7 @@
   document.addEventListener("click", e => { if (!e.composedPath().includes($("about"))) $("about").classList.remove("show"); });
 
   // ===== data panels =====
-  let HISTORY = [];
+  let HISTORY = [], REQUESTS = [];
   function renderBalance(b) {
     if (!b) return;
     const total = (b.used || 0) + (b.available || 0), pct = total ? Math.round((b.used || 0) / total * 100) : 0;
@@ -531,31 +556,69 @@
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
     $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-";
   }
+  let legendOpen = false, showAllRows = false;
+  const LEGEND_MIN = 3;
   function renderLegend() {
-    const sel = $("hType").value;
-    $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === sel ? "sel" : ""}" data-c="${t.c}"><i class="bi ${t.i}"></i><b>${t.c}</b><span>${t.n}</span></div>`).join("");
+    const sel = $("hType").value, idx = TYPES.findIndex(t => t.c === sel);
+    const open = legendOpen || idx >= LEGEND_MIN, list = open ? TYPES : TYPES.slice(0, LEGEND_MIN);
+    $("legend").innerHTML = list.map(t => `<div class="lg ${t.c === sel ? "sel" : ""}" data-c="${t.c}"><i class="bi ${t.i}"></i><b>${t.c}</b><span>${t.n}</span></div>`).join("")
+      + (open ? (idx >= LEGEND_MIN ? "" : '<button type="button" class="lgmore" id="lgToggle">Show less <i class="bi bi-chevron-up"></i></button>')
+              : `<button type="button" class="lgmore" id="lgToggle">Show more (${TYPES.length - LEGEND_MIN}) <i class="bi bi-chevron-down"></i></button>`);
   }
+  const fullDate = d => d.toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", year:"numeric" });
   function renderHistory() {
     const sel = $("hType").value, rows = HISTORY.filter(h => h.type === sel).sort((a, b) => (parseDate(b.start) || 0) - (parseDate(a.start) || 0));
     $("hCount").textContent = "( " + rows.length + " )";
-    $("chips").innerHTML = rows.length ? rows.slice(0, 10).map(r => { const d = parseDate(r.start); return d ? `<div class="chip"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>` : ""; }).join("") : '<div class="empty">No data yet</div>';
-    const byM = {}; rows.forEach(r => { const d = parseDate(r.start); if (d) byM[d.getMonth()] = (byM[d.getMonth()] || 0) + 1; });
-    const ms = Object.keys(byM).map(Number).sort((a, b) => a - b), mx = Math.max(1, ...Object.values(byM));
-    $("bars").innerHTML = ms.map(m => `<div class="bar"><b>${byM[m]}</b><div class="col" style="height:${Math.max(8, byM[m] / mx * 100)}%"></div>${new Date(2000, m, 1).toLocaleDateString("en-US", { month:"short" })}</div>`).join("");
+    $("chips").innerHTML = rows.length ? rows.slice(0, 10).map(r => {
+      const d = parseDate(r.start), e = parseDate(r.end) || d; if (!d) return "";
+      const n = dayDiff(d, e), tip = (n > 1 ? fullDate(d) + " → " + fullDate(e) + "\n" + n + " days" : fullDate(d)) + "\n" + r.type + (r.status ? " · " + r.status : "");
+      return `<div class="chip" data-tip="${esc(tip)}"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>`;
+    }).join("") : '<div class="empty">No data yet</div>';
+    // chart: gom theo năm-tháng; chiều cao cột = giá trị / max (chính xác theo tỷ lệ); tháng hiện tại màu teal
+    const byM = {}; rows.forEach(r => { const d = parseDate(r.start); if (d) { const k = d.getFullYear() + "-" + pad(d.getMonth() + 1); byM[k] = (byM[k] || 0) + 1; } });
+    const keys = Object.keys(byM).sort(), mx = Math.max(1, ...Object.values(byM)), curKey = today.getFullYear() + "-" + pad(today.getMonth() + 1);
+    $("bars").innerHTML = keys.map(k => {
+      const [y, m] = k.split("-").map(Number), lbl = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"short" }), full = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"long", year:"numeric" });
+      const n = byM[k], tip = full + "\n" + n + (n === 1 ? " request" : " requests") + " · " + sel + (k === curKey ? "\n(current month)" : "");
+      return `<div class="bar ${k === curKey ? "cur" : ""}" data-tip="${esc(tip)}"><b>${n}</b><div class="track"><div class="col" style="height:${(n / mx * 100).toFixed(2)}%"></div></div><small>${lbl}</small></div>`;
+    }).join("");
     renderLegend();
   }
   function renderTable() {
-    const rows = [...HISTORY].sort((a, b) => (parseDate(b.created) || 0) - (parseDate(a.created) || 0)).slice(0, 8);
-    const pend = HISTORY.filter(h => /wait|open|pending/i.test(h.status || "")).length;
-    $("pCount").textContent = "( " + pend + " )";
+    const key = r => { const c = parseDate(r.created); return c ? c.getTime() : 0; }, skey = r => { const d = parseDate(r.start); return d ? d.getTime() : 0; };
+    const all = [...REQUESTS].sort((a, b) => (key(b) - key(a)) || (skey(b) - skey(a)));      // mới nhất ở trên cùng
+    const rows = showAllRows ? all : all.slice(0, 10);
+    $("pCount").textContent = "( " + all.length + " )";
     $("tbody").innerHTML = rows.length ? rows.map(r => {
       const t = typeOf(r.type), s = String(r.status || ""), cls = /approv/i.test(s) ? "ok" : /rej|den/i.test(s) ? "bad" : "wait";
-      return `<tr><td><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td><td><span class="st ${cls}">${esc(s)}</span></td><td>${fmtDT(r.created)}</td><td style="color:var(--muted)">${esc(r.message)}</td></tr>`;
-    }).join("") : '<tr><td colspan="6" class="empty">No requests yet</td></tr>';
+      const a = parseDate(r.start), b = parseDate(r.end) || a;
+      let dur = "-", durTip = "";
+      if (a && b) { const n = dayDiff(a, b); let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; } dur = `<span class="durchip">${n} ${n === 1 ? "day" : "days"}</span>`; durTip = wd + " working " + (wd === 1 ? "day" : "days"); }
+      const msg = r.message ? `<i class="bi bi-info-circle msgi" data-tip="${esc(r.message)}"></i>` : "";
+      return `<tr><td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td><td class="nw">${fmtDate(r.start)}</td><td class="nw">${fmtDate(r.end || r.start)}</td><td class="nw" ${durTip ? `data-tip="${esc(durTip)}"` : ""}>${dur}</td><td class="nw"><span class="st ${cls}">${esc(s)}</span></td><td class="nw">${fmtDT(r.created)}</td><td>${msg}</td></tr>`;
+    }).join("") : '<tr><td colspan="7" class="empty">No requests yet</td></tr>';
+    const sa = $("showAll"); sa.hidden = all.length <= 10; sa.textContent = showAllRows ? "Show less" : "Show all (" + all.length + ")";
   }
   function renderAll() { renderHistory(); renderTable(); }
   $("hType").onchange = renderHistory;
-  $("legend").onclick = e => { const el = e.target.closest(".lg"); if (el) { $("hType").value = el.dataset.c; renderHistory(); } };
+  $("legend").onclick = e => {
+    if (e.target.closest("#lgToggle")) { legendOpen = !legendOpen; renderLegend(); return; }
+    const el = e.target.closest(".lg"); if (el) { $("hType").value = el.dataset.c; renderHistory(); }
+  };
+  $("showAll").onclick = () => { showAllRows = !showAllRows; renderTable(); };
+
+  // ===== tooltip dùng chung (data-tip) =====
+  (function () {
+    const tip = $("tip"); let cur = null;
+    function show(el) { cur = el; tip.textContent = el.dataset.tip; tip.classList.add("show");
+      const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+      let x = r.left + r.width / 2 - tw / 2, y = r.top - th - 10; if (y < 8) y = r.bottom + 10;
+      x = Math.max(8, Math.min(x, innerWidth - tw - 8)); tip.style.left = x + "px"; tip.style.top = y + "px"; }
+    function hide() { cur = null; tip.classList.remove("show"); }
+    document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el); else if (!el) hide(); });
+    document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el); else if (!el) hide(); });   // cảm ứng
+    window.addEventListener("scroll", hide, true);
+  })();
 
   function demoData() {
     const d = (y, m, dd) => y + "-" + pad(m) + "-" + pad(dd);
@@ -573,7 +636,7 @@
       ]
     };
   }
-  function applyData(data) { renderBalance(data.balance); HISTORY = data.history || []; renderAll(); }
+  function applyData(data) { renderBalance(data.balance); HISTORY = data.history || []; REQUESTS = data.requests || data.history || []; renderAll(); }
 
   // ===== auth =====
   let inTeams = false, loginHint = "", msalApp = null, cached = { token:null, exp:0 };
