@@ -1,19 +1,124 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <title>Leave Request</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leave Request Portal (TEST)</title>
   <script src="https://res.cdn.office.net/teams-js/2.31.0/js/MicrosoftTeams.min.js"></script>
+  <style>
+    :root { --accent:#2D7D9A; --bg:#f5f5f5; --card:#fff; --text:#242424; --muted:#616161; --err:#c4314b; --ok:#107c10; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1f1f1f; --card:#292929; --text:#f5f5f5; --muted:#adadad; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:520px; margin:24px auto; padding:0 16px; }
+    .card { background:var(--card); border-radius:8px; padding:20px 24px; box-shadow:0 1px 4px rgba(0,0,0,.15); }
+    h1 { font-size:20px; margin:0 0 4px; }
+    .tag { display:inline-block; background:#ffb900; color:#000; font-size:11px; font-weight:700; padding:2px 6px; border-radius:3px; margin-left:6px; vertical-align:middle; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:8px; }
+    label { display:block; font-size:13px; margin:14px 0 4px; font-weight:600; }
+    input, select { width:100%; padding:8px 10px; font:inherit; color:inherit; background:transparent; border:1px solid #8a8a8a; border-radius:4px; }
+    .row { display:flex; gap:12px; } .row > div { flex:1; }
+    button { margin-top:20px; width:100%; padding:10px; border:0; border-radius:4px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
+    .msg { margin-top:14px; font-size:14px; word-break:break-word; } .err { color:var(--err); } .ok { color:var(--ok); }
+    pre { font-size:12px; background:rgba(128,128,128,.15); padding:8px; border-radius:4px; overflow:auto; }
+  </style>
 </head>
 <body>
-  <h2>Xin chào <span id="user"></span></h2>
-  <script>
-    microsoftTeams.app.initialize().then(() => {
-      microsoftTeams.app.getContext().then(ctx => {
-        document.getElementById("user").textContent = ctx.user.userPrincipalName;
-      });
+<div class="wrap">
+  <div class="card">
+    <h1>Leave Request Portal <span class="tag">TEST</span></h1>
+    <div class="sub">Phiên bản thử nghiệm: chỉ kiểm tra việc ghi 1 dòng vào Excel. Chưa có đăng nhập.</div>
+
+    <form id="form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" placeholder="Tin Nguyen" />
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="tin.nguyen@ces-ltd.com" />
+
+      <label for="type">Type</label>
+      <select id="type">
+        <option value="PTO">PTO</option>
+        <option value="SL">SL</option>
+        <option value="WFH">WFH</option>
+        <option value="MAR">MAR</option>
+        <option value="MAT">MAT</option>
+        <option value="PAT">PAT</option>
+        <option value="BVM">BVM</option>
+        <option value="NPTO">NPTO</option>
+        <option value="COM">COM</option>
+      </select>
+
+      <div class="row">
+        <div><label for="start">Start Date *</label><input type="date" id="start" /></div>
+        <div><label for="end">End Date</label><input type="date" id="end" /></div>
+      </div>
+
+      <button type="submit" id="submit">Gửi thử</button>
+      <div class="msg" id="result" role="status"></div>
+      <pre id="debug" hidden></pre>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ====== CẤU HÌNH: dán HTTP POST URL của flow "Insert Leave Request" vào đây ======
+  const FLOW_URL = "PASTE_FLOW_HTTP_POST_URL_HERE";
+
+  const $ = id => document.getElementById(id);
+
+  // Nếu mở trong Teams thì tự điền sẵn email/tên
+  (async () => {
+    try {
+      await microsoftTeams.app.initialize();
+      const ctx = await microsoftTeams.app.getContext();
+      const upn = ctx.user?.userPrincipalName || "";
+      if (upn && !$("email").value) $("email").value = upn;
+      if (upn && !$("name").value)
+        $("name").value = upn.split("@")[0].replace(/\./g, " ").replace(/\b\w/g, c => c.toUpperCase());
       microsoftTeams.app.notifySuccess();
-    });
-  </script>
+    } catch (e) { /* mở ngoài Teams: bỏ qua */ }
+  })();
+
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const out = $("result"), dbg = $("debug");
+    out.className = "msg"; out.textContent = ""; dbg.hidden = true;
+
+    if (!$("start").value) { out.className = "msg err"; out.textContent = "Vui lòng chọn Start Date."; return; }
+    if ($("end").value && $("end").value < $("start").value) { out.className = "msg err"; out.textContent = "End Date phải sau Start Date."; return; }
+    if (FLOW_URL.startsWith("PASTE_")) { out.className = "msg err"; out.textContent = "Chưa dán FLOW_URL trong index.html."; return; }
+
+    const payload = {
+      name: $("name").value.trim(),
+      email: $("email").value.trim(),
+      leaveType: $("type").value,
+      startDate: $("start").value,                 // yyyy-mm-dd
+      endDate: $("end").value || $("start").value  // yyyy-mm-dd
+    };
+
+    const btn = $("submit"); btn.disabled = true; btn.textContent = "Đang gửi...";
+    try {
+      // text/plain để không bị CORS preflight
+      const res = await fetch(FLOW_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      dbg.textContent = "HTTP " + res.status + "\n" + text; dbg.hidden = false;
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      out.className = "msg ok";
+      out.textContent = "Đã gửi. Kiểm tra file Excel xem có dòng mới chưa.";
+    } catch (err) {
+      out.className = "msg err";
+      out.textContent = "Gửi thất bại: " + err.message +
+        " (nếu là 'Failed to fetch' thì kiểm tra header CORS ở action Response, hoặc xem lịch sử chạy của flow).";
+    } finally {
+      btn.disabled = false; btn.textContent = "Gửi thử";
+    }
+  });
+</script>
 </body>
 </html>
