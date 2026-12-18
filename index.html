@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v11)</title>
+<title>Leave Request Portal (v12)</title>
 <script>
   // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
   (function () { var q = new URLSearchParams(location.search).get("theme");
@@ -332,8 +332,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v11";
-  const APP_BUILD   = "2026-12-18k";
+  const APP_VERSION = "v12";
+  const APP_BUILD   = "2026-12-18l";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "";   // flow đọc balance/history (chưa có thì để trống)
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -664,7 +664,7 @@
   // ===== init =====
   renderLegend(); renderTable(); renderHistory();
   if (new URLSearchParams(location.search).has("demo")) applyData(demoData());
-  else if (READ_URL) teamsReady.then(() => refresh(true)).catch(() => {});
+  else if (READ_URL) teamsReady.then(() => { if (inTeams) return refresh(true); }).catch(e => toast("Load failed: " + (e && e.message || e), false));   // trên web: bấm Refresh để đăng nhập (tránh popup bị chặn)
 </script>
 </body>
 </html>
