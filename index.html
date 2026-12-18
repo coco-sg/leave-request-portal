@@ -1,205 +1,146 @@
 <!DOCTYPE html>
+<!-- Nhớ tăng APP_VERSION + APP_BUILD ở cuối file mỗi lần sửa -->
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Leave Request Portal</title>
-  <script src="https://res.cdn.office.net/teams-js/2.31.0/js/MicrosoftTeams.min.js"></script>
-  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
-  <style>
-    :root { --accent:#2D7D9A; --bg:#f5f5f5; --card:#fff; --text:#242424; --muted:#616161; --err:#c4314b; --ok:#107c10; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#1f1f1f; --card:#292929; --text:#f5f5f5; --muted:#adadad; } }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:520px; margin:24px auto; padding:0 16px; }
-    .card { background:var(--card); border-radius:8px; padding:20px 24px; box-shadow:0 1px 4px rgba(0,0,0,.15); }
-    h1 { font-size:20px; margin:0 0 4px; }
-    .sub { color:var(--muted); font-size:13px; margin-bottom:8px; }
-    label { display:block; font-size:13px; margin:14px 0 4px; font-weight:600; }
-    input, select { width:100%; padding:8px 10px; font:inherit; color:inherit; background:transparent; border:1px solid #8a8a8a; border-radius:4px; }
-    .row { display:flex; gap:12px; } .row > div { flex:1; }
-    .hint { font-size:12px; color:var(--muted); margin-top:4px; }
-    button { margin-top:20px; width:100%; padding:10px; border:0; border-radius:4px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
-    button:disabled { opacity:.6; cursor:not-allowed; }
-    .msg { margin-top:14px; font-size:14px; word-break:break-word; } .err { color:var(--err); } .ok { color:var(--ok); }
-    pre { font-size:12px; background:rgba(128,128,128,.15); padding:8px; border-radius:4px; overflow:auto; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave Request Portal (v2-min)</title>
+<style>
+  body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background:#f3f4f6; margin:0; padding:24px; color:#111827; }
+  .card { max-width:480px; margin:0 auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  h1 { font-size:20px; margin:0 0 16px; }
+  label { display:block; margin:12px 0 4px; font-weight:600; font-size:14px; }
+  input, select, textarea { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #d1d5db; border-radius:8px; font:inherit; }
+  button { margin-top:16px; padding:10px 20px; border:0; border-radius:8px; background:#0e7490; color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #msg { margin-top:14px; padding:10px; border-radius:8px; font-size:14px; display:none; white-space:pre-wrap; }
+  #msg.ok { display:block; background:#dcfce7; color:#166534; }
+  #msg.err { display:block; background:#fee2e2; color:#991b1b; }
+  #ver { text-align:center; margin-top:14px; font-size:12px; color:#6b7280; }
+</style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <h1>Leave Request Portal</h1>
-    <div class="sub">Xin chào <b id="userName">bạn</b> - v1</div>
-
-    <form id="form" novalidate>
-      <label for="type">Type</label>
-      <select id="type">
-        <option value="PTO">PTO</option>
-        <option value="SL">SL</option>
-        <option value="WFH">WFH</option>
-        <option value="MAR">MAR</option>
-        <option value="MAT">MAT</option>
-        <option value="PAT">PAT</option>
-        <option value="BVM">BVM</option>
-        <option value="NPTO">NPTO</option>
-        <option value="COM">COM</option>
-      </select>
-
-      <div class="row">
-        <div><label for="start">Start Date *</label><input type="date" id="start" /></div>
-        <div><label for="end">End Date</label><input type="date" id="end" /></div>
-      </div>
-      <div class="hint">Người xin nghỉ được xác định tự động từ tài khoản Microsoft của bạn khi bấm Gửi.</div>
-
-      <button type="submit" id="submit">Gửi yêu cầu</button>
-      <div class="msg" id="result" role="status"></div>
-      <pre id="debug" hidden></pre>
-    </form>
-  </div>
+<div class="card">
+  <h1>Leave Request <span id="hello" style="font-weight:400;font-size:14px;color:#6b7280"></span></h1>
+  <label for="type">Request Type</label>
+  <select id="type">
+    <option>PTO</option><option>SL</option><option>WFH</option><option>MAR</option>
+    <option>MAT</option><option>PAT</option><option>BVM</option><option>NPTO</option><option>COM</option>
+  </select>
+  <label for="start">Start Date *</label>
+  <input type="date" id="start">
+  <label for="end">End Date</label>
+  <input type="date" id="end">
+  <label for="note">Message</label>
+  <textarea id="note" rows="3"></textarea>
+  <button id="submit">Submit</button>
+  <div id="msg"></div>
+  <div id="ver"></div>
 </div>
 
 <script>
-  // ====================== CẤU HÌNH ======================
-  const FLOW_URL  = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";   // HTTP POST URL của flow (Who can trigger: Anyone)
-  const CLIENT_ID = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";  // Application (client) ID của app đăng ký trong Entra ID
-  const TENANT_ID = "c9c37d5c-8928-4048-8f05-a310ab8cc441";      // Directory (tenant) ID
-  const SCOPES    = ["User.Read"];
-  // =======================================================
+  const APP_VERSION = "v2-min";
+  const APP_BUILD   = "2026-12-18";
+  const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
+  const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
+  const TENANT_ID   = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
+  const SCOPES      = ["User.Read"];
+
+  // MSAL: thử file cùng repo trước, rồi lần lượt các CDN
+  const MSAL_SOURCES = [
+    "./msal-browser.min.js",
+    "https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js",
+    "https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js",
+    "https://unpkg.com/@azure/msal-browser@2.38.3/lib/msal-browser.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/msal-browser/2.38.3/msal-browser.min.js"
+  ];
+  const TEAMS_SDK = "https://res.cdn.office.net/teams-js/2.31.0/js/MicrosoftTeams.min.js";
 
   const $ = id => document.getElementById(id);
-  const here = u => new URL(u, location.href).href;
+  $("ver").textContent = APP_VERSION + " · build " + APP_BUILD;
+  function show(text, ok) { const m = $("msg"); m.className = ok ? "ok" : "err"; m.textContent = text; }
 
-  // Hiện mọi lỗi JavaScript ngay trên trang để dễ chẩn đoán
-  function showFatal(msg) {
-    const out = $("result");
-    out.className = "msg err";
-    out.textContent = msg;
-  }
-  window.addEventListener("error", e => showFatal("Lỗi script: " + (e.message || e.error)));
-  window.addEventListener("unhandledrejection", e => showFatal("Lỗi: " + (e.reason && e.reason.message ? e.reason.message : e.reason)));
-  $("userName").title = "build 2026-12-18 msal"; // dấu hiệu để biết đã nạp đúng phiên bản mới
-
-  // Tạo MSAL khi cần, báo lỗi rõ nếu thư viện không tải được (CDN bị chặn)
-  let msalApp = null;
-  function getMsal() {
-    if (msalApp) return msalApp;
-    if (typeof msal === "undefined") {
-      throw new Error("Không tải được thư viện đăng nhập MSAL (alcdn.msauth.net bị chặn?). Hãy kiểm tra mạng/extension chặn quảng cáo.");
-    }
-    msalApp = new msal.PublicClientApplication({
-      auth: {
-        clientId: CLIENT_ID,
-        authority: "https://login.microsoftonline.com/" + TENANT_ID,
-        redirectUri: here("index.html")          // phải đăng ký trong Entra (loại SPA)
-      },
-      cache: { cacheLocation: "sessionStorage" }
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = src; s.onload = res; s.onerror = () => rej(new Error("load fail: " + src));
+      document.head.appendChild(s);
     });
-    return msalApp;
+  }
+  async function loadMsal() {
+    if (window.msal) return;
+    const tried = [];
+    for (const src of MSAL_SOURCES) {
+      try { await loadScript(src); if (window.msal) { console.log("MSAL loaded from", src); return; } }
+      catch (e) { tried.push(src); }
+    }
+    throw new Error("Không tải được MSAL từ: \n" + tried.join("\n"));
   }
 
-  let inTeams = false;
-  let loginHint = "";
-  let cached = { token: null, exp: 0 };
-
-  // ---------- Teams: chỉ dùng để chào và làm loginHint (không gửi lên flow) ----------
-  (async () => {
+  let inTeams = false, loginHint = "", msalApp = null;
+  async function initTeams() {
     try {
+      await loadScript(TEAMS_SDK);
       await microsoftTeams.app.initialize();
       const ctx = await microsoftTeams.app.getContext();
       inTeams = true;
       loginHint = ctx.user?.loginHint || ctx.user?.userPrincipalName || "";
-      const nm = ctx.user?.displayName || (loginHint.split("@")[0] || "").replace(/[._]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      if (nm) $("userName").textContent = nm;
-      microsoftTeams.app.notifySuccess();
     } catch (e) { inTeams = false; }
-  })();
+  }
+  const teamsReady = initTeams();
 
-  // ---------- Lấy access token Microsoft Graph (User.Read) ----------
-  function jwtExp(token) {
-    try { return JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; }
-    catch (_) { return 0; }
+  async function getMsal() {
+    await loadMsal();
+    if (!msalApp) {
+      msalApp = new msal.PublicClientApplication({
+        auth: {
+          clientId: CLIENT_ID,
+          authority: "https://login.microsoftonline.com/" + TENANT_ID,
+          redirectUri: location.origin + location.pathname.replace(/[^/]*$/, "") + "index.html"
+        },
+        cache: { cacheLocation: "sessionStorage" }
+      });
+      if (typeof msalApp.initialize === "function") await msalApp.initialize();
+    }
+    return msalApp;
   }
 
   async function getToken() {
-    if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token;
-    const msalApp = getMsal();
-    if (typeof msalApp.initialize === "function") await msalApp.initialize();
-
-    let token = null;
+    await teamsReady;
+    const app = await getMsal();
     if (inTeams) {
-      // 1) Đăng nhập im lặng bằng loginHint
-      try {
-        const r = await msalApp.ssoSilent({ scopes: SCOPES, loginHint });
-        token = r.accessToken;
-      } catch (e) {
-        console.warn("ssoSilent thất bại, chuyển sang cửa sổ đăng nhập của Teams:", e);
-      }
-      // 2) Dự phòng: cửa sổ đăng nhập của Teams (auth.html)
-      if (!token) {
-        const url = here("auth.html") + "?loginHint=" + encodeURIComponent(loginHint || "");
-        token = await microsoftTeams.authentication.authenticate({ url, width: 600, height: 535 });
-      }
-    } else {
-      // Mở ngoài Teams (test trên trình duyệt thường)
-      const r = await msalApp.loginPopup({ scopes: SCOPES });
-      token = r.accessToken;
+      try { return (await app.ssoSilent({ scopes: SCOPES, loginHint })).accessToken; }
+      catch (e) { console.warn("ssoSilent fail", e); }
+      const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "auth.html?loginHint=" + encodeURIComponent(loginHint);
+      return await microsoftTeams.authentication.authenticate({ url, width: 600, height: 535 });
     }
-    cached = { token, exp: jwtExp(token) };
-    return token;
+    return (await app.loginPopup({ scopes: SCOPES })).accessToken;
   }
 
-  // ---------- Ngày ----------
-  $("start").addEventListener("change", () => {
-    if ($("end").value && $("end").value < $("start").value) $("end").value = "";
-  });
-
-  // ---------- Gửi yêu cầu ----------
-  $("form").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    const out = $("result"), dbg = $("debug");
-    out.className = "msg"; out.textContent = ""; dbg.hidden = true;
-
-    if (!$("start").value) { out.className = "msg err"; out.textContent = "Vui lòng chọn Start Date."; return; }
-    if ($("end").value && $("end").value < $("start").value) { out.className = "msg err"; out.textContent = "End Date phải sau Start Date."; return; }
-    if ([FLOW_URL, CLIENT_ID, TENANT_ID].some(v => v.startsWith("PASTE_"))) {
-      out.className = "msg err"; out.textContent = "Chưa cấu hình FLOW_URL / CLIENT_ID / TENANT_ID trong index.html."; return;
-    }
-
-    const btn = $("submit"); btn.disabled = true; btn.textContent = "Đang đăng nhập...";
+  $("submit").onclick = async () => {
+    const btn = $("submit");
+    const startDate = $("start").value, endDate = $("end").value || $("start").value;
+    if (!startDate) return show("Vui lòng chọn Start Date", false);
+    if (endDate < startDate) return show("End Date phải >= Start Date", false);
+    if (FLOW_URL.startsWith("PASTE_")) return show("Chưa dán FLOW_URL vào index.html", false);
+    btn.disabled = true; show("Đang gửi...", true);
     try {
       const accessToken = await getToken();
-      btn.textContent = "Đang gửi...";
-
-      const payload = {
-        accessToken,                                   // flow dùng để gọi Graph /me, xác định người gửi
-        leaveType: $("type").value,
-        startDate: $("start").value,                   // yyyy-mm-dd
-        endDate: $("end").value || $("start").value    // yyyy-mm-dd
-      };
-
-      // text/plain để không bị CORS preflight
-      const res = await fetch(FLOW_URL, {
+      const r = await fetch(FLOW_URL, {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: JSON.stringify(payload)
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION })
       });
-      const text = await res.text();
-      dbg.textContent = "HTTP " + res.status + "\n" + text.replace(/"accessToken"\s*:\s*"[^"]+"/g, '"accessToken":"***"');
-      dbg.hidden = false;
-      if (res.status === 401) throw new Error("Không xác thực được tài khoản (401)");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-
-      let data = {}; try { data = JSON.parse(text); } catch (_) {}
-      if (data.name) $("userName").textContent = data.name;
-      out.className = "msg ok";
-      out.textContent = "Đã gửi yêu cầu" + (data.email ? " cho " + data.email : "") + ".";
-    } catch (err) {
-      out.className = "msg err";
-      out.textContent = "Gửi thất bại: " + (err && err.message ? err.message : err);
-    } finally {
-      btn.disabled = false; btn.textContent = "Gửi yêu cầu";
-    }
-  });
+      const txt = await r.text();
+      let j = {}; try { j = JSON.parse(txt); } catch (_) {}
+      if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
+      if (j.name) $("hello").textContent = "· " + j.name;
+      show("Đã gửi yêu cầu" + (j.email ? " (" + j.email + ")" : "") + " ✔", true);
+    } catch (e) {
+      console.error(e);
+      show("Gửi thất bại: " + (e && e.message ? e.message : e), false);
+    } finally { btn.disabled = false; }
+  };
 </script>
 </body>
 </html>
