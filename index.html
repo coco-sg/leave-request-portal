@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v21)</title>
+<title>Leave Request Portal (v22)</title>
 <script>
   // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
   (function () { var q = new URLSearchParams(location.search).get("theme");
@@ -73,7 +73,7 @@
   .iconbtn { border:0; background:none; color: var(--muted); padding:4px; display:grid; place-items:center; cursor:pointer; font-size:19px; transition: transform .15s, color .15s; }
   .iconbtn:hover { color: var(--accent); }
   .iconbtn:hover { transform: scale(1.07); }
-  .userbar { grid-column:1; grid-row:1; display:flex; align-items:center; gap:12px; padding:6px 10px 6px 20px; border-radius:999px; position:relative; z-index:40; min-height:46px; }
+  .userbar { grid-column:1; grid-row:1; display:flex; align-items:center; gap:12px; padding:6px 12px 6px 20px; border-radius:var(--radius); position:relative; z-index:40; min-height:46px; }
   .grid > .panel.p-bal { grid-column:1; grid-row:2; } .grid > .p-create { grid-column:2; grid-row:1 / span 2; } .grid > .p-hist { grid-column:3; grid-row:1 / span 2; }
   .avwrap { position:relative; }
   .avatar.photo { background:none; } .avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
@@ -103,8 +103,8 @@
   .donut { position:relative; flex:none; }
   .donut { width:140px; height:140px; }
   .donut svg { width:100%; height:100%; transform: rotate(-90deg); overflow:visible; }
-  .arc { fill:none; stroke-width:19; stroke-linecap:round; transition: stroke-dasharray .9s ease, stroke-dashoffset .9s ease, stroke-width .15s, filter .15s; pointer-events:stroke; cursor:pointer; }
-  .arc:hover { stroke-width:22; filter: brightness(1.15); }
+  .arc { fill:none; stroke-width:15; stroke-linecap:round; transition: stroke-dasharray .9s ease, stroke-dashoffset .9s ease, stroke-width .15s, filter .15s; pointer-events:stroke; cursor:pointer; }
+  .arc:hover { stroke-width:18; filter: brightness(1.15); }
   .arc.used { stroke: var(--used); } .arc.avail { stroke: var(--teal); }
   .donut .pct { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; line-height:1.1; }
   .donut .pct b { font-size:28px; font-weight:800; } .donut .pct small { font-size:11px; color: var(--muted); font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:2px; }
@@ -115,11 +115,16 @@
   .balrow ul { list-style:none; margin:10px 0 0; padding:0; color:var(--muted); font-size:13px; display:grid; gap:10px; }
   .balrow li i { width:26px; display:inline-block; font-size:17px; vertical-align:-2px; }
   .used .lbl, .used .big { color: var(--muted); } .avail .lbl, .avail .big { color: var(--teal); }
-  .grid > .panel:not(.span-all) { display:flex; flex-direction:column; }
-  .note { margin:auto 0 0; padding-top:12px; display:flex; align-items:center; gap:8px; min-height:44px; box-sizing:content-box; font-size:12px; line-height:1.4; color:var(--muted); }
-  .grid > .panel:not(.span-all) > .note { margin-top:auto; box-shadow: 0 -1px 0 var(--border); }
+  :root { --foot:62px; }
+  .grid > .panel:not(.span-all) { display:flex; flex-direction:column; padding-bottom:0; }
+  .note { margin:auto 0 0; height:var(--foot); box-sizing:border-box; display:flex; align-items:center; gap:8px; font-size:12px; line-height:1.4; color:var(--muted); box-shadow: 0 -1px 0 var(--border); }
   .note i { font-size:14px; flex:none; color: var(--accent); }
-  .p-create .actions { margin-bottom:16px; } .p-hist .histbody, .p-bal .balbody { margin-bottom:16px; }
+  .p-create .actions { margin-bottom:18px; }
+  .p-hist .histbody { flex:1; min-height:0; display:flex; flex-direction:column; }
+  .p-hist .histbody > div:first-child { flex:1; min-height:0; display:flex; flex-direction:column; }
+  .p-hist .chips { flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; }
+  .p-hist .legend { margin:0 !important; padding:0 !important; border:0 !important; box-shadow: 0 -1px 0 var(--border); height:var(--foot); box-sizing:border-box; align-content:center; align-self:stretch; }
+  @media (min-width:1101px) { .grid { grid-template-rows: auto 1fr; } .grid > .p-hist { height:0; min-height:100%; } }
 
   /* form */
   .field { display:grid; grid-template-columns: 110px 1fr; align-items:start; gap:10px; margin-bottom:12px; }
@@ -183,7 +188,7 @@
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
   /* history */
-  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 12px 0 14px; min-height:76px; }
+  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 12px 0 14px; min-height:40px; }
   .chip { width:33px; padding:3px 0; border-radius:9px; text-align:center; border-radius:12px; background: var(--input); border:0; }
   .chip small { display:block; font-size:7.5px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
   .chip b { font-size:13px; }
@@ -217,7 +222,8 @@
   .msgtxt { display:inline-block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--muted); }
   tbody tr { transition: background .15s; } tbody tr:hover td { background: var(--glass-strong); }
   .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; } .phead .ptitle { margin:0; }
-  .filters { display:flex; flex-wrap:wrap; gap:10px; } .filters .dd { width:auto; min-width:0; } .filters .ctl { padding:6px 10px; font-size:12.5px; border-radius:11px; } .filters .ddbtn { gap:7px; } .filters .ddbtn > i:first-child { font-size:16px; } .filters .ddbtn .chev { font-size:11px; } .filters .ddm { left:auto; right:0; width:max-content; min-width:100%; padding:4px; border-radius:14px; } .filters .ddi { padding:6px 10px; gap:10px; font-size:13px; white-space:nowrap; } .filters .ddi i { font-size:17px; width:20px; } .filters .ddi .code { min-width:40px; } .filters .ddi .nm { white-space:nowrap; padding-right:6px; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; } .dd.compact { width:auto; min-width:0; } .p-hist .dd.compact { width:fit-content; } .dd.compact .ctl { padding:6px 10px; font-size:12.5px; border-radius:11px; } .dd.compact .ddbtn { gap:7px; } .dd.compact .ddbtn > i:first-child { font-size:16px; } .dd.compact .ddbtn .chev { font-size:11px; margin-left:4px; } .dd.compact .ddm { left:0; right:auto; width:max-content; min-width:100%; padding:4px; border-radius:14px; } .dd.compact .ddi { padding:6px 10px; gap:10px; font-size:13px; white-space:nowrap; } .dd.compact .ddi i { font-size:17px; width:20px; } .dd.compact .ddi .code { min-width:40px; } .dd.compact .ddi .nm { white-space:nowrap; padding-right:6px; }
+  .filters .dd { width:auto; min-width:0; } .filters .ctl { padding:6px 10px; font-size:12.5px; border-radius:11px; } .filters .ddbtn { gap:7px; } .filters .ddbtn > i:first-child { font-size:16px; } .filters .ddbtn .chev { font-size:11px; } .filters .ddm { left:auto; right:0; width:max-content; min-width:100%; padding:4px; border-radius:14px; } .filters .ddi { padding:6px 10px; gap:10px; font-size:13px; white-space:nowrap; } .filters .ddi i { font-size:17px; width:20px; } .filters .ddi .code { min-width:40px; } .filters .ddi .nm { white-space:nowrap; padding-right:6px; }
   @media (max-width: 560px) { .filters, .filters .dd { width:100%; } .filters .ddm { left:0; right:0; width:auto; } }
   td.nw, th.nw { white-space:nowrap; }
   #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
@@ -259,7 +265,7 @@
   #refresh.busy i { animation: spin .8s linear infinite; }
 
   /* responsive */
-  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } .userbar { grid-column:1 / -1; grid-row:auto; } .grid > .panel.p-bal, .grid > .p-create { grid-column:auto; grid-row:auto; } .grid > .p-hist { grid-column: 1 / -1; grid-row:auto; } .p-hist .histbody { display:grid; grid-template-columns: 1fr 1fr; gap:0 24px; } .p-hist .legend { border-top:0; margin-top:0; padding-top:0; } }
+  @media (max-width: 1100px) { .p-hist .legend { height:auto; padding:10px 0 !important; align-self:start; box-shadow:none; } .p-hist .histbody { display:grid; } .p-hist { padding-bottom:22px; } .grid { grid-template-columns: 1fr 1fr; } .userbar { grid-column:1 / -1; grid-row:auto; } .grid > .panel.p-bal, .grid > .p-create { grid-column:auto; grid-row:auto; } .grid > .p-hist { grid-column: 1 / -1; grid-row:auto; } .p-hist .histbody { display:grid; grid-template-columns: 1fr 1fr; gap:0 24px; } .p-hist .legend { border-top:0; margin-top:0; padding-top:0; } }
   @media (max-width: 760px) {
     body { padding-left:12px; padding-right:12px; }
     .grid { grid-template-columns: 1fr; gap:14px; }
@@ -317,12 +323,12 @@
           </div>
         </div>
       </div>
-      <p class="note"><i class="bi bi-info-circle"></i>Last year PTO will expire at the end of June this year.</p>
+      <p class="note"><i class="bi bi-info-circle"></i>Last year PTO expires end of June (max 5 days rollover).</p>
     </section>
 
     <!-- Create -->
     <section class="glass panel p-create">
-      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">Create New Request <span class="spacer"></span><i class="bi bi-info-circle" style="color:var(--muted);font-size:15px" title="Select leave type and dates"></i></h2>
+      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">Create New Request </h2>
       <div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
       <div class="field">
         <label>Duration *</label>
@@ -352,7 +358,7 @@
       <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">History <span class="count" id="hCount">( 0 )</span></h2>
       <div class="histbody">
         <div>
-          <div class="dd" id="hType"></div>
+          <div class="dd compact" id="hType"></div>
           <div class="chips" id="chips"></div>
           <div class="bars" id="bars"></div>
         </div>
@@ -364,7 +370,7 @@
     <section class="glass panel span-all">
       <div class="phead">
         <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
-        <div class="filters"><div class="dd" id="fType"></div><div class="dd" id="fStatus"></div></div>
+        <div class="filters"><div class="dd compact" id="fType"></div><div class="dd compact" id="fStatus"></div></div>
       </div>
       <div class="tablewrap"><table>
         <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
@@ -380,8 +386,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v21";
-  const APP_BUILD   = "2026-12-18u";
+  const APP_VERSION = "v22";
+  const APP_BUILD   = "2026-12-18v";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";  
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -589,7 +595,7 @@
   function renderBalance(b) {
     if (!b) return;
     const used = Number(b.used) || 0, avail = Number(b.available) || 0, total = used + avail, f = total ? used / total : 0, pct = Math.round(f * 100);
-    const gap = used > 0 && avail > 0 ? 24 : 0, uLen = Math.max(0, f * ARC_C - gap), aLen = Math.max(0, (1 - f) * ARC_C - gap);
+    const gap = used > 0 && avail > 0 ? 19 : 0, uLen = Math.max(0, f * ARC_C - gap), aLen = Math.max(0, (1 - f) * ARC_C - gap);
     const au = $("arcUsed"), aa = $("arcAvail");
     au.setAttribute("stroke-dasharray", uLen + " " + ARC_C); au.setAttribute("stroke-dashoffset", -(gap / 2));
     aa.setAttribute("stroke-dasharray", aLen + " " + ARC_C); aa.setAttribute("stroke-dashoffset", -(f * ARC_C + gap / 2));
