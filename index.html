@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v16)</title>
+<title>Leave Request Portal (v18)</title>
 <script>
   // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
   (function () { var q = new URLSearchParams(location.search).get("theme");
@@ -54,7 +54,7 @@
   .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; }
 
   .glass {
-    position: relative; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius);
+    position: relative; background: var(--glass); border: 0; border-radius: var(--radius);
     -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
     box-shadow: var(--shadow), inset 0 1px 0 var(--hi), inset 0 -1px 0 rgba(255,255,255,.04);
   }
@@ -77,14 +77,14 @@
   .iconbtn:hover { transform: scale(1.07); }
   header.top { z-index: 40; }
   .avwrap { position:relative; }
-  .avatar.photo { background-size:cover; background-position:center; border-color: var(--border); }
+  .avatar.photo { background:none; } .avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
   button.avatar { cursor:pointer; font-family: inherit; }
-  .about { position:absolute; right:0; top: calc(100% + 12px); width: 270px; padding:16px; border-radius:18px; background: var(--pop); border:1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.35); display:none; z-index:70; }
+  .about { position:absolute; right:0; top: calc(100% + 12px); width: 330px; max-width:calc(100vw - 32px); padding:16px; border-radius:18px; background: var(--pop); border:1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.35); display:none; z-index:70; }
   .about.show { display:block; }
   .ab-t { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; margin-bottom:10px; } .ab-t i { font-size:20px; color: var(--accent); }
   .about dl { margin:0; display:grid; grid-template-columns: auto 1fr; gap:8px 14px; font-size:13px; }
-  .about dt { color: var(--muted); } .about dd { margin:0; font-weight:600; text-align:right; word-break:break-all; }
-  .avatar { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px; color:#fff;
+  .about dt { color: var(--muted); } .about dd { margin:0; font-weight:600; text-align:right; white-space:nowrap; }
+  .avatar { width:40px; height:40px; min-width:40px; padding:0; overflow:hidden; appearance:none; -webkit-appearance:none; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px; color:#fff;
     background: var(--glass-strong); color: var(--text); border:1px solid var(--border); }
 
   .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: stretch; }
@@ -95,6 +95,8 @@
   .panel { padding: 22px; }
   .ptitle { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:700; margin:0 0 16px; }
   .ptitle i { color: var(--muted); font-size:24px; }
+  .ptitle .ico { width:30px; height:30px; object-fit:contain; flex:none; }
+  .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
   .ptitle .count { color: var(--muted); font-weight:600; }
 
   /* balance */
@@ -120,9 +122,9 @@
   .field { display:grid; grid-template-columns: 110px 1fr; align-items:start; gap:10px; margin-bottom:12px; }
   .field > * { min-width:0; }
   .field label { font-size:13px; font-weight:600; line-height:44px; }
-  .ctl { width:100%; font: inherit; font-size:14px; color:var(--text); background: var(--input); border:1px solid var(--border);
+  .ctl { width:100%; font: inherit; font-size:14px; color:var(--text); background: var(--input); border:0;
     border-radius:14px; padding:11px 14px; outline:none; transition: border-color .15s, box-shadow .15s; }
-  .ctl:focus, .ctl.open { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .ctl:focus, .ctl.open { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
   select.ctl { appearance:none; -webkit-appearance:none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
     background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size:5px 5px; background-repeat:no-repeat; padding-right:34px; }
   select.ctl option { color:#0f172a; }
@@ -166,7 +168,7 @@
   .cal .d.inr { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius:0; }
   .cal .d.s, .cal .d.e { background: var(--accent); color: var(--on-accent); font-weight:700; }
   .cal .d.s { border-radius:12px 0 0 12px; } .cal .d.e { border-radius:0 12px 12px 0; } .cal .d.s.e { border-radius:12px; }
-  .popft { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px; color:var(--muted); }
+  .popft { display:flex; justify-content:flex-end; flex-wrap:nowrap; align-items:center; margin-top:10px; font-size:12px; color:var(--muted); }
   .popft button { border:0; border-radius:10px; padding:7px 14px; font:inherit; font-weight:700; cursor:pointer; background: var(--accent); color: var(--on-accent); }
   .popft .clr { background:none; color: var(--muted); padding:7px 8px; }
   .checkrow { display:flex; align-items:center; gap:8px; margin: -2px 0 14px 120px; font-size:13px; color:var(--muted); }
@@ -179,12 +181,13 @@
 
   /* history */
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 14px; }
-  .chip { width:48px; padding:6px 0; text-align:center; border-radius:12px; background: var(--input); border:1px solid var(--border); }
+  .chip { width:42px; padding:5px 0; text-align:center; border-radius:12px; background: var(--input); border:0; }
   .chip small { display:block; font-size:9px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
   .chip b { font-size:16px; }
-  .bars { display:flex; align-items:flex-end; gap:10px; margin-bottom:12px; padding:0 2px; min-height:40px; }
+  .bars { display:flex; align-items:flex-end; gap:10px; margin-bottom:12px; padding:18px 2px 0; min-height:40px; }
   .bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted); cursor:default; }
-  .bar .track { width:100%; height:64px; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); }
+  .bar .track { width:100%; height:64px; position:relative; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); }
+  .bar .track b { position:absolute; left:0; right:0; text-align:center; line-height:1; padding-bottom:3px; }
   .bar .col { width:100%; max-width:34px; border-radius:8px 8px 0 0; background: var(--accent); opacity:.85; transition: opacity .15s, filter .15s; }
   .bar.past .col { background: var(--c-past); } .bar.fut .col { background: var(--accent); }
   .bar.cur .col { background: var(--teal); opacity:1; }
@@ -192,12 +195,12 @@
   .bar.zero b { visibility:hidden; } .bar.zero .col { display:none; } .bar small { font-size:10px; }
   .bars { gap:6px; }
   .chip.past { color: var(--c-past); } .chip.past small { color: var(--c-past); }
-  .chip.fut { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
-  .chip.cur { border-color: color-mix(in srgb, var(--teal) 60%, transparent); background: color-mix(in srgb, var(--teal) 14%, transparent); }
+  .chip.fut { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .chip.cur { background: color-mix(in srgb, var(--teal) 14%, transparent); }
   .chip.cur small { color: var(--teal); }
   .bar:hover .col { opacity:1; filter: brightness(1.1); }
   .bar b { color: var(--text); font-size:12px; }
-  .chip { cursor:default; transition: transform .12s; } .chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .chip { cursor:default; transition: transform .12s; } .chip:hover { transform: translateY(-2px); }
   .lgmore { grid-column: 1 / -1; display:flex; align-items:center; justify-content:center; gap:8px; padding:8px; border-radius:12px; border:1px dashed var(--border); background:none; color: var(--muted); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
   .lgmore:hover { color: var(--text); background: var(--input); }
   .durchip { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
@@ -206,7 +209,6 @@
   .durchip.dl { background: color-mix(in srgb, var(--pink) 18%, transparent); color: var(--pink); }
   .msgtxt { display:inline-block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--muted); }
   tbody tr { transition: background .15s; } tbody tr:hover td { background: var(--glass-strong); }
-  tbody tr:hover td:first-child { border-radius:12px 0 0 12px; } tbody tr:hover td:last-child { border-radius:0 12px 12px 0; }
   .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; } .phead .ptitle { margin:0; }
   .filters { display:flex; flex-wrap:wrap; gap:10px; } .filters .dd { width:210px; } .filters .ctl { padding:8px 12px; font-size:13px; } .filters .ddm { left:auto; right:0; min-width:230px; }
   @media (max-width: 560px) { .filters, .filters .dd { width:100%; } .filters .ddm { left:0; right:0; } }
@@ -214,12 +216,12 @@
   #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
   #tip.show { opacity:1; }
   .showall { display:block; margin:12px auto 0; background:none; border:0; color: var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; } .showall:hover { color: var(--text); }
-  .legend { display:grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap:6px 10px; margin-top:6px; border-top:1px solid var(--border); padding-top:14px; }
-  .lg { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
-  .lg i { font-size:21px; width:24px; text-align:center; flex:none; }
+  .legend { display:grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap:6px; margin-top:6px; border-top:1px solid var(--border); padding-top:14px; }
+  .lg { display:flex; align-items:center; gap:7px; padding:6px 8px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
+  .lg i { font-size:19px; width:22px; text-align:center; flex:none; }
   .lg b { font-weight:800; }
   .lg span { color: var(--muted); white-space:nowrap; }
-  .lg.sel { background: var(--input); border-color: var(--border); }
+  .lg.sel { background: var(--input); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent); }
   .empty { color: var(--muted); font-size:13px; padding:10px 0; text-align:center; width:100%; }
 
   /* table */
@@ -288,7 +290,7 @@
   <main class="grid">
     <!-- Balance -->
     <section class="glass panel">
-      <h2 class="ptitle"><i class="bi bi-check-circle"></i>Current PTO Balance</h2>
+      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/7955/7955803.png" alt="" onerror="this.style.visibility='hidden'">Current PTO Balance</h2>
       <div class="bal">
         <div class="donut">
           <svg viewBox="0 0 120 120">
@@ -300,11 +302,11 @@
         <div class="balcols">
           <div class="balrow used">
             <div class="hd"><span class="lbl">Used</span><span class="big" id="bUsed">-</span></div>
-            <ul><li data-tip="Days of leave already taken"><i class="bi bi-calendar-check"></i>Taken: <b id="bTaken">-</b></li><li data-tip="Days that expired unused"><i class="bi bi-x-circle"></i>Expired: <b id="bExp">-</b></li></ul>
+            <ul><li data-tip="Days of leave already taken"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/17434/17434197.png" alt="" onerror="this.style.visibility='hidden'">Taken: <b id="bTaken">-</b></li><li data-tip="Days that expired unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/5129/5129775.png" alt="" onerror="this.style.visibility='hidden'">Expired: <b id="bExp">-</b></li></ul>
           </div>
           <div class="balrow avail">
             <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
-            <ul><li data-tip="Unused PTO days carried over from the previous year"><i class="bi bi-arrow-counterclockwise"></i>Last year: <b id="bLast">-</b></li><li data-tip="Carried-over days that expire at the end of June if unused"><i class="bi bi-exclamation-triangle"></i>Expires soon: <b id="bSoon">-</b></li></ul>
+            <ul><li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/724/724863.png" alt="" onerror="this.style.visibility='hidden'">Last year: <b id="bLast">-</b></li><li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li></ul>
           </div>
         </div>
       </div>
@@ -313,7 +315,7 @@
 
     <!-- Create -->
     <section class="glass panel p-create">
-      <h2 class="ptitle"><i class="bi bi-calendar-event"></i>Create New Request <span class="spacer"></span><i class="bi bi-info-circle" style="color:var(--muted);font-size:15px" title="Select leave type and dates"></i></h2>
+      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">Create New Request <span class="spacer"></span><i class="bi bi-info-circle" style="color:var(--muted);font-size:15px" title="Select leave type and dates"></i></h2>
       <div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
       <div class="field">
         <label>Duration *</label>
@@ -325,7 +327,7 @@
           <div class="pop" id="pop" role="dialog" aria-label="Select date range">
             <div class="calhd"><button type="button" id="prevM" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="monthLbl"></span><button type="button" id="nextM" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
             <div class="cal" id="cal"></div>
-            <div class="popft"><span id="popHint">Select a start date, then an end date</span><span><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
+            <div class="popft"><span></span><span style="display:inline-flex;gap:8px;white-space:nowrap"><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
           </div>
         </div>
       </div>
@@ -339,7 +341,7 @@
 
     <!-- History -->
     <section class="glass panel p-hist">
-      <h2 class="ptitle"><i class="bi bi-clock-history"></i>History <span class="count" id="hCount">( 0 )</span></h2>
+      <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">History <span class="count" id="hCount">( 0 )</span></h2>
       <div class="histbody">
         <div>
           <div class="dd" id="hType"></div>
@@ -353,7 +355,7 @@
     <!-- Table -->
     <section class="glass panel span-all">
       <div class="phead">
-        <h2 class="ptitle"><i class="bi bi-hourglass-split"></i>History Requests <span class="count" id="pCount">( 0 )</span></h2>
+        <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
         <div class="filters"><div class="dd" id="fType"></div><div class="dd" id="fStatus"></div></div>
       </div>
       <div class="tablewrap"><table>
@@ -370,10 +372,10 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v16";
-  const APP_BUILD   = "2026-12-18p";
+  const APP_VERSION = "v18";
+  const APP_BUILD   = "2026-12-18r";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
-  const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";   
+  const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";  
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID   = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES      = ["User.Read"];
@@ -471,7 +473,7 @@
   // ===== type selects + legend =====
   const ITEMS_TYPE = TYPES.map(t => ({ v:t.c, c:t.c, n:t.n, i:t.i }));
   const ITEMS_FTYPE = [{ v:"", c:"", n:"All types", i:"bi-grid" }].concat(ITEMS_TYPE);
-  const ITEMS_STATUS = [{ v:"", c:"", n:"All statuses", i:"bi-funnel" }, { v:"approved", c:"", n:"Approved", i:"bi-check-circle" }, { v:"pending", c:"", n:"Pending", i:"bi-hourglass-split" }, { v:"rejected", c:"", n:"Rejected", i:"bi-x-circle" }];
+  const ITEMS_STATUS = [{ v:"", c:"", n:"All statuses", i:"bi-funnel" }, { v:"approved", c:"", n:"Approved", i:"bi-check-circle" }, { v:"pending", c:"", n:"Pending", i:"bi-hourglass-split" }, { v:"rejected", c:"", n:"Rejected", i:"bi-x-circle" }, { v:"canceled", c:"", n:"Canceled", i:"bi-dash-circle" }];
   function makeDD(id, items, init) {
     const el = $(id); let val = init;
     el.innerHTML = '<button type="button" class="ctl ddbtn"><i class="bi"></i><span class="ddl"></span><i class="bi bi-chevron-down chev"></i></button><div class="ddm"></div>';
@@ -520,7 +522,6 @@
       h += `<div class="${c}" data-d="${s}">${d}</div>`;
     }
     $("cal").innerHTML = h;
-    $("popHint").textContent = picking ? "Select an end date" : (rs ? "Click again to pick a new range" : "Select a start date, then an end date");
   }
   function openPop() { if (rs) { const d = parseISO(rs); viewY = d.getFullYear(); viewM = d.getMonth(); } pop.classList.add("show"); rangeBtn.classList.add("open"); renderCal(); }
   function closePop() { picking = false; hover = null; pop.classList.remove("show"); rangeBtn.classList.remove("open"); }
@@ -590,14 +591,10 @@
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
     $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-";
   }
-  let legendOpen = false, showAllRows = false;
-  const LEGEND_MIN = 3;
+  let showAllRows = false;
   function renderLegend() {
-    const sel = $("hType").value, idx = TYPES.findIndex(t => t.c === sel);
-    const open = legendOpen || idx >= LEGEND_MIN, list = open ? TYPES : TYPES.slice(0, LEGEND_MIN);
-    $("legend").innerHTML = list.map(t => `<div class="lg ${t.c === sel ? "sel" : ""}" data-c="${t.c}"><i class="bi ${t.i}"></i><b>${t.c}</b><span>${t.n}</span></div>`).join("")
-      + (open ? (idx >= LEGEND_MIN ? "" : '<button type="button" class="lgmore" id="lgToggle">Show less <i class="bi bi-chevron-up"></i></button>')
-              : `<button type="button" class="lgmore" id="lgToggle">Show more (${TYPES.length - LEGEND_MIN}) <i class="bi bi-chevron-down"></i></button>`);
+    const sel = $("hType").value;
+    $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === sel ? "sel" : ""}" data-c="${t.c}" data-tip="${esc(t.c + " - " + t.n)}"><i class="bi ${t.i}"></i><b>${t.c}</b></div>`).join("");
   }
   const fullDate = d => d.toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", year:"numeric" });
   const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -608,7 +605,7 @@
   function renderHistory() {
     const sel = $("hType").value, rows = HISTORY.filter(h => h.type === sel).sort((a, b) => (parseDate(b.start) || 0) - (parseDate(a.start) || 0));
     $("hCount").textContent = "( " + rows.length + " )";
-    $("chips").innerHTML = rows.length ? rows.slice(0, 10).map(r => {
+    $("chips").innerHTML = rows.length ? rows.map(r => {
       const d = parseDate(r.start); if (!d) return "";
       return `<div class="chip ${dayCls(d)}" data-tip="${esc(fullDate(d))}"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>`;
     }).join("") : '<div class="empty">No data yet</div>';
@@ -622,11 +619,11 @@
       const lbl = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"short" }), full = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month:"long", year:"numeric" });
       const cls = k === curKey ? "cur" : (k < curKey ? "past" : "fut");
       const tip = full + (n ? " · " + n + (n === 1 ? " day" : " days") + "\nDays: " + days.join(", ") : "\nNo leave");
-      return `<div class="bar ${cls} ${n ? "" : "zero"}" data-tip="${esc(tip)}"><b>${n}</b><div class="track"><div class="col" style="height:${(n / mx * 100).toFixed(2)}%"></div></div><small>${lbl}</small></div>`;
+      return `<div class="bar ${cls} ${n ? "" : "zero"}" data-tip="${esc(tip)}"><div class="track"><b style="bottom:${(n / mx * 100).toFixed(2)}%">${n}</b><div class="col" style="height:${(n / mx * 100).toFixed(2)}%"></div></div><small>${lbl}</small></div>`;
     }).join("");
     renderLegend();
   }
-  const statusCat = s => /approv/i.test(s) ? "approved" : /rej|den/i.test(s) ? "rejected" : "pending";
+  const statusCat = s => /approv/i.test(s) ? "approved" : /rej|den/i.test(s) ? "rejected" : /cancel/i.test(s) ? "canceled" : "pending";
   function fmtCreated(v) {
     const d = parseDate(v); if (!d) return "";
     const h = d.getHours(), h12 = h % 12 || 12;
@@ -640,22 +637,21 @@
     const rows = showAllRows ? all : all.slice(0, 10);
     $("pCount").textContent = "( " + all.length + (all.length !== REQUESTS.length ? " / " + REQUESTS.length : "") + " )";
     $("tbody").innerHTML = rows.length ? rows.map(r => {
-      const t = typeOf(r.type), st = String(r.status || ""), cls = { approved:"ok", rejected:"bad", pending:"wait" }[statusCat(st)];
+      const t = typeOf(r.type), st = String(r.status || ""), cls = { approved:"ok", rejected:"bad", pending:"wait", canceled:"off" }[statusCat(st)];
       const a = parseDate(r.start), b = parseDate(r.end) || a;
       let dur = "-", durTip = "";
       if (a && b) {
         const n = dayDiff(a, b); let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
-        dur = `<span class="durchip ${n <= 1 ? "d1" : n <= 3 ? "d3" : "dl"}">${n} ${n === 1 ? "day" : "days"}</span>`; durTip = wd + " working " + (wd === 1 ? "day" : "days");
+        dur = `<span class="durchip ${wd <= 1 ? "d1" : wd <= 3 ? "d3" : "dl"}">${wd} ${wd === 1 ? "day" : "days"}</span>`;
       }
       const msg = r.message ? `<span class="msgtxt" data-tip="${esc(r.message)}">${esc(r.message)}</span>` : "";
-      return `<tr><td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td><td class="nw">${fmtDate(r.start)}</td><td class="nw">${fmtDate(r.end || r.start)}</td><td class="nw" ${durTip ? `data-tip="${esc(durTip)}"` : ""}>${dur}</td><td class="nw"><span class="st ${cls}">${esc(st)}</span></td><td class="nw">${fmtCreated(r.created)}</td><td>${msg}</td></tr>`;
+      return `<tr><td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td><td class="nw">${fmtDate(r.start)}</td><td class="nw">${fmtDate(r.end || r.start)}</td><td class="nw">${dur}</td><td class="nw"><span class="st ${cls}">${esc(st)}</span></td><td class="nw">${fmtCreated(r.created)}</td><td>${msg}</td></tr>`;
     }).join("") : '<tr><td colspan="7" class="empty">No requests yet</td></tr>';
     const sa = $("showAll"); sa.hidden = all.length <= 10; sa.textContent = showAllRows ? "Show less" : "Show all (" + all.length + ")";
   }
   function renderAll() { renderHistory(); renderTable(); }
   $("hType").onchange = renderHistory; $("fType").onchange = () => { showAllRows = false; renderTable(); }; $("fStatus").onchange = () => { showAllRows = false; renderTable(); };
   $("legend").onclick = e => {
-    if (e.target.closest("#lgToggle")) { legendOpen = !legendOpen; renderLegend(); return; }
     const el = e.target.closest(".lg"); if (el) { $("hType").value = el.dataset.c; renderHistory(); }
   };
   $("showAll").onclick = () => { showAllRows = !showAllRows; renderTable(); };
@@ -751,7 +747,7 @@
       setUser(me.name, me.email);
       // ảnh đại diện (cần quyền User.Read, đã có); không có ảnh thì giữ chữ cái đầu
       const pr = await fetch("https://graph.microsoft.com/v1.0/me/photo/$value", { headers:{ Authorization:"Bearer " + token } });
-      if (pr.ok) { const url = URL.createObjectURL(await pr.blob()); const av = $("avatar"); av.classList.add("photo"); av.textContent = ""; av.style.backgroundImage = "url(" + url + ")"; }
+      if (pr.ok) { const url = URL.createObjectURL(await pr.blob()); const av = $("avatar"); av.classList.add("photo"); av.innerHTML = '<img alt="" src="' + url + '">'; }
     } catch (_) {}
   }
   async function postJSON(url, body) {
