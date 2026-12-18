@@ -17,7 +17,9 @@
     .sub { color:var(--muted); font-size:13px; margin-bottom:8px; }
     label { display:block; font-size:13px; margin:14px 0 4px; font-weight:600; }
     input, select { width:100%; padding:8px 10px; font:inherit; color:inherit; background:transparent; border:1px solid #8a8a8a; border-radius:4px; }
+    input[readonly] { background:rgba(128,128,128,.15); cursor:not-allowed; }
     .row { display:flex; gap:12px; } .row > div { flex:1; }
+    .hint { font-size:12px; color:var(--muted); margin-top:4px; }
     button { margin-top:20px; width:100%; padding:10px; border:0; border-radius:4px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
     button:disabled { opacity:.6; cursor:not-allowed; }
     .msg { margin-top:14px; font-size:14px; word-break:break-word; } .err { color:var(--err); } .ok { color:var(--ok); }
@@ -28,7 +30,7 @@
 <div class="wrap">
   <div class="card">
     <h1>Leave Request Portal <span class="tag">TEST</span></h1>
-    <div class="sub">Phiên bản thử nghiệm: chỉ kiểm tra việc ghi 1 dòng vào Excel. Chưa có đăng nhập.</div>
+    <div class="sub">Xin chào <b id="userName">bạn</b></div>
 
     <form id="form" novalidate>
       <label for="name">Name</label>
@@ -36,6 +38,7 @@
 
       <label for="email">Email</label>
       <input id="email" type="email" placeholder="tin.nguyen@ces-ltd.com" />
+      <div class="hint" id="emailHint"></div>
 
       <label for="type">Type</label>
       <select id="type">
@@ -68,24 +71,46 @@
 
   const $ = id => document.getElementById(id);
 
-  // Nếu mở trong Teams thì tự điền sẵn email/tên
+  // "tin.nguyen@ces-ltd.com" -> "Tin Nguyen"
+  function nameFromEmail(email) {
+    return (email.split("@")[0] || "").replace(/[._]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()).trim();
+  }
+
+  // ====== TỰ ĐỘNG LẤY USER TỪ TEAMS ======
+  // Trong Teams: tự điền Name/Email và khóa lại. Ngoài Teams (trình duyệt thường): cho nhập tay để test.
+  // Lưu ý: giá trị này do trình duyệt cung cấp nên chưa phải danh tính đã được xác thực.
   (async () => {
     try {
       await microsoftTeams.app.initialize();
       const ctx = await microsoftTeams.app.getContext();
-      const upn = ctx.user?.userPrincipalName || "";
-      if (upn && !$("email").value) $("email").value = upn;
-      if (upn && !$("name").value)
-        $("name").value = upn.split("@")[0].replace(/\./g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const email = (ctx.user?.userPrincipalName || ctx.user?.loginHint || "").toLowerCase();
+      if (email) {
+        const name = ctx.user?.displayName || nameFromEmail(email);
+        $("email").value = email;
+        $("name").value = name;
+        $("email").readOnly = true;
+        $("name").readOnly = true;
+        $("userName").textContent = name;
+        $("emailHint").textContent = "Tự động lấy từ tài khoản Teams của bạn.";
+      }
       microsoftTeams.app.notifySuccess();
-    } catch (e) { /* mở ngoài Teams: bỏ qua */ }
+    } catch (e) {
+      $("emailHint").textContent = "Không chạy trong Teams: vui lòng nhập tay (chế độ test).";
+    }
   })();
 
+  // ====== NGÀY ======
+  $("start").addEventListener("change", () => {
+    if ($("end").value && $("end").value < $("start").value) $("end").value = "";
+  });
+
+  // ====== GỬI YÊU CẦU ======
   $("form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const out = $("result"), dbg = $("debug");
     out.className = "msg"; out.textContent = ""; dbg.hidden = true;
 
+    if (!$("email").value.trim()) { out.className = "msg err"; out.textContent = "Chưa có email người xin nghỉ."; return; }
     if (!$("start").value) { out.className = "msg err"; out.textContent = "Vui lòng chọn Start Date."; return; }
     if ($("end").value && $("end").value < $("start").value) { out.className = "msg err"; out.textContent = "End Date phải sau Start Date."; return; }
     if (FLOW_URL.startsWith("PASTE_")) { out.className = "msg err"; out.textContent = "Chưa dán FLOW_URL trong index.html."; return; }
@@ -110,7 +135,7 @@
       dbg.textContent = "HTTP " + res.status + "\n" + text; dbg.hidden = false;
       if (!res.ok) throw new Error("HTTP " + res.status);
       out.className = "msg ok";
-      out.textContent = "Đã gửi. Kiểm tra file Excel xem có dòng mới chưa.";
+      out.textContent = "Đã gửi yêu cầu cho " + payload.email + ".";
     } catch (err) {
       out.className = "msg err";
       out.textContent = "Gửi thất bại: " + err.message +
