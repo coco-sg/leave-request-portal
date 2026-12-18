@@ -4,7 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v9)</title>
+<title>Leave Request Portal (v11)</title>
+<script>
+  // Áp theme sớm (trước khi vẽ) để không bị nháy sai màu trong Teams. Teams truyền ?theme={app.theme}: default | dark | glass | contrast
+  (function () { var q = new URLSearchParams(location.search).get("theme");
+    if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Oswald:wght@600&display=swap" rel="stylesheet">
@@ -15,17 +20,17 @@
     --radius: 24px;
   }
   [data-theme="dark"] {
-    --bg1:#0e1013; --bg2:#14171c;
-    --blob1:#3b4a66; --blob2:#2b3446; --blob3:#33414f;
-    --glass: rgba(255,255,255,.055); --glass-strong: rgba(255,255,255,.09);
-    --border: rgba(255,255,255,.10); --hi: rgba(255,255,255,.14);
+    --bg1:#0b0b0c; --bg2:#121214;
+    --blob1:#1c2433; --blob2:#1a1d2b; --blob3:#172127;
+    --glass: rgba(255,255,255,.035); --glass-strong: rgba(255,255,255,.07);
+    --border: rgba(255,255,255,.09); --hi: rgba(255,255,255,.10);
     --text:#e9ecf1; --muted:#8b93a1; --input: rgba(255,255,255,.05);
-    --shadow: 0 8px 30px rgba(0,0,0,.35); --pop: #1b1f26; --track: rgba(255,255,255,.10);
+    --shadow: 0 8px 30px rgba(0,0,0,.35); --pop: #17181b; --track: rgba(255,255,255,.10);
     color-scheme: dark;
   }
   [data-theme="light"] {
-    --bg1:#eef0f4; --bg2:#f6f7f9;
-    --blob1:#cfd8ea; --blob2:#e3e0ef; --blob3:#d4e4e8;
+    --bg1:#f0f0f0; --bg2:#f7f7f7;
+    --blob1:#d9e0ee; --blob2:#e6e3f0; --blob3:#dbe8ea;
     --glass: rgba(255,255,255,.62); --glass-strong: rgba(255,255,255,.85);
     --border: rgba(255,255,255,.9); --hi: rgba(255,255,255,1);
     --text:#1a1f2b; --muted:#667085; --input: rgba(255,255,255,.75);
@@ -54,7 +59,7 @@
     box-shadow: var(--shadow), inset 0 1px 0 var(--hi), inset 0 -1px 0 rgba(255,255,255,.04);
   }
   .glass::before { content:""; position:absolute; inset:0; border-radius: inherit; pointer-events:none;
-    background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 40%); opacity:.5; }
+    background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,0) 40%); opacity:.5; }
   .glass > * { position: relative; }
 
   header.top { display:flex; align-items:center; gap:14px; padding: 12px 18px; margin-bottom: 18px; border-radius: 999px; }
@@ -327,8 +332,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v9";
-  const APP_BUILD   = "2026-12-18i";
+  const APP_VERSION = "v11";
+  const APP_BUILD   = "2026-12-18k";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "";   // flow đọc balance/history (chưa có thì để trống)
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -398,18 +403,22 @@
   window.addEventListener("unhandledrejection", e => toast("Error: " + (e.reason && e.reason.message || e.reason), false));
 
   // ===== theme =====
+  const QP_THEME = new URLSearchParams(location.search).get("theme");   // có khi chạy trong Teams
+  const prefersLight = () => matchMedia && matchMedia("(prefers-color-scheme: light)").matches;
+  const themeFor = t => t === "default" ? "light" : (t === "dark" || t === "contrast") ? "dark" : (prefersLight() ? "light" : "dark");
   let userChoseTheme = false;
-  function applyTheme(t) {
+  function applyTheme(t, persist) {
     document.documentElement.setAttribute("data-theme", t);
     $("themeBtn").innerHTML = '<i class="bi ' + (t === "dark" ? "bi-sun" : "bi-moon-stars") + '"></i>';
-    try { localStorage.setItem("lrp-theme", t); } catch (_) {}
+    if (persist) { try { localStorage.setItem("lrp-theme", t); } catch (_) {} }
   }
   (function () {
+    if (QP_THEME) { applyTheme(themeFor(QP_THEME), false); return; }          // trong Teams: theo theme của Teams
     let saved = null; try { saved = localStorage.getItem("lrp-theme"); } catch (_) {}
-    if (saved === "dark" || saved === "light") { userChoseTheme = true; applyTheme(saved); }
-    else applyTheme(matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    if (saved === "dark" || saved === "light") { userChoseTheme = true; applyTheme(saved, false); }
+    else applyTheme(prefersLight() ? "light" : "dark", false);
   })();
-  $("themeBtn").onclick = () => { userChoseTheme = true; applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
+  $("themeBtn").onclick = () => { userChoseTheme = true; applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", !QP_THEME && !inTeams); };
 
   // ===== type selects + legend =====
   function makeDD(id, init) {
@@ -575,8 +584,8 @@
       const ctx = await microsoftTeams.app.getContext();
       inTeams = true; loginHint = ctx.user?.loginHint || ctx.user?.userPrincipalName || "";
       setUser(ctx.user?.displayName || "", loginHint);
-      if (!userChoseTheme && ctx.app?.theme) applyTheme(ctx.app.theme === "default" ? "light" : "dark");
-      microsoftTeams.app.registerOnThemeChangeHandler(th => { if (!userChoseTheme) applyTheme(th === "default" ? "light" : "dark"); });
+      if (!userChoseTheme && ctx.app?.theme) applyTheme(themeFor(ctx.app.theme), false);
+      microsoftTeams.app.registerOnThemeChangeHandler(th => { userChoseTheme = false; applyTheme(themeFor(th), false); });
     } catch (e) { inTeams = false; }
   }
   const teamsReady = initTeams();
