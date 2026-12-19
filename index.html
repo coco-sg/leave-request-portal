@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!-- Nhớ tăng APP_VERSION + APP_BUILD ở cuối file mỗi lần sửa -->
-<html lang="en" data-theme="dark">
+<html lang="vi" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v26)</title>
+<title>Leave Request Portal (v27)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -109,13 +109,13 @@
   .blank-page h2 { margin: 0; font-size: 22px; font-weight: 800; }
   .blank-page p { margin: 0; color: var(--muted); font-size: 14px; max-width: 420px; }
 
-  /* Grid: chiều cao 3 cards tự do theo nội dung */
-  .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: start; }
+  /* Grid: 3 cards đầu tiên luôn đồng đều chiều cao */
+  .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: stretch; }
   .span-all { grid-column: 1 / -1; }
   .grid > * { min-width: 0; }
-  .grid > .panel.p-bal { grid-column:1; grid-row:1; }
-  .grid > .p-create { grid-column:2; grid-row:1; z-index: 20; container-type: inline-size; }
-  .grid > .p-hist { grid-column:3; grid-row:1; z-index: 15; }
+  .grid > .panel.p-bal { grid-column:1; grid-row:1; display:flex; flex-direction:column; }
+  .grid > .p-create { grid-column:2; grid-row:1; z-index: 20; container-type: inline-size; display:flex; flex-direction:column; }
+  .grid > .p-hist { grid-column:3; grid-row:1; z-index: 15; display:flex; flex-direction:column; }
   @container (max-width: 470px) { .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; } }
 
   .panel { padding: 22px; }
@@ -132,23 +132,18 @@
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
   .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
 
-  /* Month range filter trên History card */
-  .mrange {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: var(--input); border-radius: 11px; padding: 4px 8px; font-size: 11.5px; color: var(--muted);
-  }
-  .mrange input[type="month"] {
-    border: 0; background: transparent; color: var(--text); font: inherit; font-size: 11.5px;
-    padding: 2px 3px; border-radius: 6px; outline: none; width: 106px; cursor: pointer;
-  }
-  .mrange .clr-m {
-    border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 2px 4px;
-    border-radius: 6px; display: grid; place-items: center; font-size: 13px;
-  }
-  .mrange .clr-m:hover { color: var(--text); background: var(--glass-strong); }
-
-  /* balance */
+  /* Balance */
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
+  .bal-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .policy-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--glass-strong); border: 1px solid var(--border); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 12px;
+    cursor: pointer; transition: filter .15s, border-color .15s;
+  }
+  .policy-btn i { color: var(--accent); font-size: 15px; }
+  .policy-btn:hover { filter: brightness(1.08); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+
   .donut { position:relative; flex:none; width:140px; height:140px; }
   .donut svg { width:100%; height:100%; transform: rotate(-90deg); overflow:visible; }
   .arc { fill:none; stroke-width:15; stroke-linecap:round; transition: stroke-dasharray .9s ease, stroke-dashoffset .9s ease, stroke-width .15s, filter .15s; pointer-events:stroke; cursor:pointer; }
@@ -211,14 +206,44 @@
   .popft button { border:0; border-radius:10px; padding:7px 14px; font:inherit; font-weight:700; cursor:pointer; background: var(--accent); color: var(--on-accent); }
   .popft .clr { background:none; color: var(--muted); padding:7px 8px; }
   .checkrow { display:flex; align-items:center; gap:8px; margin: -2px 0 14px 120px; font-size:13px; color:var(--muted); }
-  .actions { display:flex; gap:10px; margin-left:120px; flex-wrap:wrap; }
+  .actions { display:flex; gap:10px; margin-left:120px; flex-wrap:wrap; margin-top:auto; }
   .btn i { font-size:17px; }
   .btn { display:inline-flex; align-items:center; gap:8px; font:inherit; font-weight:700; font-size:13.5px; border-radius:12px; padding:7px 18px; cursor:pointer; border:1px solid var(--border); color: var(--text); background: var(--glass-strong); }
   .btn.primary { border:0; color: var(--on-accent); background: var(--accent); }
   .btn:disabled { opacity:.6; cursor:wait; }
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
+  /* Month range dropdown đồng nhất style Duration */
+  .mpickwrap { position: relative; }
+  .mrange-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--input); border: 0; border-radius: 11px;
+    padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 600; color: var(--text);
+    cursor: pointer; transition: box-shadow .15s;
+  }
+  .mrange-btn i:first-child { color: var(--accent); font-size: 14px; }
+  .mrange-btn .chev { color: var(--muted); font-size: 11px; }
+  .mrange-btn.open { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .mpop {
+    position: absolute; z-index: 65; right: 0; top: calc(100% + 8px);
+    width: 268px; padding: 14px; border-radius: 18px;
+    background: var(--pop); border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(0,0,0,.4); display: none;
+  }
+  .mpop.show { display: block; }
+  .mpop-grid { display: grid; gap: 10px; }
+  .mpop-row { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .mpop-row input[type="month"] {
+    width: 100%; font: inherit; font-size: 13px; color: var(--text);
+    background: var(--input); border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 10px; outline: none;
+  }
+  .mpop-ft { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .mpop-ft button { border: 0; border-radius: 10px; padding: 6px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--accent); color: var(--on-accent); }
+  .mpop-ft .clr { background: none; color: var(--muted); }
+
   /* history + 3-layer column chart */
+  .histbody { display: flex; flex-direction: column; flex: 1; }
   .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 6px 0 10px; min-height:40px; }
   .chip { width:33px; padding:3px 0; border-radius:12px; text-align:center; background: var(--input); border:0; cursor:default; transition: transform .12s; }
   .chip:hover { transform: translateY(-2px); }
@@ -258,17 +283,17 @@
   .durchip.d3 { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
   .durchip.dl { background: color-mix(in srgb, var(--pink) 18%, transparent); color: var(--pink); }
 
-  /* Cột Approver: avatar nhỏ cân bằng với dòng message */
-  .msg-cell { display:flex; align-items:flex-start; gap:7px; min-width:0; }
+  /* Cột Approver: avatar nhỏ + canh giữa với message */
+  .msg-cell { display:flex; align-items:center; gap:7px; min-width:0; }
   .ap-av {
     width:20px; height:20px; min-width:20px; border-radius:50%;
     display:grid; place-items:center; font-size:9px; font-weight:800;
     background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal);
-    border:1px solid color-mix(in srgb, var(--teal) 35%, transparent); overflow:hidden; margin-top:2px;
+    border:1px solid color-mix(in srgb, var(--teal) 35%, transparent); overflow:hidden; flex:none;
   }
   .ap-av img { width:100%; height:100%; object-fit:cover; display:block; }
-  .msg-body { display:flex; flex-direction:column; gap:2px; min-width:0; }
-  .msgtxt { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--text); font-size:12.5px; }
+  .msg-body { display:flex; flex-direction:column; justify-content:center; gap:1px; min-width:0; }
+  .msgtxt { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: var(--text); font-size:12.5px; }
   .ap-comment { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: var(--muted); font-size:11.5px; }
   .ap-comment b { color: var(--text); font-weight:600; }
 
@@ -292,12 +317,59 @@
   #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
   #tip.show { opacity:1; }
   .showall { display:block; margin:12px auto 0; background:none; border:0; color: var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; } .showall:hover { color: var(--text); }
-  .legend { display:grid; grid-template-columns: repeat(4, 1fr); gap:2px 4px; margin-top:10px; border-top:1px solid var(--border); padding-top:12px; }
+  .legend { display:grid; grid-template-columns: repeat(4, 1fr); gap:2px 4px; margin-top:auto; border-top:1px solid var(--border); padding-top:12px; }
   .lg { display:flex; align-items:center; justify-content:center; gap:5px; padding:4px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
   .lg i { font-size:15px; flex:none; }
   .lg b { font-weight:800; }
   .lg.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
   .empty { color: var(--muted); font-size:13px; padding:10px 0; text-align:center; width:100%; }
+
+  /* Modal Leave Policies */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 150;
+    background: rgba(0,0,0,.58); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    width: min(760px, 100%); max-height: 86vh; display: flex; flex-direction: column;
+    background: var(--pop); border: 1px solid var(--border); border-radius: 22px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.45); overflow: hidden;
+  }
+  .modal-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+  }
+  .modal-hd h3 { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .lang-switch { display: inline-flex; gap: 4px; background: var(--input); padding: 3px; border-radius: 10px; }
+  .lang-btn {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11.5px;
+    font-weight: 700; padding: 4px 9px; border-radius: 8px; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--accent); color: var(--on-accent); }
+  .modal-close {
+    border: 0; background: var(--glass-strong); color: var(--text); width: 32px; height: 32px;
+    border-radius: 10px; cursor: pointer; display: grid; place-items: center; font-size: 16px;
+  }
+  .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .pol-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 0; }
+  .pol-table th { text-align: left; padding: 8px 10px; background: var(--glass-strong); color: var(--text); border-bottom: 1px solid var(--border); }
+  .pol-table td { padding: 7px 10px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align: top; }
+  .pol-table tr.emph td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+  .pol-table tr.tenure td { color: var(--accent); font-weight: 600; font-size: 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .pol-sub { color: var(--muted); font-size: 11.5px; display: block; margin-top: 2px; }
+  .acc-item { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .acc-hd {
+    width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+    background: var(--input); border: 0; color: var(--text); font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; text-align: left;
+  }
+  .acc-hd img { width: 18px; height: 18px; object-fit: contain; }
+  .acc-hd i.chev { margin-left: auto; transition: transform .2s; }
+  .acc-item.open .acc-hd i.chev { transform: rotate(180deg); }
+  .acc-body { display: none; padding: 12px 14px; font-size: 12.5px; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--border); }
+  .acc-item.open .acc-body { display: block; }
+  .acc-body a { color: var(--accent); }
 
   /* table */
   .tablewrap { overflow-x:auto; }
@@ -314,7 +386,7 @@
   .date-short { display: none; }
 
   footer { text-align:center; color: var(--muted); font-size:12px; margin-top:20px; }
-  #toast { position:fixed; left:50%; bottom:24px; transform: translate(-50%,30px); opacity:0; z-index:100; max-width: min(92vw,520px); padding:12px 18px; border-radius:16px;
+  #toast { position:fixed; left:50%; bottom:24px; transform: translate(-50%,30px); opacity:0; z-index:200; max-width: min(92vw,520px); padding:12px 18px; border-radius:16px;
     background: var(--pop); border:1px solid var(--border); box-shadow: var(--shadow); font-size:14px; transition: all .25s; white-space: pre-wrap; display:flex; gap:10px; align-items:flex-start; }
   #toast.show { opacity:1; transform: translate(-50%,0); }
   #toast.ok i { color: var(--ok); } #toast.err i { color: var(--bad); }
@@ -327,9 +399,8 @@
   body.loading .arc { stroke-dasharray: 0 302 !important; }
   #refresh.busy i { animation: spin .8s linear infinite; }
 
-  /* Tablet & Mobile responsive */
   @media (max-width: 1100px) {
-    .grid { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; align-items: start; }
     .grid > .panel.p-bal, .grid > .p-create { grid-column:auto; grid-row:auto; }
     .grid > .p-hist { grid-column: 1 / -1; grid-row:auto; }
     .p-hist .histbody { display:grid; grid-template-columns: 1fr 1fr; gap:0 24px; align-items:start; }
@@ -355,8 +426,6 @@
     .filters .ddm { left:0; right:0; width:auto; }
     th, td { padding: 8px 6px; font-size: 12px; }
     .msgtxt, .ap-comment { max-width: 130px; }
-    .mrange { width: 100%; justify-content: space-between; }
-    .mrange input[type="month"] { flex: 1; width: auto; }
   }
 </style>
 </head>
@@ -364,18 +433,12 @@
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <div class="wrap">
 
-  <!-- Header chung phía trên cả 3 cards -->
+  <!-- Header chung -->
   <header class="top-header glass">
     <nav class="nav-group" aria-label="Portal sections">
-      <button type="button" class="nav-btn active" data-nav="leave">
-        <i class="bi bi-calendar2-check"></i><span>Leave Request</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="timesheet">
-        <i class="bi bi-clock-history"></i><span>Timesheet</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="cesbook">
-        <i class="bi bi-journal-bookmark"></i><span>CESBook</span>
-      </button>
+      <button type="button" class="nav-btn active" data-nav="leave"><i class="bi bi-calendar2-check"></i><span>Leave Request</span></button>
+      <button type="button" class="nav-btn" data-nav="timesheet"><i class="bi bi-clock-history"></i><span>Timesheet</span></button>
+      <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-journal-bookmark"></i><span>CESBook</span></button>
     </nav>
     <div class="spacer"></div>
     <div class="hello">
@@ -436,6 +499,9 @@
             </div>
           </div>
         </div>
+        <div class="bal-footer">
+          <button type="button" class="policy-btn" id="openPolicies"><i class="bi bi-file-earmark-text"></i><span>Policies</span></button>
+        </div>
       </section>
 
       <!-- Create -->
@@ -482,11 +548,20 @@
               <p class="note">Current year and upcoming</p>
             </div>
           </div>
-          <div class="mrange" title="Filter month range">
-            <input type="month" id="hFrom" aria-label="From month">
-            <span>→</span>
-            <input type="month" id="hTo" aria-label="To month">
-            <button type="button" class="clr-m" id="hClr" title="Reset range"><i class="bi bi-x-lg"></i></button>
+          <div class="mpickwrap" id="mRangeWrap">
+            <button type="button" class="mrange-btn" id="mRangeBtn" aria-haspopup="dialog">
+              <i class="bi bi-calendar3-range"></i><span id="mRangeLbl">All months</span><i class="bi bi-chevron-down chev"></i>
+            </button>
+            <div class="mpop" id="mPop" role="dialog" aria-label="Month range filter">
+              <div class="mpop-grid">
+                <label class="mpop-row">From month <input type="month" id="hFrom"></label>
+                <label class="mpop-row">To month <input type="month" id="hTo"></label>
+              </div>
+              <div class="mpop-ft">
+                <button type="button" class="clr" id="hClr">Clear</button>
+                <button type="button" id="hDone">Done</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="histbody">
@@ -513,38 +588,54 @@
     </div>
   </main>
 
-  <!-- VIEW 2: Timesheet (Blank Page) -->
+  <!-- VIEW 2: Timesheet -->
   <section id="view-timesheet" class="view-section">
     <div class="glass panel blank-page">
-      <i class="bi bi-clock-history"></i>
-      <h2>Timesheet</h2>
+      <i class="bi bi-clock-history"></i><h2>Timesheet</h2>
       <p>This page is currently blank and ready for future modules</p>
     </div>
   </section>
 
-  <!-- VIEW 3: CESBook (Blank Page) -->
+  <!-- VIEW 3: CESBook -->
   <section id="view-cesbook" class="view-section">
     <div class="glass panel blank-page">
-      <i class="bi bi-journal-bookmark"></i>
-      <h2>CESBook</h2>
+      <i class="bi bi-journal-bookmark"></i><h2>CESBook</h2>
       <p>This page is currently blank and ready for future modules</p>
     </div>
   </section>
 
   <footer id="foot"></footer>
 </div>
+
+<!-- Leave Policies Modal (VI | EN) -->
+<div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="polTitle">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h3 id="polTitle"><i class="bi bi-file-earmark-text" style="color:var(--accent)"></i><span>Chính sách nghỉ phép · Leave Policies</span></h3>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="vi">VI | EN</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="modal-close" id="closePolicies" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div class="modal-body" id="policyBody"></div>
+  </div>
+</div>
+
 <div id="tip"></div>
 <div id="toast"><i class="bi"></i><span></span></div>
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v26";
-  const APP_BUILD   = "2026-12-19d";
+  const APP_VERSION = "v27";
+  const APP_BUILD   = "2026-12-19e";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID   = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
-  const SCOPES      = ["User.Read"]; // Thêm "User.ReadBasic.All" nếu đã cấp quyền đọc ảnh đồng nghiệp
+  const SCOPES      = ["User.Read"];
 
   const TYPES = [
     { c:"PTO",  n:"Paid Time Off",    i:"bi-sun" },
@@ -557,6 +648,125 @@
     { c:"NPTO", n:"Non-paid Time Off",i:"bi-slash-circle" }
   ];
   const typeOf = c => TYPES.find(t => t.c === c) || { c, n:c, i:"bi-calendar" };
+
+  // ===== LEAVE POLICIES DATA (từ file đính kèm + thâm niên PTO) =====
+  const POLICY_ROWS = [
+    { vi:"Nghỉ phép năm*", en:"Paid leave*", allowed:"12 days", emph:false, tenureAfter:true },
+    { vi:"Nghỉ phép năm trước (đến hết tháng 6 năm sau)", en:"Paid leave of last year (by the end of June next year)", allowed:"5 days", emph:true },
+    { vi:"Nghỉ ốm*", en:"Sick leave*", allowed:"30 days", emph:false },
+    { vi:"Nghỉ không lương", en:"Unpaid leave", allowed:"1 month", emph:true },
+    { vi:"Nghỉ khám thai", en:"Antenatal health check leave", allowed:"5 days", emph:false },
+    { vi:"Nghỉ kết hôn", en:"Marital leave", allowed:"3 days", emph:true },
+    { vi:"Nghỉ thai sản (sinh đơn)", en:"Maternity leave (single birth)", allowed:"6 months", emph:false },
+    { vi:"Nghỉ thai sản (sinh đôi)", en:"Maternity leave (twin birth)", allowed:"7 months", emph:true },
+    { vi:"Nghỉ thai sản (sinh ba)", en:"Maternity leave (triplet birth)", allowed:"8 months", emph:false },
+    { vi:"Nghỉ thai sản cho chồng", en:"Paternity leave", allowed:"5 days", emph:true },
+    { vi:"Nghỉ thai sản cho chồng (sinh đơn, sinh mổ)", en:"Paternity leave (single birth, Caesarean)", allowed:"7 days", emph:false },
+    { vi:"Nghỉ thai sản cho chồng (sinh đôi)", en:"Paternity leave (twin birth)", allowed:"10 days", emph:true },
+    { vi:"Nghỉ thai sản cho chồng (sinh đôi, sinh mổ)", en:"Paternity leave (twin birth, Caesarean)", allowed:"14 days", emph:false },
+    { vi:"Điều trị bệnh dài ngày", en:"Long term sickness treatment", allowed:"180 days", emph:true },
+    { vi:"Nghỉ nhờ mang thai hộ", en:"Surrogacy leave", allowed:"60 days", emph:false },
+    { vi:"Nhận con từ mang thai hộ (6 tháng)", en:"Receiving children from surrogacy (6 month)", allowed:"6 months", emph:true },
+    { vi:"Nghỉ tang*", en:"Bereavement leave*", allowed:"3 days", emph:false },
+    { vi:"Sảy/phá thai (<5 tuần)", en:"Pregnancy abortion (<5 weeks old)", allowed:"10 days", emph:true },
+    { vi:"Sảy/phá thai (5–13 tuần)", en:"Pregnancy abortion (5-13 weeks old)", allowed:"3 days", emph:false },
+    { vi:"Sảy/phá thai (>25 tuần)", en:"Pregnancy abortion (>25 weeks old)", allowed:"10 days", emph:true },
+    { vi:"Nghỉ thai sản (trẻ <60 ngày mất)", en:"Maternity leave (baby age <60 days passed away)", allowed:"3 days", emph:false },
+    { vi:"Nghỉ thai sản (trẻ 60–120 ngày mất)", en:"Maternity leave (baby age 60-120 days passed away)", allowed:"10 days", emph:true },
+    { vi:"Nghỉ nuôi con khi mẹ nguy kịch/sau sinh", en:"Vacation feeding by the mother was at risk of death or after birth", allowed:"3 days", emph:false },
+    { vi:"Nghỉ nhận con nuôi dưới 6 tháng tuổi", en:"Adoption leave for less than 6 months old", allowed:"10 days", emph:true },
+    { vi:"Nghỉ thực hiện biện pháp tránh thai", en:"Holidays to implement contraception", allowed:"3 days", emph:false },
+    { vi:"Nghỉ dưỡng sức sau ốm đau", en:"Convalescence rehabilitation after illness", allowed:"10 days", emph:true },
+    { vi:"Nghỉ dưỡng sức sau thai sản", en:"Convalescence after maternity recovery", allowed:"1 day", emph:false },
+    { vi:"Nghỉ Giáng sinh (nếu rơi vào ngày làm việc)", en:"Christmas day if falls on working day", allowed:"1 day", emph:true }
+  ];
+
+  const POLICY_SECTIONS = [
+    {
+      icon: "https://github.com/tinsntp/icon/blob/main/calendar.png?raw=true",
+      vi: "*Nghỉ phép năm (Paid Leave)", en: "*Paid Leave",
+      bodyVi: "1. Nhân viên làm đủ 12 tháng liên tục/năm được hưởng đủ phép năm.\n2. Làm dưới 12 tháng tính theo tỷ lệ số tháng làm việc.\n3. Thâm niên: từ 5 năm trở lên +2 PTO, từ 10 năm trở lên +5 PTO (cứ 60 tháng tăng thêm theo quy định).\n4. Nghỉ việc/dôi dư nhưng còn phép chưa nghỉ sẽ được thanh toán tiền phép.",
+      bodyEn: "1. Employees who have worked for at least 12 consecutive months per year are entitled to full annual leave.\n2. Less than 12 months is prorated by working months.\n3. Tenure bonus: 5+ years +2 PTO, 10+ years +5 PTO (additional leave per 60 months of service).\n4. Untaken leave upon termination/redundancy is compensated."
+    },
+    {
+      icon: "https://github.com/tinsntp/icon/blob/main/sick.png?raw=true",
+      vi: "*Nghỉ ốm (Sick Leave)", en: "*Sick Leave",
+      bodyVi: "Tối đa/năm theo BHXH bắt buộc: <15 năm (30 ngày), 15 đến <30 năm (40 ngày), >=30 năm (60 ngày).\n1. Công ty không bắt buộc trả lương trong ngày nghỉ ốm trừ khi có thỏa thuận khác.\n2. Nộp giấy nghỉ ốm hưởng BHXH (75% tháng liền kề) và gửi bản sao cho CES HR.",
+      bodyEn: "Max/year by compulsory SI: <15 yrs (30 days), 15-<30 yrs (40 days), 30+ yrs (60 days).\n1. Employer is not obligated to pay salary during sick leave unless agreed.\n2. Submit SI leave certificate (75% of prior month) and copy CES HR."
+    },
+    {
+      icon: "https://github.com/tinsntp/icon/blob/main/pregnant.png?raw=true",
+      vi: "*Nghỉ thai sản (Maternity Leave)", en: "*Maternity Leave",
+      bodyVi: "1. Tối đa 6 tháng hưởng chế độ thai sản; đa thai thêm 30 ngày cho mỗi con thêm.\n2. Khám thai: <5 tuần (10 ngày), 5–13 tuần (20 ngày), 13–25 tuần (40 ngày), >25 tuần (50 ngày).\n3. Sảy thai/chấm dứt thai kỳ được hưởng nghỉ theo quy định.",
+      bodyEn: "1. Up to 6 months maternity leave; +30 days per extra child for multiples.\n2. Checkups: <5 wks (10d), 5-13 wks (20d), 13-25 wks (40d), >25 wks (50d).\n3. Miscarriage/termination leave applies as regulated."
+    },
+    {
+      icon: "https://github.com/tinsntp/icon/blob/main/father-and-daughter.png?raw=true",
+      vi: "*Nghỉ thai sản cho chồng (Paternity Leave)", en: "*Paternity Leave",
+      bodyVi: "1. Nam đóng BHXH được nghỉ trong 30 ngày đầu kể từ ngày sinh.\n2. Được nghỉ chăm con đến 6 tháng tuổi nếu mẹ mất hoặc gặp rủi ro sức khỏe.",
+      bodyEn: "1. Male SI contributors may take leave in the first 30 days after birth.\n2. Fathers may care for the child up to 6 months if the mother passes away or faces health risks."
+    },
+    {
+      icon: "https://github.com/tinsntp/icon/blob/main/garland.png?raw=true",
+      vi: "*Nghỉ tang (Bereavement Leave)", en: "*Bereavement Leave",
+      bodyVi: "1. Vợ/chồng, cha/mẹ, con, ông/bà, anh/chị/em ruột.\n2. Cha/mẹ/anh/chị/em của vợ/chồng; vợ/chồng của cha/mẹ/anh/chị/em.\n3. Hỗ trợ phúng viếng: cha mẹ, ông bà ruột (không gồm bên vợ/chồng).",
+      bodyEn: "1. Spouse/partner, parents, children, grandparents, grandchildren, siblings.\n2. Parents/siblings of spouse; spouses of parents/children/siblings.\n3. Condolence support: parents and grandparents (excluding in-laws)."
+    },
+    {
+      icon: "https://github.com/tinsntp/icon/blob/main/logo-bao-hiem-xa-hoi-viet-nam.png?raw=true",
+      vi: "Hướng dẫn hoàn trả BHXH (Social Insurance Reimbursement)", en: "Social Insurance Reimbursement Guideline",
+      bodyVi: "1. Xem tại BHXH Việt Nam (baohiemxahoi.gov.vn).\n2. Gửi giấy nghỉ ốm/viện + CCCD cho Investpush Legal.\n3. Hỗ trợ nội bộ (Sick, Maternity, Paternity): Hoàn trả = BHXH + Hỗ trợ CES. Sau khi nhận BHXH, gửi email Michelle Ricks-McClendon + CC Jason Xiao, Ms. Linh (accounting@investpush.com).",
+      bodyEn: "1. See Vietnam Social Security guideline.\n2. Send hospital/doctor leave certificate & ID to Investpush Legal.\n3. Internal Coverage (Sick, Maternity, Paternity): Reimbursement = SI + CES Support. Email Michelle Ricks-McClendon + CC Jason Xiao, Ms. Linh (accounting@investpush.com)."
+    }
+  ];
+
+  let policyLang = "vi";
+  function renderPoliciesModal() {
+    const isViEn = policyLang === "vi";
+    const hName = isViEn ? "Hạng mục nghỉ phép · Request Name" : "Request Name";
+    const hAllow = isViEn ? "Quy định · Allowed" : "Allowed";
+
+    let rowsHtml = "";
+    for (const r of POLICY_ROWS) {
+      const nameHtml = isViEn
+        ? `${esc(r.vi)}<span class="pol-sub">${esc(r.en)}</span>`
+        : esc(r.en);
+      rowsHtml += `<tr class="${r.emph ? "emph" : ""}"><td>${nameHtml}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`;
+      if (r.tenureAfter) {
+        const t1 = isViEn ? "Nhân viên làm từ 5 năm trở lên · 5+ years tenure" : "Employees with 5+ years of service";
+        const t2 = isViEn ? "Nhân viên làm từ 10 năm trở lên · 10+ years tenure" : "Employees with 10+ years of service";
+        rowsHtml += `<tr class="tenure"><td>↳ ${esc(t1)}</td><td class="nw">+2 PTO</td></tr>`;
+        rowsHtml += `<tr class="tenure"><td>↳ ${esc(t2)}</td><td class="nw">+5 PTO</td></tr>`;
+      }
+    }
+
+    const accHtml = POLICY_SECTIONS.map((s, idx) => {
+      const title = isViEn ? `${esc(s.vi)} <span style="color:var(--muted);font-weight:500">· ${esc(s.en)}</span>` : esc(s.en);
+      const body = (isViEn ? `${s.bodyVi}\n\n[EN] ${s.bodyEn}` : s.bodyEn).replace(/\n/g, "<br>");
+      return `<div class="acc-item ${idx === 0 ? "open" : ""}">
+        <button type="button" class="acc-hd"><img src="${s.icon}" alt="" onerror="this.style.display='none'"><span>${title}</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="acc-body">${body}</div>
+      </div>`;
+    }).join("");
+
+    $("policyBody").innerHTML = `
+      <table class="pol-table"><thead><tr><th>${hName}</th><th class="nw">${hAllow}</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      ${accHtml}
+    `;
+    $("policyBody").querySelectorAll(".acc-hd").forEach(btn => {
+      btn.onclick = () => btn.parentElement.classList.toggle("open");
+    });
+  }
+  $("openPolicies").onclick = () => { renderPoliciesModal(); $("policyModal").classList.add("show"); };
+  $("closePolicies").onclick = () => $("policyModal").classList.remove("show");
+  $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
+  document.querySelectorAll(".lang-btn").forEach(b => {
+    b.onclick = () => {
+      policyLang = b.dataset.lang;
+      document.querySelectorAll(".lang-btn").forEach(x => x.classList.toggle("active", x === b));
+      renderPoliciesModal();
+    };
+  });
 
   // ===== loaders =====
   const MSAL_SOURCES = [
@@ -603,9 +813,18 @@
   }
   const fmtDate = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit", year:"numeric" }) : ""; };
   const fmtDateShort = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short" }) + " " + pad(d.getDate()) : ""; };
-  const dayDiff = (a, b) => Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5) + 1;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
-  const initials = s => String(s || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+
+  // Lấy 2 ký tự đầu tiên: jxiao -> JX, dung.tran -> DT
+  function firstTwoChars(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "?";
+    const local = s.includes("@") ? s.split("@")[0] : s;
+    const parts = local.split(/[._-]+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    const letters = local.replace(/[^a-zA-Z0-9]/g, "");
+    return (letters.slice(0, 2) || local.slice(0, 2)).toUpperCase();
+  }
 
   let toastT;
   function toast(msg, ok) {
@@ -716,6 +935,24 @@
   document.addEventListener("click", e => { if (!e.composedPath().some(el => el.classList && el.classList.contains("pickwrap"))) closePop(); });
   renderRange();
 
+  // ===== Month range popover (History) =====
+  const mRangeBtn = $("mRangeBtn"), mPop = $("mPop");
+  function syncMonthLabel() {
+    const f = $("hFrom").value, t = $("hTo").value;
+    $("mRangeLbl").textContent = (f || t) ? `${f || "..."} → ${t || "..."}` : "All months";
+  }
+  mRangeBtn.onclick = e => {
+    e.stopPropagation();
+    const open = mPop.classList.contains("show");
+    mPop.classList.toggle("show", !open);
+    mRangeBtn.classList.toggle("open", !open);
+  };
+  $("hDone").onclick = () => { syncMonthLabel(); renderHistory(); mPop.classList.remove("show"); mRangeBtn.classList.remove("open"); };
+  $("hClr").onclick = () => { $("hFrom").value = ""; $("hTo").value = ""; syncMonthLabel(); renderHistory(); mPop.classList.remove("show"); mRangeBtn.classList.remove("open"); };
+  document.addEventListener("click", e => {
+    if (!e.composedPath().includes($("mRangeWrap"))) { mPop.classList.remove("show"); mRangeBtn.classList.remove("open"); }
+  });
+
   // ===== auto-filled message =====
   const BODY = {
     PTO:  "I would like to request PTO {when} ({wd}). I will hand over my ongoing tasks beforehand and remain reachable for anything urgent.",
@@ -751,20 +988,17 @@
   document.addEventListener("click", e => { if (!e.composedPath().includes($("about"))) $("about").classList.remove("show"); });
 
   // ===== approver photo loader (Graph API) =====
-  const approverPhotoCache = new Map(); // email -> objectURL | null | Promise
-
+  const approverPhotoCache = new Map();
   function extractApproverEmail(r) {
     const raw = r.approver || r.approverEmail || r.Approver || r.ApproverEmail || "";
     const s = String(raw).trim();
     return s.includes("@") ? s.toLowerCase() : "";
   }
-
   function approverLabel(r) {
     const raw = String(r.approver || r.approverName || r.Approver || r.ApproverName || "").trim();
     if (!raw) return "";
     return raw.includes("@") ? raw.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : raw;
   }
-
   async function loadApproverPhoto(email) {
     if (!email) return null;
     if (approverPhotoCache.has(email)) {
@@ -776,20 +1010,14 @@
         const token = await getToken();
         const url = `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(email)}/photo/$value`;
         const res = await fetch(url, { headers: { Authorization: "Bearer " + token } });
-        if (!res.ok) {
-          approverPhotoCache.set(email, null);
-          return null;
-        }
+        if (!res.ok) { approverPhotoCache.set(email, null); return null; }
         const objUrl = URL.createObjectURL(await res.blob());
         approverPhotoCache.set(email, objUrl);
         document.querySelectorAll(`.ap-av[data-email="${CSS.escape(email)}"]`).forEach(el => {
           el.innerHTML = `<img alt="" src="${objUrl}">`;
         });
         return objUrl;
-      } catch (_) {
-        approverPhotoCache.set(email, null);
-        return null;
-      }
+      } catch (_) { approverPhotoCache.set(email, null); return null; }
     })();
     approverPhotoCache.set(email, p);
     return p;
@@ -823,13 +1051,12 @@
 
   function renderHistory() {
     const curYear = today.getFullYear();
-    const fromVal = $("hFrom").value; // YYYY-MM
-    const toVal   = $("hTo").value;   // YYYY-MM
+    const fromVal = $("hFrom").value;
+    const toVal   = $("hTo").value;
 
     const rows = HISTORY.filter(h => {
       if (h.type !== selectedHistoryType) return false;
-      const d = parseDate(h.start);
-      if (!d) return false;
+      const d = parseDate(h.start); if (!d) return false;
       const mk = mkey(d);
       if (fromVal || toVal) {
         if (fromVal && mk < fromVal) return false;
@@ -874,21 +1101,19 @@
     renderLegend();
   }
 
-  $("hFrom").onchange = renderHistory;
-  $("hTo").onchange = renderHistory;
-  $("hClr").onclick = () => { $("hFrom").value = ""; $("hTo").value = ""; renderHistory(); };
-
   const statusCat = s => /approv/i.test(s) ? "approved" : /rej|den/i.test(s) ? "rejected" : /cancel/i.test(s) ? "canceled" : "pending";
   function fmtCreated(v) {
     const d = parseDate(v); if (!d) return { full:"", short:"" };
     const h = d.getHours(), h12 = h % 12 || 12, ap = h < 12 ? "AM" : "PM";
     const mon = d.toLocaleDateString("en-US", { month:"short" }), dd = pad(d.getDate());
-    const full = mon + " " + dd + ", " + d.getFullYear() + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap;
-    const short = mon + " " + dd + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap;
-    return { full, short };
+    return {
+      full: mon + " " + dd + ", " + d.getFullYear() + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap,
+      short: mon + " " + dd + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap
+    };
   }
   function renderMsgCell(r) {
     const email = extractApproverEmail(r);
+    const rawApprover = String(r.approver || r.approverName || r.Approver || r.ApproverName || "").trim();
     const approver = approverLabel(r);
     const comment = r.comment || r.approverComment || r.Comment || r.ApproverComment || "";
     const msg = r.message || "";
@@ -901,7 +1126,7 @@
 
     const av = approver
       ? `<span class="ap-av" ${email ? `data-email="${esc(email)}"` : ""} data-tip="${esc("Approver: " + (email || approver))}">${
-          cachedUrl ? `<img alt="" src="${esc(cachedUrl)}">` : esc(initials(approver))
+          cachedUrl ? `<img alt="" src="${esc(cachedUrl)}">` : esc(firstTwoChars(rawApprover || approver))
         }</span>`
       : "";
 
@@ -945,10 +1170,7 @@
   function renderAll() { renderHistory(); renderTable(); }
   $("fType").onchange = () => { showAllRows = false; renderTable(); };
   $("fStatus").onchange = () => { showAllRows = false; renderTable(); };
-  $("legend").onclick = e => {
-    const el = e.target.closest(".lg");
-    if (el) { selectedHistoryType = el.dataset.c; renderHistory(); }
-  };
+  $("legend").onclick = e => { const el = e.target.closest(".lg"); if (el) { selectedHistoryType = el.dataset.c; renderHistory(); } };
   $("showAll").onclick = () => { showAllRows = !showAllRows; renderTable(); };
 
   // ===== tooltip =====
@@ -973,8 +1195,8 @@
     const out = {
       balance: { used:14, taken:14, expired:0, available:3, lastYear:5, expiresSoon:2 },
       history: [
-        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00", approver:"minh.tran@company.com", comment:"OK, keep Teams active" },
-        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip", approver:"lan.nguyen@company.com", comment:"Peak season, please reschedule" },
+        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00", approver:"jxiao@company.com", comment:"OK" },
+        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip", approver:"dung.tran@company.com", comment:"Reschedule" },
         { type:"PTO", start:d(2026,12,30), end:d(2026,12,30), status:"Approved", created:"2026-12-03T09:11:00", approver:"lan.nguyen@company.com", comment:"Approved" },
         { type:"PTO", start:d(2026,12,31), end:d(2026,12,31), status:"Waiting for Approval", created:"2026-12-03T09:10:00" },
         { type:"PTO", start:d(2026,12,9), end:d(2026,12,9), status:"Approved", created:"2026-12-01T10:00:00" },
@@ -1007,7 +1229,7 @@
     const n = name || (email ? email.split("@")[0].replace(/\./g, " ") : "");
     if (!n) return;
     $("helloName").textContent = n.replace(/\b\w/g, c => c.toUpperCase());
-    if (!$("avatar").classList.contains("photo")) $("avatar").textContent = n.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+    if (!$("avatar").classList.contains("photo")) $("avatar").textContent = firstTwoChars(n);
   }
   async function getMsal() {
     await loadMsal();
@@ -1051,9 +1273,7 @@
     return j;
   }
   const setLoading = on => document.body.classList.toggle("loading", on);
-  async function refresh(silent) {
-    setLoading(true); try { await refresh0(silent); } finally { setLoading(false); }
-  }
+  async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   async function refresh0(silent) {
     if (new URLSearchParams(location.search).has("demo")) { applyData(demoData()); return; }
     if (!READ_URL) { if (!silent) toast("READ_URL is not configured (read flow)", false); return; }
@@ -1082,7 +1302,7 @@
   };
 
   // ===== init =====
-  renderLegend(); renderTable(); renderHistory();
+  renderLegend(); renderTable(); renderHistory(); renderPoliciesModal();
   if (new URLSearchParams(location.search).has("demo")) applyData(demoData());
   else if (READ_URL) { setLoading(true); teamsReady.then(() => { if (inTeams) return refresh(true); setLoading(false); }).catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); }); }
 </script>
