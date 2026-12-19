@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v48)</title>
+<title>Leave Request Portal (v50)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -491,15 +491,15 @@
   .tvc .cols i:hover::before { top: var(--t) !important; }
   .tv-sum { font-size:12px; color: var(--muted); display:flex; align-items:center; gap:6px; } .tv-visa2 .tv-sum b { color: var(--text); font-size:inherit; font-weight:800; line-height:1.2; }
   .holtbl { overflow-x:auto; -webkit-overflow-scrolling:touch; } .holtbl table { min-width:max-content; width:100%; } .holtbl th, .holtbl td { white-space:nowrap; }
-  @media (max-width: 560px) { #holidayModal .modal-body { padding:12px; } #holidayModal .modal-hd { padding:12px; gap:8px; flex-wrap:wrap; } .holtbl .pol-table { font-size:12px; } .holtbl th, .holtbl td { padding:7px 9px; } .yrnav button { width:24px; } }
+  @media (max-width: 560px) { #holidayModal .modal-body { padding:12px; } #holidayModal .modal-hd { padding:12px; gap:8px; flex-wrap:wrap; } .holtbl .pol-table { font-size:12px; } .holtbl th, .holtbl td { padding:7px 9px; } .yrnav > button { width:24px; } }
   .yrnav { display:inline-flex; align-items:center; gap:2px; background: var(--input); border-radius:10px; padding:2px; }
-  .yrnav button { border:0; background:none; color: var(--text); width:26px; height:28px; border-radius:8px; cursor:pointer; } .yrnav button:hover:not(:disabled) { background: var(--glass-strong); } .yrnav button:disabled { opacity:.35; cursor:default; }
+  .yrnav > button { border:0; background:none; color: var(--text); width:26px; height:28px; border-radius:8px; cursor:pointer; } .yrnav > button:hover:not(:disabled) { background: var(--glass-strong); } .yrnav > button:disabled { opacity:.35; cursor:default; }
   .yrnav select { appearance:none; -webkit-appearance:none; -moz-appearance:none; text-align:center; padding:4px 6px !important; border:0; background:none; color: var(--text); font:inherit; font-weight:800; font-size:12.5px; padding:4px 2px; cursor:pointer; outline:none; } .yrnav select option { color:#111; }
   .ct-btns { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
   .ct-btns .ct-btn { margin-left:0; }
   .tv-cen { display:flex; justify-content:center; gap:26px; text-align:center; } .tv-cen span { display:flex; flex-direction:column; font-size:11.5px; color: var(--muted); align-items:center; } .tv-cen b { font-size:26px; font-weight:800; color: var(--text); line-height:1.1; }
   .tv-trip.next { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius:12px; padding:8px 10px !important; margin:0 -4px; border-top-color:transparent; box-shadow: inset 3px 0 0 var(--accent); }
-  .tv-cnt { display:flex; gap:18px; flex-wrap:wrap; font-size:12px; color: var(--muted); } .tv-visa2 .tv-cnt b { font-size:15px; font-weight:800; color: var(--text); line-height:1.2; }
+  .tv-cnt { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; } .tv-cnt .vl { min-width:0; } .tv-cnt .k { white-space:nowrap; }
   .tv-visa2 .vs { justify-content:center; }
   .ben-col { display:flex; flex-direction:column; gap:16px; align-self:start; min-width:0; }
   /* Insurances */
@@ -517,6 +517,7 @@
   .ben-card.ins .ins-c .amt small { font-size:16px; }
   .rent-ex { margin-top:8px; padding-top:4px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); font-size:13px; } .rent-ex > div { display:flex; align-items:center; gap:8px; padding:3px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .rent-ex > div .e { font-size:18px; width:24px; text-align:center; } .rent-ex > div b { margin-left:auto; } .rent-ex .tt { border-bottom:0; font-weight:800; font-size:12.5px; padding-left:32px; }
   .ben-card.ins .ins-who { text-align:left; } .ben-card.ins .ins-c, .ben-card.rent .ins-c { }
+  .dtl { margin-left:8px; font-size:11px; font-weight:700; color: var(--accent); border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius:999px; padding:2px 9px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .dtl i { font-size:10px; color: var(--accent) !important; } .ben-card:hover .dtl { background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .ben-col { align-self:stretch !important; } .ins-who { align-self:stretch; } .ben-card.ins h4, .ben-card.rent h4 { height:30px; min-height:30px; } .ben-card.ins { padding:12px 14px !important; gap:6px !important; } .ben-card.rent .cnt { white-space:nowrap; margin-left:auto; font-size:11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:1px 9px; font-weight:600; } .ben-card.rent h4 i { color: var(--accent); } .ins-tbl td.r { text-align:right; }
   .ben-card.ins { padding-top:14px; } .ben-card.ins .cbg.ld { opacity:.16; } .ins-bn { height:50px; margin:0 -16px; display:flex; align-items:center; padding:0 16px; background: color-mix(in srgb, var(--input) 60%, transparent); } .ins-bn img { height:50px; max-width:100%; object-fit:contain; object-position:left center; opacity:1 !important; } .ins-bn h4 { margin:0; }
   .ins-who { font-size:12px; color: var(--muted); max-width:100%; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); line-height:1.5; }
@@ -765,7 +766,7 @@
     <nav class="nav-group" aria-label="Portal sections">
       <button type="button" class="nav-btn active" data-nav="leave"><i class="bi bi-calendar2-check"></i><span>Leave Request</span></button>
       <button type="button" class="nav-btn" data-nav="timesheet"><i class="bi bi-clock-history"></i><span>Timesheet</span></button>
-      <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-journal-bookmark"></i><span>Resources</span></button>
+      <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-people-fill"></i><span>Resources</span></button>
       <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Benefits</span></button>
     </nav>
     <div class="spacer"></div>
@@ -952,7 +953,6 @@
     </div>
   </section>
 
-  <footer id="foot"></footer>
 </div>
 
 <!-- Leave Policies Modal (English only, data from the Policies flow) -->
@@ -1007,8 +1007,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v48";
-  const APP_BUILD = "2026-12-19z";
+  const APP_VERSION = "v50";
+  const APP_BUILD = "2026-12-20b";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1155,7 +1155,6 @@
     paint();
   }
   makeDD("type", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
-  $("foot").textContent = "Leave Request Portal · " + APP_VERSION + " · build " + APP_BUILD;
 
   // ===== Policies & Holidays (English only, loaded on demand with the user's token) =====
   let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [], polShowAll = false;
@@ -1311,8 +1310,10 @@
   const holItems = () => { const cy = new Date().getFullYear(); return HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && x.d.getFullYear() >= cy).sort((a, b) => a.d - b.d); };
   function updateHolBadge() {
     const b = $("holBadge"), now = new Date();
-    const n = holidaysLoaded ? holItems().filter(x => /holiday/i.test(x.h.type) && x.d.getFullYear() === now.getFullYear() && x.d.getMonth() === now.getMonth()).length : 0;
-    b.hidden = !n; b.textContent = n; b.dataset.tip = n + (n === 1 ? " holiday" : " holidays") + " this month";
+    let n = 0;   // working days (Mon-Fri) off this month, type Holiday, Vietnam
+    if (holidaysLoaded) holItems().filter(x => /holiday/i.test(x.h.type) && !isEventT(x.h.type) && flagKey(x.h.location) === "VN").forEach(x => { const d = new Date(x.d); let c = 0, g = 0, k = holSpan(x.h.holiday);
+      while (c < k && g++ < 60) { const w = d.getDay(); if (w !== 0 && w !== 6) { c++; if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) n++; } d.setDate(d.getDate() + 1); } });
+    b.hidden = !n; b.textContent = n; b.dataset.tip = n + (n === 1 ? " working day" : " working days") + " off this month";
   }
   // "Tet Holiday (5 days-off)" / "Tet Holiday is coming in two weeks" -> name "Tet Holiday", span 5 days
   const holSpan = t => { const m = String(t || "").match(/(\d+)\s*[- ]?\s*days?[- ]?\s*off|off\s*(\d+)\s*days?/i); return m ? Math.min(Math.max(parseInt(m[1] || m[2], 10), 1), 31) : 1; };
@@ -2237,7 +2238,7 @@
     return `<div class="ben-card bg static rent" id="rentCard"><img class="cbg" alt="" src="https://cdn-images.wework.com/images/86D813A6-F5BF-11EE-9080-0A82A7DE2B1D/86d813a6-f5bf-11ee-9080-0a82a7de2b1d_0.jpg?width=800" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic ic-inv" alt="" src="${IC_WE}" onerror="this.outerHTML='<i class=&quot;bi bi-building&quot;></i>'">Office Rental${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
       <div class="ins-c"><div class="amt">${esc(rentMoney(r.monthly))}<small style="font-size:13px;color:var(--muted);font-weight:600"> / month</small></div>
       <div class="sub" style="margin:0">${d.s || d.e ? esc(fd(d.s) + (d.s && d.e ? " - " : "") + fd(d.e)) : ""}${d.n ? ` (${d.n} ${d.n === 1 ? "month" : "months"})` : ""}</div>
-      ${r.perDesk ? `<div class="sub" style="margin:0">${esc(rentMoney(r.perDesk))} per desk</div>` : ""}</div>
+      ${r.perDesk ? `<div class="sub" style="margin:0"><b style="color:var(--text)">${esc(rentMoney(r.perDesk))}</b> per desk</div>` : ""}</div>
       ${lines.length ? `<div class="rent-ex">${lines.map(l => `<div><span class="e">${l[0]}</span><span>${l[1]}:</span><b>${esc(M(l[2]))}</b></div>`).join("")}<div class="tt"><span>TOTAL EXTRA FEES:</span><b>${esc(M(tot))}</b></div></div>` : ""}</div>`;
   }
   const IC_WE = "https://companieslogo.com/img/orig/WE-ab70196a.png?t=1720244494", IC_INS = "https://cdn-icons-png.flaticon.com/512/913/913441.png", IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
@@ -2303,13 +2304,13 @@
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
       const doneRows = TRAVEL.filter(o => o.done), doneTrips = new Set(doneRows.map(o => o.trip)).size, doneEmp = new Set(doneRows.map(o => o.email || o.name)).size;
-      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4>
+      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span><span class="dtl">Detail <i class="bi bi-box-arrow-up-right"></i></span></h4>
       <div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
-      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances</h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
+      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances<span class="dtl" style="margin-left:auto">Detail <i class="bi bi-box-arrow-up-right"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
     h += `<div class="ben-right"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
     h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
@@ -2342,7 +2343,7 @@
     const rate = y => { const a = TRAVEL.filter(o => o.y === y && o.st === "Approved").length, r = TRAVEL.filter(o => o.y === y && o.st === "Rejected").length; return a + r ? Math.round(a / (a + r) * 100) : 0; };
     const hiIdx = ys.map((y, i) => selYears.includes(y) ? i : -1).filter(i => i >= 0);
     const shown = pairs.slice(trvPg * 2, trvPg * 2 + 2), pl = pr => pr.length > 1 ? pr[0] + "-" + pr[pr.length - 1] : String(pr[0]);
-    body.innerHTML = `<div class="tv-visa2"><div class="tv-cnt"><span><b>${doneTrips}</b> trips completed</span><span><b>${doneEmp}</b> employees travelled</span></div><div class="top"><div class="vl"><span class="k">Visa pass rate</span><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b></div></div>
+    body.innerHTML = `<div class="tv-visa2"><div class="tv-cnt"><div class="vl"><span class="k">Trips completed</span><b>${doneTrips}</b></div><div class="vl"><span class="k">Employees travelled</span><b>${doneEmp}</b></div><div class="vl"><span class="k">Visa pass rate</span><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b></div></div>
         <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), hiIdx) : ""}</div>
         <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
       ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
