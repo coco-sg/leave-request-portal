@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v50)</title>
+<title>Leave Request Portal (v51)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -472,7 +472,7 @@
   .ben-card.static .pk-row { padding:5px 0; gap:8px; } .ben-card.static .pk-h { font-size:13px; } .ben-card.static .ct-ic, .ben-card.static .ct-ic img { width:22px; height:22px; font-size:16px; }
   .pk-notes { font-size:11.5px; color: var(--muted); line-height:1.35; margin-top:2px; }
   .ct-btn { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tv-box { width: min(460px, 100vw) !important; } .tv-box .modal-body { scrollbar-gutter: stable; }
+  .tv-box { width: min(560px, 100vw) !important; } .tv-box .modal-body { scrollbar-gutter: stable; }
   .ben-card.bg { position:relative; overflow:hidden; } .ben-card.bg > * { position:relative; z-index:1; } .ben-card .cbg { position:absolute !important; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; pointer-events:none; z-index:0 !important; } .ben-card .cbg.ld { opacity:.07; }
   .tv-av { position:relative; display:inline-flex; flex:none; } .tv-bd { position:absolute; top:-5px; right:-6px; min-width:15px; height:15px; padding:0 3px; border-radius:8px; background: var(--accent); color:#fff; font-size:9px; font-weight:800; display:grid; place-items:center; border:1.5px solid var(--pop); line-height:1; }
   .tv-visa2 { flex-direction:column !important; gap:8px !important; } .tv-visa2 .top { display:flex; align-items:center; gap:16px; } .tv-visa2 .vc { height:130px !important; flex:none !important; width:100%; }
@@ -517,7 +517,7 @@
   .ben-card.ins .ins-c .amt small { font-size:16px; }
   .rent-ex { margin-top:8px; padding-top:4px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); font-size:13px; } .rent-ex > div { display:flex; align-items:center; gap:8px; padding:3px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .rent-ex > div .e { font-size:18px; width:24px; text-align:center; } .rent-ex > div b { margin-left:auto; } .rent-ex .tt { border-bottom:0; font-weight:800; font-size:12.5px; padding-left:32px; }
   .ben-card.ins .ins-who { text-align:left; } .ben-card.ins .ins-c, .ben-card.rent .ins-c { }
-  .dtl { margin-left:8px; font-size:11px; font-weight:700; color: var(--accent); border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius:999px; padding:2px 9px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .dtl i { font-size:10px; color: var(--accent) !important; } .ben-card:hover .dtl { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .dtl { margin-left:8px; font-size:11px; font-weight:700; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:2px 10px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; } .dtl i { font-size:10px; color: var(--accent) !important; } .ben-card:hover .dtl { background: color-mix(in srgb, var(--accent) 32%, transparent); }
   .ben-col { align-self:stretch !important; } .ins-who { align-self:stretch; } .ben-card.ins h4, .ben-card.rent h4 { height:30px; min-height:30px; } .ben-card.ins { padding:12px 14px !important; gap:6px !important; } .ben-card.rent .cnt { white-space:nowrap; margin-left:auto; font-size:11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:1px 9px; font-weight:600; } .ben-card.rent h4 i { color: var(--accent); } .ins-tbl td.r { text-align:right; }
   .ben-card.ins { padding-top:14px; } .ben-card.ins .cbg.ld { opacity:.16; } .ins-bn { height:50px; margin:0 -16px; display:flex; align-items:center; padding:0 16px; background: color-mix(in srgb, var(--input) 60%, transparent); } .ins-bn img { height:50px; max-width:100%; object-fit:contain; object-position:left center; opacity:1 !important; } .ins-bn h4 { margin:0; }
   .ins-who { font-size:12px; color: var(--muted); max-width:100%; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); line-height:1.5; }
@@ -1007,8 +1007,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v50";
-  const APP_BUILD = "2026-12-20b";
+  const APP_VERSION = "v51";
+  const APP_BUILD = "2026-12-20c";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1311,13 +1311,14 @@
   function updateHolBadge() {
     const b = $("holBadge"), now = new Date();
     let n = 0;   // working days (Mon-Fri) off this month, type Holiday, Vietnam
-    if (holidaysLoaded) holItems().filter(x => /holiday/i.test(x.h.type) && !isEventT(x.h.type) && flagKey(x.h.location) === "VN").forEach(x => { const d = new Date(x.d); let c = 0, g = 0, k = holSpan(x.h.holiday);
+    if (holidaysLoaded) holItems().filter(x => /holiday/i.test(x.h.type) && !isEventT(x.h.type) && flagKey(x.h.location) === "VN").forEach(x => { if (wkndOnly(x)) return; const d = new Date(x.d); let c = 0, g = 0, k = holSpan(x.h.holiday);
       while (c < k && g++ < 60) { const w = d.getDay(); if (w !== 0 && w !== 6) { c++; if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()) n++; } d.setDate(d.getDate() + 1); } });
     b.hidden = !n; b.textContent = n; b.dataset.tip = n + (n === 1 ? " working day" : " working days") + " off this month";
   }
   // "Tet Holiday (5 days-off)" / "Tet Holiday is coming in two weeks" -> name "Tet Holiday", span 5 days
   const holSpan = t => { const m = String(t || "").match(/(\d+)\s*[- ]?\s*days?[- ]?\s*off|off\s*(\d+)\s*days?/i); return m ? Math.min(Math.max(parseInt(m[1] || m[2], 10), 1), 31) : 1; };
   const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\([^)]*\)/g, "").replace(/\b(Vietnamese|American|America)\s+/ig, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
+  const wkndOnly = x => holSpan(x.h.holiday) === 1 && [0, 6].includes(x.d.getDay());   // policy: no compensatory day off
   const isEventT = t => /event/i.test(String(t || ""));
   function holYears() { const cy = new Date().getFullYear(); return [...new Set(holItems().map(x => x.d.getFullYear()).concat(cy))].sort((a, b) => a - b); }
   function renderHolYr() {
@@ -1330,7 +1331,7 @@
     const list = list0.filter(x => x.d.getFullYear() === yr && (holAll || /holiday/i.test(x.h.type)));
     box.innerHTML = `<div style="display:flex;justify-content:flex-end"><button type="button" class="tv-year${holAll ? " on" : ""}" id="holAllBtn">${holAll ? "All types" : "Holiday only"}</button></div>` + (list.length ? `<div class="holtbl"><table class="pol-table"><thead><tr><th class="nw">Date</th><th>Holiday</th><th class="nw">Days off</th><th class="nw">Type</th></tr></thead><tbody>${list.map(x => {
       const n = holSpan(x.h.holiday), ev = isEventT(x.h.type);
-      return `<tr style="${x.d < t0 ? "opacity:.5" : ""}"><td class="nw">${x.d.toLocaleDateString("en-US", { month: "short" }) + " " + pad(x.d.getDate()) + " (" + x.d.toLocaleDateString("en-US", { weekday: "short" }) + ")"}</td><td>${x.h.location ? `<img class="fl" alt="" src="${flagOf(x.h.location)}" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" onerror="this.remove()">` : ""}${esc(holName(x.h.holiday))}</td><td class="nw">${ev ? "-" : n}</td><td class="nw">${esc(x.h.type || "")}</td></tr>`; }).join("")}</tbody></table></div>` : '<div class="empty">No holidays</div>');
+      return `<tr style="${x.d < t0 ? "opacity:.5" : ""}"><td class="nw">${x.d.toLocaleDateString("en-US", { month: "short" }) + " " + pad(x.d.getDate()) + " (" + x.d.toLocaleDateString("en-US", { weekday: "short" }) + ")"}</td><td>${x.h.location ? `<img class="fl" alt="" src="${flagOf(x.h.location)}" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" onerror="this.remove()">` : ""}${esc(holName(x.h.holiday))}</td><td class="nw">${ev ? "-" : (wkndOnly(x) ? 0 : n)}</td><td class="nw">${esc(x.h.type || "")}</td></tr>`; }).join("")}</tbody></table></div>` : '<div class="empty">No holidays</div>');
   }
   function renderHolidayCal() {
     const box = $("holidayBody"), all = holItems();
@@ -1343,8 +1344,9 @@
     list.forEach(x => { const ev = isEventT(x.h.type), u = imgSrc(x.h.photo), name = holName(x.h.holiday), n = holSpan(x.h.holiday), loc = flagKey(x.h.location);
       // n = number of WORKING days off; weekends inside the run are highlighted but not counted
       const d = new Date(x.d); let cnt = 0, guard = 0;
+      if (!ev && wkndOnly(x)) { put(d, { kind: "hol", loc, u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); return; }
       while (cnt < n && guard++ < 60) { put(d, { kind: ev ? "ev" : "hol", loc, u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); const w = d.getDay(); if (w !== 0 && w !== 6) { cnt++; if (!ev) workOff[loc].add(isoKey(d)); } d.setDate(d.getDate() + 1); } });
-    list.forEach(x => { if (isEventT(x.h.type)) return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
+    list.forEach(x => { if (isEventT(x.h.type) || wkndOnly(x)) return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
       const a = new Date(x.d), b = new Date(x.d); { let cnt = 0, g = 0; const e = new Date(x.d); while (cnt < n && g++ < 60) { b.setTime(e.getTime()); const w = e.getDay(); if (w !== 0 && w !== 6) cnt++; e.setDate(e.getDate() + 1); } }
       [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", loc: flagKey(x.h.location), u, n: name }); } }); });
     list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (byMonth[k] = byMonth[k] || []).push(x); });
