@@ -428,9 +428,9 @@
 
 
   /* Benefits: Business Travel */
-  .ben-card { background: color-mix(in srgb, var(--pop) 82%, transparent); border-radius:18px; padding:14px 16px; text-align:left; border:0; color:inherit; font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:10px; min-width:0; transition: transform .18s ease, box-shadow .18s ease; }
+  .ben-card { background: var(--glass); backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0,0,0,.08); width:100%; border-radius:18px; padding:14px 16px; text-align:left; border:0; color:inherit; font:inherit; cursor:pointer; display:flex; flex-direction:column; gap:10px; min-width:0; transition: transform .18s ease, box-shadow .18s ease; }
   .ben-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
-  .ben-card.wide { grid-column: span 2; } @media (max-width:600px){ .ben-card.wide { grid-column: 1 / -1; } }
+  
   .ben-card h4 { margin:0; font-size:14px; font-weight:800; display:flex; align-items:center; gap:8px; } .ben-card h4 i { color: var(--accent); }
   .ben-card h4 .cnt { margin-left:auto; font-size:11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:1px 9px; }
   .ben-card .sub { font-size:11.5px; color: var(--muted); margin-top:-6px; }
@@ -452,7 +452,7 @@
 
   .tv-chip .ic { font-size:14px; flex:none; } .tv-rej { font-size:10px; font-weight:800; letter-spacing:.4px; color:#fff; background:#ef4444; border-radius:999px; padding:1px 7px; }
   .tv-stat { display:flex; flex-wrap:wrap; gap:8px; } .tv-stat span { display:inline-flex; align-items:center; gap:6px; background: var(--input); border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:700; } .tv-stat span i { font-size:14px; }
-  .pk-row { padding:8px 0; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .pk-row:first-child { border-top:0; }
+  .pk-row { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .pk-row:first-child { border-top:0; }
   .pk-h { display:flex; gap:12px; justify-content:space-between; align-items:baseline; font-size:13.5px; } .pk-n { font-weight:700; } .pk-v { font-weight:700; text-align:right; color: var(--text); }
   .pk-note, .pk-foot { font-size:12px; color: var(--muted); margin-top:3px; line-height:1.4; } .pk-foot { padding:4px 0; }
   .ben-a { color: var(--accent); font-size:12px; text-decoration:none; font-weight:600; } .ben-a:hover { text-decoration:underline; }
@@ -462,8 +462,10 @@
   .ct-ic { width:26px; height:26px; flex:none; display:grid; place-items:center; font-size:18px; } .ct-ic img { width:26px; height:26px; object-fit:contain; }
   .ct-r { font-weight:700; font-size:13px; } .ct-l { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; color: var(--muted); margin-top:2px; } .ct-l a { color:inherit; text-decoration:none; } .ct-l a:hover { color: var(--accent); }
   .ben-mini { display:flex; flex-direction:column; gap:4px; font-size:12px; } .ben-mini div { display:flex; justify-content:space-between; gap:10px; } .ben-mini span:last-child { color: var(--muted); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ben-card.static { cursor:default; } .ben-card.static:hover { transform:none; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .tv-visa { display:flex; align-items:center; gap:14px; } .tv-vl { display:flex; flex-direction:column; gap:2px; font-size:12px; } .tv-vl b { font-size:12.5px; } .tv-vl span { display:flex; align-items:center; gap:6px; color: var(--muted); } .tv-vl i { width:8px; height:8px; border-radius:50%; display:inline-block; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
-  .ben-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap:12px; }
+  .ben-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:start; }
   .res-overview { position:relative; overflow:hidden; }
   .res-overview > .ovbg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .7s; pointer-events:none; z-index:0; }
   .res-overview > .ovbg.ld { opacity:.07; }
@@ -855,10 +857,7 @@
 
   <!-- VIEW 4: Benefits (small dashboard cards, to be added) -->
   <section id="view-benefits" class="view-section">
-    <div class="glass panel res-overview" style="margin-bottom:18px">
-      <div class="res-head"><h2 class="ptitle">Benefits</h2></div>
-      <div class="ben-grid" id="benGrid"><div class="empty">Loading...</div></div>
-    </div>
+    <div class="ben-grid" id="benGrid"><div class="empty">Loading...</div></div>
   </section>
 
   <!-- VIEW 3: CESBook (Resources dashboard) -->
@@ -2070,10 +2069,10 @@
   function tvChip(o) {
     const r = resByEmail(o.email), acc = (r && (r.account || r.name)) || o.name || o.email.split("@")[0];
     const who = r || { key: o.email, name: o.name || acc, photoSrc: "" };
-    const mark = o.st === "Rejected" ? '<span class="tv-rej">REJECTED</span>'
+    const mark = o.st === "Rejected" ? '<i class="bi bi-x-circle-fill ic" style="color:#ef4444" data-tip="Visa Rejected"></i>'
       : o.done ? '<i class="bi bi-check-circle-fill ic" style="color:#22c55e"></i>'
-      : o.st === "Waiting" ? '<i class="bi bi-hourglass-split ic" style="color:#f59e0b"></i>'
-      : '<i class="bi bi-x-circle-fill ic" style="color:var(--muted)"></i>';
+      : o.st === "Waiting" ? '<i class="bi bi-clock-fill ic" style="color:#f59e0b"></i>'
+      : '<i class="bi bi-x-circle-fill ic" style="color:var(--muted)" data-tip="Cancelled - personal issue"></i>';
     return `<span class="tv-chip">${rav(who, 24).replace(/ data-tip="[^"]*"/, "").replace(/ data-key="[^"]*"/, "")}${esc(acc)}${mark}</span>`;
   }
   function tvGroups(rows) {   // group people travelling together on one trip
@@ -2087,20 +2086,22 @@
     return TRAVEL.filter(o => !o.done && o.st !== "Rejected" && (o.d ? (o.d >= new Date(now.getFullYear(), now.getMonth(), 1) && o.d <= end) : (!o.y || (o.y >= cy && o.y <= cy + 1))));
   }
   // ----- Perks & Benefits / Contact Person -----
+  const IC_TRAVEL = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
-  const normPerks = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { perk: pick(m, "perk", "perkbenefit"), amount: pick(m, "amount", "amountvalue", "value"), notes: pick(m, "notes", "notesdetails", "details"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink") }; });
+  const normPerks = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { perk: pick(m, "perk", "perkbenefit"), icon: pick(m, "icon", "perkicon"), amount: pick(m, "amount", "amountvalue", "value"), notes: pick(m, "notes", "notesdetails", "details"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink") }; });
   const normContacts = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { org: pick(m, "org", "organization"), role: pick(m, "role", "rolecontactperson", "contactperson"), phone: pick(m, "phone"), email: pick(m, "email"), notes: pick(m, "notes", "notesbutton"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink"), logo: imgSrc(pick(m, "logo", "orglogo")), icon: pick(m, "icon", "contacticon") }; });
   const benLink = (u, t) => u ? `<a class="ben-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>` : "";
   const loadList = async (url, key, norm) => { const accessToken = await getToken(); const j = await postJSON(url, { accessToken, clientVersion: APP_VERSION }); return norm(Array.isArray(j[key]) ? j[key] : Array.isArray(j.data) ? j.data : Array.isArray(j.items) ? j.items : []); };
   function ensureBenefits(force) {
     ensureTravel(force);
   }
+  const iconHtml = v => { const u = imgSrc(v); return u ? `<img alt="" src="${esc(u)}" onerror="this.remove()">` : esc(v || ""); };
   function perksHtml() {
     return PERKS.map(p => {
       const lk = benLink(p.url, p.linkText);
-      if (p.perk || p.amount) return `<div class="pk-row"><div class="pk-h"><span class="pk-n">${esc(p.perk)}</span><span class="pk-v">${esc(p.amount)}</span></div>${p.notes ? `<div class="pk-note">${fmtMultiline(p.notes)}</div>` : ""}${lk ? `<div>${lk}</div>` : ""}</div>`;
+      if (p.perk || p.amount) return `<div class="pk-row"><span class="ct-ic">${iconHtml(p.icon)}</span><div style="flex:1;min-width:0"><div class="pk-h"><span class="pk-n">${esc(p.perk)}</span><span class="pk-v">${esc(p.amount)}</span></div>${p.notes ? `<div class="pk-note">${fmtMultiline(p.notes)}</div>` : ""}${lk ? `<div>${lk}</div>` : ""}</div></div>`;
       return `<div class="pk-foot">${fmtMultiline(p.notes)}${lk ? " " + lk : ""}</div>`;
     }).join("") || '<div class="empty">No data</div>';
   }
@@ -2116,20 +2117,25 @@
         return `<div class="ct-row"><span class="ct-ic">${ic}</span><div><div class="ct-r">${esc(c.role)}</div><div class="ct-l">${c.phone ? `<span><i class="bi bi-telephone"></i> ${esc(c.phone)}</span>` : ""}${c.email ? `<a href="mailto:${esc(c.email)}"><i class="bi bi-envelope"></i> ${esc(c.email)}</a>` : ""}</div>${c.notes && c.role ? `<div class="pk-note">${fmtMultiline(c.notes)}</div>` : ""}${c.url ? `<div>${benLink(c.url, c.linkText)}</div>` : ""}</div></div>`; }).join("")}</div>`;
     }).join("") || '<div class="empty">No data</div>';
   }
+  function visaRing(A, R, W) {
+    const t = A + R + W || 1, C = 2 * Math.PI * 15.9155, seg = (n, off, col) => `<circle cx="20" cy="20" r="15.9155" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="${(n / t * C).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off / t * C).toFixed(2)}" transform="rotate(-90 20 20)"/>`;
+    return `<svg viewBox="0 0 40 40" width="64" height="64"><circle cx="20" cy="20" r="15.9155" fill="none" stroke="var(--input)" stroke-width="5"/>${seg(A, 0, "#22c55e")}${seg(R, A, "#ef4444")}${seg(W, A + R, "#f59e0b")}<text x="20" y="22.5" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor">${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</text></svg>`;
+  }
   function renderBenefits() {
     const box = $("benGrid"); if (!box) return;
     let h = "";
-    if (!trvLoaded) h += `<div class="ben-card wide"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true">Business Travel</h4><div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div></div>`;
+    if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4><div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div></div>`;
     else {
-      const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 4);
-      h += `<button type="button" class="ben-card wide" id="tvCard"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4><div class="sub">Next 12 months</div>
+      const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
+      const A = TRAVEL.filter(o => o.st === "Approved").length, R = TRAVEL.filter(o => o.st === "Rejected").length, W = TRAVEL.filter(o => o.st === "Waiting").length;
+      h += `<button type="button" class="ben-card" id="tvCard"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4>
+      <div class="tv-visa">${visaRing(A, R, W)}<div class="tv-vl"><b>Visa</b><span><i style="background:#22c55e"></i>${A} approved</span><span><i style="background:#ef4444"></i>${R} rejected</span><span><i style="background:#f59e0b"></i>${W} waiting</span></div></div>
+      <div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
-    const pk = PERKS.filter(x => x.perk).slice(0, 5);
-    h += `<button type="button" class="ben-card wide" id="pkCard"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true">Perks &amp; Benefits${perkLoaded ? `<span class="cnt">${PERKS.filter(x => x.perk).length}</span>` : ""}</h4>${!perkLoaded ? `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>` : `<div class="ben-mini">${pk.map(x => `<div><span>${esc(x.perk)}</span><span>${esc(x.amount)}</span></div>`).join("")}</div>`}</button>`;
-    const gs2 = contactGroups();
-    h += `<button type="button" class="ben-card" id="ctCard"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true">Contact Person${ctLoaded ? `<span class="cnt">${gs2.length}</span>` : ""}</h4>${!ctLoaded ? `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>` : `<div class="ben-mini">${gs2.map(([o, l]) => `<div><span>${esc(o)}</span><span>${l.filter(c => c.role).length}</span></div>`).join("")}</div>`}</button>`;
+    h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
+    h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
     box.innerHTML = h;
   }
   function renderTravel() {
@@ -2140,14 +2146,12 @@
     const years = [...new Set(TRAVEL.map(o => o.y).filter(Boolean).concat(cy))].sort((a, b) => b - a);
     if (trvYear === null || !years.includes(trvYear)) trvYear = cy;
     const list = q ? rows : rows.filter(o => o.y === trvYear), gs = tvGroups(list);
-    body.innerHTML = `<div class="tv-stat"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-octagon-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-hourglass-split" style="color:#f59e0b"></i>${W} waiting</span>${A + R ? `<span>${Math.round(A / (A + R) * 100)}% pass rate</span>` : ""}</div>
+    body.innerHTML = `<div class="tv-stat"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-octagon-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span>${A + R ? `<span>${Math.round(A / (A + R) * 100)}% pass rate</span>` : ""}</div>
       ${q ? "" : `<div class="tv-chips">${years.map(y => `<button type="button" class="tv-year${y === trvYear ? " on" : ""}" data-y="${y}">${y}</button>`).join("")}</div>`}
       <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
   }
   $("benGrid").addEventListener("click", e => {
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
-    else if (e.target.closest("#pkCard") && perkLoaded) { $("benTitle").lastElementChild.textContent = "Perks & Benefits"; $("benIc").src = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true"; $("benBody").innerHTML = perksHtml(); $("benModal").classList.add("show"); }
-    else if (e.target.closest("#ctCard") && ctLoaded) { $("benTitle").lastElementChild.textContent = "Contact Person"; $("benIc").src = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true"; $("benBody").innerHTML = contactsHtml(); $("benModal").classList.add("show"); }
   });
   $("closeBen").onclick = () => $("benModal").classList.remove("show");
   $("benModal").onclick = e => { if (e.target === $("benModal")) $("benModal").classList.remove("show"); };
