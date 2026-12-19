@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v30)</title>
+<title>Leave Request Portal (v31)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -460,7 +460,16 @@
   /* Holidays: one-year calendars, scroll to move to the next year */
   .hol-box { width: min(980px, 96vw); }
   .modal-body { position: relative; }
-  .hol-yr { position:sticky; top:-1px; z-index:3; padding:8px 2px 6px; margin:0 0 6px; font-size:15px; font-weight:800; background: var(--pop); }
+  #holidayBody { padding-top:0; }
+  .hol-yr { position:sticky; top:0; z-index:3; padding:14px 2px 8px; margin:0 0 6px; font-size:15px; font-weight:800; background: var(--pop); box-shadow: 0 -1px 0 var(--pop); }
+  .holflags { display:flex; gap:6px; }
+  .flagbtn { width:36px; height:30px; border-radius:10px; border:0; background: var(--input); cursor:pointer; display:grid; place-items:center; padding:0; opacity:.6; }
+  .flagbtn img { width:22px; height:22px; border-radius:50%; object-fit:cover; }
+  .flagbtn:hover { opacity:1; } .flagbtn.on { opacity:1; box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .hl li img.fl { width:12px; height:12px; border-radius:50%; align-self:center; }
+  .hcal .hc.ph { background-size:cover; background-position:center; color:#fff; font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.9); box-shadow: inset 0 0 0 100px rgba(0,0,0,.28); position:relative; }
+  .hcal .hc.ph.ext { box-shadow: inset 0 0 0 100px rgba(0,0,0,.5); font-weight:600; }
+  .hcal .hc.ph.hol { background-color: var(--accent); }
   .hol-months { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:12px; margin-bottom:14px; }
   .hol-m { padding:10px 12px 12px; border-radius:14px; background: var(--input); min-width:0; }
   .hol-m.cur { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent); }
@@ -495,8 +504,8 @@
   .lc .plot { position:relative; flex:1; min-height:0; }
   .lc svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
   .lc polyline { fill:none; stroke: var(--text); stroke-width:1.6; vector-effect: non-scaling-stroke; opacity:.85; }
-  .lc .dot { position:absolute; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; background: var(--text); }
-  .lc .dot.hi { background: var(--accent); width:11px; height:11px; margin:-5.5px 0 0 -5.5px; }
+  .lc .dot { position:absolute; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; background: var(--text); }
+  .lc .dot.hi { background: var(--accent); width:7px; height:7px; margin:-3.5px 0 0 -3.5px; }
   .lc .pv { position:absolute; transform:translate(-50%, -135%); font-size:10px; font-weight:700; line-height:1; }
   .kpi .mb small { font-size:8px; letter-spacing:-.3px; }
   .lc .xl { display:flex; margin-top:4px; }
@@ -770,8 +779,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION  = "v30";
-  const APP_BUILD    = "2026-12-19h";
+  const APP_VERSION  = "v31";
+  const APP_BUILD    = "2026-12-19i";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -925,7 +934,7 @@
   const en = (e, v) => String(e || v || "");
 
   function normalizePolicies(raw) {
-    const pol = Array.isArray(raw?.policies) ? raw.policies : [], nts = Array.isArray(raw?.notes) ? raw.notes : [];
+    const pol = Array.isArray(raw?.policies) ? raw.policies : [], nts = Array.isArray(raw?.policies_note) ? raw.policies_note : (Array.isArray(raw?.notes) ? raw.notes : []);
     POLICY_ROWS = pol.filter(x => x && typeof x === "object").map(x => ({
       sort: Number(x.sort) || 0, nameVi: x.nameVi ?? "", nameEn: x.nameEn ?? "", allowed: x.allowed ?? "", emphasis: truthy(x.emphasis), group: x.group ?? ""
     })).sort((a, b) => a.sort - b.sort);
@@ -1048,6 +1057,9 @@
 
   // ----- Holidays popup: current year + future, location filter, one-year calendars -----
   let holLoc = "", holScroll = true;
+  const FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
+  const flagOf = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? FLAG_US : FLAG_VN;
+  const isoKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   const holItems = () => { const cy = new Date().getFullYear(); return HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && x.d.getFullYear() >= cy).sort((a, b) => a.d - b.d); };
   function updateHolBadge() {
     const b = $("holBadge"), now = new Date();
@@ -1059,6 +1071,11 @@
     const list = holLoc ? all.filter(x => String(x.h.location || "").trim() === holLoc) : all;
     const now = new Date(), cy = now.getFullYear(), t0 = new Date(cy, now.getMonth(), now.getDate());
     const maxY = Math.max(cy + 1, ...all.map(x => x.d.getFullYear()));
+    // photo map: holiday day gets its own photo; weekend days adjoining a holiday borrow it
+    const ph = {};
+    list.forEach(x => { const u = imgSrc(x.h.photo); if (u) ph[isoKey(x.d)] = { u, ext: false, n: x.h.holiday }; });
+    list.forEach(x => { const u = imgSrc(x.h.photo); if (!u) return;
+      [1, -1].forEach(st => { const d = new Date(x.d); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; const k = isoKey(d); if (!ph[k]) ph[k] = { u, ext: true, n: x.h.holiday }; } }); });
     const by = {}; list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (by[k] = by[k] || []).push(x); });
     let html = "";
     for (let y = cy; y <= maxY; y++) {
@@ -1069,10 +1086,12 @@
         let g = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + '<div></div>'.repeat(off);
         for (let d = 1; d <= dim; d++) {
           const dt = new Date(y, m, d), w = dt.getDay(), hs = byDay[d];
-          const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (hs ? " hol" + (dt < t0 ? " past" : "") : "");
-          g += `<div class="${cls}" ${hs ? `data-tip="${esc(hs.map(x => x.h.holiday + (x.h.location ? " (" + x.h.location + ")" : "")).join("\n"))}"` : ""}>${d}</div>`;
+          const pk = ph[isoKey(dt)];
+          const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (hs ? " hol" + (dt < t0 ? " past" : "") : "") + (pk ? " ph" + (pk.ext ? " ext" : "") : "");
+          const tip = hs ? hs.map(x => x.h.holiday + (x.h.location ? " (" + x.h.location + ")" : "")).join("\n") : (pk ? pk.n : "");
+          g += `<div class="${cls}" ${tip ? `data-tip="${esc(tip)}"` : ""} ${pk ? `style="background-image:url('${esc(pk.u)}')"` : ""}>${d}</div>`;
         }
-        const li = items.map(x => `<li class="${x.d < t0 ? "past" : ""}"><b>${pad(x.d.getDate())}</b><span class="n" data-tip="${esc(x.h.holiday)}">${esc(x.h.holiday)}</span>${x.h.location ? `<em>${esc(x.h.location)}</em>` : ""}</li>`).join("");
+        const li = items.map(x => `<li class="${x.d < t0 ? "past" : ""}"><b>${pad(x.d.getDate())}</b><span class="n" data-tip="${esc(x.h.holiday)}">${esc(x.h.holiday)}</span>${x.h.location ? `<img class="fl" alt="${esc(x.h.location)}" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}</li>`).join("");
         html += `<div class="hol-m ${y === cy && m === now.getMonth() ? "cur" : ""}"><h4>${first.toLocaleDateString("en-US", { month:"long" })}${items.length ? `<span>${items.length}</span>` : ""}</h4><div class="hcal">${g}</div>${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
       }
       html += "</div>";
@@ -1094,9 +1113,7 @@
     const locs = [...new Set(holItems().map(x => String(x.h.location || "").trim()).filter(Boolean))].sort();
     if (!locs.includes(holLoc)) holLoc = "";
     if (locs.length) {
-      lb.innerHTML = '<div class="dd compact" id="holLocDD"></div>';
-      makeDD("holLocDD", [{ v:"", c:"", n:"All locations", i:"bi-geo-alt" }].concat(locs.map(l => ({ v:l, c:"", n:l, i:"bi-geo" }))), holLoc);
-      $("holLocDD").onchange = () => { holLoc = $("holLocDD").value; renderHolidayCal(); };
+      lb.innerHTML = '<div class="holflags">' + locs.map(l => `<button type="button" class="flagbtn ${l === holLoc ? "on" : ""}" data-loc="${esc(l)}" data-tip="${esc(l)}" aria-label="${esc(l)}"><img alt="${esc(l)}" src="${flagOf(l)}"></button>`).join("") + "</div>";
     } else lb.innerHTML = "";
     renderHolidayCal();
   }
@@ -1109,6 +1126,8 @@
   $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
   $("holidayModal").onclick = e => { if (e.target === $("holidayModal")) $("holidayModal").classList.remove("show"); };
   $("holidayBody").onclick = e => { if (e.target.closest("#holRetry")) openHolidays(true); };
+  $("holLoc").onclick = e => { const b = e.target.closest(".flagbtn"); if (!b) return; holLoc = holLoc === b.dataset.loc ? "" : b.dataset.loc;
+    $("holLoc").querySelectorAll(".flagbtn").forEach(x => x.classList.toggle("on", x.dataset.loc === holLoc)); renderHolidayCal(); };
   document.addEventListener("keydown", e => { if (e.key === "Escape") { $("policyModal").classList.remove("show"); $("holidayModal").classList.remove("show"); } });
 
   // ===== date range pickers (Create + History share one implementation) =====
@@ -1394,7 +1413,7 @@
       ${av}
       <div class="msg-body">
         ${msg ? `<span class="msgtxt">${esc(msg)}</span>` : ""}
-        ${comment ? `<span class="ap-comment">${approver ? `<b>${esc(approver)}:</b> ` : ""}${esc(comment)}</span>` : (approver && !msg ? `<span class="ap-comment"><b>${esc(approver)}</b></span>` : "")}
+        ${comment ? `<span class="ap-comment">${esc(comment)}</span>` : ""}
       </div>
     </div>`;
   }
@@ -1514,13 +1533,22 @@
   }
   const setLoading = on => document.body.classList.toggle("loading", on);
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
+  let bgDone = false;
+  function bgPrefetch() {   // after the first GET finishes: warm Policies, Holidays, Resources in the background
+    if (bgDone) return; bgDone = true;
+    setTimeout(() => {
+      loadHolidays().then(updateHolBadge).catch(() => {});
+      loadPolicies().catch(() => {});
+      ensureResources(false);
+    }, 0);
+  }
   async function refresh0(silent) {
     if (!READ_URL) { if (!silent) toast("READ_URL is not configured (read flow)", false); return; }
     const token = await getToken();
     const j = await postJSON(READ_URL, { accessToken: token, clientVersion: APP_VERSION });
     if (j.name || j.email) setUser(j.name, j.email);
     applyData(j);
-    loadHolidays().then(updateHolBadge).catch(() => {});   // for the Holidays badge
+    bgPrefetch();
   }
   $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; b.classList.add("busy"); try { await refresh(false); } catch (e) { toast("Refresh failed: " + e.message, false); } finally { b.disabled = false; b.classList.remove("busy"); } };
 
@@ -1597,6 +1625,23 @@
   }
   const bucketize = (vals, defs) => defs.map(([label, lo, hi]) => ({ label, value: vals.filter(v => v >= lo && v < hi).length }));
 
+  function donutBg(segs) {
+    const live = segs.filter(x => x[0] > 0), tot = live.reduce((t, x) => t + x[0], 0); if (!tot) return "var(--track)";
+    const gap = live.length > 1 ? 2.2 : 0; let at = 0, st = [];
+    live.forEach(([v, c]) => { const w = v / tot * 100, a = at + gap / 2, b = at + w - gap / 2; st.push(`transparent ${at.toFixed(2)}% ${a.toFixed(2)}%`, `${c} ${a.toFixed(2)}% ${b.toFixed(2)}%`, `transparent ${b.toFixed(2)}% ${(at + w).toFixed(2)}%`); at += w; });
+    return "conic-gradient(" + st.join(",") + ")";
+  }
+  function roleAbbr(v) {
+    const t = String(v || "").trim(); if (!t) return "N/A";
+    if (/dev|engineer|program/i.test(t)) return "DEV";
+    if (/\bqa\b|test|quality/i.test(t)) return "QA";
+    if (/business\s*analy|^ba\b/i.test(t)) return "BA";
+    if (/project\s*man|^pm\b|product\s*man/i.test(t)) return "PM";
+    if (/scrum|^sm\b/i.test(t)) return "SM";
+    if (/\bops?\b|operation|devops|support/i.test(t)) return "Ops";
+    if (/^is\b|information\s*system/i.test(t)) return "IS";
+    const w = t.split(/\s+/); return w.length > 1 ? w.map(x => x[0]).join("").toUpperCase().slice(0, 4) : (t.length <= 3 ? t.toUpperCase() : t.slice(0, 5));
+  }
   function setResYear(y) {
     y = Math.min(Math.max(y, resYearMin), resYearMax); resYear = y;
     if ($("resYear").value !== String(y)) $("resYear").value = String(y);
@@ -1615,7 +1660,7 @@
     const act = RESOURCES.filter(r => activeAtYear(r, y));
     const prev = a => yi > 0 ? a[yi - 1] : null;
 
-    const roleMap = {}; act.forEach(r => { const k = String(r.role || "N/A").trim() || "N/A"; roleMap[k] = (roleMap[k] || 0) + 1; });
+    const roleMap = {}; act.forEach(r => { const k = roleAbbr(r.role); roleMap[k] = (roleMap[k] || 0) + 1; });
     let roles = Object.entries(roleMap).sort((a, b) => b[1] - a[1]);
     if (roles.length > 8) { const rest = roles.slice(7).reduce((t, x) => t + x[1], 0); roles = roles.slice(0, 7).concat([["Other", rest]]); }
     const rmax = roles.length ? roles[0][1] : 0;
@@ -1632,7 +1677,7 @@
 
     box.innerHTML = `
       <div class="kpi"><h4>Headcount</h4><div class="num">${hc[yi]}</div>${deltaHTML(hc[yi], prev(hc), true)}
-        <div class="chart">${barChart(years.map((yy, i) => ({ label: String(yy), value: hc[i], hi: i === yi, tip: "Headcount " + yy + ": " + hc[i] })))}</div></div>
+        <div class="chart">${barChart(years.map((yy, i) => ({ label: String(yy), value: hc[i], hi: i === yi, l3: true, tip: "Headcount " + yy + ": " + hc[i] })))}</div></div>
       <div class="kpi"><h4>Hires</h4><div class="num">${hires[yi]}</div>${deltaHTML(hires[yi], prev(hires), true)}
         <div class="chart">${lineChart(hires, years, yi)}</div></div>
       <div class="kpi"><h4>Terminations</h4><div class="num">${terms[yi]}</div>${deltaHTML(terms[yi], prev(terms), false)}
@@ -1640,7 +1685,7 @@
       <div class="kpi nonum"><h4>Roles</h4><div class="chart">${hbarChart(roles.map(([k, v]) => ({ label: k, value: v, hi: v === rmax, tip: k + ": " + v })))}</div></div>
       <div class="kpi nonum"><h4>Gender</h4><div class="chart"><div class="gwrap">
         <div class="glegend"><span data-tip="Male: ${g.Male}"><i style="background:var(--c-past)"></i>Male ${g.Male}</span><span data-tip="Female: ${g.Female}"><i style="background:var(--pink)"></i>Female ${g.Female}</span>${g.Other ? `<span><i style="background:var(--teal)"></i>Other ${g.Other}</span>` : ""}</div>
-        <div class="gwrap2"><div class="gdonut" style="background:conic-gradient(var(--pink) 0 ${fPct.toFixed(2)}%, var(--teal) ${fPct.toFixed(2)}% ${(fPct + g.Other / (gTot || 1) * 100).toFixed(2)}%, var(--c-past) 0 100%)" data-tip="Female ${Math.round(fPct)}% · Male ${100 - Math.round(fPct)}%"></div><div class="gc"><b>${gTot}</b><small>Total</small></div></div></div></div></div>
+        <div class="gwrap2"><div class="gdonut" style="background:${donutBg([[g.Female, "var(--pink)"], [g.Male, "var(--c-past)"], [g.Other, "var(--teal)"]])}" data-tip="Female ${Math.round(fPct)}% · Male ${100 - Math.round(fPct)}%"></div><div class="gc"><b>${gTot}</b><small>Total</small></div></div></div></div></div>
       <div class="kpi nonum"><h4>Working Seniority</h4><div class="chart">${barChart(hiMax(sen).map(i => Object.assign(i, { l3: true, tip: i.label + " years: " + i.value })))}</div></div>
       <div class="kpi nonum"><h4>Years of Experience</h4><div class="chart">${barChart(hiMax(exp).map(i => Object.assign(i, { l3: true, tip: i.label + " years: " + i.value })))}</div></div>`;
   }
@@ -1653,8 +1698,9 @@
       return;
     }
     const q = resQuery.trim().toLowerCase();
-    const list = RESOURCES.filter(r => !q || [r.name, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q)))
-      .sort((a, b) => String(a.email || a.name).toLowerCase().localeCompare(String(b.email || b.name).toLowerCase()));
+    const mail = String(me.email || "").toLowerCase();
+    const list = RESOURCES.filter(r => /current/i.test(String(r.status || "")) && (!q || [r.name, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q))))
+      .sort((a, b) => ((String(b.email || "").toLowerCase() === mail) - (String(a.email || "").toLowerCase() === mail)) || String(a.email || a.name).toLowerCase().localeCompare(String(b.email || b.name).toLowerCase()));
     box.innerHTML = list.length ? list.map(r => `<button type="button" class="res-item ${r.key === resSel ? "sel" : ""} ${isLeftNow(r) ? "left" : ""}" data-key="${esc(r.key)}">
       ${rav(r, 44).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="tx"><span class="nm">${esc(r.name)}</span><span class="ti">${esc(r.title || r.role || "")}</span><span class="em">${esc(r.email || "")}</span></span></button>`).join("")
       : '<div class="empty">No matches</div>';
@@ -1728,7 +1774,7 @@
         }
         if (!RESOURCES.some(r => r.key === resSel)) {
           const mine = RESOURCES.find(r => me && me.email && r.email && String(r.email).toLowerCase() === me.email.toLowerCase());
-          resSel = (mine || RESOURCES.find(r => !isLeftNow(r)) || RESOURCES[0] || {}).key || "";
+          resSel = (mine || RESOURCES.find(r => /current/i.test(String(r.status || ""))) || RESOURCES[0] || {}).key || "";
         }
       } catch (e) { resErr = (e && e.message) || String(e); toast("Resources load failed: " + resErr, false); }
       finally { view.classList.remove("res-loading"); resReq = null; renderResources(); if (resSel) selectRes(resSel, true); }
