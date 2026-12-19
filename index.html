@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v45)</title>
+<title>Leave Request Portal (v46)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -472,7 +472,7 @@
   .ben-card.static .pk-row { padding:5px 0; gap:8px; } .ben-card.static .pk-h { font-size:13px; } .ben-card.static .ct-ic, .ben-card.static .ct-ic img { width:22px; height:22px; font-size:16px; }
   .pk-notes { font-size:11.5px; color: var(--muted); line-height:1.35; margin-top:2px; }
   .ct-btn { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tv-box { width: min(520px, 100vw) !important; } .tv-box .modal-body { scrollbar-gutter: stable; }
+  .tv-box { width: min(460px, 100vw) !important; } .tv-box .modal-body { scrollbar-gutter: stable; }
   .ben-card.bg { position:relative; overflow:hidden; } .ben-card.bg > * { position:relative; z-index:1; } .ben-card .cbg { position:absolute !important; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; pointer-events:none; z-index:0 !important; } .ben-card .cbg.ld { opacity:.07; }
   .tv-av { position:relative; display:inline-flex; flex:none; } .tv-bd { position:absolute; top:-5px; right:-6px; min-width:15px; height:15px; padding:0 3px; border-radius:8px; background: var(--accent); color:#fff; font-size:9px; font-weight:800; display:grid; place-items:center; border:1.5px solid var(--pop); line-height:1; }
   .tv-visa2 { flex-direction:column !important; gap:8px !important; } .tv-visa2 .top { display:flex; align-items:center; gap:16px; } .tv-visa2 .vc { height:130px !important; flex:none !important; width:100%; }
@@ -499,19 +499,21 @@
   .ct-btns .ct-btn { margin-left:0; }
   .tv-cen { display:flex; justify-content:center; gap:26px; text-align:center; } .tv-cen span { display:flex; flex-direction:column; font-size:11.5px; color: var(--muted); align-items:center; } .tv-cen b { font-size:26px; font-weight:800; color: var(--text); line-height:1.1; }
   .tv-trip.next { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius:12px; padding:8px 10px !important; margin:0 -4px; border-top-color:transparent; box-shadow: inset 3px 0 0 var(--accent); }
+  .tv-cnt { display:flex; gap:18px; flex-wrap:wrap; font-size:12px; color: var(--muted); } .tv-visa2 .tv-cnt b { font-size:15px; font-weight:800; color: var(--text); line-height:1.2; }
+  .tv-visa2 .vs { justify-content:center; }
   .ben-col { display:flex; flex-direction:column; gap:16px; align-self:start; min-width:0; }
   /* Insurances */
   .ins-c { text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0 2px; } .ins-c .amt { font-size:26px; font-weight:800; line-height:1.15; } .ins-c .cnts { display:flex; gap:18px; font-size:12.5px; color: var(--muted); } .ins-c .cnts b { color: var(--text); }
-  #benModal .tv-box { width: min(780px, 100vw) !important; } #benBody { overflow-x:hidden; } .ins-c .amt small { font-size:14px; font-weight:800; }
+  #benModal .tv-box { width: min(680px, 100vw) !important; } #benBody { overflow-x:hidden; } .ins-c .amt small { font-size:14px; font-weight:800; }
   .ins-sec { margin-bottom:18px; } .ins-sec h5 { margin:0 0 6px; text-align:center; font-size:14px; font-weight:800; letter-spacing:.2px; display:flex; align-items:center; justify-content:center; gap:10px; }
   .ins-tbl { width:100%; border-collapse:collapse; font-size:13.5px; } .ins-tbl th { text-align:left; padding:8px 6px; font-weight:800; border-top:1px solid var(--border); border-bottom:1px solid var(--border); } .ins-tbl td { padding:7px 6px; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align:middle; } .ins-tbl th.c, .ins-tbl td.c { text-align:center; } .ins-tbl tr.old td { color: var(--muted); }
   .ins-p { display:flex; align-items:center; gap:8px; } .ins-p img, .ins-p .em { width:26px; height:26px; object-fit:contain; flex:none; font-size:20px; text-align:center; }
   .bdg { display:inline-block; min-width:46px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; color:#fff; text-align:center; } .bdg.g { background:#14b8a6; } .bdg.p { background:#ec4899; }
   .sy-up { color: var(--text); } .sy-dn { color:#ef4444; } .ins-c .sy-up { color:#ef4444; }
   .ins-note { font-size:12.5px; font-style:italic; color: var(--muted); text-align:center; margin-top:6px; }
-  .ins-tot td { font-weight:800; }
-  .ben-card.ins { padding-top:0; overflow:hidden; } .ins-bn { height:50px; margin:0 -16px; display:flex; align-items:center; padding:0 16px; background: color-mix(in srgb, var(--input) 60%, transparent); } .ins-bn img { height:50px; max-width:100%; object-fit:contain; object-position:left center; opacity:1 !important; } .ins-bn h4 { margin:0; }
-  .ins-who { font-size:12px; color: var(--muted); max-width:100%; }
+  .ins-tot td { font-weight:800; } .ben-card.rent .cnt { margin-left:auto; font-size:11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:1px 9px; font-weight:600; } .ben-card.rent h4 i { color: var(--accent); } .ins-tbl td.r { text-align:right; }
+  .ben-card.ins { padding-top:14px; } .ben-card.ins .cbg.ld { opacity:.16; } .ins-bn { height:50px; margin:0 -16px; display:flex; align-items:center; padding:0 16px; background: color-mix(in srgb, var(--input) 60%, transparent); } .ins-bn img { height:50px; max-width:100%; object-fit:contain; object-position:left center; opacity:1 !important; } .ins-bn h4 { margin:0; }
+  .ins-who { font-size:12px; color: var(--muted); max-width:100%; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); line-height:1.5; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:start; }
   .res-overview { position:relative; overflow:hidden; }
@@ -996,8 +998,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v45";
-  const APP_BUILD = "2026-12-19w";
+  const APP_VERSION = "v46";
+  const APP_BUILD = "2026-12-19x";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2133,6 +2135,7 @@
         TRAVEL = normTravel(arr); trvLoaded = true; trvErr = "";
         if (Array.isArray(j.perks)) { PERKS = normPerks(j.perks); perkLoaded = true; }
         if (Array.isArray(j.contacts)) { CONTACTS = normContacts(j.contacts); ctLoaded = true; }
+        if (Array.isArray(j.rentals || j.rental || j.office)) { RENT = normRent(j.rentals || j.rental || j.office); rentLoaded = true; }
         if (Array.isArray(j.insurances)) { INS = normIns(j.insurances); insLoaded = true; }
       } catch (e) { trvErr = (e && e.message) || String(e); toast("Business Travel load failed: " + trvErr, false); }
       finally { trvReq = null; renderBenefits(); if ($("travelModal").classList.contains("show")) renderTravel(); }
@@ -2206,7 +2209,31 @@
     by("other").forEach(r => { h += `<div class="ins-sec"><h5>${esc(r.cat.toUpperCase())}</h5><div class="ins-note">${esc(r.item)} ${symHtml(r.value || r.people || r.cov)}</div></div>`; });
     return h || '<div class="empty">No data</div>';
   }
-  const IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
+  // ===== Office Rental =====
+  let RENT = [], rentLoaded = false;
+  const normRent = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { year: pick(m, "year"), name: pick(m, "name"), room: pick(m, "room"), desks: pick(m, "desks", "ofdesk", "desk"), dur: pick(m, "duration", "durationmonth"), end: pick(m, "enddate", "end"), retail: pick(m, "retailrate", "retail"), disc: pick(m, "discount"), monthly: pick(m, "monthlyfee", "monthlyfeeafterdiscount"), perDesk: pick(m, "perdesk", "monthlyfeeperdesk"), deposit: pick(m, "deposit"), setup: pick(m, "setupfee", "setup"), conf: pick(m, "conferencecredit"), print: pick(m, "printcopycredit", "printcredit"), cur: pick(m, "current"), exFee: pick(m, "extramembershipfee"), exN: pick(m, "ofextramembership", "extramembership", "extramembershipcount"), exMonthly: pick(m, "monthlyextramembershipfee"), locker: pick(m, "lockerfee", "locker"), parkFee: pick(m, "monthlyparkingfee", "parkingfee"), parkN: pick(m, "monthlyparkingslot", "parkingslot", "parkingslots") }; });
+  const rentMoney = t => { t = String(t == null ? "" : t).trim(); if (!t) return ""; if (/[^\d.,\s-]/.test(t)) return t; return insNum(t).toLocaleString("en-US") + " đ"; };
+  const rentCurrent = () => { if (!RENT.length) return null; const cy = new Date().getFullYear(); const flag = RENT.filter(r => /^(true|yes|y|1|x|✔|✓|current)$/i.test(r.cur.trim()));
+    return flag.sort((a, b) => perOf(b.year).b - perOf(a.year).b)[0] || RENT.find(r => r.year === pickPeriod(RENT.map(x => x.year), cy)) || RENT[0]; };
+  const rentDates = r => { const e = parseDate(r.end), n = parseInt(r.dur, 10) || 0; if (!e) return { s: null, e: null, n };
+    let st = null; if (n) { st = new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1); st.setMonth(st.getMonth() - n); } return { s: st, e, n }; };
+  const rentExtras = r => { const exM = r.exMonthly ? insNum(r.exMonthly) : insNum(r.exFee) * insNum(r.exN), park = insNum(r.parkFee) * insNum(r.parkN), lock = insNum(r.locker), base = insNum(r.monthly);
+    return { exM, park, lock, base, total: base + exM + park + lock }; };
+  function rentCard() {
+    const r = rentCurrent(); if (!r) return ""; const d = rentDates(r), fd = x => x ? fmtDate(x) : "";
+    return `<button type="button" class="ben-card static rent" id="rentCard" style="cursor:pointer"><h4><i class="bi bi-building" style="font-size:20px"></i>Office Rental${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
+      <div class="ins-c"><div class="amt" style="font-size:22px">${esc(rentMoney(r.monthly))}<small style="font-size:12px;color:var(--muted);font-weight:600"> / month</small></div><div class="sub" style="margin:0">${d.s || d.e ? esc(fd(d.s) + (d.s && d.e ? " - " : "") + fd(d.e)) : ""}${d.n ? ` (${d.n} ${d.n === 1 ? "month" : "months"})` : ""}</div></div></button>`;
+  }
+  function rentPanel() {
+    const r = rentCurrent(); if (!r) return '<div class="empty">No data</div>'; const d = rentDates(r), x = rentExtras(r), fd = v => v ? fmtDate(v) : "";
+    const kv = (k, v) => v === "" || v == null ? "" : `<tr><td>${esc(k)}</td><td class="r">${v}</td></tr>`;
+    const disc = r.disc ? (pctNum(r.disc) ? pctNum(r.disc) + "%" : r.disc) : "";
+    const main = kv("Room", esc(r.room)) + kv("Desks", esc(r.desks)) + kv("Period", d.s || d.e ? esc(fd(d.s) + " - " + fd(d.e)) + (d.n ? ` (${d.n} months)` : "") : "") + kv("Retail rate", esc(rentMoney(r.retail))) + kv("Discount", esc(disc)) + kv("Monthly fee (after discount)", "<b>" + esc(rentMoney(r.monthly)) + "</b>") + kv("Monthly fee per desk", esc(rentMoney(r.perDesk))) + kv("Deposit", esc(rentMoney(r.deposit))) + kv("Setup fee", esc(rentMoney(r.setup))) + kv("Conference credit", esc(rentMoney(r.conf))) + kv("Print & copy credit", esc(rentMoney(r.print)));
+    const ex = kv("Extra membership fee", esc(rentMoney(r.exFee))) + kv("# of extra membership", esc(r.exN)) + kv("Monthly extra membership fee", esc(rentMoney(x.exM))) + kv("Locker fee", esc(rentMoney(r.locker))) + kv("Monthly parking fee", esc(rentMoney(r.parkFee))) + kv("Monthly parking slot", esc(r.parkN)) + kv("Monthly extra parking fee", esc(rentMoney(x.park)));
+    return `<div class="ins-sec"><h5>${esc(r.name || "OFFICE RENTAL")}${r.year ? " (" + esc(r.year) + ")" : ""}</h5><table class="ins-tbl"><tbody>${main}</tbody></table></div>
+      <div class="ins-sec"><h5>ADDITIONAL FEES</h5><table class="ins-tbl"><tbody>${ex}<tr class="ins-tot"><td>TOTAL MONTHLY (fee + extras)</td><td class="r">${esc(rentMoney(x.total))}</td></tr></tbody></table></div>`;
+  }
+  const IC_INS = "https://cdn-icons-png.flaticon.com/512/913/913441.png", IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
@@ -2274,11 +2301,10 @@
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
-    h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
-    h += `<div class="ben-col"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
-    if (insLoaded) { const sm = insSummary();
-      h += `<button type="button" class="ben-card ins" id="insCard"><div class="ins-bn"><img alt="Insurances" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onerror="this.outerHTML='<h4><i class=&quot;bi bi-shield-check&quot;></i>Insurances</h4>'"></div><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who)}</div>` : ""}</div></button>`; }
-    h += `</div>`;
+    const insHtml = insLoaded ? (() => { const sm = insSummary();
+      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances</h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who)}</div>` : ""}</div></button>`; })() : "";
+    h += `<div class="ben-col"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${insHtml}</div>`;
+    h += `<div class="ben-col"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
   }
   function tvArea(vals, labels, hi) {
@@ -2309,10 +2335,9 @@
     const rate = y => { const a = TRAVEL.filter(o => o.y === y && o.st === "Approved").length, r = TRAVEL.filter(o => o.y === y && o.st === "Rejected").length; return a + r ? Math.round(a / (a + r) * 100) : 0; };
     const hiIdx = ys.map((y, i) => selYears.includes(y) ? i : -1).filter(i => i >= 0);
     const shown = pairs.slice(trvPg * 2, trvPg * 2 + 2), pl = pr => pr.length > 1 ? pr[0] + "-" + pr[pr.length - 1] : String(pr[0]);
-    body.innerHTML = `<div class="tv-visa2"><div class="top"><div class="vl"><span class="k">Visa pass rate</span><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b></div>
-        <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
+    body.innerHTML = `<div class="tv-visa2"><div class="tv-cnt"><span><b>${doneTrips}</b> trips completed</span><span><b>${doneEmp}</b> employees travelled</span></div><div class="top"><div class="vl"><span class="k">Visa pass rate</span><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b></div></div>
         <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), hiIdx) : ""}</div>
-        <div class="tv-cen"><span><b>${doneTrips}</b>trips completed</span><span><b>${doneEmp}</b>employees travelled</span></div></div>
+        <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
       ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
       <div>${gs.length ? gs.map(g => `<div class="tv-trip${g.trip === nextKey ? " next" : ""}"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
   }
@@ -2320,6 +2345,7 @@
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
     if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
+    if (e.target.closest("#rentCard")) { $("benTitle").lastElementChild.textContent = "Office Rental"; $("benIc").style.display = "none"; $("benBody").innerHTML = rentPanel(); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
   $("closeBen").onclick = () => $("benModal").classList.remove("show");
