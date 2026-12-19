@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v40)</title>
+<title>Leave Request Portal (v41)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -473,7 +473,7 @@
   .pk-notes { font-size:11.5px; color: var(--muted); line-height:1.35; margin-top:2px; }
   .ct-btn { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .tv-box { width: min(520px, 100vw) !important; } .tv-box .modal-body { scrollbar-gutter: stable; }
-  .ben-card.bg { position:relative; overflow:hidden; } .ben-card.bg > * { position:relative; z-index:1; } .ben-card .cbg { position:absolute !important; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; pointer-events:none; z-index:0 !important; } .ben-card .cbg.ld { opacity:.13; }
+  .ben-card.bg { position:relative; overflow:hidden; } .ben-card.bg > * { position:relative; z-index:1; } .ben-card .cbg { position:absolute !important; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; pointer-events:none; z-index:0 !important; } .ben-card .cbg.ld { opacity:.07; }
   .tv-av { position:relative; display:inline-flex; flex:none; } .tv-bd { position:absolute; top:-5px; right:-6px; min-width:15px; height:15px; padding:0 3px; border-radius:8px; background: var(--accent); color:#fff; font-size:9px; font-weight:800; display:grid; place-items:center; border:1.5px solid var(--pop); line-height:1; }
   .tv-visa2 { flex-direction:column !important; gap:8px !important; } .tv-visa2 .top { display:flex; align-items:center; gap:16px; } .tv-visa2 .vc { height:130px !important; flex:none !important; width:100%; }
   .tv-visa2 .vs { margin-top:0 !important; } .tv-visa2 .vs i { width:auto !important; height:auto !important; background:none !important; font-size:13px; }
@@ -490,6 +490,11 @@
   .tv-visa2 .vs { flex-direction:row !important; flex-wrap:wrap; gap:4px 14px !important; }
   .tvc .cols i:hover::before { top: var(--t) !important; }
   .tv-sum { font-size:12px; color: var(--muted); display:flex; align-items:center; gap:6px; } .tv-visa2 .tv-sum b { color: var(--text); font-size:inherit; font-weight:800; line-height:1.2; }
+  .yrnav { display:inline-flex; align-items:center; gap:2px; background: var(--input); border-radius:10px; padding:2px; }
+  .yrnav button { border:0; background:none; color: var(--text); width:26px; height:28px; border-radius:8px; cursor:pointer; } .yrnav button:hover:not(:disabled) { background: var(--glass-strong); } .yrnav button:disabled { opacity:.35; cursor:default; }
+  .yrnav select { border:0; background:none; color: var(--text); font:inherit; font-weight:800; font-size:12.5px; padding:4px 2px; cursor:pointer; outline:none; } .yrnav select option { color:#111; }
+  .ct-btns { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+  .ct-btns .ct-btn { margin-left:0; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:start; }
   .res-overview { position:relative; overflow:hidden; }
@@ -936,7 +941,7 @@
 <div class="modal-backdrop" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
-      <h3 id="tvTitle"><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true"><span>Business Travel</span></h3>
+      <h3 id="tvTitle"><img class="ben-ic" alt="" src="https://cdn-icons-png.flaticon.com/512/870/870194.png"><span>Business Travel</span></h3>
       <button type="button" class="modal-close" id="closeTravel" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body">
@@ -961,7 +966,7 @@
 <div class="modal-backdrop" id="holidayModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
   <div class="modal-box hol-box">
     <div class="modal-hd">
-      <div style="display:flex;align-items:center;gap:12px"><h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays</span></h3><div class="langtog" id="holView"><button type="button" class="on" data-v="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-3x3-gap-fill"></i></button><button type="button" data-v="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div></div>
+      <div style="display:flex;align-items:center;gap:12px"><h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays</span></h3><div class="langtog" id="holView"><button type="button" class="on" data-v="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-calendar3"></i></button><button type="button" data-v="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div><div class="yrnav" id="holYr"></div></div>
       <div style="display:flex;align-items:center;gap:8px"><div id="holLoc"></div>
       <button type="button" class="modal-close" id="closeHolidays" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
     </div>
@@ -974,8 +979,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v40";
-  const APP_BUILD = "2026-12-19r";
+  const APP_VERSION = "v41";
+  const APP_BUILD = "2026-12-19s";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1270,7 +1275,7 @@
   $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
 
   // ----- Holidays popup: current year + future, location filter, one-year calendars -----
-  let holLoc = "", holScroll = true, holView = "card";
+  let holLoc = "", holScroll = true, holView = "card", holYear = null, holAll = false;
   const FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
   const flagKey = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? "US" : "VN";
   const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
@@ -1285,11 +1290,18 @@
   const holSpan = t => { const m = String(t || "").match(/(\d+)\s*[- ]?\s*days?[- ]?\s*off|off\s*(\d+)\s*days?/i); return m ? Math.min(Math.max(parseInt(m[1] || m[2], 10), 1), 31) : 1; };
   const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\([^)]*\)/g, "").replace(/\b(Vietnamese|American|America)\s+/ig, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
   const isEventT = t => /event/i.test(String(t || ""));
-  function renderHolidayTable(list) {
-    const box = $("holidayBody"), t0 = new Date(); t0.setHours(0, 0, 0, 0);
-    box.innerHTML = list.length ? `<table class="pol-table"><thead><tr><th class="nw">Date</th><th>Holiday</th><th class="nw">Days off</th><th class="nw">Type</th></tr></thead><tbody>${list.map(x => {
+  function holYears() { const cy = new Date().getFullYear(); return [...new Set(holItems().map(x => x.d.getFullYear()).concat(cy))].sort((a, b) => a - b); }
+  function renderHolYr() {
+    const el = $("holYr"); if (!holidaysLoaded) { el.innerHTML = ""; return; }
+    const ys = holYears(), cy = new Date().getFullYear(), y = holYear ?? cy, i = ys.indexOf(y);
+    el.innerHTML = `<button type="button" data-yd="-1" ${i > 0 ? "" : "disabled"} aria-label="Previous year"><i class="bi bi-chevron-left"></i></button><select id="holYsel" aria-label="Year">${ys.map(v => `<option value="${v}" ${v === y ? "selected" : ""}>${v}</option>`).join("")}</select><button type="button" data-yd="1" ${i < ys.length - 1 ? "" : "disabled"} aria-label="Next year"><i class="bi bi-chevron-right"></i></button>`;
+  }
+  function renderHolidayTable(list0) {
+    const box = $("holidayBody"), t0 = new Date(); t0.setHours(0, 0, 0, 0); const yr = holYear ?? t0.getFullYear();
+    const list = list0.filter(x => x.d.getFullYear() === yr && (holAll || /holiday/i.test(x.h.type)));
+    box.innerHTML = `<div style="display:flex;justify-content:flex-end"><button type="button" class="tv-year${holAll ? " on" : ""}" id="holAllBtn">${holAll ? "All types" : "Holiday only"}</button></div>` + (list.length ? `<table class="pol-table"><thead><tr><th class="nw">Date</th><th>Holiday</th><th class="nw">Days off</th><th class="nw">Type</th></tr></thead><tbody>${list.map(x => {
       const n = holSpan(x.h.holiday), ev = isEventT(x.h.type);
-      return `<tr style="${x.d < t0 ? "opacity:.5" : ""}"><td class="nw">${x.d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}</td><td>${x.h.location ? `<img class="fl" alt="" src="${flagOf(x.h.location)}" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" onerror="this.remove()">` : ""}${esc(holName(x.h.holiday))}</td><td class="nw">${ev ? "-" : n}</td><td class="nw">${esc(x.h.type || "")}</td></tr>`; }).join("")}</tbody></table>` : '<div class="empty">No holidays</div>';
+      return `<tr style="${x.d < t0 ? "opacity:.5" : ""}"><td class="nw">${x.d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}</td><td>${x.h.location ? `<img class="fl" alt="" src="${flagOf(x.h.location)}" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" onerror="this.remove()">` : ""}${esc(holName(x.h.holiday))}</td><td class="nw">${ev ? "-" : n}</td><td class="nw">${esc(x.h.type || "")}</td></tr>`; }).join("")}</tbody></table>` : '<div class="empty">No holidays</div>');
   }
   function renderHolidayCal() {
     const box = $("holidayBody"), all = holItems();
@@ -1308,7 +1320,7 @@
       [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", loc: flagKey(x.h.location), u, n: name }); } }); });
     list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (byMonth[k] = byMonth[k] || []).push(x); });
     let html = "";
-    for (let y = cy; y <= maxY; y++) {
+    for (let y = holYear ?? cy; y <= (holYear ?? cy); y++) {
       let mh = "", yTotal = 0;
       for (let m = 0; m < 12; m++) {
         const items = byMonth[y + "-" + m] || [], first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
@@ -1351,14 +1363,18 @@
       return;
     }
     lb.innerHTML = '<div class="holflags">' + [["VN", "Vietnam", FLAG_VN], ["US", "America", FLAG_US]].map(([k, n, f]) => `<button type="button" class="flagbtn ${k === holLoc ? "on" : ""}" data-loc="${k}" data-tip="${n}" aria-label="${n}"><img alt="${n}" src="${f}"></button>`).join("") + "</div>";
-    renderHolidayCal();
+    renderHolYr(); renderHolidayCal();
   }
   async function openHolidays(force) {
     $("holidayModal").classList.add("show"); renderHolidays();
     try { await loadHolidays(force); updateHolBadge(); } catch (e) { toast("Holidays load failed: " + e.message, false); }
-    renderHolidays(); scrollToCurrentMonth();
+    renderHolidays(); if ((holYear ?? new Date().getFullYear()) === new Date().getFullYear()) scrollToCurrentMonth(); else $("holidayBody").scrollTop = 0;
   }
   $("holView").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; holView = b.dataset.v; $("holView").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolidayCal(); if (holView === "card") scrollToCurrentMonth(); };
+  const setHolYear = y => { holYear = y; renderHolYr(); renderHolidayCal(); $("holidayBody").scrollTop = 0; if (holView === "card" && y === new Date().getFullYear()) scrollToCurrentMonth(); };
+  $("holYr").onclick = e => { const b = e.target.closest("[data-yd]"); if (!b || b.disabled) return; const ys = holYears(), i = ys.indexOf(holYear ?? new Date().getFullYear()) + (+b.dataset.yd); if (ys[i] !== undefined) setHolYear(ys[i]); };
+  $("holYr").onchange = e => { if (e.target.id === "holYsel") setHolYear(+e.target.value); };
+  $("holidayBody").addEventListener("click", e => { if (e.target.closest("#holAllBtn")) { holAll = !holAll; renderHolidayCal(); } });
   $("openHolidays").onclick = () => openHolidays(false);
   $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
   $("holidayModal").onclick = e => { if (e.target === $("holidayModal")) $("holidayModal").classList.remove("show"); };
@@ -2131,7 +2147,7 @@
     return TRAVEL.filter(o => !o.done && o.st !== "Rejected" && (o.d ? (o.d >= new Date(now.getFullYear(), now.getMonth(), 1) && o.d <= end) : (!o.y || (o.y >= cy && o.y <= cy + 1))));
   }
   // ----- Perks & Benefits / Contact Person -----
-  const IC_TRAVEL = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
+  const IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
@@ -2173,14 +2189,14 @@
   const mediaHtml = (v, cls, alt) => { const u = imgSrc(v) || (/^https?:\/\//i.test(String(v || "").trim()) ? String(v).trim() : ""); return u ? `<img class="${cls}" alt="${esc(alt || "")}" src="${esc(u)}" onerror="this.outerHTML=${cls === "ct-logo" ? "'<b>' + this.alt.replace(/[<>&'&quot;]/g, '') + '</b>'" : "''"}">` : esc(v || ""); };
   const cpIc = v => v ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
   function contactsHtml() {
+    const lbl = c => { let l = c.linkText || c.notes || "Open"; const t = c.linkText.replace(/(\.\.\.|…)$/, ""); if (/(\.\.\.|…)$/.test(c.linkText) && c.notes.startsWith(t)) l = c.notes; return l; };
     return contactGroups().map(([org, list]) => {
-      const logo = (list.find(c => c.logo) || {}).logo, btnRow = list.find(c => c.url), people = list.filter(c => c.role);
-      let label = "";
-      if (btnRow) { label = btnRow.linkText || btnRow.notes || "Open"; const t = btnRow.linkText.replace(/(\.\.\.|…)$/, ""); if (/(\.\.\.|…)$/.test(btnRow.linkText) && btnRow.notes.startsWith(t)) label = btnRow.notes; }
-      const btn = btnRow ? `<a class="ct-btn" href="${esc(btnRow.url)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}">${esc(label)}</a>` : "";
-      return `<div class="ct-org"><div class="ct-hd">${logo ? mediaHtml(logo, "ct-logo", org) : `<b>${esc(org)}</b>`}${btn}</div>${people.map(c => {
-        const showNote = c.notes && !(c === btnRow && c.notes === label);
-        return `<div class="ct-row"><span class="ct-ic">${c.icon ? mediaHtml(c.icon, "ct-i") : ""}</span><div><div class="ct-r">${esc(c.role)}</div><div class="ct-l">${c.phone ? `<span><i class="bi bi-telephone"></i> ${esc(c.phone)}${cpIc(c.phone)}</span>` : ""}${c.email ? `<span><a href="mailto:${esc(c.email)}"><i class="bi bi-envelope"></i> ${esc(c.email)}</a>${cpIc(c.email)}</span>` : ""}</div>${showNote ? `<div class="pk-note">${fmtMultiline(c.notes)}</div>` : ""}${c.url && c !== btnRow ? `<div>${linkNote("", c.url, c.linkText)}</div>` : ""}</div></div>`; }).join("")}</div>`;
+      const logo = (list.find(c => c.logo) || {}).logo, people = list.filter(c => c.role), seen = new Set();
+      const btns = list.filter(c => c.url).map(c => ({ c, label: lbl(c) })).filter(b => { const k = b.c.url + "|" + b.label; if (seen.has(k)) return false; seen.add(k); return true; })
+        .map(b => `<a class="ct-btn" href="${esc(b.c.url)}" target="_blank" rel="noopener noreferrer" title="${esc(b.label)}">${esc(b.label)}</a>`).join("");
+      return `<div class="ct-org"><div class="ct-hd">${logo ? mediaHtml(logo, "ct-logo", org) : `<b>${esc(org)}</b>`}<span class="ct-btns">${btns}</span></div>${people.map(c => {
+        const showNote = c.notes && !(c.url && c.notes === lbl(c));
+        return `<div class="ct-row"><span class="ct-ic">${c.icon ? mediaHtml(c.icon, "ct-i") : ""}</span><div><div class="ct-r">${esc(c.role)}</div><div class="ct-l">${c.phone ? `<span><i class="bi bi-telephone"></i> ${esc(c.phone)}${cpIc(c.phone)}</span>` : ""}${c.email ? `<span><a href="mailto:${esc(c.email)}"><i class="bi bi-envelope"></i> ${esc(c.email)}</a>${cpIc(c.email)}</span>` : ""}</div>${showNote ? `<div class="pk-note">${fmtMultiline(c.notes)}</div>` : ""}</div></div>`; }).join("")}</div>`;
     }).join("") || '<div class="empty">No data</div>';
   }
   function visaRing(A, R, W) {
@@ -2193,7 +2209,7 @@
     if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4><div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div></div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
-      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg.jpg?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4>
+      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4>
       <div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
