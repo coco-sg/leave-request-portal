@@ -449,11 +449,25 @@
   .tv-bar { display:flex; align-items:center; gap:8px; font-size:12px; } .tv-bar .y { width:40px; font-weight:700; } .tv-bar .tr { flex:1; height:12px; border-radius:6px; background: var(--input); display:flex; overflow:hidden; } .tv-bar .tr i { display:block; height:100%; } .tv-bar .n { width:70px; text-align:right; color: var(--muted); }
   .tv-tbl { width:100%; border-collapse:collapse; font-size:12.5px; } .tv-tbl th { text-align:left; padding:6px 8px; color: var(--muted); font-size:11.5px; } .tv-tbl td { padding:5px 8px; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .tv-tbl td.n, .tv-tbl th.n { text-align:center; }
   .tv-sec { font-size:12px; font-weight:800; color: var(--muted); margin:6px 0 0; }
+
+  .tv-chip .ic { font-size:14px; flex:none; } .tv-rej { font-size:10px; font-weight:800; letter-spacing:.4px; color:#fff; background:#ef4444; border-radius:999px; padding:1px 7px; }
+  .tv-stat { display:flex; flex-wrap:wrap; gap:8px; } .tv-stat span { display:inline-flex; align-items:center; gap:6px; background: var(--input); border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:700; } .tv-stat span i { font-size:14px; }
+  .pk-row { padding:8px 0; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .pk-row:first-child { border-top:0; }
+  .pk-h { display:flex; gap:12px; justify-content:space-between; align-items:baseline; font-size:13.5px; } .pk-n { font-weight:700; } .pk-v { font-weight:700; text-align:right; color: var(--text); }
+  .pk-note, .pk-foot { font-size:12px; color: var(--muted); margin-top:3px; line-height:1.4; } .pk-foot { padding:4px 0; }
+  .ben-a { color: var(--accent); font-size:12px; text-decoration:none; font-weight:600; } .ben-a:hover { text-decoration:underline; }
+  .ct-org { padding:10px 0; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .ct-org:first-child { border-top:0; }
+  .ct-hd { display:flex; align-items:center; gap:10px; margin-bottom:6px; min-height:36px; } .ct-hd img { max-height:34px; max-width:150px; object-fit:contain; } .ct-hd b { font-size:14px; } .ct-btn { margin-left:auto; border:1px solid var(--border); border-radius:10px; padding:5px 12px; font-size:12px; font-weight:700; color: var(--muted); text-decoration:none; background: var(--input); } .ct-btn:hover { color: var(--accent); }
+  .ct-row { display:flex; gap:10px; padding:6px 0; border-top:1px solid color-mix(in srgb, var(--border) 45%, transparent); } .ct-row:first-of-type { border-top:0; }
+  .ct-ic { width:26px; height:26px; flex:none; display:grid; place-items:center; font-size:18px; } .ct-ic img { width:26px; height:26px; object-fit:contain; }
+  .ct-r { font-weight:700; font-size:13px; } .ct-l { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; color: var(--muted); margin-top:2px; } .ct-l a { color:inherit; text-decoration:none; } .ct-l a:hover { color: var(--accent); }
+  .ben-mini { display:flex; flex-direction:column; gap:4px; font-size:12px; } .ben-mini div { display:flex; justify-content:space-between; gap:10px; } .ben-mini span:last-child { color: var(--muted); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap:12px; }
   .res-overview { position:relative; overflow:hidden; }
   .res-overview > .ovbg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .7s; pointer-events:none; z-index:0; }
   .res-overview > .ovbg.ld { opacity:.07; }
-  .res-overview .kpi { background: color-mix(in srgb, var(--pop) 82%, transparent); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 4px 14px rgba(0,0,0,.06); }
+  .res-overview .kpi { background: color-mix(in srgb, var(--pop) 52%, transparent); }
   .res-overview > *:not(.ovbg) { position:relative; z-index:1; }
   .kpi, .org-card, .res-list, .res-detail { transition: transform .18s ease, box-shadow .18s ease; }
   .kpi:hover, .org-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
@@ -860,7 +874,7 @@
       <div class="kpis" id="kpis"></div>
     </div>
     <div class="res-tabs" id="resTabs">
-      <button type="button" class="res-tab on" data-rt="dir"><i class="bi bi-person-lines-fill"></i>Directory</button>
+      <button type="button" class="res-tab on" data-rt="dir"><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true">Directory</button>
       <button type="button" class="res-tab" data-rt="group"><i class="bi bi-diagram-3"></i>By Group</button>
       <button type="button" class="res-tab" data-rt="role"><i class="bi bi-person-badge"></i>By Role</button>
     </div>
@@ -878,14 +892,23 @@
 </div>
 
 <!-- Leave Policies Modal (English only, data from the Policies flow) -->
+<div class="modal-backdrop" id="benModal" role="dialog" aria-modal="true" aria-labelledby="benTitle">
+  <div class="modal-box tv-box">
+    <div class="modal-hd">
+      <h3 id="benTitle"><img class="ben-ic" id="benIc" alt="" src=""><span></span></h3>
+      <button type="button" class="modal-close" id="closeBen" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body" id="benBody"></div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
-      <h3 id="tvTitle"><i class="bi bi-airplane" style="color:var(--accent)"></i><span>Business Travel</span></h3>
+      <h3 id="tvTitle"><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true"><span>Business Travel</span></h3>
       <button type="button" class="modal-close" id="closeTravel" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body">
-      <div class="res-tabs" style="margin:0"><button type="button" class="res-tab on" data-tt="hist"><i class="bi bi-clock-history"></i>History</button><button type="button" class="res-tab" data-tt="next"><i class="bi bi-calendar-event"></i>Next year</button><button type="button" class="res-tab" data-tt="visa"><i class="bi bi-passport"></i>Visa</button></div>
       <div class="res-search"><i class="bi bi-search"></i><input class="ctl" id="tvSearch" type="search" placeholder="Search name, email or trip" autocomplete="off"></div>
       <div id="tvBody" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
@@ -1024,7 +1047,7 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".view-section").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
       if (target === "cesbook" && typeof ensureResources === "function") ensureResources(false);
-      if (target === "benefits" && typeof ensureTravel === "function") ensureTravel(false);
+      if (target === "benefits" && typeof ensureBenefits === "function") ensureBenefits(false);
     });
   });
 
@@ -2036,6 +2059,8 @@
         const j = await postJSON(TRAVEL_URL, { accessToken, clientVersion: APP_VERSION });
         const arr = Array.isArray(j.trips) ? j.trips : Array.isArray(j.travel) ? j.travel : Array.isArray(j.data) ? j.data : Array.isArray(j.items) ? j.items : [];
         TRAVEL = normTravel(arr); trvLoaded = true; trvErr = "";
+        if (Array.isArray(j.perks)) { PERKS = normPerks(j.perks); perkLoaded = true; }
+        if (Array.isArray(j.contacts)) { CONTACTS = normContacts(j.contacts); ctLoaded = true; }
       } catch (e) { trvErr = (e && e.message) || String(e); toast("Business Travel load failed: " + trvErr, false); }
       finally { trvReq = null; renderBenefits(); if ($("travelModal").classList.contains("show")) renderTravel(); }
     })();
@@ -2045,7 +2070,11 @@
   function tvChip(o) {
     const r = resByEmail(o.email), acc = (r && (r.account || r.name)) || o.name || o.email.split("@")[0];
     const who = r || { key: o.email, name: o.name || acc, photoSrc: "" };
-    return `<span class="tv-chip" data-tip="${esc((o.name || acc) + "\n" + o.st + (o.trip ? " · " + tvTitle(o.trip) : ""))}">${rav(who, 24).replace(/ data-tip="[^"]*"/, "").replace(/ data-key="[^"]*"/, "")}<span class="tvdot" style="background:${o.st === "Approved" ? "#22c55e" : o.st === "Rejected" ? "#ef4444" : "#f59e0b"}"></span>${esc(acc)}</span>`;
+    const mark = o.st === "Rejected" ? '<span class="tv-rej">REJECTED</span>'
+      : o.done ? '<i class="bi bi-check-circle-fill ic" style="color:#22c55e"></i>'
+      : o.st === "Waiting" ? '<i class="bi bi-hourglass-split ic" style="color:#f59e0b"></i>'
+      : '<i class="bi bi-x-circle-fill ic" style="color:var(--muted)"></i>';
+    return `<span class="tv-chip">${rav(who, 24).replace(/ data-tip="[^"]*"/, "").replace(/ data-key="[^"]*"/, "")}${esc(acc)}${mark}</span>`;
   }
   function tvGroups(rows) {   // group people travelling together on one trip
     const m = new Map();
@@ -2057,44 +2086,73 @@
     const now = new Date(), end = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()), cy = now.getFullYear();
     return TRAVEL.filter(o => !o.done && o.st !== "Rejected" && (o.d ? (o.d >= new Date(now.getFullYear(), now.getMonth(), 1) && o.d <= end) : (!o.y || (o.y >= cy && o.y <= cy + 1))));
   }
+  // ----- Perks & Benefits / Contact Person -----
+  let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
+  const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
+  const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
+  const normPerks = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { perk: pick(m, "perk", "perkbenefit"), amount: pick(m, "amount", "amountvalue", "value"), notes: pick(m, "notes", "notesdetails", "details"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink") }; });
+  const normContacts = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { org: pick(m, "org", "organization"), role: pick(m, "role", "rolecontactperson", "contactperson"), phone: pick(m, "phone"), email: pick(m, "email"), notes: pick(m, "notes", "notesbutton"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink"), logo: imgSrc(pick(m, "logo", "orglogo")), icon: pick(m, "icon", "contacticon") }; });
+  const benLink = (u, t) => u ? `<a class="ben-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>` : "";
+  const loadList = async (url, key, norm) => { const accessToken = await getToken(); const j = await postJSON(url, { accessToken, clientVersion: APP_VERSION }); return norm(Array.isArray(j[key]) ? j[key] : Array.isArray(j.data) ? j.data : Array.isArray(j.items) ? j.items : []); };
+  function ensureBenefits(force) {
+    ensureTravel(force);
+  }
+  function perksHtml() {
+    return PERKS.map(p => {
+      const lk = benLink(p.url, p.linkText);
+      if (p.perk || p.amount) return `<div class="pk-row"><div class="pk-h"><span class="pk-n">${esc(p.perk)}</span><span class="pk-v">${esc(p.amount)}</span></div>${p.notes ? `<div class="pk-note">${fmtMultiline(p.notes)}</div>` : ""}${lk ? `<div>${lk}</div>` : ""}</div>`;
+      return `<div class="pk-foot">${fmtMultiline(p.notes)}${lk ? " " + lk : ""}</div>`;
+    }).join("") || '<div class="empty">No data</div>';
+  }
+  function contactGroups() {
+    const m = new Map(); CONTACTS.forEach(c => { const k = c.org || "(Other)"; if (!m.has(k)) m.set(k, []); m.get(k).push(c); }); return [...m.entries()];
+  }
+  function contactsHtml() {
+    return contactGroups().map(([org, list]) => {
+      const logo = (list.find(c => c.logo) || {}).logo, btnRow = list.find(c => !c.role && c.url), people = list.filter(c => c.role);
+      const btn = btnRow ? `<a class="ct-btn" href="${esc(btnRow.url)}" target="_blank" rel="noopener noreferrer">${esc(btnRow.linkText || btnRow.notes || "Open")}</a>` : "";
+      return `<div class="ct-org"><div class="ct-hd">${logo ? `<img alt="${esc(org)}" src="${esc(logo)}" onerror="this.replaceWith(document.createTextNode('${esc(org).replace(/'/g, "")}'))">` : `<b>${esc(org)}</b>`}${btn}</div>${people.map(c => {
+        const ic = imgSrc(c.icon) ? `<img alt="" src="${esc(imgSrc(c.icon))}" onerror="this.remove()">` : esc(c.icon);
+        return `<div class="ct-row"><span class="ct-ic">${ic}</span><div><div class="ct-r">${esc(c.role)}</div><div class="ct-l">${c.phone ? `<span><i class="bi bi-telephone"></i> ${esc(c.phone)}</span>` : ""}${c.email ? `<a href="mailto:${esc(c.email)}"><i class="bi bi-envelope"></i> ${esc(c.email)}</a>` : ""}</div>${c.notes && c.role ? `<div class="pk-note">${fmtMultiline(c.notes)}</div>` : ""}${c.url ? `<div>${benLink(c.url, c.linkText)}</div>` : ""}</div></div>`; }).join("")}</div>`;
+    }).join("") || '<div class="empty">No data</div>';
+  }
   function renderBenefits() {
     const box = $("benGrid"); if (!box) return;
-    if (!trvLoaded) { box.innerHTML = `<div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div>`; return; }
-    const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 4);
-    box.innerHTML = `<button type="button" class="ben-card wide" id="tvCard"><h4><i class="bi bi-airplane"></i>Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4><div class="sub">Next 12 months</div>
+    let h = "";
+    if (!trvLoaded) h += `<div class="ben-card wide"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true">Business Travel</h4><div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div></div>`;
+    else {
+      const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 4);
+      h += `<button type="button" class="ben-card wide" id="tvCard"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4><div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
+    }
+    const pk = PERKS.filter(x => x.perk).slice(0, 5);
+    h += `<button type="button" class="ben-card wide" id="pkCard"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true">Perks &amp; Benefits${perkLoaded ? `<span class="cnt">${PERKS.filter(x => x.perk).length}</span>` : ""}</h4>${!perkLoaded ? `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>` : `<div class="ben-mini">${pk.map(x => `<div><span>${esc(x.perk)}</span><span>${esc(x.amount)}</span></div>`).join("")}</div>`}</button>`;
+    const gs2 = contactGroups();
+    h += `<button type="button" class="ben-card" id="ctCard"><h4><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true">Contact Person${ctLoaded ? `<span class="cnt">${gs2.length}</span>` : ""}</h4>${!ctLoaded ? `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>` : `<div class="ben-mini">${gs2.map(([o, l]) => `<div><span>${esc(o)}</span><span>${l.filter(c => c.role).length}</span></div>`).join("")}</div>`}</button>`;
+    box.innerHTML = h;
   }
   function renderTravel() {
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
-    document.querySelectorAll("[data-tt]").forEach(b => b.classList.toggle("on", b.dataset.tt === trvTab));
-    const hit = o => !q || (o.name + " " + o.email + " " + o.trip).toLowerCase().includes(q);
-    const grp = rows => { const gs = tvGroups(rows); return gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'; };
     if (!trvLoaded) { body.innerHTML = `<div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div>`; return; }
-    if (trvTab === "hist") {
-      const rows = TRAVEL.filter(o => hit(o) && (o.done || o.traveled > 0 || o.y && o.y <= cy && o.st !== "Waiting"));
-      const years = [...new Set(rows.map(o => o.y).filter(Boolean))].sort((a, b) => b - a);
-      if (trvYear === null || (!q && !years.includes(trvYear))) trvYear = years.includes(cy) ? cy : (years[0] || cy);
-      const list = q ? rows : rows.filter(o => o.y === trvYear);
-      body.innerHTML = `<div class="tv-chips">${years.map(y => `<button type="button" class="tv-year${!q && y === trvYear ? " on" : ""}" data-y="${y}">${y}</button>`).join("")}</div>
-        <div>${q ? [...new Set(list.map(o => o.y))].sort((a, b) => b - a).map(y => `<div class="tv-sec">${y || "Unknown year"}</div>${grp(list.filter(o => o.y === y))}`).join("") || grp([]) : grp(list)}</div>`;
-    } else if (trvTab === "next") {
-      const rows = TRAVEL.filter(o => hit(o) && o.st === "Waiting" && !o.done && (!o.y || o.y === cy + 1));
-      body.innerHTML = `<div class="tv-sec">Waiting list for ${cy + 1} (${new Set(rows.map(o => o.email || o.name)).size} people)</div>${grp(rows)}`;
-    } else {
-      const rows = TRAVEL.filter(hit), cnt = s => rows.filter(o => o.st === s).length, A = cnt("Approved"), R = cnt("Rejected"), W = cnt("Waiting");
-      const yrs = [...new Set(rows.map(o => o.y).filter(Boolean))].sort((a, b) => b - a), mx = Math.max(1, ...yrs.map(y => rows.filter(o => o.y === y).length));
-      const per = new Map(); rows.forEach(o => { const k = o.email || o.name, c = per.get(k) || { o, apply: 0, traveled: 0, rejected: 0 }; c.apply = Math.max(c.apply, o.apply); c.traveled = Math.max(c.traveled, o.traveled); c.rejected = Math.max(c.rejected, o.rejected); per.set(k, c); });
-      const people = [...per.values()].sort((a, b) => (b.rejected - a.rejected) || (b.apply - a.apply));
-      body.innerHTML = `<div class="tv-kpis"><div class="tv-kpi"><b style="color:#22c55e">${A}</b><span>Approved</span></div><div class="tv-kpi"><b style="color:#ef4444">${R}</b><span>Rejected</span></div><div class="tv-kpi"><b style="color:#f59e0b">${W}</b><span>Waiting</span></div><div class="tv-kpi"><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b><span>Approval rate</span></div></div>
-        <div class="tv-sec">By year</div>${yrs.map(y => { const a = rows.filter(o => o.y === y && o.st === "Approved").length, r = rows.filter(o => o.y === y && o.st === "Rejected").length, w = rows.filter(o => o.y === y && o.st === "Waiting").length;
-          return `<div class="tv-bar"><span class="y">${y}</span><span class="tr"><i style="width:${a / mx * 100}%;background:#22c55e"></i><i style="width:${r / mx * 100}%;background:#ef4444"></i><i style="width:${w / mx * 100}%;background:#f59e0b"></i></span><span class="n">${a} / ${r} / ${w}</span></div>`; }).join("") || '<div class="empty">No data</div>'}
-        <div class="tv-sec">By employee</div><table class="tv-tbl"><thead><tr><th>Employee</th><th class="n">Seniority</th><th class="n">Apply</th><th class="n">Traveled</th><th class="n">Rejected</th></tr></thead><tbody>${people.map(c => `<tr><td>${tvChip(c.o)}</td><td class="n">${esc(c.o.seniority)}</td><td class="n">${c.apply}</td><td class="n">${c.traveled}</td><td class="n">${c.rejected}</td></tr>`).join("")}</tbody></table>`;
-    }
+    const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
+    const rows = TRAVEL.filter(hit), A = TRAVEL.filter(o => o.st === "Approved").length, R = TRAVEL.filter(o => o.st === "Rejected").length, W = TRAVEL.filter(o => o.st === "Waiting").length;
+    const years = [...new Set(TRAVEL.map(o => o.y).filter(Boolean).concat(cy))].sort((a, b) => b - a);
+    if (trvYear === null || !years.includes(trvYear)) trvYear = cy;
+    const list = q ? rows : rows.filter(o => o.y === trvYear), gs = tvGroups(list);
+    body.innerHTML = `<div class="tv-stat"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-octagon-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-hourglass-split" style="color:#f59e0b"></i>${W} waiting</span>${A + R ? `<span>${Math.round(A / (A + R) * 100)}% pass rate</span>` : ""}</div>
+      ${q ? "" : `<div class="tv-chips">${years.map(y => `<button type="button" class="tv-year${y === trvYear ? " on" : ""}" data-y="${y}">${y}</button>`).join("")}</div>`}
+      <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
   }
-  $("benGrid").addEventListener("click", e => { if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); } });
+  $("benGrid").addEventListener("click", e => {
+    if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
+    else if (e.target.closest("#pkCard") && perkLoaded) { $("benTitle").lastElementChild.textContent = "Perks & Benefits"; $("benIc").src = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true"; $("benBody").innerHTML = perksHtml(); $("benModal").classList.add("show"); }
+    else if (e.target.closest("#ctCard") && ctLoaded) { $("benTitle").lastElementChild.textContent = "Contact Person"; $("benIc").src = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true"; $("benBody").innerHTML = contactsHtml(); $("benModal").classList.add("show"); }
+  });
+  $("closeBen").onclick = () => $("benModal").classList.remove("show");
+  $("benModal").onclick = e => { if (e.target === $("benModal")) $("benModal").classList.remove("show"); };
   $("closeTravel").onclick = () => $("travelModal").classList.remove("show");
-  $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const t = e.target.closest("[data-tt]"); if (t) { trvTab = t.dataset.tt; renderTravel(); } const y = e.target.closest(".tv-year"); if (y) { trvYear = +y.dataset.y; renderTravel(); } };
+  $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const y = e.target.closest(".tv-year"); if (y) { trvYear = +y.dataset.y; renderTravel(); } };
   $("tvSearch").oninput = e => { trvQ = e.target.value; renderTravel(); };
   function setResTab(t) {
     resTab = t; document.querySelectorAll(".res-tab").forEach(b => b.classList.toggle("on", b.dataset.rt === t));
