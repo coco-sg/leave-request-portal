@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v33)</title>
+<title>Leave Request Portal (v34)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -182,6 +182,7 @@
   .ddi i { font-size:20px; color: var(--muted); width:24px; text-align:center; }
   .ddi .code { font-weight:700; min-width:46px; } .ddi .nm { color: var(--muted); flex:1; } .ddi .ck { color: var(--accent); font-size:16px; }
   textarea.ctl { resize:vertical; min-height:62px; }
+  #note { min-height:118px; }
   .rangebtn { display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer; }
   .rangebtn i { color: var(--accent); font-size:19px; }
   .rangebtn .ph { color: var(--muted); }
@@ -328,6 +329,7 @@
   .pol-more { margin:10px auto 2px; display:flex; }
   .pol-table tr.emph td { background: color-mix(in srgb, var(--text) 4%, transparent); }
   .pol-sub { color: var(--muted); font-size: 11.5px; display: block; margin-top: 2px; }
+  .modal-body > * { flex-shrink: 0; }
   .acc-item { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
   .acc-hd {
     width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px;
@@ -416,7 +418,9 @@
   .glegend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
   .pie { width:104px; height:104px; border-radius:50%; flex:none; }
 
-  .res-main { display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap:18px; align-items:stretch; }
+  .res-main { display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap:18px; align-items:stretch; height: min(660px, 82vh); grid-template-rows: minmax(0, 1fr); }
+  .res-main > * { min-height:0; }
+  .res-detail { overflow-y:auto; scrollbar-width:thin; }
   .res-list { display:flex; flex-direction:column; gap:12px; padding:16px; }
   .res-search { position:relative; }
   .res-search i { position:absolute; left:13px; top:50%; transform:translateY(-50%); color: var(--muted); pointer-events:none; }
@@ -433,7 +437,7 @@
   .rav { --s:40px; position:relative; width:var(--s); height:var(--s); min-width:var(--s); border-radius:50%; overflow:hidden; display:inline-grid; place-items:center; flex:none;
     font-size:calc(var(--s) * .34); font-weight:800; background: color-mix(in srgb, var(--teal) 20%, var(--input)); color: var(--teal); }
   .rav img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .res-detail { padding:22px 26px; min-height:420px; }
+  .res-detail { padding:22px 26px; }
   .rd-top { display:flex; align-items:center; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
   .rd-top .nm { font-size:20px; font-weight:800; }
   .rd-top .sub { color: var(--muted); font-size:13px; }
@@ -456,7 +460,7 @@
   .orgblock .t { font-size:13.5px; font-weight:600; }
   .res-loading .panel::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5;
     background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--text) 9%, transparent) 50%, transparent 70%); background-size:200% 100%; animation: shimmer 1.3s linear infinite; }
-  @media (max-width: 1100px) { .res-main { grid-template-columns: 1fr; } .res-items { flex:none; max-height: 196px; min-height:0; } .rd-cols { grid-template-columns: 1fr; } }
+  @media (max-width: 1100px) { .res-main { grid-template-columns: 1fr; height:auto; grid-template-rows:none; } .res-detail { min-height:560px; overflow:visible; } .res-items { flex:none; max-height: 196px; min-height:0; } .rd-cols { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .infgrid { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .blob { animation:none; } * { animation-duration:.01ms !important; animation-delay:0s !important; } }
 
@@ -471,15 +475,12 @@
   .flagbtn img { width:22px; height:22px; border-radius:50%; object-fit:cover; }
   .flagbtn:hover { opacity:1; } .flagbtn.on { opacity:1; box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
   .hl li img.fl { width:12px; height:12px; border-radius:50%; align-self:center; }
-  .hcal .hc.ph { background-size:cover; background-position:center; color:#fff; font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.9); box-shadow: inset 0 0 0 100px rgba(0,0,0,.28); position:relative; }
-  .hcal .hc.ph.ext { box-shadow: inset 0 0 0 100px rgba(0,0,0,.5); font-weight:600; }
   .hcal .hc.hol { background: var(--accent); color: var(--on-accent); font-weight:800; }
-  .hcal .hc.hl-ext { background: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--text); }
+  .hcal .hc.hl-ext { background: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--text); font-weight:700; }
   .hcal .hc.evt { background: var(--teal); color:#fff; font-weight:800; }
-  .hcal .hc.ph { background-color: var(--accent); }
-  .hcal .hc.evt.ph { background-color: var(--teal); }
-  .hol-months { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:12px; margin-bottom:14px; }
-  .hol-m { padding:10px 12px 12px; border-radius:14px; background: var(--input); min-width:0; }
+  .hcal .hc.past { opacity:.6; }
+  .hol-yr .tot { margin-left:8px; font-size:11px; font-weight:700; color: var(--on-accent); background: var(--accent); border-radius:999px; padding:2px 9px; vertical-align:middle; }
+  .hol-m { padding:10px 12px 12px; border-radius:14px; background: var(--input) center / cover no-repeat; min-width:0; }
   .hol-m.cur { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent); }
   .hol-m h4 { margin:0 0 6px; font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:space-between; }
   .hol-m h4 span { font-size:10.5px; color: var(--on-accent); background: var(--accent); border-radius:999px; padding:1px 7px; }
@@ -520,7 +521,7 @@
   .lc .xl span { flex:1; text-align:center; font-size:8px; letter-spacing:-.3px; min-width:0; color: var(--muted); }
   .lc .xl span.hi { color: var(--text); font-weight:800; }
   .hb { display:flex; flex-direction:column; gap:5px; width:100%; height:100%; justify-content:center; }
-  .hb .r { display:grid; grid-template-columns: 52px 1fr 24px; align-items:center; gap:6px; font-size:11px; }
+  .hb .r { display:grid; grid-template-columns: 62px 1fr 24px; align-items:center; gap:6px; font-size:11px; }
   .hb .r .l { color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right; }
   .hb .r .t { height:11px; border-radius:6px; background: color-mix(in srgb, var(--text) 6%, transparent); overflow:hidden; }
   .hb .r .t i { display:block; height:100%; border-radius:6px; background: var(--c-past); transform-origin:left; animation: growX .7s cubic-bezier(.2,.8,.2,1) both; }
@@ -680,7 +681,7 @@
             </div>
           </div>
         </div>
-        <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="3" placeholder="Reason / notes (optional)"></textarea></div>
+        <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="5" placeholder="Reason / notes (optional)"></textarea></div>
         <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
         <div class="actions">
           <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
@@ -792,8 +793,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION  = "v33";
-  const APP_BUILD    = "2026-12-19k";
+  const APP_VERSION  = "v34";
+  const APP_BUILD    = "2026-12-19l";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1027,7 +1028,7 @@
     const accHtml = sections.map((sec, idx) => {
       const h = sec.header || { titleVi: sec.key, titleEn: sec.key, icon: "" };
       const title = esc(en(h.titleEn, h.titleVi) || sec.key);
-      const iconUrl = safeUrl(h.icon);
+      const iconUrl = safeUrl(h.icon) || safeUrl((sec.blocks.find(b => safeUrl(b.icon)) || {}).icon);
       let bodyHtml = "", subRows = [], subHeader = null;
       const flushSub = () => {
         if (!subHeader && !subRows.length) return;
@@ -1088,8 +1089,8 @@
     b.hidden = !n; b.textContent = n; b.dataset.tip = n + (n === 1 ? " holiday" : " holidays") + " this month";
   }
   // "Tet Holiday (5 days-off)" / "Tet Holiday is coming in two weeks" -> name "Tet Holiday", span 5 days
-  const holSpan = t => { const m = String(t || "").match(/(\d+)\s*[- ]?\s*days?[- ]?\s*off/i); return m ? Math.min(Math.max(parseInt(m[1], 10), 1), 31) : 1; };
-  const holName = t => String(t || "").replace(/\(?\s*\d+\s*[- ]?\s*days?[- ]?\s*off\s*\)?/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
+  const holSpan = t => { const m = String(t || "").match(/(\d+)\s*[- ]?\s*days?[- ]?\s*off|off\s*(\d+)\s*days?/i); return m ? Math.min(Math.max(parseInt(m[1] || m[2], 10), 1), 31) : 1; };
+  const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
   const isEventT = t => /event/i.test(String(t || ""));
   function renderHolidayCal() {
     const box = $("holidayBody"), all = holItems();
@@ -1099,9 +1100,11 @@
     // marks: holiday (+ days-off span, + weekends touching it) share the photo; an event only marks its own cell(s)
     const mark = {}, byMonth = {}, put = (d, v) => { const k = isoKey(d); if (!mark[k]) mark[k] = v; };
     list.forEach(x => { const ev = isEventT(x.h.type), u = imgSrc(x.h.photo), name = holName(x.h.holiday), n = holSpan(x.h.holiday);
-      for (let i = 0; i < n; i++) { const d = new Date(x.d); d.setDate(d.getDate() + i); put(d, { kind: ev ? "ev" : "hol", u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); } });
+      // n = number of WORKING days off; weekends inside the run are highlighted but not counted
+      const d = new Date(x.d); let cnt = 0, guard = 0;
+      while (cnt < n && guard++ < 60) { put(d, { kind: ev ? "ev" : "hol", u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); const w = d.getDay(); if (w !== 0 && w !== 6) cnt++; d.setDate(d.getDate() + 1); } });
     list.forEach(x => { if (isEventT(x.h.type)) return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
-      const a = new Date(x.d), b = new Date(x.d); b.setDate(b.getDate() + n - 1);
+      const a = new Date(x.d), b = new Date(x.d); { let cnt = 0, g = 0; const e = new Date(x.d); while (cnt < n && g++ < 60) { b.setTime(e.getTime()); const w = e.getDay(); if (w !== 0 && w !== 6) cnt++; e.setDate(e.getDate() + 1); } }
       [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", u, n: name }); } }); });
     list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (byMonth[k] = byMonth[k] || []).push(x); });
     let html = "";
@@ -1117,16 +1120,19 @@
           if (!wk.some(d => d && mark[isoKey(new Date(y, m, d))])) continue;   // only weeks that carry a holiday / event / adjoining weekend
           any = true;
           g += wk.map(d => { if (!d) return "<div></div>"; const dt = new Date(y, m, d), w = dt.getDay(), mk = mark[isoKey(dt)];
-            const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (mk ? " hl-" + mk.kind + (mk.kind !== "ev" ? " hol" : " evt") + (mk.u ? " ph" : "") + (mk.kind === "ext" ? " ext" : "") + (dt < t0 ? " past" : "") : "");
-            return `<div class="${cls}" ${mk ? `data-tip="${esc(mk.n)}"` : ""} ${mk && mk.u ? `style="background-image:url('${esc(mk.u)}')"` : ""}>${d}</div>`; }).join("");
+            const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (mk ? " hl-" + mk.kind + (mk.kind === "hol" ? " hol" : mk.kind === "ev" ? " evt" : "") + (dt < t0 ? " past" : "") : "");
+            return `<div class="${cls}" ${mk ? `data-tip="${esc(mk.n)}"` : ""}>${d}</div>`; }).join("");
         }
         if (!any && !isCur) continue;
         if (any) g = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + g;
+        const pick = items.find(x => flagKey(x.h.location) === "VN" && imgSrc(x.h.photo)) || items.find(x => imgSrc(x.h.photo));
+        const bg = pick ? ` style="background-image:linear-gradient(color-mix(in srgb, var(--pop) 78%, transparent), color-mix(in srgb, var(--pop) 86%, transparent)), url('${esc(imgSrc(pick.h.photo))}')"` : "";
         const li = items.map(x => { const nm = holName(x.h.holiday), n = holSpan(x.h.holiday);
           return `<li class="${x.d < t0 ? "past" : ""}"><b>${pad(x.d.getDate())}</b><span class="n" data-tip="${esc(nm)}">${esc(nm)}</span>${x.h.location ? `<img class="fl" alt="${esc(x.h.location)}" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}</li>`; }).join("");
-        mh += `<div class="hol-m ${isCur ? "cur" : ""}"><h4>${first.toLocaleDateString("en-US", { month:"long" })}${items.length ? `<span>${items.length}</span>` : ""}</h4>${any ? `<div class="hcal">${g}</div>` : '<div class="pol-sub">No holidays</div>'}${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
+        mh += `<div class="hol-m ${isCur ? "cur" : ""}"${bg}><h4>${first.toLocaleDateString("en-US", { month:"long" })}${items.length ? `<span>${items.length}</span>` : ""}</h4>${any ? `<div class="hcal">${g}</div>` : '<div class="pol-sub">No holidays</div>'}${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
       }
-      if (mh) html += `<div class="hol-yr">${y}</div><div class="hol-months">${mh}</div>`;
+      const yTot = list.filter(x => x.d.getFullYear() === y && !isEventT(x.h.type)).length;
+      if (mh) html += `<div class="hol-yr">${y}<span class="tot" data-tip="Holidays in ${y}">${yTot}</span></div><div class="hol-months">${mh}</div>`;
     }
     box.innerHTML = html || '<div class="empty">No holidays</div>';
   }
@@ -1661,12 +1667,11 @@
   }
   function roleAbbr(v) {
     const t = String(v || "").trim(); if (!t) return "N/A";
-    if (/dev|engineer|program/i.test(t)) return "DEV";
+    if (/\buat\b/i.test(t)) return "UAT";
+    if (/\bops?\b|operation/i.test(t)) return "Ops";
     if (/\bqa\b|test|quality/i.test(t)) return "QA";
-    if (/business\s*analy|^ba\b/i.test(t)) return "BA";
-    if (/project\s*man|^pm\b|product\s*man/i.test(t)) return "PM";
-    if (/scrum|^sm\b/i.test(t)) return "SM";
-    if (/\bops?\b|operation|devops|support/i.test(t)) return "Ops";
+    if (/business\s*analy|project\s*man|product\s*man|scrum|^(ba|pm|sm)\b/i.test(t)) return "PM/BA/SM";
+    if (/dev|engineer|program/i.test(t)) return "DEV";
     if (/^is\b|information\s*system/i.test(t)) return "IS";
     const w = t.split(/\s+/); return w.length > 1 ? w.map(x => x[0]).join("").toUpperCase().slice(0, 4) : (t.length <= 3 ? t.toUpperCase() : t.slice(0, 5));
   }
