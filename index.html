@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v27)</title>
+<title>Leave Request Portal (v28)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -324,17 +324,17 @@
   .lg.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
   .empty { color: var(--muted); font-size:13px; padding:10px 0; text-align:center; width:100%; }
 
-  /* Modal Leave Policies */
+  /* Modal Leave Policies (Adaptive Card wide layout) */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 150;
-    background: rgba(0,0,0,.58); backdrop-filter: blur(6px);
+    background: rgba(0,0,0,.62); backdrop-filter: blur(6px);
     display: none; align-items: center; justify-content: center; padding: 18px;
   }
   .modal-backdrop.show { display: flex; }
   .modal-box {
-    width: min(760px, 100%); max-height: 86vh; display: flex; flex-direction: column;
-    background: var(--pop); border: 1px solid var(--border); border-radius: 22px;
-    box-shadow: 0 24px 64px rgba(0,0,0,.45); overflow: hidden;
+    width: min(920px, 96vw); max-height: 88vh; display: flex; flex-direction: column;
+    background: var(--pop); border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.48); overflow: hidden;
   }
   .modal-hd {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -352,11 +352,10 @@
     border-radius: 10px; cursor: pointer; display: grid; place-items: center; font-size: 16px;
   }
   .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-  .pol-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 0; }
-  .pol-table th { text-align: left; padding: 8px 10px; background: var(--glass-strong); color: var(--text); border-bottom: 1px solid var(--border); }
-  .pol-table td { padding: 7px 10px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align: top; }
+  .pol-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 0; }
+  .pol-table th { text-align: left; padding: 9px 12px; background: var(--glass-strong); color: var(--text); border-bottom: 1px solid var(--border); }
+  .pol-table td { padding: 8px 12px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align: top; }
   .pol-table tr.emph td { background: color-mix(in srgb, var(--text) 4%, transparent); }
-  .pol-table tr.tenure td { color: var(--accent); font-weight: 600; font-size: 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
   .pol-sub { color: var(--muted); font-size: 11.5px; display: block; margin-top: 2px; }
   .acc-item { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
   .acc-hd {
@@ -364,12 +363,20 @@
     background: var(--input); border: 0; color: var(--text); font: inherit; font-size: 13px; font-weight: 700;
     cursor: pointer; text-align: left;
   }
-  .acc-hd img { width: 18px; height: 18px; object-fit: contain; }
+  .acc-hd img { width: 20px; height: 20px; object-fit: contain; }
   .acc-hd i.chev { margin-left: auto; transition: transform .2s; }
   .acc-item.open .acc-hd i.chev { transform: rotate(180deg); }
-  .acc-body { display: none; padding: 12px 14px; font-size: 12.5px; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--border); }
+  .acc-body { display: none; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted); border-top: 1px solid var(--border); }
   .acc-item.open .acc-body { display: block; }
-  .acc-body a { color: var(--accent); }
+  .acc-body a { color: var(--accent); word-break: break-word; }
+  .acc-body .tone-attention { color: var(--bad); }
+  .acc-body .tone-warning { color: var(--warn); font-weight: 700; }
+  .sub-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+  .sub-tbl th, .sub-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .sub-tbl th { color: var(--text); font-weight: 700; }
+  .hol-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+  .hol-card { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--input); border: 1px solid var(--border); font-size: 12px; }
+  .hol-card img { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; flex: none; }
 
   /* table */
   .tablewrap { overflow-x:auto; }
@@ -607,7 +614,7 @@
   <footer id="foot"></footer>
 </div>
 
-<!-- Leave Policies Modal (VI | EN) -->
+<!-- Leave Policies Modal (VI | EN, data từ GET Policies & Holidays) -->
 <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="polTitle">
   <div class="modal-box">
     <div class="modal-hd">
@@ -629,13 +636,15 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v27";
-  const APP_BUILD   = "2026-12-19e";
-  const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
-  const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
-  const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
-  const TENANT_ID   = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
-  const SCOPES      = ["User.Read"];
+  const APP_VERSION  = "v28";
+  const APP_BUILD    = "2026-12-19f";
+  const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
+  const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
+  const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
+  const HOLIDAYS_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/ea0640d6fd564352a18b7f1575062204/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=MOiBAh8ln15sIrzgzHZgutelhKPWTetjyxHcF-P78XQ";
+  const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
+  const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
+  const SCOPES       = ["User.Read"];
 
   const TYPES = [
     { c:"PTO",  n:"Paid Time Off",    i:"bi-sun" },
@@ -648,125 +657,6 @@
     { c:"NPTO", n:"Non-paid Time Off",i:"bi-slash-circle" }
   ];
   const typeOf = c => TYPES.find(t => t.c === c) || { c, n:c, i:"bi-calendar" };
-
-  // ===== LEAVE POLICIES DATA (từ file đính kèm + thâm niên PTO) =====
-  const POLICY_ROWS = [
-    { vi:"Nghỉ phép năm*", en:"Paid leave*", allowed:"12 days", emph:false, tenureAfter:true },
-    { vi:"Nghỉ phép năm trước (đến hết tháng 6 năm sau)", en:"Paid leave of last year (by the end of June next year)", allowed:"5 days", emph:true },
-    { vi:"Nghỉ ốm*", en:"Sick leave*", allowed:"30 days", emph:false },
-    { vi:"Nghỉ không lương", en:"Unpaid leave", allowed:"1 month", emph:true },
-    { vi:"Nghỉ khám thai", en:"Antenatal health check leave", allowed:"5 days", emph:false },
-    { vi:"Nghỉ kết hôn", en:"Marital leave", allowed:"3 days", emph:true },
-    { vi:"Nghỉ thai sản (sinh đơn)", en:"Maternity leave (single birth)", allowed:"6 months", emph:false },
-    { vi:"Nghỉ thai sản (sinh đôi)", en:"Maternity leave (twin birth)", allowed:"7 months", emph:true },
-    { vi:"Nghỉ thai sản (sinh ba)", en:"Maternity leave (triplet birth)", allowed:"8 months", emph:false },
-    { vi:"Nghỉ thai sản cho chồng", en:"Paternity leave", allowed:"5 days", emph:true },
-    { vi:"Nghỉ thai sản cho chồng (sinh đơn, sinh mổ)", en:"Paternity leave (single birth, Caesarean)", allowed:"7 days", emph:false },
-    { vi:"Nghỉ thai sản cho chồng (sinh đôi)", en:"Paternity leave (twin birth)", allowed:"10 days", emph:true },
-    { vi:"Nghỉ thai sản cho chồng (sinh đôi, sinh mổ)", en:"Paternity leave (twin birth, Caesarean)", allowed:"14 days", emph:false },
-    { vi:"Điều trị bệnh dài ngày", en:"Long term sickness treatment", allowed:"180 days", emph:true },
-    { vi:"Nghỉ nhờ mang thai hộ", en:"Surrogacy leave", allowed:"60 days", emph:false },
-    { vi:"Nhận con từ mang thai hộ (6 tháng)", en:"Receiving children from surrogacy (6 month)", allowed:"6 months", emph:true },
-    { vi:"Nghỉ tang*", en:"Bereavement leave*", allowed:"3 days", emph:false },
-    { vi:"Sảy/phá thai (<5 tuần)", en:"Pregnancy abortion (<5 weeks old)", allowed:"10 days", emph:true },
-    { vi:"Sảy/phá thai (5–13 tuần)", en:"Pregnancy abortion (5-13 weeks old)", allowed:"3 days", emph:false },
-    { vi:"Sảy/phá thai (>25 tuần)", en:"Pregnancy abortion (>25 weeks old)", allowed:"10 days", emph:true },
-    { vi:"Nghỉ thai sản (trẻ <60 ngày mất)", en:"Maternity leave (baby age <60 days passed away)", allowed:"3 days", emph:false },
-    { vi:"Nghỉ thai sản (trẻ 60–120 ngày mất)", en:"Maternity leave (baby age 60-120 days passed away)", allowed:"10 days", emph:true },
-    { vi:"Nghỉ nuôi con khi mẹ nguy kịch/sau sinh", en:"Vacation feeding by the mother was at risk of death or after birth", allowed:"3 days", emph:false },
-    { vi:"Nghỉ nhận con nuôi dưới 6 tháng tuổi", en:"Adoption leave for less than 6 months old", allowed:"10 days", emph:true },
-    { vi:"Nghỉ thực hiện biện pháp tránh thai", en:"Holidays to implement contraception", allowed:"3 days", emph:false },
-    { vi:"Nghỉ dưỡng sức sau ốm đau", en:"Convalescence rehabilitation after illness", allowed:"10 days", emph:true },
-    { vi:"Nghỉ dưỡng sức sau thai sản", en:"Convalescence after maternity recovery", allowed:"1 day", emph:false },
-    { vi:"Nghỉ Giáng sinh (nếu rơi vào ngày làm việc)", en:"Christmas day if falls on working day", allowed:"1 day", emph:true }
-  ];
-
-  const POLICY_SECTIONS = [
-    {
-      icon: "https://github.com/tinsntp/icon/blob/main/calendar.png?raw=true",
-      vi: "*Nghỉ phép năm (Paid Leave)", en: "*Paid Leave",
-      bodyVi: "1. Nhân viên làm đủ 12 tháng liên tục/năm được hưởng đủ phép năm.\n2. Làm dưới 12 tháng tính theo tỷ lệ số tháng làm việc.\n3. Thâm niên: từ 5 năm trở lên +2 PTO, từ 10 năm trở lên +5 PTO (cứ 60 tháng tăng thêm theo quy định).\n4. Nghỉ việc/dôi dư nhưng còn phép chưa nghỉ sẽ được thanh toán tiền phép.",
-      bodyEn: "1. Employees who have worked for at least 12 consecutive months per year are entitled to full annual leave.\n2. Less than 12 months is prorated by working months.\n3. Tenure bonus: 5+ years +2 PTO, 10+ years +5 PTO (additional leave per 60 months of service).\n4. Untaken leave upon termination/redundancy is compensated."
-    },
-    {
-      icon: "https://github.com/tinsntp/icon/blob/main/sick.png?raw=true",
-      vi: "*Nghỉ ốm (Sick Leave)", en: "*Sick Leave",
-      bodyVi: "Tối đa/năm theo BHXH bắt buộc: <15 năm (30 ngày), 15 đến <30 năm (40 ngày), >=30 năm (60 ngày).\n1. Công ty không bắt buộc trả lương trong ngày nghỉ ốm trừ khi có thỏa thuận khác.\n2. Nộp giấy nghỉ ốm hưởng BHXH (75% tháng liền kề) và gửi bản sao cho CES HR.",
-      bodyEn: "Max/year by compulsory SI: <15 yrs (30 days), 15-<30 yrs (40 days), 30+ yrs (60 days).\n1. Employer is not obligated to pay salary during sick leave unless agreed.\n2. Submit SI leave certificate (75% of prior month) and copy CES HR."
-    },
-    {
-      icon: "https://github.com/tinsntp/icon/blob/main/pregnant.png?raw=true",
-      vi: "*Nghỉ thai sản (Maternity Leave)", en: "*Maternity Leave",
-      bodyVi: "1. Tối đa 6 tháng hưởng chế độ thai sản; đa thai thêm 30 ngày cho mỗi con thêm.\n2. Khám thai: <5 tuần (10 ngày), 5–13 tuần (20 ngày), 13–25 tuần (40 ngày), >25 tuần (50 ngày).\n3. Sảy thai/chấm dứt thai kỳ được hưởng nghỉ theo quy định.",
-      bodyEn: "1. Up to 6 months maternity leave; +30 days per extra child for multiples.\n2. Checkups: <5 wks (10d), 5-13 wks (20d), 13-25 wks (40d), >25 wks (50d).\n3. Miscarriage/termination leave applies as regulated."
-    },
-    {
-      icon: "https://github.com/tinsntp/icon/blob/main/father-and-daughter.png?raw=true",
-      vi: "*Nghỉ thai sản cho chồng (Paternity Leave)", en: "*Paternity Leave",
-      bodyVi: "1. Nam đóng BHXH được nghỉ trong 30 ngày đầu kể từ ngày sinh.\n2. Được nghỉ chăm con đến 6 tháng tuổi nếu mẹ mất hoặc gặp rủi ro sức khỏe.",
-      bodyEn: "1. Male SI contributors may take leave in the first 30 days after birth.\n2. Fathers may care for the child up to 6 months if the mother passes away or faces health risks."
-    },
-    {
-      icon: "https://github.com/tinsntp/icon/blob/main/garland.png?raw=true",
-      vi: "*Nghỉ tang (Bereavement Leave)", en: "*Bereavement Leave",
-      bodyVi: "1. Vợ/chồng, cha/mẹ, con, ông/bà, anh/chị/em ruột.\n2. Cha/mẹ/anh/chị/em của vợ/chồng; vợ/chồng của cha/mẹ/anh/chị/em.\n3. Hỗ trợ phúng viếng: cha mẹ, ông bà ruột (không gồm bên vợ/chồng).",
-      bodyEn: "1. Spouse/partner, parents, children, grandparents, grandchildren, siblings.\n2. Parents/siblings of spouse; spouses of parents/children/siblings.\n3. Condolence support: parents and grandparents (excluding in-laws)."
-    },
-    {
-      icon: "https://github.com/tinsntp/icon/blob/main/logo-bao-hiem-xa-hoi-viet-nam.png?raw=true",
-      vi: "Hướng dẫn hoàn trả BHXH (Social Insurance Reimbursement)", en: "Social Insurance Reimbursement Guideline",
-      bodyVi: "1. Xem tại BHXH Việt Nam (baohiemxahoi.gov.vn).\n2. Gửi giấy nghỉ ốm/viện + CCCD cho Investpush Legal.\n3. Hỗ trợ nội bộ (Sick, Maternity, Paternity): Hoàn trả = BHXH + Hỗ trợ CES. Sau khi nhận BHXH, gửi email Michelle Ricks-McClendon + CC Jason Xiao, Ms. Linh (accounting@investpush.com).",
-      bodyEn: "1. See Vietnam Social Security guideline.\n2. Send hospital/doctor leave certificate & ID to Investpush Legal.\n3. Internal Coverage (Sick, Maternity, Paternity): Reimbursement = SI + CES Support. Email Michelle Ricks-McClendon + CC Jason Xiao, Ms. Linh (accounting@investpush.com)."
-    }
-  ];
-
-  let policyLang = "vi";
-  function renderPoliciesModal() {
-    const isViEn = policyLang === "vi";
-    const hName = isViEn ? "Hạng mục nghỉ phép · Request Name" : "Request Name";
-    const hAllow = isViEn ? "Quy định · Allowed" : "Allowed";
-
-    let rowsHtml = "";
-    for (const r of POLICY_ROWS) {
-      const nameHtml = isViEn
-        ? `${esc(r.vi)}<span class="pol-sub">${esc(r.en)}</span>`
-        : esc(r.en);
-      rowsHtml += `<tr class="${r.emph ? "emph" : ""}"><td>${nameHtml}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`;
-      if (r.tenureAfter) {
-        const t1 = isViEn ? "Nhân viên làm từ 5 năm trở lên · 5+ years tenure" : "Employees with 5+ years of service";
-        const t2 = isViEn ? "Nhân viên làm từ 10 năm trở lên · 10+ years tenure" : "Employees with 10+ years of service";
-        rowsHtml += `<tr class="tenure"><td>↳ ${esc(t1)}</td><td class="nw">+2 PTO</td></tr>`;
-        rowsHtml += `<tr class="tenure"><td>↳ ${esc(t2)}</td><td class="nw">+5 PTO</td></tr>`;
-      }
-    }
-
-    const accHtml = POLICY_SECTIONS.map((s, idx) => {
-      const title = isViEn ? `${esc(s.vi)} <span style="color:var(--muted);font-weight:500">· ${esc(s.en)}</span>` : esc(s.en);
-      const body = (isViEn ? `${s.bodyVi}\n\n[EN] ${s.bodyEn}` : s.bodyEn).replace(/\n/g, "<br>");
-      return `<div class="acc-item ${idx === 0 ? "open" : ""}">
-        <button type="button" class="acc-hd"><img src="${s.icon}" alt="" onerror="this.style.display='none'"><span>${title}</span><i class="bi bi-chevron-down chev"></i></button>
-        <div class="acc-body">${body}</div>
-      </div>`;
-    }).join("");
-
-    $("policyBody").innerHTML = `
-      <table class="pol-table"><thead><tr><th>${hName}</th><th class="nw">${hAllow}</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-      ${accHtml}
-    `;
-    $("policyBody").querySelectorAll(".acc-hd").forEach(btn => {
-      btn.onclick = () => btn.parentElement.classList.toggle("open");
-    });
-  }
-  $("openPolicies").onclick = () => { renderPoliciesModal(); $("policyModal").classList.add("show"); };
-  $("closePolicies").onclick = () => $("policyModal").classList.remove("show");
-  $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
-  document.querySelectorAll(".lang-btn").forEach(b => {
-    b.onclick = () => {
-      policyLang = b.dataset.lang;
-      document.querySelectorAll(".lang-btn").forEach(x => x.classList.toggle("active", x === b));
-      renderPoliciesModal();
-    };
-  });
 
   // ===== loaders =====
   const MSAL_SOURCES = [
@@ -814,8 +704,12 @@
   const fmtDate = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit", year:"numeric" }) : ""; };
   const fmtDateShort = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short" }) + " " + pad(d.getDate()) : ""; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  const safeUrl = u => {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  };
+  const fmtMultiline = s => String(s ?? "").split(/<br\s*\/?>|\r?\n/i).map(line => esc(line)).join("<br>");
 
-  // Lấy 2 ký tự đầu tiên: jxiao -> JX, dung.tran -> DT
   function firstTwoChars(raw) {
     const s = String(raw || "").trim();
     if (!s) return "?";
@@ -887,6 +781,180 @@
   }
   makeDD("type", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
   $("foot").textContent = "Leave Request Portal · " + APP_VERSION + " · build " + APP_BUILD;
+
+  // ===== Policies & Holidays (100% từ GET) =====
+  let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [];
+  let policyLang = "vi", policiesLoaded = false;
+
+  function normalizePoliciesPayload(raw) {
+    const arr = Array.isArray(raw) ? raw : (raw?.value || raw?.items || raw?.data || []);
+    const rows = Array.isArray(raw?.policies) ? raw.policies : [];
+    const notes = Array.isArray(raw?.notes) ? raw.notes : [];
+
+    for (const item of arr) {
+      if (!item || typeof item !== "object") continue;
+      if ("nameVi" in item || "nameEn" in item || "Request_Name_VI" in item) {
+        rows.push({
+          sort: Number(item.sort ?? item.Sort_Order ?? 0),
+          nameVi: item.nameVi ?? item.Request_Name_VI ?? "",
+          nameEn: item.nameEn ?? item.Request_Name_EN ?? "",
+          allowed: item.allowed ?? item.Allowed ?? "",
+          emphasis: String(item.emphasis ?? item.Emphasis ?? "") === "1" || item.emphasis === true,
+          group: item.group ?? item.Group_Key ?? ""
+        });
+      }
+      if ("type" in item || "section" in item || "Block_Type" in item || "Section_Id" in item) {
+        notes.push({
+          section: item.section ?? item.Section_Id ?? "",
+          type: item.type ?? item.Block_Type ?? "",
+          titleVi: item.titleVi ?? item.Title_VI ?? "",
+          titleEn: item.titleEn ?? item.Title_EN ?? "",
+          col1Vi: item.col1Vi ?? item.Col1_VI ?? "",
+          col1En: item.col1En ?? item.Col1_EN ?? "",
+          col2Vi: item.col2Vi ?? item.Col2_VI ?? "",
+          col2En: item.col2En ?? item.Col2_EN ?? "",
+          textVi: item.textVi ?? item.Text_VI ?? "",
+          textEn: item.textEn ?? item.Text_EN ?? "",
+          url: item.url ?? item.Url ?? "",
+          tone: item.tone ?? item.Tone ?? "",
+          icon: item.icon ?? item.Icon_Url ?? ""
+        });
+      }
+    }
+    rows.sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    POLICY_ROWS = rows;
+    POLICY_NOTES = notes;
+    policiesLoaded = true;
+  }
+
+  function normalizeHolidaysPayload(raw) {
+    const arr = Array.isArray(raw) ? raw : (raw?.holidays || raw?.value || raw?.items || raw?.data || []);
+    HOLIDAYS = arr.filter(x => x && typeof x === "object").map(x => ({
+      holiday: x.holiday ?? x.Holiday ?? "",
+      day: x.day ?? x.Date ?? "",
+      type: x.type ?? x.Type ?? "",
+      location: x.location ?? x.Location ?? "",
+      photo: x.photo ?? x.Photo ?? ""
+    }));
+  }
+
+  function renderPoliciesModal() {
+    const box = $("policyBody");
+    const isViEn = policyLang === "vi";
+
+    if (!policiesLoaded && !POLICY_ROWS.length && !POLICY_NOTES.length) {
+      box.innerHTML = `<div class="empty">${isViEn ? "Đang tải dữ liệu chính sách từ hệ thống..." : "Loading policies data..."}</div>`;
+      return;
+    }
+
+    const hName = isViEn ? "Hạng mục nghỉ phép · Request Name" : "Request Name";
+    const hAllow = isViEn ? "Quy định · Allowed" : "Allowed";
+
+    const rowsHtml = POLICY_ROWS.length
+      ? POLICY_ROWS.map(r => {
+          const nameHtml = isViEn
+            ? `${esc(r.nameVi || r.nameEn)}${r.nameEn && r.nameVi ? `<span class="pol-sub">${esc(r.nameEn)}</span>` : ""}`
+            : esc(r.nameEn || r.nameVi);
+          return `<tr class="${r.emphasis ? "emph" : ""}"><td>${nameHtml}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`;
+        }).join("")
+      : `<tr><td colspan="2" class="empty">${isViEn ? "Chưa có dữ liệu bảng" : "No table rows"}</td></tr>`;
+
+    // Nhóm POLICY_NOTES theo section
+    const sections = [];
+    const map = new Map();
+    for (const n of POLICY_NOTES) {
+      const key = n.section || "general";
+      if (!map.has(key)) { const s = { key, header: null, blocks: [] }; map.set(key, s); sections.push(s); }
+      if (n.type === "header") map.get(key).header = n;
+      else map.get(key).blocks.push(n);
+    }
+
+    const accHtml = sections.map((sec, idx) => {
+      const h = sec.header || { titleVi: sec.key, titleEn: sec.key, icon: "" };
+      const title = isViEn
+        ? `${esc(h.titleVi || h.titleEn)}${h.titleEn && h.titleVi ? ` <span style="color:var(--muted);font-weight:500">· ${esc(h.titleEn)}</span>` : ""}`
+        : esc(h.titleEn || h.titleVi);
+      const iconUrl = safeUrl(h.icon);
+
+      let bodyHtml = "";
+      let subRows = [];
+      let subHeader = null;
+      const flushSub = () => {
+        if (!subHeader && !subRows.length) return;
+        const thHtml = subHeader
+          ? `<thead><tr><th>${esc(isViEn ? (subHeader.col1Vi || subHeader.col1En) : (subHeader.col1En || subHeader.col1Vi))}</th><th>${esc(isViEn ? (subHeader.col2Vi || subHeader.col2En) : (subHeader.col2En || subHeader.col2Vi))}</th></tr></thead>`
+          : "";
+        const tbHtml = subRows.map(sr => `<tr><td>${esc(isViEn ? (sr.col1Vi || sr.col1En) : (sr.col1En || sr.col1Vi))}</td><td>${esc(isViEn ? (sr.col2Vi || sr.col2En) : (sr.col2En || sr.col2Vi))}</td></tr>`).join("");
+        bodyHtml += `<table class="sub-tbl">${thHtml}<tbody>${tbHtml}</tbody></table>`;
+        subHeader = null; subRows = [];
+      };
+
+      for (const b of sec.blocks) {
+        if (b.type === "subtable_header") { flushSub(); subHeader = b; continue; }
+        if (b.type === "subtable_row") { subRows.push(b); continue; }
+        flushSub();
+        const toneCls = b.tone === "attention" ? "tone-attention" : b.tone === "warning" ? "tone-warning" : "";
+        const txt = isViEn ? (b.textVi || b.titleVi || b.textEn || b.titleEn) : (b.textEn || b.titleEn || b.textVi || b.titleVi);
+        const link = safeUrl(b.url);
+        if (b.type === "link" && link) {
+          bodyHtml += `<div class="${toneCls}" style="margin:4px 0"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(txt)}</a></div>`;
+        } else {
+          bodyHtml += `<div class="${toneCls}" style="margin:4px 0">${fmtMultiline(txt)}</div>`;
+        }
+      }
+      flushSub();
+
+      return `<div class="acc-item ${idx === 0 ? "open" : ""}">
+        <button type="button" class="acc-hd">
+          ${iconUrl ? `<img src="${esc(iconUrl)}" alt="" onerror="this.style.display='none'">` : ""}
+          <span>${title}</span><i class="bi bi-chevron-down chev"></i>
+        </button>
+        <div class="acc-body">${bodyHtml}</div>
+      </div>`;
+    }).join("");
+
+    let holHtml = "";
+    if (HOLIDAYS.length) {
+      const hTitle = isViEn ? "Ngày nghỉ lễ · Holidays" : "Holidays";
+      holHtml = `<div class="acc-item">
+        <button type="button" class="acc-hd"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>${hTitle} (${HOLIDAYS.length})</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="hol-list">${HOLIDAYS.map(h => {
+          const p = safeUrl(h.photo);
+          return `<div class="hol-card">
+            ${p ? `<img src="${esc(p)}" alt="" onerror="this.style.display='none'">` : ""}
+            <div><b>${esc(h.holiday)}</b><div class="pol-sub">${esc(fmtDate(h.day) || h.day)}${h.location ? " · " + esc(h.location) : ""}${h.type ? " · " + esc(h.type) : ""}</div></div>
+          </div>`;
+        }).join("")}</div></div>
+      </div>`;
+    }
+
+    box.innerHTML = `
+      <table class="pol-table"><thead><tr><th>${hName}</th><th class="nw">${hAllow}</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      ${accHtml}
+      ${holHtml}
+    `;
+    box.querySelectorAll(".acc-hd").forEach(btn => {
+      btn.onclick = () => btn.parentElement.classList.toggle("open");
+    });
+  }
+
+  $("openPolicies").onclick = async () => {
+    renderPoliciesModal();
+    $("policyModal").classList.add("show");
+    if (!policiesLoaded && POLICIES_URL) {
+      try { await loadPoliciesAndHolidays(false); renderPoliciesModal(); }
+      catch (e) { toast("Policies load failed: " + e.message, false); }
+    }
+  };
+  $("closePolicies").onclick = () => $("policyModal").classList.remove("show");
+  $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
+  document.querySelectorAll(".lang-btn").forEach(b => {
+    b.onclick = () => {
+      policyLang = b.dataset.lang;
+      document.querySelectorAll(".lang-btn").forEach(x => x.classList.toggle("active", x === b));
+      renderPoliciesModal();
+    };
+  });
 
   // ===== date range picker (Create) =====
   let rs = null, re = null, viewY, viewM, picking = false, hover = null;
@@ -1051,8 +1119,7 @@
 
   function renderHistory() {
     const curYear = today.getFullYear();
-    const fromVal = $("hFrom").value;
-    const toVal   = $("hTo").value;
+    const fromVal = $("hFrom").value, toVal = $("hTo").value;
 
     const rows = HISTORY.filter(h => {
       if (h.type !== selectedHistoryType) return false;
@@ -1190,25 +1257,6 @@
     window.addEventListener("scroll", hide, true);
   })();
 
-  function demoData() {
-    const d = (y, m, dd) => y + "-" + pad(m) + "-" + pad(dd);
-    const out = {
-      balance: { used:14, taken:14, expired:0, available:3, lastYear:5, expiresSoon:2 },
-      history: [
-        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00", approver:"jxiao@company.com", comment:"OK" },
-        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip", approver:"dung.tran@company.com", comment:"Reschedule" },
-        { type:"PTO", start:d(2026,12,30), end:d(2026,12,30), status:"Approved", created:"2026-12-03T09:11:00", approver:"lan.nguyen@company.com", comment:"Approved" },
-        { type:"PTO", start:d(2026,12,31), end:d(2026,12,31), status:"Waiting for Approval", created:"2026-12-03T09:10:00" },
-        { type:"PTO", start:d(2026,12,9), end:d(2026,12,9), status:"Approved", created:"2026-12-01T10:00:00" },
-        { type:"PTO", start:d(2026,8,31), end:d(2026,8,31), status:"Approved", created:"2026-08-20T10:00:00" },
-        { type:"PTO", start:d(2026,6,30), end:d(2026,6,30), status:"Approved", created:"2026-06-20T10:00:00" },
-        { type:"PTO", start:d(2026,5,11), end:d(2026,5,11), status:"Approved", created:"2026-05-02T10:00:00" },
-        { type:"PTO", start:d(2027,2,1), end:d(2027,2,1) }, { type:"PTO", start:d(2027,2,2), end:d(2027,2,2) }, { type:"PTO", start:d(2027,2,3), end:d(2027,2,3) }, { type:"PTO", start:d(2026,1,19), end:d(2026,1,19) }, { type:"PTO", start:d(2026,1,20), end:d(2026,1,20) }
-      ]
-    };
-    out.requests = out.history.filter(h => h.created);
-    return out;
-  }
   function applyData(data) { renderBalance(data.balance); HISTORY = data.history || []; REQUESTS = data.requests || data.history || []; renderAll(); }
 
   // ===== auth =====
@@ -1272,15 +1320,28 @@
     if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
     return j;
   }
+  async function loadPoliciesAndHolidays(silent) {
+    const jobs = [];
+    if (POLICIES_URL) jobs.push(postJSON(POLICIES_URL, { clientVersion: APP_VERSION }).then(normalizePoliciesPayload));
+    if (HOLIDAYS_URL) jobs.push(postJSON(HOLIDAYS_URL, { clientVersion: APP_VERSION }).then(normalizeHolidaysPayload));
+    const res = await Promise.allSettled(jobs);
+    if (!silent) {
+      const err = res.find(x => x.status === "rejected");
+      if (err) throw err.reason;
+    }
+  }
   const setLoading = on => document.body.classList.toggle("loading", on);
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   async function refresh0(silent) {
-    if (new URLSearchParams(location.search).has("demo")) { applyData(demoData()); return; }
     if (!READ_URL) { if (!silent) toast("READ_URL is not configured (read flow)", false); return; }
     const token = await getToken();
-    const j = await postJSON(READ_URL, { accessToken: token, clientVersion: APP_VERSION });
+    const [j] = await Promise.all([
+      postJSON(READ_URL, { accessToken: token, clientVersion: APP_VERSION }),
+      loadPoliciesAndHolidays(true)
+    ]);
     if (j.name || j.email) setUser(j.name, j.email);
     applyData(j);
+    if ($("policyModal").classList.contains("show")) renderPoliciesModal();
   }
   $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; b.classList.add("busy"); try { await refresh(false); } catch (e) { toast("Refresh failed: " + e.message, false); } finally { b.disabled = false; b.classList.remove("busy"); } };
 
@@ -1303,8 +1364,16 @@
 
   // ===== init =====
   renderLegend(); renderTable(); renderHistory(); renderPoliciesModal();
-  if (new URLSearchParams(location.search).has("demo")) applyData(demoData());
-  else if (READ_URL) { setLoading(true); teamsReady.then(() => { if (inTeams) return refresh(true); setLoading(false); }).catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); }); }
+  if (READ_URL) {
+    setLoading(true);
+    teamsReady.then(() => {
+      loadPoliciesAndHolidays(true).then(() => {
+        if ($("policyModal").classList.contains("show")) renderPoliciesModal();
+      });
+      if (inTeams) return refresh(true);
+      setLoading(false);
+    }).catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); });
+  }
 </script>
 </body>
 </html>
