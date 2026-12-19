@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v35)</title>
+<title>Leave Request Portal (v36)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -67,7 +67,7 @@
   .top-header {
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     padding: 8px 14px 8px 18px; margin-bottom: 18px;
-    border-radius: var(--radius); position: relative; z-index: 45;
+    border-radius: var(--radius); position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 45;
   }
   .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .nav-btn {
@@ -183,6 +183,7 @@
   .ddi .code { font-weight:700; min-width:46px; } .ddi .nm { color: var(--muted); flex:1; } .ddi .ck { color: var(--accent); font-size:16px; }
   textarea.ctl { resize:vertical; min-height:62px; }
   #note { min-height:118px; }
+  #note.invalid { box-shadow: inset 0 0 0 1.5px var(--bad); }
   .rangebtn { display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer; }
   .rangebtn i { color: var(--accent); font-size:19px; }
   .rangebtn .ph { color: var(--muted); }
@@ -264,7 +265,7 @@
     width:20px; height:20px; min-width:20px; border-radius:50%;
     display:grid; place-items:center; font-size:9px; font-weight:800;
     background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal);
-    border:1px solid color-mix(in srgb, var(--teal) 35%, transparent); overflow:hidden; flex:none;
+    border:0; overflow:hidden; flex:none;
   }
   .ap-av img { width:100%; height:100%; object-fit:cover; display:block; }
   .msg-body { display:flex; flex-direction:column; justify-content:center; gap:1px; min-width:0; }
@@ -329,6 +330,7 @@
   .langtog { display:inline-flex; background: var(--input); border-radius:10px; padding:2px; }
   .langtog button { border:0; background:none; color: var(--muted); font:inherit; font-weight:800; font-size:11.5px; padding:6px 10px; border-radius:8px; cursor:pointer; }
   .langtog button.on { background: var(--accent); color: var(--on-accent); }
+  .pol-subrow td:nth-child(2) { padding-left:34px; color: var(--muted); font-size:12.5px; }
   .pol-ic { margin-right:8px; color: var(--accent); }
   .pol-no { color: var(--muted); width:28px; }
   .pol-more { margin:10px auto 2px; display:flex; }
@@ -346,7 +348,7 @@
   .acc-item.open .acc-hd i.chev { transform: rotate(180deg); }
   .acc-body { display: none; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted); border-top: 1px solid var(--border); }
   .acc-item.open .acc-body { display: block; }
-  .acc-body a { color: var(--accent); word-break: break-word; }
+  .acc-body a { color: var(--teal); word-break: break-word; }
   .acc-body .tone-attention { color: var(--bad); }
   .acc-body .tone-warning { color: var(--warn); font-weight: 700; }
   .sub-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
@@ -426,7 +428,19 @@
   .res-tabs { display:flex; gap:6px; margin:0 0 12px; }
   .res-tab { display:inline-flex; align-items:center; gap:7px; border:0; background: var(--input); color: var(--muted); font:inherit; font-weight:700; font-size:13px; padding:8px 14px; border-radius:12px; cursor:pointer; }
   .res-tab:hover { color: var(--text); } .res-tab.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
-  .res-org { height: min(660px, 82vh); overflow-y:auto; scrollbar-width:thin; display:grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap:14px; align-content:start; }
+  .res-org { height: min(660px, 82vh); overflow:auto; scrollbar-width:thin; display:block; }
+  .org-row5 { display:grid; grid-auto-flow:column; grid-auto-columns: minmax(230px, 1fr); gap:12px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; }
+  .org-row { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+  .org-cols { display:flex; gap:12px; align-items:flex-start; min-width:min-content; }
+  .org-col { flex:0 0 270px; display:flex; flex-direction:column; gap:12px; }
+  .org-role { display:flex; align-items:center; gap:8px; padding:4px 0; }
+  .org-role .rl { flex:0 0 58px; font-size:11.5px; font-weight:800; color: var(--muted); } .org-role .rl small { margin-left:4px; font-weight:600; opacity:.8; }
+  .org-role .stack { display:flex; flex-wrap:wrap; padding-left:10px; }
+  .org-av { border:0; background:none; padding:0; margin-left:-10px; margin-bottom:4px; border-radius:50%; cursor:pointer; box-shadow: 0 0 0 2px var(--input); transition: transform .12s; position:relative; }
+  .org-av:hover { transform: translateY(-3px) scale(1.12); z-index:5; }
+  .org-av.lead { box-shadow: 0 0 0 2px var(--accent); z-index:1; }
+  .org-card .coach i, .lead-ic { color: var(--accent); font-size:10px; }
+  .org-m .ob { margin-left:auto; font-size:10.5px; color: var(--muted); white-space:nowrap; }
   .res-org[hidden] { display:none; }
   .org-card { background: var(--input); border-radius:16px; padding:12px 12px 8px; min-width:0; }
   .org-card h5 { margin:0 0 2px; font-size:14px; font-weight:800; display:flex; justify-content:space-between; gap:8px; }
@@ -567,8 +581,23 @@
   .inf .inline { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; }
   .inf .inline .sep { color: var(--muted); }
 
+  /* Holidays palette: grey/white (VN = strong, US = softer), photo visible behind glass plates */
+  .hol-m h4, .hol-m .hcal, .hol-m .hl, .hol-m .pol-sub { background: color-mix(in srgb, var(--pop) 66%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius:10px; }
+  .hol-m h4 { padding:5px 8px; } .hol-m .hcal { padding:4px; } .hol-m .hl { padding:7px 9px; } .hol-m .hcal .hc.we { color: color-mix(in srgb, var(--text) 62%, transparent); }
+  .hol-m .hcal .hc.hol { color: var(--pop); } .hol-m .hcal .hc.hl-ext { color: var(--text); } .hol-m .hcal .hc.evt { color:#fff; }
+  .hcal .hc.hol { background: color-mix(in srgb, var(--text) 88%, transparent); color: var(--pop); font-weight:800; }
+  .hcal .hc.hol.loc-US { background: color-mix(in srgb, var(--text) 46%, transparent); color: var(--pop); }
+  .hcal .hc.hl-ext { background: color-mix(in srgb, var(--text) 26%, transparent); color: var(--text); font-weight:700; }
+  .hcal .hc.hl-ext.loc-US { background: color-mix(in srgb, var(--text) 14%, transparent); }
+  .hcal .hc.evt { background: color-mix(in srgb, var(--teal) 85%, transparent); }
+  .hol-yr .tot, .hol-m h4 .mn.curm { background: color-mix(in srgb, var(--text) 86%, transparent); color: var(--pop); }
+  .hol-m h4 .cnt { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); }
+  .hl li b { color: var(--text); }
+  .flagbtn.on { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 80%, transparent); background: color-mix(in srgb, var(--text) 14%, transparent); }
   @keyframes shimmer { from { background-position:-200% 0; } to { background-position:200% 0; } }
   @keyframes spin { to { transform:rotate(360deg); } }
+  body.boot .panel > *, .res-boot .panel > * { visibility:hidden; }
+  body.boot .panel, .res-boot .panel { min-height:120px; overflow:hidden; }
   body.loading .panel::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5;
     background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--text) 9%, transparent) 50%, transparent 70%); background-size:200% 100%; animation: shimmer 1.3s linear infinite; }
   body.loading #pctNum, body.loading .balrow .big, body.loading .balrow li b, body.loading #chips, body.loading #bars, body.loading #tbody { opacity:.35; transition: opacity .3s; }
@@ -606,7 +635,7 @@
   }
 </style>
 </head>
-<body>
+<body class="loading boot">
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <div class="wrap">
 
@@ -708,7 +737,7 @@
             </div>
           </div>
         </div>
-        <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="5" placeholder="Reason / notes (optional)"></textarea></div>
+        <div class="field top"><label for="note">Message *</label><textarea class="ctl" id="note" rows="5" placeholder="Reason / notes (required)" required></textarea></div>
         <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
         <div class="actions">
           <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
@@ -770,7 +799,7 @@
   </section>
 
   <!-- VIEW 3: CESBook (Resources dashboard) -->
-  <section id="view-cesbook" class="view-section">
+  <section id="view-cesbook" class="view-section res-boot">
     <div class="glass panel res-overview" style="margin-bottom:18px">
       <div class="res-head">
         <h2 class="ptitle">Overview</h2>
@@ -803,7 +832,7 @@
   <div class="modal-box">
     <div class="modal-hd">
       <h3 id="polTitle"><i class="bi bi-file-earmark-text" style="color:var(--accent)"></i><span>Leave Policies</span></h3>
-      <div style="display:flex;align-items:center;gap:8px"><div class="langtog" id="polLang"><button type="button" class="on" data-l="en">EN</button><button type="button" data-l="vi">VI</button></div>
+      <div style="display:flex;align-items:center;gap:8px"><div class="langtog" id="polLang"><button type="button" data-l="en">EN</button><button type="button" class="on" data-l="vi">VI</button></div>
       <button type="button" class="modal-close" id="closePolicies" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
     </div>
     <div class="modal-body" id="policyBody"></div>
@@ -827,8 +856,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION  = "v35";
-  const APP_BUILD    = "2026-12-19m";
+  const APP_VERSION  = "v36";
+  const APP_BUILD    = "2026-12-19n";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -979,7 +1008,7 @@
   let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [], polShowAll = false;
   let policiesLoaded = false, holidaysLoaded = false, polReq = null, holReq = null, polErr = "", holErr = "";
   const truthy = v => v === true || /^(1|true|yes|y)$/i.test(String(v ?? "").trim());
-  let polLang = "en";
+  let polLang = "vi";
   const en = (e, v) => polLang === "vi" ? String(v || e || "") : String(e || v || "");
 
   function normalizePolicies(raw) {
@@ -1034,13 +1063,18 @@
         : '<div class="empty">Loading policies...</div>';
       return;
     }
-    const hasPrio = POLICY_ROWS.some(r => r.priority), shown = hasPrio && !polShowAll ? POLICY_ROWS.filter(r => r.priority) : POLICY_ROWS;
+    // Sort_Order 1.1, 1.2 ... = sub-items of item 1 (indented, not numbered)
+    const isSubR = r => Math.abs(r.sort - Math.round(r.sort)) > 1e-9, parentOf = r => Math.floor(r.sort + 1e-9);
+    const hasPrio = POLICY_ROWS.some(r => r.priority);
+    const topShown = new Set(POLICY_ROWS.filter(r => !isSubR(r) && (!hasPrio || polShowAll || r.priority)).map(r => parentOf(r)));
+    const shown = POLICY_ROWS.filter(r => isSubR(r) ? (polShowAll || !hasPrio ? true : topShown.has(parentOf(r)) || r.priority) : (!hasPrio || polShowAll || r.priority));
     const polType = r => { const t = [r.nameEn, r.nameVi, r.group].join(" ");
       return /non.?paid|unpaid|không lương|npto/i.test(t) ? "NPTO" : /sick|\bsl\b|\bốm\b/i.test(t) ? "SL" : /work from home|\bwfh\b/i.test(t) ? "WFH" : /marri|wedding|kết hôn/i.test(t) ? "MAR"
         : /maternity|thai sản/i.test(t) ? "MAT" : /paternity/i.test(t) ? "PAT" : /bereave|funeral|tang/i.test(t) ? "BVM" : /paid|pto|annual|phép năm/i.test(t) ? "PTO" : ""; };
+    let polNo = 0;
     const rowsHtml = shown.length
-      ? shown.map((r, i) => { const c = polType(r), ic = c ? `<i class="bi ${typeOf(c).i} pol-ic"></i>` : '<i class="bi bi-calendar-check pol-ic"></i>';
-          return `<tr class="${r.emphasis ? "emph" : ""}"><td class="nw pol-no">${i + 1}</td><td>${ic}${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`; }).join("")
+      ? shown.map((r) => { const sub = isSubR(r); if (!sub) polNo++; const c = polType(r), ic = c ? `<i class="bi ${typeOf(c).i} pol-ic"></i>` : '<i class="bi bi-calendar-check pol-ic"></i>';
+          return `<tr class="${r.emphasis ? "emph" : ""} ${sub ? "pol-subrow" : ""}"><td class="nw pol-no">${sub ? "" : polNo}</td><td>${sub ? "" : ic}${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`; }).join("")
       : '<tr><td colspan="3" class="empty">No policy rows</td></tr>';
     const moreBtn = hasPrio ? `<button type="button" class="btn pol-more" id="polToggle">${polShowAll ? "Show priority only" : "Show all (" + POLICY_ROWS.length + ")"}</button>` : "";
 
@@ -1080,8 +1114,10 @@
         const txt = en(b.textEn, b.textVi) || en(b.titleEn, b.titleVi) || [en(b.col1En, b.col1Vi), en(b.col2En, b.col2Vi)].filter(Boolean).join(" - ");
         if (!txt) continue;
         const link = safeUrl(b.url);
+        const lm = link ? String(txt).match(/^([\s\S]*?)\(([^()]*)\)\s*$/) : null;
         bodyHtml += link
-          ? `<div class="${toneCls}" style="margin:4px 0"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(txt)}</a></div>`
+          ? (lm ? `<div class="${toneCls}" style="margin:4px 0">${fmtMultiline(lm[1])}(<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(lm[2])}</a>)</div>`
+                : `<div class="${toneCls}" style="margin:4px 0"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(txt)}</a></div>`)
           : `<div class="${toneCls}" style="margin:4px 0">${fmtMultiline(txt)}</div>`;
       }
       flushSub();
@@ -1135,14 +1171,14 @@
     const now = new Date(), cy = now.getFullYear(), t0 = new Date(cy, now.getMonth(), now.getDate());
     const maxY = Math.max(cy + 1, ...all.map(x => x.d.getFullYear()));
     // marks: holiday (+ days-off span, + weekends touching it) share the photo; an event only marks its own cell(s)
-    const mark = {}, byMonth = {}, put = (d, v) => { const k = isoKey(d); if (!mark[k]) mark[k] = v; };
-    list.forEach(x => { const ev = isEventT(x.h.type), u = imgSrc(x.h.photo), name = holName(x.h.holiday), n = holSpan(x.h.holiday);
+    const mark = {}, byMonth = {}, put = (d, v) => { const k = isoKey(d); if (!mark[k]) mark[k] = v; }, workOff = { VN: new Set(), US: new Set() };
+    list.forEach(x => { const ev = isEventT(x.h.type), u = imgSrc(x.h.photo), name = holName(x.h.holiday), n = holSpan(x.h.holiday), loc = flagKey(x.h.location);
       // n = number of WORKING days off; weekends inside the run are highlighted but not counted
       const d = new Date(x.d); let cnt = 0, guard = 0;
-      while (cnt < n && guard++ < 60) { put(d, { kind: ev ? "ev" : "hol", u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); const w = d.getDay(); if (w !== 0 && w !== 6) cnt++; d.setDate(d.getDate() + 1); } });
+      while (cnt < n && guard++ < 60) { put(d, { kind: ev ? "ev" : "hol", loc, u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); const w = d.getDay(); if (w !== 0 && w !== 6) { cnt++; if (!ev) workOff[loc].add(isoKey(d)); } d.setDate(d.getDate() + 1); } });
     list.forEach(x => { if (isEventT(x.h.type)) return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
       const a = new Date(x.d), b = new Date(x.d); { let cnt = 0, g = 0; const e = new Date(x.d); while (cnt < n && g++ < 60) { b.setTime(e.getTime()); const w = e.getDay(); if (w !== 0 && w !== 6) cnt++; e.setDate(e.getDate() + 1); } }
-      [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", u, n: name }); } }); });
+      [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", loc: flagKey(x.h.location), u, n: name }); } }); });
     list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (byMonth[k] = byMonth[k] || []).push(x); });
     let html = "";
     for (let y = cy; y <= maxY; y++) {
@@ -1150,7 +1186,8 @@
       for (let m = 0; m < 12; m++) {
         const items = byMonth[y + "-" + m] || [], first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
         const isCur = y === cy && m === now.getMonth();
-        let offDays = 0; for (let d = 1; d <= dim; d++) { const mk = mark[isoKey(new Date(y, m, d))], w = new Date(y, m, d).getDay(); if (mk && mk.kind === "hol" && w !== 0 && w !== 6) offDays++; }
+        // badge = working days off of type Holiday, Vietnam only (US when the US flag is selected)
+        const bl = holLoc === "US" ? "US" : "VN"; let offDays = 0; for (let d = 1; d <= dim; d++) if (workOff[bl].has(isoKey(new Date(y, m, d)))) offDays++;
         yTotal += offDays;
         const cells = []; for (let i = 0; i < off; i++) cells.push(null); for (let d = 1; d <= dim; d++) cells.push(d); while (cells.length % 7) cells.push(null);
         let g = "", any = false;
@@ -1159,13 +1196,13 @@
           if (!wk.some(d => d && mark[isoKey(new Date(y, m, d))])) continue;   // only weeks that carry a holiday / event / adjoining weekend
           any = true;
           g += wk.map(d => { if (!d) return "<div></div>"; const dt = new Date(y, m, d), w = dt.getDay(), mk = mark[isoKey(dt)];
-            const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (mk ? " hl-" + mk.kind + (mk.kind === "hol" ? " hol" : mk.kind === "ev" ? " evt" : "") + (dt < t0 ? " past" : "") : "");
+            const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (mk ? " hl-" + mk.kind + (mk.kind === "hol" ? " hol" : mk.kind === "ev" ? " evt" : "") + " loc-" + (mk.loc || "VN") + (dt < t0 ? " past" : "") : "");
             return `<div class="${cls}" ${mk ? `data-tip="${esc(mk.n)}"` : ""}>${d}</div>`; }).join("");
         }
         if (!any && !isCur) continue;
         if (any) g = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + g;
         const pick = items.find(x => flagKey(x.h.location) === "VN" && imgSrc(x.h.photo)) || items.find(x => imgSrc(x.h.photo));
-        const bg = pick ? ` style="background-image:linear-gradient(color-mix(in srgb, var(--pop) 78%, transparent), color-mix(in srgb, var(--pop) 86%, transparent)), url('${esc(imgSrc(pick.h.photo))}')"` : "";
+        const bg = pick ? ` style="background-image:linear-gradient(color-mix(in srgb, var(--pop) 12%, transparent), color-mix(in srgb, var(--pop) 38%, transparent)), url('${esc(imgSrc(pick.h.photo))}')"` : "";
         const li = items.map(x => { const nm = holName(x.h.holiday), n = holSpan(x.h.holiday);
           return `<li class="${x.d < t0 ? "past" : ""}"><b>${pad(x.d.getDate())}</b><span class="n" data-tip="${esc(nm)}">${esc(nm)}</span>${x.h.location ? `<img class="fl" alt="${esc(x.h.location)}" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}</li>`; }).join("");
         mh += `<div class="hol-m ${isCur ? "cur" : ""}"${bg}><h4><b class="mn ${isCur ? "curm" : ""}">${first.toLocaleDateString("en-US", { month:"long" })}</b>${offDays ? `<span class="cnt" data-tip="${offDays} working day${offDays > 1 ? "s" : ""} off">${offDays}</span>` : ""}</h4>${any ? `<div class="hcal">${g}</div>` : '<div class="pol-sub">No holidays</div>'}${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
@@ -1603,7 +1640,8 @@
     if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
     return j;
   }
-  const setLoading = on => document.body.classList.toggle("loading", on);
+  const setLoading = on => { document.body.classList.toggle("loading", on); if (!on) document.body.classList.remove("boot"); };
+  document.addEventListener("input", e => { if (e.target && e.target.id === "note") e.target.classList.remove("invalid"); });
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   let bgDone = false;
   function bgPrefetch() {   // after the first GET finishes: warm Policies, Holidays, Resources in the background
@@ -1628,6 +1666,7 @@
     const btn = $("submit");
     const rs = createPick.S.rs, re = createPick.S.re;
     if (!rs) return toast("Please select your leave dates", false);
+    if (!$("note").value.trim()) { $("note").classList.add("invalid"); $("note").focus(); return toast("Message is required", false); }
     if (FLOW_URL.startsWith("PASTE_")) return toast("FLOW_URL has not been set in index.html", false);
     const startDate = rs, endDate = re || rs;
     btn.disabled = true;
@@ -1661,6 +1700,7 @@
         on: parseDate(x.onboard), off: parseDate(x.endDate), birth: parseDate(x.birthday), photoSrc: imgSrc(x.photo) });
     });
   }
+  const isContractor = r => /contractor|freelanc|^contract$/i.test(String(r.contract || "").trim());
   const leftByStatus = r => /terminat|resign|inactive|offboard|\bleft\b/i.test(String(r.status || ""));
   const isLeftNow = r => (r.off && r.off <= new Date()) || leftByStatus(r);
   const refDate = y => y >= new Date().getFullYear() ? new Date() : new Date(y, 11, 31, 23, 59, 59);
@@ -1719,6 +1759,7 @@
     if (/\bops?\b|operation/i.test(t)) return "Ops";
     if (/\bqa\b|test|quality/i.test(t)) return "QA";
     if (/business\s*analy|project\s*man|product\s*man|scrum|^(ba|pm|sm)\b/i.test(t)) return "PM/BA/SM";
+    if (/infra|network|sys\s*admin/i.test(t)) return "Infra";
     if (/dev|engineer|program/i.test(t)) return "DEV";
     if (/^is\b|information\s*system/i.test(t)) return "IS";
     const w = t.split(/\s+/); return w.length > 1 ? w.map(x => x[0]).join("").toUpperCase().slice(0, 4) : (t.length <= 3 ? t.toUpperCase() : t.slice(0, 5));
@@ -1735,10 +1776,11 @@
     const onYears = RESOURCES.map(r => r.on && r.on.getFullYear()).filter(Boolean);
     const first = Math.max(Math.min(...onYears, cur), cur - 7), years = []; for (let y = first; y <= cur; y++) years.push(y);
     const y = Math.min(Math.max(resYear, first), cur), yi = years.indexOf(y);
-    const hc = years.map(yy => RESOURCES.filter(r => activeAtYear(r, yy)).length);
-    const hires = years.map(yy => RESOURCES.filter(r => r.on && r.on.getFullYear() === yy).length);
-    const terms = years.map(yy => RESOURCES.filter(r => r.off && r.off.getFullYear() === yy).length);
-    const nm = r => r.account || r.name, hireNames = years.map(yy => RESOURCES.filter(r => r.on && r.on.getFullYear() === yy).map(nm)), termNames = years.map(yy => RESOURCES.filter(r => r.off && r.off.getFullYear() === yy).map(nm));
+    const emp = RESOURCES.filter(r => !isContractor(r));   // charts exclude contractors
+    const hc = years.map(yy => emp.filter(r => activeAtYear(r, yy)).length);
+    const hires = years.map(yy => emp.filter(r => r.on && r.on.getFullYear() === yy).length);
+    const terms = years.map(yy => emp.filter(r => r.off && r.off.getFullYear() === yy).length);
+    const nm = r => r.account || r.name, hireNames = years.map(yy => emp.filter(r => r.on && r.on.getFullYear() === yy).map(nm)), termNames = years.map(yy => emp.filter(r => r.off && r.off.getFullYear() === yy).map(nm));
     const act = RESOURCES.filter(r => activeAtYear(r, y));
     const prev = a => yi > 0 ? a[yi - 1] : null;
 
@@ -1835,16 +1877,35 @@
     if (scroll) { const el = $("resItems").querySelector(`.res-item[data-key="${CSS.escape(key)}"]`); if (el) { const c = $("resItems"); if (el.offsetTop < c.scrollTop || el.offsetTop + el.offsetHeight > c.scrollTop + c.clientHeight) c.scrollTop = el.offsetTop - 8; } }
   }
   let resTab = "dir";
+  const isLeadR = r => /lead/i.test(String(r.title || ""));
+  const ORG_COLORS = [/yellow/i, /orange/i, /green/i, /purple/i, /gr[ae]y/i];
+  const ROLE_COLS = [["DEV"], ["QA"], ["IS"], ["UAT", "Ops"], ["Infra", "PM/BA/SM"]];
+  const byOnboard = (a, b) => (a.on ? a.on.getTime() : 9e15) - (b.on ? b.on.getTime() : 9e15);
+  const memTip = r => [r.account || r.name, r.name !== (r.account || r.name) ? r.name : "", r.title, r.email, r.on ? "Onboard " + fmtDate(r.onboard) : ""].filter(Boolean).join("\n");
   function renderOrg() {
     const box = $("resOrg"); if (resTab === "dir") return;
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
-    const cur = RESOURCES.filter(r => /current/i.test(String(r.status || ""))), groups = {};
-    cur.forEach(r => { const k = resTab === "group" ? (String(r[RES_GROUP_FIELD] || "").trim() || "No group") : roleAbbr(r.role); (groups[k] = groups[k] || []).push(r); });
-    const keys = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || a.localeCompare(b));
-    box.innerHTML = keys.map(k => { const mem = groups[k].sort((a, b) => roleAbbr(a.role).localeCompare(roleAbbr(b.role)) || String(a.email || a.name).toLowerCase().localeCompare(String(b.email || b.name).toLowerCase()));
-      const coaches = resTab === "group" ? [...new Set(mem.map(r => String(r[RES_MANAGER_FIELD] || "").trim()).filter(Boolean))] : [];
-      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${coaches.length ? `<div class="coach"><i class="bi bi-person-badge"></i> ${esc(coaches.join(", "))}</div>` : ""}
-        ${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}">${rav(r, 30).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="t"><b>${esc(r.account || r.name)}</b><small>${esc(resTab === "group" ? (roleAbbr(r.role) + (r.title ? " · " + r.title : "")) : (r.title || r[RES_GROUP_FIELD] || ""))}</small></span></button>`).join("")}</div>`; }).join("") || '<div class="empty">No data</div>';
+    const cur = RESOURCES.filter(r => /current/i.test(String(r.status || "")));
+    if (resTab === "group") {
+      const groups = {}; cur.forEach(r => { const k = String(r[RES_GROUP_FIELD] || "").trim() || "No group"; (groups[k] = groups[k] || []).push(r); });
+      const rank = k => { const i = ORG_COLORS.findIndex(re => re.test(k)); return i >= 0 ? i : /\b(ba|pm|sm)\b/i.test(k) ? 5 : /(^|\b)is(\b|$)/i.test(k) ? 6 : 7; };
+      const keys = Object.keys(groups).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+      const card = k => { const mem = groups[k].slice().sort(byOnboard), lead = mem.find(r => /micro.?team.?lead/i.test(r.title || "")) || mem.find(isLeadR);
+        const roles = {}; mem.forEach(r => { const rk = roleAbbr(r.role); (roles[rk] = roles[rk] || []).push(r); });
+        const rows = Object.keys(roles).sort((a, b) => roles[b].length - roles[a].length || a.localeCompare(b)).map(rk => {
+          const list = roles[rk].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b));
+          return `<div class="org-role"><span class="rl">${esc(rk)}<small>${list.length}</small></span><span class="stack">${list.map(r => `<button type="button" class="org-av ${isLeadR(r) ? "lead" : ""}" data-key="${esc(r.key)}" data-tip="${esc(memTip(r))}">${rav(r, 32).replace(/ data-tip="[^"]*"/, "")}</button>`).join("")}</span></div>`; }).join("");
+        return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${lead ? `<div class="coach"><i class="bi bi-star-fill"></i> ${esc(lead.account || lead.name)}</div>` : ""}${rows}</div>`; };
+      const colored = keys.filter(k => rank(k) < 5), others = keys.filter(k => rank(k) >= 5);
+      box.innerHTML = (colored.length ? `<div class="org-row5">${colored.map(card).join("")}</div>` : "") + (others.length ? `<div class="org-row">${others.map(card).join("")}</div>` : "") || '<div class="empty">No data</div>';
+      return;
+    }
+    const roles = {}; cur.forEach(r => { const k = roleAbbr(r.role); (roles[k] = roles[k] || []).push(r); });
+    const used = new Set(), cols = ROLE_COLS.map(c => c.filter(k => roles[k])).filter(c => c.length); cols.forEach(c => c.forEach(k => used.add(k)));
+    Object.keys(roles).filter(k => !used.has(k)).sort().forEach(k => cols.push([k]));
+    const rcard = k => { const mem = roles[k].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b));
+      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}" data-tip="${esc(memTip(r))}">${rav(r, 30).replace(/ data-tip="[^"]*"/, "")}<span class="t"><b>${esc(r.account || r.name)}${isLeadR(r) ? ' <i class="bi bi-star-fill lead-ic"></i>' : ""}</b><small>${esc(r.title || "")}</small></span><span class="ob">${r.on ? r.on.toLocaleDateString("en-US", { month: "short", year: "2-digit" }) : ""}</span></button>`).join("")}</div>`; };
+    box.innerHTML = `<div class="org-cols">${cols.map(c => `<div class="org-col">${c.map(rcard).join("")}</div>`).join("")}</div>` || '<div class="empty">No data</div>';
   }
   function setResTab(t) {
     resTab = t; document.querySelectorAll(".res-tab").forEach(b => b.classList.toggle("on", b.dataset.rt === t));
@@ -1879,7 +1940,7 @@
           resSel = (mine || RESOURCES.find(r => /current/i.test(String(r.status || ""))) || RESOURCES[0] || {}).key || "";
         }
       } catch (e) { resErr = (e && e.message) || String(e); toast("Resources load failed: " + resErr, false); }
-      finally { view.classList.remove("res-loading"); resReq = null; renderResources(); if (resSel) selectRes(resSel, true); }
+      finally { view.classList.remove("res-loading"); view.classList.remove("res-boot"); resReq = null; renderResources(); if (resSel) selectRes(resSel, true); }
     })();
     return resReq;
   }
