@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v39)</title>
+<title>Leave Request Portal (v40)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -472,7 +472,8 @@
   .ben-card.static .pk-row { padding:5px 0; gap:8px; } .ben-card.static .pk-h { font-size:13px; } .ben-card.static .ct-ic, .ben-card.static .ct-ic img { width:22px; height:22px; font-size:16px; }
   .pk-notes { font-size:11.5px; color: var(--muted); line-height:1.35; margin-top:2px; }
   .ct-btn { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tv-box { width: min(520px, 100vw) !important; }
+  .tv-box { width: min(520px, 100vw) !important; } .tv-box .modal-body { scrollbar-gutter: stable; }
+  .ben-card.bg { position:relative; overflow:hidden; } .ben-card.bg > * { position:relative; z-index:1; } .ben-card .cbg { position:absolute !important; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; pointer-events:none; z-index:0 !important; } .ben-card .cbg.ld { opacity:.13; }
   .tv-av { position:relative; display:inline-flex; flex:none; } .tv-bd { position:absolute; top:-5px; right:-6px; min-width:15px; height:15px; padding:0 3px; border-radius:8px; background: var(--accent); color:#fff; font-size:9px; font-weight:800; display:grid; place-items:center; border:1.5px solid var(--pop); line-height:1; }
   .tv-visa2 { flex-direction:column !important; gap:8px !important; } .tv-visa2 .top { display:flex; align-items:center; gap:16px; } .tv-visa2 .vc { height:130px !important; flex:none !important; width:100%; }
   .tv-visa2 .vs { margin-top:0 !important; } .tv-visa2 .vs i { width:auto !important; height:auto !important; background:none !important; font-size:13px; }
@@ -485,7 +486,7 @@
   .tv-pager { display:flex; align-items:center; gap:8px; } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
   .cpb { margin-left:5px; font-size:12px; color: var(--muted); cursor:pointer; opacity:.7; } .cpb:hover { color: var(--accent); opacity:1; }
   .ct-hd .ct-logo { background:#fff; border-radius:8px; padding:4px 8px; }
-  .ben-card.static .ct-org { padding:6px 0; } .ben-card.static .ct-hd { min-height:28px; margin-bottom:2px; gap:8px; } .ben-card.static .ct-hd .ct-logo { max-height:26px; padding:2px 6px; } .ben-card.static .ct-row { padding:3px 0; gap:8px; } .ben-card.static .ct-r { font-size:12.5px; } .ben-card.static .ct-l { font-size:12px; margin-top:0; }
+  .ben-card.static .ct-org { padding:9px 0; } .ben-card.static .ct-hd { min-height:28px; margin-bottom:2px; gap:8px; } .ben-card.static .ct-hd .ct-logo { max-height:26px; padding:2px 6px; } .ben-card.static .ct-row { padding:6px 0; gap:8px; } .ben-card.static .ct-r { font-size:12.5px; } .ben-card.static .ct-l { font-size:12px; margin-top:0; }
   .tv-visa2 .vs { flex-direction:row !important; flex-wrap:wrap; gap:4px 14px !important; }
   .tvc .cols i:hover::before { top: var(--t) !important; }
   .tv-sum { font-size:12px; color: var(--muted); display:flex; align-items:center; gap:6px; } .tv-visa2 .tv-sum b { color: var(--text); font-size:inherit; font-weight:800; line-height:1.2; }
@@ -669,7 +670,7 @@
   /* Holidays palette: grey/white (VN = strong, US = softer); faded lazy photo behind */
   .hol-m { position:relative; overflow:hidden; } .hol-m > *:not(.hbg) { position:relative; z-index:1; }
   .hol-m .hbg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .6s; pointer-events:none; z-index:0; }
-  .hol-m .hbg.ld { opacity:.06; }
+  .hol-m .hbg.ld { opacity:.12; } [data-theme="light"] .hol-m .hbg.ld { opacity:.09; }
     .hol-m h4 { padding:2px 2px 4px; } .hol-m .hcal { padding:2px; } .hol-m .hl { padding:6px 2px 0; } .hol-m .hcal .hc.we { color: color-mix(in srgb, var(--text) 62%, transparent); }
   .hol-m .hcal .hc.hol { color: var(--pop); } .hol-m .hcal .hc.hl-ext { color: var(--text); } .hol-m .hcal .hc.evt { color:#fff; }
   .hcal .hc.hol { background: color-mix(in srgb, var(--text) 88%, transparent); color: var(--pop); font-weight:800; }
@@ -973,8 +974,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v39";
-  const APP_BUILD = "2026-12-19q";
+  const APP_VERSION = "v40";
+  const APP_BUILD = "2026-12-19r";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2130,7 +2131,7 @@
     return TRAVEL.filter(o => !o.done && o.st !== "Rejected" && (o.d ? (o.d >= new Date(now.getFullYear(), now.getMonth(), 1) && o.d <= end) : (!o.y || (o.y >= cy && o.y <= cy + 1))));
   }
   // ----- Perks & Benefits / Contact Person -----
-  const IC_TRAVEL = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true";
+  const IC_TRAVEL = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/plane--1-.png?raw=true", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
@@ -2192,7 +2193,7 @@
     if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4><div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div></div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
-      h += `<button type="button" class="ben-card" id="tvCard"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4>
+      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg.jpg?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4>
       <div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
@@ -2214,7 +2215,7 @@
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
     if (!trvLoaded) { body.innerHTML = `<div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div>`; return; }
     const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
-    const rows = TRAVEL.filter(hit), A = TRAVEL.filter(o => o.st === "Approved").length, R = TRAVEL.filter(o => o.st === "Rejected").length, W = TRAVEL.filter(o => o.st === "Waiting").length;
+    const rows = TRAVEL.filter(hit);
     const years = [...new Set(TRAVEL.map(o => o.y).filter(Boolean).concat(cy))].sort((a, b) => b - a);
     const pairs = []; for (let i = 0; i < years.length; i += 2) pairs.push(years.slice(i, i + 2));
     if (trvSel === null) trvSel = Math.max(0, pairs.findIndex(pr => pr.includes(cy)));
@@ -2223,7 +2224,8 @@
     const selYears = trvSel === -1 ? years : pairs[trvSel];
     const list = q ? rows : rows.filter(o => selYears.includes(o.y)), gs = tvGroups(list);
     if (selYears.length > 1) gs.sort((a, b) => ((b.d || 0) - (a.d || 0)) || a.trip.localeCompare(b.trip));
-    const doneTrips = new Set(TRAVEL.filter(o => o.done).map(o => o.trip)).size;
+    const A = list.filter(o => o.st === "Approved").length, R = list.filter(o => o.st === "Rejected").length, W = list.filter(o => o.st === "Waiting").length;
+    const doneTrips = new Set(list.filter(o => o.done).map(o => o.trip)).size;
     const ys = [...new Set(TRAVEL.map(o => o.y).filter(Boolean))].sort((a, b) => a - b).filter(y => TRAVEL.some(o => o.y === y && (o.st === "Approved" || o.st === "Rejected"))).slice(-8);
     const rate = y => { const a = TRAVEL.filter(o => o.y === y && o.st === "Approved").length, r = TRAVEL.filter(o => o.y === y && o.st === "Rejected").length; return a + r ? Math.round(a / (a + r) * 100) : 0; };
     const hiIdx = ys.map((y, i) => selYears.includes(y) ? i : -1).filter(i => i >= 0);
@@ -2232,7 +2234,7 @@
         <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
         <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), hiIdx) : ""}</div>
         <div class="tv-sum"><i class="bi bi-check-circle-fill" style="color:#22c55e"></i><b>${doneTrips}</b> trips completed</div></div>
-      ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
+      ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
       <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
   }
   $("benGrid").addEventListener("click", e => {
