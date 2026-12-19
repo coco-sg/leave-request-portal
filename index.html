@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Nhớ tăng APP_VERSION + APP_BUILD ở cuối file mỗi lần sửa -->
-<html lang="vi" data-theme="dark">
+<!-- Remember to bump APP_VERSION + APP_BUILD in the script config on every edit -->
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v28)</title>
+<title>Leave Request Portal (v29)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -134,7 +134,7 @@
 
   /* Balance */
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
-  .bal-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bal-footer { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .policy-btn {
     display: inline-flex; align-items: center; gap: 7px;
     background: var(--glass-strong); border: 1px solid var(--border); color: var(--text);
@@ -212,35 +212,6 @@
   .btn.primary { border:0; color: var(--on-accent); background: var(--accent); }
   .btn:disabled { opacity:.6; cursor:wait; }
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
-
-  /* Month range dropdown đồng nhất style Duration */
-  .mpickwrap { position: relative; }
-  .mrange-btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: var(--input); border: 0; border-radius: 11px;
-    padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 600; color: var(--text);
-    cursor: pointer; transition: box-shadow .15s;
-  }
-  .mrange-btn i:first-child { color: var(--accent); font-size: 14px; }
-  .mrange-btn .chev { color: var(--muted); font-size: 11px; }
-  .mrange-btn.open { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
-  .mpop {
-    position: absolute; z-index: 65; right: 0; top: calc(100% + 8px);
-    width: 268px; padding: 14px; border-radius: 18px;
-    background: var(--pop); border: 1px solid var(--border);
-    box-shadow: 0 20px 50px rgba(0,0,0,.4); display: none;
-  }
-  .mpop.show { display: block; }
-  .mpop-grid { display: grid; gap: 10px; }
-  .mpop-row { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
-  .mpop-row input[type="month"] {
-    width: 100%; font: inherit; font-size: 13px; color: var(--text);
-    background: var(--input); border: 1px solid var(--border); border-radius: 10px;
-    padding: 7px 10px; outline: none;
-  }
-  .mpop-ft { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
-  .mpop-ft button { border: 0; border-radius: 10px; padding: 6px 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--accent); color: var(--on-accent); }
-  .mpop-ft .clr { background: none; color: var(--muted); }
 
   /* history + 3-layer column chart */
   .histbody { display: flex; flex-direction: column; flex: 1; }
@@ -341,12 +312,6 @@
     padding: 16px 20px; border-bottom: 1px solid var(--border);
   }
   .modal-hd h3 { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .lang-switch { display: inline-flex; gap: 4px; background: var(--input); padding: 3px; border-radius: 10px; }
-  .lang-btn {
-    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11.5px;
-    font-weight: 700; padding: 4px 9px; border-radius: 8px; cursor: pointer;
-  }
-  .lang-btn.active { background: var(--accent); color: var(--on-accent); }
   .modal-close {
     border: 0; background: var(--glass-strong); color: var(--text); width: 32px; height: 32px;
     border-radius: 10px; cursor: pointer; display: grid; place-items: center; font-size: 16px;
@@ -397,6 +362,98 @@
     background: var(--pop); border:1px solid var(--border); box-shadow: var(--shadow); font-size:14px; transition: all .25s; white-space: pre-wrap; display:flex; gap:10px; align-items:flex-start; }
   #toast.show { opacity:1; transform: translate(-50%,0); }
   #toast.ok i { color: var(--ok); } #toast.err i { color: var(--bad); }
+
+
+  /* History range picker (same look as Duration, compact) */
+  .rangebtn.compactbtn { display:inline-flex; width:auto; min-width:0; max-width:100%; padding:5px 10px; font-size:12px; border-radius:11px; gap:7px; }
+  .rangebtn.compactbtn i { font-size:14px; }
+  #hRangeText { white-space:nowrap; }
+  .pop.right { left:auto; right:0; width:min(330px, 86vw); min-width:min(290px, 86vw); }
+  .hpick { position:relative; }
+
+  /* Holidays modal */
+  .hol-years { display:flex; gap:6px; flex-wrap:wrap; }
+  .hol-year { border:0; background: var(--input); color: var(--muted); font:inherit; font-size:12px; font-weight:700; padding:5px 12px; border-radius:10px; cursor:pointer; }
+  .hol-year.active { background: var(--accent); color: var(--on-accent); }
+  .hol-month { margin:6px 0 2px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color: var(--muted); }
+  .hol-card { position:relative; }
+  .hol-card.past { opacity:.55; }
+  .hol-card.next { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 10%, var(--input)); }
+  .hol-card .ico-cal { width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background: var(--glass-strong); color: var(--accent); flex:none; }
+  .hol-badge { margin-left:auto; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background: var(--accent); color: var(--on-accent); white-space:nowrap; }
+
+  /* CESBook: Resources dashboard */
+  .res-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .res-head .ptitle { font-size:18px; }
+  #resYear .ddm { left:0; right:auto; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap:12px; }
+  .kpi { padding:12px 14px 10px; border-radius:18px; background: var(--input); display:flex; flex-direction:column; align-items:center; min-width:0; }
+  .kpi h4 { margin:0 0 4px; font-size:13px; font-weight:700; }
+  .kpi .num { font-size:28px; font-weight:800; line-height:1.1; }
+  .kpi .delta { font-size:12px; font-weight:700; margin:2px 0 6px; }
+  .delta.good { color: var(--ok); } .delta.bad { color: var(--bad); } .delta.flat { color: var(--muted); }
+  .kpi .chart { width:100%; height:118px; margin-top:auto; }
+  .kpi.nonum .chart { height:150px; }
+  .mbars { display:flex; align-items:stretch; gap:4px; height:100%; }
+  .mb { flex:1; min-width:12px; display:flex; flex-direction:column; align-items:center; }
+  .mb .bx { position:relative; flex:1; width:100%; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); min-height:0; }
+  .mb .bx b { position:absolute; left:-4px; right:-4px; text-align:center; font-size:11px; line-height:1; padding-bottom:3px; }
+  .mb .bx i { display:block; width:100%; max-width:26px; border-radius:6px 6px 0 0; background: var(--c-past); transform-origin:bottom; animation: colGrow .7s cubic-bezier(.2,.8,.2,1) both; }
+  .mb.hi .bx i { background: var(--accent); }
+  .mb small { font-size:9.5px; color: var(--muted); margin-top:3px; white-space:nowrap; }
+  .lchart { width:100%; height:100%; overflow:visible; }
+  .lchart polyline { fill:none; stroke: var(--text); stroke-width:1.6; stroke-linejoin:round; opacity:.85; }
+  .lchart circle { fill: var(--text); cursor:default; } .lchart circle.hi { fill: var(--accent); }
+  .lchart text { font-size:8px; fill: var(--muted); text-anchor:middle; }
+  .lchart text.v { fill: var(--text); font-size:9px; font-weight:700; }
+  .gwrap { display:flex; flex-direction:column; align-items:center; gap:8px; width:100%; }
+  .glegend { display:flex; gap:12px; font-size:11.5px; color: var(--muted); flex-wrap:wrap; justify-content:center; }
+  .glegend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
+  .pie { width:104px; height:104px; border-radius:50%; flex:none; }
+
+  .res-main { display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap:18px; align-items:start; }
+  .res-list { display:flex; flex-direction:column; gap:12px; padding:16px; }
+  .res-search { position:relative; }
+  .res-search i { position:absolute; left:13px; top:50%; transform:translateY(-50%); color: var(--muted); pointer-events:none; }
+  .res-search input { padding-left:38px; }
+  .res-items { display:flex; flex-direction:column; gap:2px; max-height: min(72vh, 760px); overflow-y:auto; scrollbar-width:thin; margin:0 -6px; padding:0 6px; }
+  .res-item { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:14px; cursor:pointer; border:0; background:none; color:inherit; font:inherit; text-align:left; width:100%; }
+  .res-item:hover { background: var(--glass-strong); }
+  .res-item.sel { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .res-item.left { opacity:.55; }
+  .res-item .nm { font-size:15px; font-weight:600; line-height:1.2; }
+  .res-item .ti { font-size:12px; font-weight:600; }
+  .res-item .em { font-size:11.5px; color: var(--muted); overflow:hidden; text-overflow:ellipsis; }
+  .res-item .tx { min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .rav { --s:40px; position:relative; width:var(--s); height:var(--s); min-width:var(--s); border-radius:50%; overflow:hidden; display:inline-grid; place-items:center; flex:none;
+    font-size:calc(var(--s) * .34); font-weight:800; background: color-mix(in srgb, var(--teal) 20%, var(--input)); color: var(--teal); }
+  .rav img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .res-detail { padding:22px 26px; min-height:420px; }
+  .rd-top { display:flex; align-items:center; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
+  .rd-top .nm { font-size:20px; font-weight:800; }
+  .rd-top .sub { color: var(--muted); font-size:13px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background: var(--glass-strong); color: var(--muted); margin-right:6px; }
+  .tag.ok { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); } .tag.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+  .rd-cols { display:grid; grid-template-columns: 1.15fr 1fr; gap:28px; }
+  .rd-cols h3 { margin:0 0 14px; font-size:17px; font-weight:800; }
+  .infgrid { display:grid; grid-template-columns: 1fr 1fr; gap:18px 22px; }
+  .inf { display:flex; gap:12px; align-items:flex-start; min-width:0; }
+  .inf > i { font-size:22px; color: var(--muted); flex:none; margin-top:2px; }
+  .inf small { display:block; font-size:12.5px; color: var(--muted); }
+  .inf .v { font-size:14.5px; font-weight:600; overflow-wrap:anywhere; }
+  .inf.span2 { grid-column: 1 / -1; }
+  .inf .copy { cursor:pointer; } .inf .copy:hover { color: var(--accent); }
+  .bank-logo { width:36px; height:36px; border-radius:50%; object-fit:contain; background:#fff; flex:none; }
+  .qr { width:130px; height:auto; border-radius:10px; background:#fff; padding:4px; margin-top:8px; display:block; }
+  .avrow { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .avrow .rav { --s:30px; cursor:pointer; } .avrow .more { font-size:11.5px; color: var(--muted); align-self:center; margin-left:4px; }
+  .orgblock { margin-top:16px; }
+  .orgblock .t { font-size:13.5px; font-weight:600; }
+  .res-loading .panel::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--text) 9%, transparent) 50%, transparent 70%); background-size:200% 100%; animation: shimmer 1.3s linear infinite; }
+  @media (max-width: 1100px) { .res-main { grid-template-columns: 1fr; } .res-items { max-height: 340px; } .rd-cols { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .infgrid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .blob { animation:none; } * { animation-duration:.01ms !important; animation-delay:0s !important; } }
 
   @keyframes shimmer { from { background-position:-200% 0; } to { background-position:200% 0; } }
   @keyframes spin { to { transform:rotate(360deg); } }
@@ -508,6 +565,7 @@
         </div>
         <div class="bal-footer">
           <button type="button" class="policy-btn" id="openPolicies"><i class="bi bi-file-earmark-text"></i><span>Policies</span></button>
+          <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span>Holidays</span></button>
         </div>
       </section>
 
@@ -525,7 +583,7 @@
         <div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
         <div class="field">
           <label>Duration *</label>
-          <div class="pickwrap">
+          <div class="pickwrap" id="cPickWrap">
             <div class="ctl rangebtn" id="rangeBtn" tabindex="0" role="button" aria-haspopup="dialog">
               <i class="bi bi-calendar-range"></i><span id="rangeText" class="ph">Select a date or date range</span>
             </div>
@@ -555,19 +613,14 @@
               <p class="note">Current year and upcoming</p>
             </div>
           </div>
-          <div class="mpickwrap" id="mRangeWrap">
-            <button type="button" class="mrange-btn" id="mRangeBtn" aria-haspopup="dialog">
-              <i class="bi bi-calendar3-range"></i><span id="mRangeLbl">All months</span><i class="bi bi-chevron-down chev"></i>
-            </button>
-            <div class="mpop" id="mPop" role="dialog" aria-label="Month range filter">
-              <div class="mpop-grid">
-                <label class="mpop-row">From month <input type="month" id="hFrom"></label>
-                <label class="mpop-row">To month <input type="month" id="hTo"></label>
-              </div>
-              <div class="mpop-ft">
-                <button type="button" class="clr" id="hClr">Clear</button>
-                <button type="button" id="hDone">Done</button>
-              </div>
+          <div class="pickwrap hpick" id="hPickWrap">
+            <div class="ctl rangebtn compactbtn" id="hRangeBtn" tabindex="0" role="button" aria-haspopup="dialog">
+              <i class="bi bi-calendar-range"></i><span id="hRangeText" class="ph">Filter by date range</span>
+            </div>
+            <div class="pop right" id="hPop" role="dialog" aria-label="Filter history by date range">
+              <div class="calhd"><button type="button" id="hPrevM" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="hMonthLbl"></span><button type="button" id="hNextM" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
+              <div class="cal" id="hCal"></div>
+              <div class="popft"><span></span><span style="display:inline-flex;gap:8px;white-space:nowrap"><button type="button" class="clr" id="hClrBtn">Clear</button><button type="button" id="hOkBtn">Done</button></span></div>
             </div>
           </div>
         </div>
@@ -603,31 +656,49 @@
     </div>
   </section>
 
-  <!-- VIEW 3: CESBook -->
+  <!-- VIEW 3: CESBook (Resources dashboard) -->
   <section id="view-cesbook" class="view-section">
-    <div class="glass panel blank-page">
-      <i class="bi bi-journal-bookmark"></i><h2>CESBook</h2>
-      <p>This page is currently blank and ready for future modules</p>
+    <div class="glass panel res-overview" style="margin-bottom:18px">
+      <div class="res-head">
+        <h2 class="ptitle">Overview</h2>
+        <div class="dd compact" id="resYear"></div>
+        <div class="spacer"></div>
+        <button class="btn" id="resRefresh" type="button"><i class="bi bi-arrow-clockwise"></i>Refresh</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="res-main">
+      <section class="glass panel res-list">
+        <div class="res-search"><i class="bi bi-search"></i><input class="ctl" id="resSearch" type="search" placeholder="Search name, email, title..." autocomplete="off"></div>
+        <div class="res-items" id="resItems"></div>
+      </section>
+      <section class="glass panel res-detail" id="resDetail"><div class="empty">Open this tab to load resources</div></section>
     </div>
   </section>
 
   <footer id="foot"></footer>
 </div>
 
-<!-- Leave Policies Modal (VI | EN, data từ GET Policies & Holidays) -->
+<!-- Leave Policies Modal (English only, data from the Policies flow) -->
 <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="polTitle">
   <div class="modal-box">
     <div class="modal-hd">
-      <h3 id="polTitle"><i class="bi bi-file-earmark-text" style="color:var(--accent)"></i><span>Chính sách nghỉ phép · Leave Policies</span></h3>
-      <div style="display:flex;align-items:center;gap:8px">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="vi">VI | EN</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
-        <button type="button" class="modal-close" id="closePolicies" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-      </div>
+      <h3 id="polTitle"><i class="bi bi-file-earmark-text" style="color:var(--accent)"></i><span>Leave Policies</span></h3>
+      <button type="button" class="modal-close" id="closePolicies" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body" id="policyBody"></div>
+  </div>
+</div>
+
+<!-- Holidays Modal (data from the Holidays flow) -->
+<div class="modal-backdrop" id="holidayModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays</span></h3>
+      <div style="display:flex;align-items:center;gap:8px"><div class="hol-years" id="holYears"></div>
+      <button type="button" class="modal-close" id="closeHolidays" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+    </div>
+    <div class="modal-body" id="holidayBody"></div>
   </div>
 </div>
 
@@ -636,12 +707,13 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION  = "v28";
-  const APP_BUILD    = "2026-12-19f";
+  const APP_VERSION  = "v29";
+  const APP_BUILD    = "2026-12-19g";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
   const HOLIDAYS_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/ea0640d6fd564352a18b7f1575062204/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=MOiBAh8ln15sIrzgzHZgutelhKPWTetjyxHcF-P78XQ";
+  const RESOURCE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/10/workflows/0ed189b11bec494f977aab40910d45a1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7irP1HpMB_rJKRWT4rI17f6u0lbPeE3bZVbuC7knr4Y";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -703,7 +775,7 @@
   }
   const fmtDate = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit", year:"numeric" }) : ""; };
   const fmtDateShort = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short" }) + " " + pad(d.getDate()) : ""; };
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
   const safeUrl = u => {
     const s = String(u || "").trim();
     return /^https?:\/\//i.test(s) ? s : "";
@@ -737,6 +809,7 @@
       const target = btn.dataset.nav;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".view-section").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
+      if (target === "cesbook" && typeof ensureResources === "function") ensureResources(false);
     });
   });
 
@@ -782,128 +855,98 @@
   makeDD("type", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
   $("foot").textContent = "Leave Request Portal · " + APP_VERSION + " · build " + APP_BUILD;
 
-  // ===== Policies & Holidays (100% từ GET) =====
+  // ===== Policies & Holidays (English only, loaded on demand with the user's token) =====
   let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [];
-  let policyLang = "vi", policiesLoaded = false;
+  let policiesLoaded = false, holidaysLoaded = false, polReq = null, holReq = null, polErr = "", holErr = "", holYear = null;
+  const truthy = v => v === true || /^(1|true|yes|y)$/i.test(String(v ?? "").trim());
+  const en = (e, v) => String(e || v || "");
 
-  function normalizePoliciesPayload(raw) {
-    const arr = Array.isArray(raw) ? raw : (raw?.value || raw?.items || raw?.data || []);
-    const rows = Array.isArray(raw?.policies) ? raw.policies : [];
-    const notes = Array.isArray(raw?.notes) ? raw.notes : [];
-
-    for (const item of arr) {
-      if (!item || typeof item !== "object") continue;
-      if ("nameVi" in item || "nameEn" in item || "Request_Name_VI" in item) {
-        rows.push({
-          sort: Number(item.sort ?? item.Sort_Order ?? 0),
-          nameVi: item.nameVi ?? item.Request_Name_VI ?? "",
-          nameEn: item.nameEn ?? item.Request_Name_EN ?? "",
-          allowed: item.allowed ?? item.Allowed ?? "",
-          emphasis: String(item.emphasis ?? item.Emphasis ?? "") === "1" || item.emphasis === true,
-          group: item.group ?? item.Group_Key ?? ""
-        });
-      }
-      if ("type" in item || "section" in item || "Block_Type" in item || "Section_Id" in item) {
-        notes.push({
-          section: item.section ?? item.Section_Id ?? "",
-          type: item.type ?? item.Block_Type ?? "",
-          titleVi: item.titleVi ?? item.Title_VI ?? "",
-          titleEn: item.titleEn ?? item.Title_EN ?? "",
-          col1Vi: item.col1Vi ?? item.Col1_VI ?? "",
-          col1En: item.col1En ?? item.Col1_EN ?? "",
-          col2Vi: item.col2Vi ?? item.Col2_VI ?? "",
-          col2En: item.col2En ?? item.Col2_EN ?? "",
-          textVi: item.textVi ?? item.Text_VI ?? "",
-          textEn: item.textEn ?? item.Text_EN ?? "",
-          url: item.url ?? item.Url ?? "",
-          tone: item.tone ?? item.Tone ?? "",
-          icon: item.icon ?? item.Icon_Url ?? ""
-        });
-      }
-    }
-    rows.sort((a, b) => (a.sort || 0) - (b.sort || 0));
-    POLICY_ROWS = rows;
-    POLICY_NOTES = notes;
+  function normalizePolicies(raw) {
+    const pol = Array.isArray(raw?.policies) ? raw.policies : [], nts = Array.isArray(raw?.notes) ? raw.notes : [];
+    POLICY_ROWS = pol.filter(x => x && typeof x === "object").map(x => ({
+      sort: Number(x.sort) || 0, nameVi: x.nameVi ?? "", nameEn: x.nameEn ?? "", allowed: x.allowed ?? "", emphasis: truthy(x.emphasis), group: x.group ?? ""
+    })).sort((a, b) => a.sort - b.sort);
+    POLICY_NOTES = nts.filter(x => x && typeof x === "object").map(x => ({
+      section: x.section ?? "", sort: Number(x.sort) || 0, type: x.type ?? "", titleVi: x.titleVi ?? "", titleEn: x.titleEn ?? "",
+      col1Vi: x.col1Vi ?? "", col1En: x.col1En ?? "", col2Vi: x.col2Vi ?? "", col2En: x.col2En ?? "",
+      textVi: x.textVi ?? "", textEn: x.textEn ?? "", url: x.url ?? "", tone: x.tone ?? "", icon: x.icon ?? ""
+    }));
     policiesLoaded = true;
   }
-
-  function normalizeHolidaysPayload(raw) {
-    const arr = Array.isArray(raw) ? raw : (raw?.holidays || raw?.value || raw?.items || raw?.data || []);
+  function normalizeHolidays(raw) {
+    const arr = Array.isArray(raw?.holidays) ? raw.holidays : (Array.isArray(raw) ? raw : []);
     HOLIDAYS = arr.filter(x => x && typeof x === "object").map(x => ({
-      holiday: x.holiday ?? x.Holiday ?? "",
-      day: x.day ?? x.Date ?? "",
-      type: x.type ?? x.Type ?? "",
-      location: x.location ?? x.Location ?? "",
-      photo: x.photo ?? x.Photo ?? ""
+      holiday: x.holiday ?? x.Holiday ?? "", day: x.day ?? x.Date ?? "", type: x.type ?? x.Type ?? "", location: x.location ?? x.Location ?? "", photo: x.photo ?? x.Photo ?? ""
     }));
+    holidaysLoaded = true;
+  }
+  // Both flows validate the caller with a Graph token, so the token must be sent in the body.
+  function loadPolicies(force) {
+    if (policiesLoaded && !force) return Promise.resolve();
+    if (!POLICIES_URL) return Promise.reject(new Error("POLICIES_URL is not configured"));
+    if (!polReq) polReq = (async () => {
+      try { const accessToken = await getToken(); normalizePolicies(await postJSON(POLICIES_URL, { accessToken, clientVersion: APP_VERSION })); polErr = ""; }
+      catch (e) { polErr = (e && e.message) || String(e); throw e; }
+      finally { polReq = null; }
+    })();
+    return polReq;
+  }
+  function loadHolidays(force) {
+    if (holidaysLoaded && !force) return Promise.resolve();
+    if (!HOLIDAYS_URL) return Promise.reject(new Error("HOLIDAYS_URL is not configured"));
+    if (!holReq) holReq = (async () => {
+      try { const accessToken = await getToken(); normalizeHolidays(await postJSON(HOLIDAYS_URL, { accessToken, clientVersion: APP_VERSION })); holErr = ""; }
+      catch (e) { holErr = (e && e.message) || String(e); throw e; }
+      finally { holReq = null; }
+    })();
+    return holReq;
   }
 
   function renderPoliciesModal() {
     const box = $("policyBody");
-    const isViEn = policyLang === "vi";
-
-    if (!policiesLoaded && !POLICY_ROWS.length && !POLICY_NOTES.length) {
-      box.innerHTML = `<div class="empty">${isViEn ? "Đang tải dữ liệu chính sách từ hệ thống..." : "Loading policies data..."}</div>`;
+    if (!policiesLoaded) {
+      box.innerHTML = polErr
+        ? `<div class="empty">Could not load policies.<br>${esc(polErr)}<br><button type="button" class="btn" id="polRetry" style="margin-top:10px">Retry</button></div>`
+        : '<div class="empty">Loading policies...</div>';
       return;
     }
-
-    const hName = isViEn ? "Hạng mục nghỉ phép · Request Name" : "Request Name";
-    const hAllow = isViEn ? "Quy định · Allowed" : "Allowed";
-
     const rowsHtml = POLICY_ROWS.length
-      ? POLICY_ROWS.map(r => {
-          const nameHtml = isViEn
-            ? `${esc(r.nameVi || r.nameEn)}${r.nameEn && r.nameVi ? `<span class="pol-sub">${esc(r.nameEn)}</span>` : ""}`
-            : esc(r.nameEn || r.nameVi);
-          return `<tr class="${r.emphasis ? "emph" : ""}"><td>${nameHtml}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`;
-        }).join("")
-      : `<tr><td colspan="2" class="empty">${isViEn ? "Chưa có dữ liệu bảng" : "No table rows"}</td></tr>`;
+      ? POLICY_ROWS.map(r => `<tr class="${r.emphasis ? "emph" : ""}"><td>${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`).join("")
+      : '<tr><td colspan="2" class="empty">No policy rows</td></tr>';
 
-    // Nhóm POLICY_NOTES theo section
-    const sections = [];
-    const map = new Map();
+    // group notes by section (first-appearance order); keep blocks ordered by Sort_Order inside a section
+    const sections = [], map = new Map();
     for (const n of POLICY_NOTES) {
       const key = n.section || "general";
-      if (!map.has(key)) { const s = { key, header: null, blocks: [] }; map.set(key, s); sections.push(s); }
-      if (n.type === "header") map.get(key).header = n;
-      else map.get(key).blocks.push(n);
+      if (!map.has(key)) { const sec = { key, header: null, blocks: [] }; map.set(key, sec); sections.push(sec); }
+      if (n.type === "header") map.get(key).header = n; else map.get(key).blocks.push(n);
     }
+    sections.forEach(sec => sec.blocks.sort((a, b) => a.sort - b.sort));
 
     const accHtml = sections.map((sec, idx) => {
       const h = sec.header || { titleVi: sec.key, titleEn: sec.key, icon: "" };
-      const title = isViEn
-        ? `${esc(h.titleVi || h.titleEn)}${h.titleEn && h.titleVi ? ` <span style="color:var(--muted);font-weight:500">· ${esc(h.titleEn)}</span>` : ""}`
-        : esc(h.titleEn || h.titleVi);
+      const title = esc(en(h.titleEn, h.titleVi));
       const iconUrl = safeUrl(h.icon);
-
-      let bodyHtml = "";
-      let subRows = [];
-      let subHeader = null;
+      let bodyHtml = "", subRows = [], subHeader = null;
       const flushSub = () => {
         if (!subHeader && !subRows.length) return;
-        const thHtml = subHeader
-          ? `<thead><tr><th>${esc(isViEn ? (subHeader.col1Vi || subHeader.col1En) : (subHeader.col1En || subHeader.col1Vi))}</th><th>${esc(isViEn ? (subHeader.col2Vi || subHeader.col2En) : (subHeader.col2En || subHeader.col2Vi))}</th></tr></thead>`
-          : "";
-        const tbHtml = subRows.map(sr => `<tr><td>${esc(isViEn ? (sr.col1Vi || sr.col1En) : (sr.col1En || sr.col1Vi))}</td><td>${esc(isViEn ? (sr.col2Vi || sr.col2En) : (sr.col2En || sr.col2Vi))}</td></tr>`).join("");
+        const thHtml = subHeader ? `<thead><tr><th>${esc(en(subHeader.col1En, subHeader.col1Vi))}</th><th>${esc(en(subHeader.col2En, subHeader.col2Vi))}</th></tr></thead>` : "";
+        const tbHtml = subRows.map(sr => `<tr><td>${esc(en(sr.col1En, sr.col1Vi))}</td><td>${esc(en(sr.col2En, sr.col2Vi))}</td></tr>`).join("");
         bodyHtml += `<table class="sub-tbl">${thHtml}<tbody>${tbHtml}</tbody></table>`;
         subHeader = null; subRows = [];
       };
-
       for (const b of sec.blocks) {
         if (b.type === "subtable_header") { flushSub(); subHeader = b; continue; }
         if (b.type === "subtable_row") { subRows.push(b); continue; }
         flushSub();
         const toneCls = b.tone === "attention" ? "tone-attention" : b.tone === "warning" ? "tone-warning" : "";
-        const txt = isViEn ? (b.textVi || b.titleVi || b.textEn || b.titleEn) : (b.textEn || b.titleEn || b.textVi || b.titleVi);
+        const txt = en(b.textEn || b.titleEn, b.textVi || b.titleVi);
         const link = safeUrl(b.url);
-        if (b.type === "link" && link) {
-          bodyHtml += `<div class="${toneCls}" style="margin:4px 0"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(txt)}</a></div>`;
-        } else {
-          bodyHtml += `<div class="${toneCls}" style="margin:4px 0">${fmtMultiline(txt)}</div>`;
-        }
+        bodyHtml += b.type === "link" && link
+          ? `<div class="${toneCls}" style="margin:4px 0"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(txt)}</a></div>`
+          : `<div class="${toneCls}" style="margin:4px 0">${fmtMultiline(txt)}</div>`;
       }
       flushSub();
-
       return `<div class="acc-item ${idx === 0 ? "open" : ""}">
         <button type="button" class="acc-hd">
           ${iconUrl ? `<img src="${esc(iconUrl)}" alt="" onerror="this.style.display='none'">` : ""}
@@ -913,112 +956,129 @@
       </div>`;
     }).join("");
 
-    let holHtml = "";
-    if (HOLIDAYS.length) {
-      const hTitle = isViEn ? "Ngày nghỉ lễ · Holidays" : "Holidays";
-      holHtml = `<div class="acc-item">
-        <button type="button" class="acc-hd"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>${hTitle} (${HOLIDAYS.length})</span><i class="bi bi-chevron-down chev"></i></button>
-        <div class="acc-body"><div class="hol-list">${HOLIDAYS.map(h => {
-          const p = safeUrl(h.photo);
-          return `<div class="hol-card">
-            ${p ? `<img src="${esc(p)}" alt="" onerror="this.style.display='none'">` : ""}
-            <div><b>${esc(h.holiday)}</b><div class="pol-sub">${esc(fmtDate(h.day) || h.day)}${h.location ? " · " + esc(h.location) : ""}${h.type ? " · " + esc(h.type) : ""}</div></div>
-          </div>`;
-        }).join("")}</div></div>
-      </div>`;
-    }
-
-    box.innerHTML = `
-      <table class="pol-table"><thead><tr><th>${hName}</th><th class="nw">${hAllow}</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-      ${accHtml}
-      ${holHtml}
-    `;
-    box.querySelectorAll(".acc-hd").forEach(btn => {
-      btn.onclick = () => btn.parentElement.classList.toggle("open");
-    });
+    box.innerHTML = `<table class="pol-table"><thead><tr><th>Request Name</th><th class="nw">Allowed</th></tr></thead><tbody>${rowsHtml}</tbody></table>${accHtml}`;
   }
-
-  $("openPolicies").onclick = async () => {
-    renderPoliciesModal();
-    $("policyModal").classList.add("show");
-    if (!policiesLoaded && POLICIES_URL) {
-      try { await loadPoliciesAndHolidays(false); renderPoliciesModal(); }
-      catch (e) { toast("Policies load failed: " + e.message, false); }
-    }
+  $("policyBody").onclick = e => {
+    const hd = e.target.closest(".acc-hd"); if (hd) { hd.parentElement.classList.toggle("open"); return; }
+    if (e.target.closest("#polRetry")) openPolicies(true);
   };
+  async function openPolicies(force) {
+    $("policyModal").classList.add("show"); renderPoliciesModal();
+    try { await loadPolicies(force); } catch (e) { toast("Policies load failed: " + e.message, false); }
+    renderPoliciesModal();
+  }
+  $("openPolicies").onclick = () => openPolicies(false);
   $("closePolicies").onclick = () => $("policyModal").classList.remove("show");
   $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
-  document.querySelectorAll(".lang-btn").forEach(b => {
-    b.onclick = () => {
-      policyLang = b.dataset.lang;
-      document.querySelectorAll(".lang-btn").forEach(x => x.classList.toggle("active", x === b));
-      renderPoliciesModal();
-    };
-  });
 
-  // ===== date range picker (Create) =====
-  let rs = null, re = null, viewY, viewM, picking = false, hover = null;
-  const today = new Date(); viewY = today.getFullYear(); viewM = today.getMonth();
-  const pop = $("pop"), rangeBtn = $("rangeBtn");
-  const workdays = (a, b) => { let n = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) n++; } return n; };
-  function renderRange() {
-    const txt = $("rangeText"), chip = $("durChip");
-    if (!rs) { txt.textContent = "Select a date or date range"; txt.className = "ph"; chip.hidden = true; return; }
-    const a = parseISO(rs), b = parseISO(re || rs);
-    txt.className = ""; const sh = x => parseISO(x).toLocaleDateString("en-US", { month:"short", day:"numeric" }); txt.textContent = rs === (re || rs) ? fmtDate(rs) : sh(rs) + " → " + sh(re) + ", " + parseISO(re).getFullYear();
-    const days = Math.round((b - a) / 864e5) + 1;
-    chip.hidden = false; const wd = workdays(a, b); chip.textContent = days + (days > 1 ? " days" : " day") + " · " + wd + (wd === 1 ? " working day" : " working days");
-  }
-  function renderCal() {
-    const first = new Date(viewY, viewM, 1);
-    $("monthLbl").textContent = first.toLocaleDateString("en-US", { month:"long", year:"numeric" });
-    const off = (first.getDay() + 6) % 7, dim = new Date(viewY, viewM + 1, 0).getDate();
-    let h = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(x => `<div class="dow">${x}</div>`).join("");
-    for (let i = 0; i < off; i++) h += '<div class="d out"></div>';
-    const lo = rs, hi = picking ? (hover && hover >= rs ? hover : rs) : (re || rs);
-    for (let d = 1; d <= dim; d++) {
-      const dt = new Date(viewY, viewM, d), s = iso(dt), w = dt.getDay();
-      let c = "d" + (w === 0 || w === 6 ? " we" : "") + (s === iso(today) ? " today" : "");
-      if (lo && s === lo) c += " s"; if (hi && s === hi) c += " e";
-      if (lo && hi && s > lo && s < hi) c += " inr";
-      h += `<div class="${c}" data-d="${s}">${d}</div>`;
+  // ----- Holidays popup -----
+  function renderHolidays() {
+    const box = $("holidayBody"), yb = $("holYears");
+    if (!holidaysLoaded) {
+      yb.innerHTML = "";
+      box.innerHTML = holErr
+        ? `<div class="empty">Could not load holidays.<br>${esc(holErr)}<br><button type="button" class="btn" id="holRetry" style="margin-top:10px">Retry</button></div>`
+        : '<div class="empty">Loading holidays...</div>';
+      return;
     }
-    $("cal").innerHTML = h;
+    const items = HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d).sort((a, b) => a.d - b.d);
+    const years = [...new Set(items.map(x => x.d.getFullYear()))];
+    const cy = new Date().getFullYear();
+    if (holYear === null || !years.includes(holYear)) holYear = years.includes(cy) ? cy : (years[years.length - 1] ?? cy);
+    yb.innerHTML = years.map(y => `<button type="button" class="hol-year ${y === holYear ? "active" : ""}" data-y="${y}">${y}</button>`).join("");
+    const list = items.filter(x => x.d.getFullYear() === holYear);
+    if (!list.length) { box.innerHTML = '<div class="empty">No holidays</div>'; return; }
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const nextIdx = list.findIndex(x => x.d >= t0);
+    let html = "", lastM = -1, wrapOpen = false;
+    list.forEach((x, i) => {
+      const m = x.d.getMonth();
+      if (m !== lastM) { if (wrapOpen) html += "</div>"; html += `<div class="hol-month">${x.d.toLocaleDateString("en-US", { month:"long" })}</div><div class="hol-list">`; wrapOpen = true; lastM = m; }
+      const p = safeUrl(x.h.photo), diff = Math.round((x.d - t0) / 864e5);
+      const cls = x.d < t0 ? "past" : (i === nextIdx ? "next" : "");
+      const badge = i === nextIdx ? `<span class="hol-badge">${diff === 0 ? "Today" : "in " + diff + (diff === 1 ? " day" : " days")}</span>` : "";
+      html += `<div class="hol-card ${cls}">
+        ${p ? `<img src="${esc(p)}" alt="" onerror="this.outerHTML='<span class=&quot;ico-cal&quot;><i class=&quot;bi bi-calendar-event&quot;></i></span>'">` : '<span class="ico-cal"><i class="bi bi-calendar-event"></i></span>'}
+        <div><b>${esc(x.h.holiday)}</b><div class="pol-sub">${esc(x.d.toLocaleDateString("en-US", { weekday:"short", month:"short", day:"2-digit", year:"numeric" }))}${x.h.location ? " · " + esc(x.h.location) : ""}${x.h.type ? " · " + esc(x.h.type) : ""}</div></div>${badge}
+      </div>`;
+    });
+    if (wrapOpen) html += "</div>";
+    box.innerHTML = html;
   }
-  function openPop() { if (rs) { const d = parseISO(rs); viewY = d.getFullYear(); viewM = d.getMonth(); } pop.classList.add("show"); rangeBtn.classList.add("open"); renderCal(); }
-  function closePop() { picking = false; hover = null; pop.classList.remove("show"); rangeBtn.classList.remove("open"); }
-  rangeBtn.onclick = () => pop.classList.contains("show") ? closePop() : openPop();
-  rangeBtn.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rangeBtn.click(); } };
-  $("prevM").onclick = () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderCal(); };
-  $("nextM").onclick = () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCal(); };
-  $("cal").onclick = e => {
-    const el = e.target.closest(".d[data-d]"); if (!el) return; const s = el.dataset.d;
-    if (!picking) { rs = s; re = s; picking = true; }
-    else { if (s < rs) { re = rs; rs = s; } else re = s; picking = false; hover = null; renderRange(); syncAuto(); }
-    renderCal(); if (!picking) renderRange();
-  };
-  $("cal").onmouseover = e => { if (!picking) return; const el = e.target.closest(".d[data-d]"); if (el && el.dataset.d !== hover) { hover = el.dataset.d; renderCal(); } };
-  $("clrBtn").onclick = () => { rs = re = null; picking = false; renderRange(); renderCal(); };
-  $("okBtn").onclick = () => { if (picking) { re = rs; picking = false; } renderRange(); syncAuto(); closePop(); };
-  document.addEventListener("click", e => { if (!e.composedPath().some(el => el.classList && el.classList.contains("pickwrap"))) closePop(); });
-  renderRange();
+  async function openHolidays(force) {
+    $("holidayModal").classList.add("show"); renderHolidays();
+    try { await loadHolidays(force); } catch (e) { toast("Holidays load failed: " + e.message, false); }
+    renderHolidays();
+  }
+  $("openHolidays").onclick = () => openHolidays(false);
+  $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
+  $("holidayModal").onclick = e => { if (e.target === $("holidayModal")) $("holidayModal").classList.remove("show"); };
+  $("holYears").onclick = e => { const b = e.target.closest(".hol-year"); if (b) { holYear = Number(b.dataset.y); renderHolidays(); } };
+  $("holidayBody").onclick = e => { if (e.target.closest("#holRetry")) openHolidays(true); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("policyModal").classList.remove("show"); $("holidayModal").classList.remove("show"); } });
 
-  // ===== Month range popover (History) =====
-  const mRangeBtn = $("mRangeBtn"), mPop = $("mPop");
-  function syncMonthLabel() {
-    const f = $("hFrom").value, t = $("hTo").value;
-    $("mRangeLbl").textContent = (f || t) ? `${f || "..."} → ${t || "..."}` : "All months";
+  // ===== date range pickers (Create + History share one implementation) =====
+  const today = new Date();
+  const workdays = (a, b) => { let n = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) n++; } return n; };
+  function createRangePicker(c) {
+    const S = { rs: null, re: null, y: today.getFullYear(), m: today.getMonth(), picking: false, hover: null };
+    const pop = $(c.pop), btn = $(c.btn);
+    const shortFmt = x => parseISO(x).toLocaleDateString("en-US", { month:"short", day:"numeric" });
+    function paint() {
+      const t = $(c.text);
+      if (!S.rs) { t.textContent = c.placeholder; t.className = "ph"; }
+      else { t.className = ""; t.textContent = S.rs === (S.re || S.rs) ? fmtDate(S.rs) : shortFmt(S.rs) + " → " + shortFmt(S.re) + ", " + parseISO(S.re).getFullYear(); }
+      if (c.onPaint) c.onPaint(S);
+    }
+    function drawCal() {
+      const first = new Date(S.y, S.m, 1);
+      $(c.month).textContent = first.toLocaleDateString("en-US", { month:"long", year:"numeric" });
+      const off = (first.getDay() + 6) % 7, dim = new Date(S.y, S.m + 1, 0).getDate();
+      let h = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(x => `<div class="dow">${x}</div>`).join("");
+      for (let i = 0; i < off; i++) h += '<div class="d out"></div>';
+      const lo = S.rs, hi = S.picking ? (S.hover && S.hover >= S.rs ? S.hover : S.rs) : (S.re || S.rs);
+      for (let d = 1; d <= dim; d++) {
+        const dt = new Date(S.y, S.m, d), s = iso(dt), w = dt.getDay();
+        let cls = "d" + (w === 0 || w === 6 ? " we" : "") + (s === iso(today) ? " today" : "");
+        if (lo && s === lo) cls += " s"; if (hi && s === hi) cls += " e";
+        if (lo && hi && s > lo && s < hi) cls += " inr";
+        h += `<div class="${cls}" data-d="${s}">${d}</div>`;
+      }
+      $(c.cal).innerHTML = h;
+    }
+    function open() { if (S.rs) { const d = parseISO(S.rs); S.y = d.getFullYear(); S.m = d.getMonth(); } pop.classList.add("show"); btn.classList.add("open"); drawCal(); }
+    function close() { S.picking = false; S.hover = null; pop.classList.remove("show"); btn.classList.remove("open"); }
+    const changed = () => { if (c.onChange) c.onChange(S); };
+    btn.onclick = () => pop.classList.contains("show") ? close() : open();
+    btn.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); btn.click(); } };
+    $(c.prev).onclick = () => { S.m--; if (S.m < 0) { S.m = 11; S.y--; } drawCal(); };
+    $(c.next).onclick = () => { S.m++; if (S.m > 11) { S.m = 0; S.y++; } drawCal(); };
+    $(c.cal).onclick = e => {
+      const el = e.target.closest(".d[data-d]"); if (!el) return; const s = el.dataset.d;
+      if (!S.picking) { S.rs = s; S.re = s; S.picking = true; }
+      else { if (s < S.rs) { S.re = S.rs; S.rs = s; } else S.re = s; S.picking = false; S.hover = null; paint(); changed(); }
+      drawCal(); if (!S.picking) paint();
+    };
+    $(c.cal).onmouseover = e => { if (!S.picking) return; const el = e.target.closest(".d[data-d]"); if (el && el.dataset.d !== S.hover) { S.hover = el.dataset.d; drawCal(); } };
+    $(c.clear).onclick = () => { S.rs = S.re = null; S.picking = false; paint(); drawCal(); changed(); };
+    $(c.done).onclick = () => { if (S.picking) { S.re = S.rs; S.picking = false; } paint(); changed(); close(); };
+    document.addEventListener("click", e => { if (!e.composedPath().includes($(c.wrap))) close(); });
+    paint();
+    return { S, reset() { S.rs = S.re = null; S.picking = false; paint(); drawCal(); } };
   }
-  mRangeBtn.onclick = e => {
-    e.stopPropagation();
-    const open = mPop.classList.contains("show");
-    mPop.classList.toggle("show", !open);
-    mRangeBtn.classList.toggle("open", !open);
-  };
-  $("hDone").onclick = () => { syncMonthLabel(); renderHistory(); mPop.classList.remove("show"); mRangeBtn.classList.remove("open"); };
-  $("hClr").onclick = () => { $("hFrom").value = ""; $("hTo").value = ""; syncMonthLabel(); renderHistory(); mPop.classList.remove("show"); mRangeBtn.classList.remove("open"); };
-  document.addEventListener("click", e => {
-    if (!e.composedPath().includes($("mRangeWrap"))) { mPop.classList.remove("show"); mRangeBtn.classList.remove("open"); }
+  const createPick = createRangePicker({
+    wrap:"cPickWrap", btn:"rangeBtn", text:"rangeText", pop:"pop", cal:"cal", month:"monthLbl", prev:"prevM", next:"nextM", clear:"clrBtn", done:"okBtn",
+    placeholder:"Select a date or date range", onChange: () => syncAuto(),
+    onPaint: S => {
+      const chip = $("durChip");
+      if (!S.rs) { chip.hidden = true; return; }
+      const a = parseISO(S.rs), b = parseISO(S.re || S.rs), days = Math.round((b - a) / 864e5) + 1, wd = workdays(a, b);
+      chip.hidden = false; chip.textContent = days + (days > 1 ? " days" : " day") + " · " + wd + (wd === 1 ? " working day" : " working days");
+    }
+  });
+  const histPick = createRangePicker({
+    wrap:"hPickWrap", btn:"hRangeBtn", text:"hRangeText", pop:"hPop", cal:"hCal", month:"hMonthLbl", prev:"hPrevM", next:"hNextM", clear:"hClrBtn", done:"hOkBtn",
+    placeholder:"Filter by date range", onChange: () => renderHistory()
   });
 
   // ===== auto-filled message =====
@@ -1034,6 +1094,7 @@
   };
   function sampleMsg() {
     const t = $("type").value; let when = "on [date]", wd = "[n] working days";
+    const rs = createPick.S.rs, re = createPick.S.re;
     if (rs) {
       const a = parseISO(rs), b = parseISO(re || rs), n = workdays(a, b);
       when = rs === (re || rs) ? "on " + fmtDate(rs) : "from " + fmtDate(rs) + " to " + fmtDate(re);
@@ -1070,12 +1131,12 @@
   async function loadApproverPhoto(email) {
     if (!email) return null;
     if (approverPhotoCache.has(email)) {
-      const v = approverPhotoCache.get(email);
-      return v instanceof Promise ? v : v;
+      return approverPhotoCache.get(email);
     }
     const p = (async () => {
       try {
-        const token = await getToken();
+        const token = cached.token && cached.exp > Date.now() ? cached.token : null;
+        if (!token) { approverPhotoCache.delete(email); return null; }
         const url = `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(email)}/photo/$value`;
         const res = await fetch(url, { headers: { Authorization: "Bearer " + token } });
         if (!res.ok) { approverPhotoCache.set(email, null); return null; }
@@ -1119,17 +1180,12 @@
 
   function renderHistory() {
     const curYear = today.getFullYear();
-    const fromVal = $("hFrom").value, toVal = $("hTo").value;
+    const fS = histPick.S.rs, fE = histPick.S.re || fS;
 
     const rows = HISTORY.filter(h => {
       if (h.type !== selectedHistoryType) return false;
       const d = parseDate(h.start); if (!d) return false;
-      const mk = mkey(d);
-      if (fromVal || toVal) {
-        if (fromVal && mk < fromVal) return false;
-        if (toVal && mk > toVal) return false;
-        return true;
-      }
+      if (fS) { const ds = iso(d); return ds >= fS && ds <= fE; }
       return d.getFullYear() >= curYear;
     }).sort((a, b) => (parseDate(b.start) || 0) - (parseDate(a.start) || 0));
 
@@ -1142,9 +1198,9 @@
     const byM = {};
     rows.forEach(r => { const d = parseDate(r.start); if (d) { const k = mkey(d); (byM[k] = byM[k] || []).push(d.getDate()); } });
     const keys = [];
-    if (fromVal && toVal && fromVal <= toVal) {
-      let [y, m] = fromVal.split("-").map(Number);
-      const [ey, em] = toVal.split("-").map(Number);
+    if (fS) {
+      let [y, m] = fS.split("-").map(Number);
+      const [ey, em] = fE.split("-").map(Number);
       while (y < ey || (y === ey && m <= em)) {
         keys.push(y + "-" + pad(m));
         m++; if (m > 12) { m = 1; y++; }
@@ -1320,33 +1376,20 @@
     if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
     return j;
   }
-  async function loadPoliciesAndHolidays(silent) {
-    const jobs = [];
-    if (POLICIES_URL) jobs.push(postJSON(POLICIES_URL, { clientVersion: APP_VERSION }).then(normalizePoliciesPayload));
-    if (HOLIDAYS_URL) jobs.push(postJSON(HOLIDAYS_URL, { clientVersion: APP_VERSION }).then(normalizeHolidaysPayload));
-    const res = await Promise.allSettled(jobs);
-    if (!silent) {
-      const err = res.find(x => x.status === "rejected");
-      if (err) throw err.reason;
-    }
-  }
   const setLoading = on => document.body.classList.toggle("loading", on);
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   async function refresh0(silent) {
     if (!READ_URL) { if (!silent) toast("READ_URL is not configured (read flow)", false); return; }
     const token = await getToken();
-    const [j] = await Promise.all([
-      postJSON(READ_URL, { accessToken: token, clientVersion: APP_VERSION }),
-      loadPoliciesAndHolidays(true)
-    ]);
+    const j = await postJSON(READ_URL, { accessToken: token, clientVersion: APP_VERSION });
     if (j.name || j.email) setUser(j.name, j.email);
     applyData(j);
-    if ($("policyModal").classList.contains("show")) renderPoliciesModal();
   }
   $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; b.classList.add("busy"); try { await refresh(false); } catch (e) { toast("Refresh failed: " + e.message, false); } finally { b.disabled = false; b.classList.remove("busy"); } };
 
   $("submit").onclick = async () => {
     const btn = $("submit");
+    const rs = createPick.S.rs, re = createPick.S.re;
     if (!rs) return toast("Please select your leave dates", false);
     if (FLOW_URL.startsWith("PASTE_")) return toast("FLOW_URL has not been set in index.html", false);
     const startDate = rs, endDate = re || rs;
@@ -1356,23 +1399,207 @@
       const j = await postJSON(FLOW_URL, { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
       if (j.name || j.email) setUser(j.name, j.email);
       toast("Request submitted" + ((j.email || me.email) ? " (" + (j.email || me.email) + ")" : ""), true);
-      rs = re = null; renderRange(); $("note").value = ""; $("auto").checked = false;
+      createPick.reset(); $("note").value = ""; $("auto").checked = false;
       if (READ_URL) refresh(true).catch(() => {});
     } catch (e) { console.error(e); toast("Submit failed: " + (e && e.message ? e.message : e), false); }
     finally { btn.disabled = false; }
   };
 
+  // ===== CESBook: Resources dashboard =====
+  // Which Resource columns feed the "Organization" block (change here if the table uses other columns)
+  const RES_GROUP_FIELD = "allocation", RES_MANAGER_FIELD = "vegaCoach";
+  let RESOURCES = [], resLoaded = false, resReq = null, resErr = "", resSel = "", resQuery = "", resYear = new Date().getFullYear(), resYearInit = false;
+  const numOf = v => { const n = parseFloat(String(v ?? "").replace(/[^\d.\-]/g, "")); return isFinite(n) ? n : null; };
+  function imgSrc(v) {
+    const s = String(v ?? "").trim(); if (!s) return "";
+    if (/^https:\/\//i.test(s)) return s;
+    if (/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(s)) return s;
+    if (s.length > 200 && /^[A-Za-z0-9+/=\s]+$/.test(s)) return "data:image/png;base64," + s.replace(/\s+/g, "");
+    return "";
+  }
+  function prepResources(arr) {
+    return arr.filter(x => x && typeof x === "object").map(x => {
+      const name = String(x.fullName || ((x.firstName || "") + " " + (x.lastName || "")).trim() || x.account || x.email || "").trim();
+      return Object.assign({}, x, { name, key: String(x.email || x.account || name).toLowerCase(),
+        on: parseDate(x.onboard), off: parseDate(x.endDate), birth: parseDate(x.birthday), photoSrc: imgSrc(x.photo) });
+    });
+  }
+  const leftByStatus = r => /terminat|resign|inactive|offboard|\bleft\b/i.test(String(r.status || ""));
+  const isLeftNow = r => (r.off && r.off <= new Date()) || leftByStatus(r);
+  const refDate = y => y >= new Date().getFullYear() ? new Date() : new Date(y, 11, 31, 23, 59, 59);
+  const activeAtYear = (r, y) => { const d = refDate(y); return (!r.on || r.on <= d) && (!r.off || r.off > d) && !(y >= new Date().getFullYear() && leftByStatus(r) && !r.off); };
+  const initialsOf = n => firstTwoChars(n);
+
+  const rav = (r, size) => `<span class="rav" style="--s:${size}px" data-key="${esc(r.key)}" data-tip="${esc(r.name)}">${esc(initialsOf(r.name))}${r.photoSrc ? `<img alt="" src="${esc(r.photoSrc)}" onerror="this.remove()">` : ""}</span>`;
+  const avatarRow = (list, max) => list.length
+    ? `<div class="avrow">${list.slice(0, max).map(r => rav(r, 30)).join("")}${list.length > max ? `<span class="more">+${list.length - max}</span>` : ""}</div>` : "";
+
+  // ---- chart helpers ----
+  function barChart(items) {   // items: [{label, value, hi, tip}]
+    const mx = Math.max(1, ...items.map(i => i.value));
+    return `<div class="mbars">${items.map((i, ix) => { const h = (i.value / mx * 78).toFixed(1);
+      return `<div class="mb ${i.hi ? "hi" : ""}" data-tip="${esc(i.tip || (i.label + ": " + i.value))}"><div class="bx"><b style="bottom:${h}%">${i.value}</b><i style="height:${h}%;animation-delay:${ix * 40}ms"></i></div><small>${esc(i.label)}</small></div>`; }).join("")}</div>`;
+  }
+  function lineChart(values, labels, hiIdx) {
+    const W = 220, H = 100, n = values.length, mx = Math.max(1, ...values);
+    const x = i => n === 1 ? W / 2 : 12 + i * (W - 24) / (n - 1), y = v => 80 - v / mx * 56;
+    const pts = values.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+    return `<svg class="lchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}"/>${values.map((v, i) =>
+      `<circle class="${i === hiIdx ? "hi" : ""}" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${i === hiIdx ? 4.2 : 2.6}" data-tip="${esc(labels[i] + ": " + v)}"/>${i === hiIdx ? `<text class="v" x="${x(i).toFixed(1)}" y="${(y(v) - 8).toFixed(1)}">${v}</text>` : ""}<text x="${x(i).toFixed(1)}" y="96">${esc("'" + String(labels[i]).slice(-2))}</text>`).join("")}</svg>`;
+  }
+  function deltaHTML(cur, prev, goodUp) {
+    if (prev === null || prev === undefined) return '<div class="delta flat">&nbsp;</div>';
+    const d = cur - prev, pct = prev ? Math.round(d / prev * 100) : null;
+    const cls = d === 0 ? "flat" : ((d > 0) === goodUp ? "good" : "bad"), arrow = d > 0 ? "↑" : d < 0 ? "↓" : "→";
+    return `<div class="delta ${cls}">ΔPY ${pct === null ? "n/a" : (pct > 0 ? "+" : "") + pct + "%"} | ${d > 0 ? "+" : ""}${d}${arrow}</div>`;
+  }
+  const bucketize = (vals, defs) => defs.map(([label, lo, hi]) => ({ label, value: vals.filter(v => v >= lo && v < hi).length }));
+
+  function renderKpis() {
+    const box = $("kpis");
+    if (!resLoaded) { box.innerHTML = '<div class="empty">' + (resErr ? esc(resErr) : "Loading resources...") + "</div>"; return; }
+    const cur = new Date().getFullYear();
+    const onYears = RESOURCES.map(r => r.on && r.on.getFullYear()).filter(Boolean);
+    const first = Math.max(Math.min(...onYears, cur), cur - 7), years = []; for (let y = first; y <= cur; y++) years.push(y);
+    const y = Math.min(Math.max(resYear, first), cur), yi = years.indexOf(y);
+    const hc = years.map(yy => RESOURCES.filter(r => activeAtYear(r, yy)).length);
+    const hires = years.map(yy => RESOURCES.filter(r => r.on && r.on.getFullYear() === yy).length);
+    const terms = years.map(yy => RESOURCES.filter(r => r.off && r.off.getFullYear() === yy).length);
+    const act = RESOURCES.filter(r => activeAtYear(r, y));
+    const prev = a => yi > 0 ? a[yi - 1] : null;
+
+    const roleMap = {}; act.forEach(r => { const k = String(r.role || "N/A").trim() || "N/A"; roleMap[k] = (roleMap[k] || 0) + 1; });
+    const roles = Object.entries(roleMap).sort((a, b) => b[1] - a[1]);
+    const rmax = roles.length ? roles[0][1] : 0;
+    const g = { Male: 0, Female: 0, Other: 0 }; act.forEach(r => { const s = String(r.gender || "").trim(); g[/^f/i.test(s) ? "Female" : /^m/i.test(s) ? "Male" : "Other"]++; });
+    const gTot = g.Male + g.Female + g.Other, fPct = gTot ? g.Female / gTot * 100 : 0;
+    const refD = refDate(y);
+    const senVals = act.map(r => { const n = numOf(r.seniority); if (n !== null) return n; const ws = parseDate(r.workingStart); return ws ? (refD - ws) / (365.25 * 864e5) : null; }).filter(v => v !== null);
+    const expVals = act.map(r => numOf(r.yearsExp)).filter(v => v !== null);
+    const sen = bucketize(senVals, [["<1", 0, 1], ["1-3", 1, 3], ["3-5", 3, 5], ["5-10", 5, 10], ["10+", 10, 1e9]]);
+    const exp = bucketize(expVals, [["<2", 0, 2], ["2-5", 2, 5], ["5-10", 5, 10], ["10-15", 10, 15], ["15+", 15, 1e9]]);
+    const hiMax = arr => { const m = Math.max(...arr.map(i => i.value)); return arr.map(i => Object.assign(i, { hi: m > 0 && i.value === m })); };
+
+    box.innerHTML = `
+      <div class="kpi"><h4>Headcount</h4><div class="num">${hc[yi]}</div>${deltaHTML(hc[yi], prev(hc), true)}
+        <div class="chart">${barChart(years.map((yy, i) => ({ label: String(yy), value: hc[i], hi: i === yi, tip: "Headcount " + yy + ": " + hc[i] })))}</div></div>
+      <div class="kpi"><h4>Hires</h4><div class="num">${hires[yi]}</div>${deltaHTML(hires[yi], prev(hires), true)}
+        <div class="chart">${lineChart(hires, years, yi)}</div></div>
+      <div class="kpi"><h4>Terminations</h4><div class="num">${terms[yi]}</div>${deltaHTML(terms[yi], prev(terms), false)}
+        <div class="chart">${lineChart(terms, years, yi)}</div></div>
+      <div class="kpi nonum"><h4>Roles</h4><div class="chart">${barChart(roles.map(([k, v]) => ({ label: k.length > 6 ? k.slice(0, 5) + "…" : k, value: v, hi: v === rmax, tip: k + ": " + v })))}</div></div>
+      <div class="kpi nonum"><h4>Gender</h4><div class="chart"><div class="gwrap">
+        <div class="glegend"><span data-tip="Male: ${g.Male}"><i style="background:var(--c-past)"></i>Male ${g.Male}</span><span data-tip="Female: ${g.Female}"><i style="background:var(--pink)"></i>Female ${g.Female}</span>${g.Other ? `<span><i style="background:var(--teal)"></i>Other ${g.Other}</span>` : ""}</div>
+        <div class="pie" style="background:conic-gradient(var(--pink) 0 ${fPct.toFixed(2)}%, var(--c-past) ${fPct.toFixed(2)}% 100%)" data-tip="Female ${Math.round(fPct)}% · Male ${100 - Math.round(fPct)}%"></div></div></div></div>
+      <div class="kpi nonum"><h4>Working Seniority</h4><div class="chart">${barChart(hiMax(sen).map(i => Object.assign(i, { tip: i.label + " years: " + i.value })))}</div></div>
+      <div class="kpi nonum"><h4>Years of Experience</h4><div class="chart">${barChart(hiMax(exp).map(i => Object.assign(i, { tip: i.label + " years: " + i.value })))}</div></div>`;
+  }
+
+  // ---- list + detail ----
+  function renderResList() {
+    const box = $("resItems");
+    if (!resLoaded) {
+      box.innerHTML = resErr ? `<div class="empty">Could not load resources.<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>` : '<div class="empty">Loading...</div>';
+      return;
+    }
+    const q = resQuery.trim().toLowerCase();
+    const list = RESOURCES.filter(r => !q || [r.name, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q)))
+      .sort((a, b) => (isLeftNow(a) - isLeftNow(b)) || a.name.localeCompare(b.name));
+    box.innerHTML = list.length ? list.map(r => `<button type="button" class="res-item ${r.key === resSel ? "sel" : ""} ${isLeftNow(r) ? "left" : ""}" data-key="${esc(r.key)}">
+      ${rav(r, 44).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="tx"><span class="nm">${esc(r.name)}</span><span class="ti">${esc(r.title || r.role || "")}</span><span class="em">${esc(r.email || "")}</span></span></button>`).join("")
+      : '<div class="empty">No matches</div>';
+  }
+  function renderResDetail() {
+    const box = $("resDetail"), r = RESOURCES.find(x => x.key === resSel);
+    if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    if (!r) { box.innerHTML = '<div class="empty">Select an associate</div>'; return; }
+    const inf = (icon, label, val, extra) => `<div class="inf ${extra || ""}"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}</div></div></div>`;
+    let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = Math.floor((Date.now() - ws) / (365.25 * 864e5)); }
+    const senTxt = sen === null ? "" : (Math.round(sen * 10) / 10) + (Math.round(sen * 10) / 10 === 1 ? " year" : " years");
+    const left = isLeftNow(r);
+    const bankLogo = imgSrc(r.bankLogo), qr = imgSrc(r.bankQR), acct = String(r.bankAccount || "").trim();
+    const bank = (r.bankName || acct) ? `<div class="inf span2">${bankLogo ? `<img class="bank-logo" alt="" src="${esc(bankLogo)}" onerror="this.remove()">` : '<i class="bi bi-bank"></i>'}
+        <div><small>Bank Account Number</small><div class="v">${esc(r.bankName || "")}</div>${acct ? `<div class="v copy" data-copy="${esc(acct)}" data-tip="Click to copy">${esc(acct)}</div>` : ""}${qr ? `<img class="qr" alt="Bank QR" src="${esc(qr)}" onerror="this.remove()">` : ""}</div></div>` : "";
+    const bm = r.birth ? r.birth.getMonth() : -1;
+    const bdays = bm < 0 ? [] : RESOURCES.filter(x => x !== r && x.birth && x.birth.getMonth() === bm && !isLeftNow(x));
+    const bmName = bm < 0 ? "" : r.birth.toLocaleDateString("en-US", { month: "short" });
+    const grp = String(r[RES_GROUP_FIELD] || "").trim(), mgrName = String(r[RES_MANAGER_FIELD] || "").trim();
+    const mgr = mgrName ? RESOURCES.find(x => x.name.toLowerCase() === mgrName.toLowerCase() || x.key === mgrName.toLowerCase()) : null;
+    const peers = grp ? RESOURCES.filter(x => x !== r && String(x[RES_GROUP_FIELD] || "").trim() === grp && !isLeftNow(x)) : [];
+    const reports = mgrName ? RESOURCES.filter(x => x !== r && String(x[RES_MANAGER_FIELD] || "").trim().toLowerCase() === mgrName.toLowerCase() && !isLeftNow(x)) : [];
+
+    box.innerHTML = `
+      <div class="rd-top">${rav(r, 64).replace(' data-tip="' + esc(r.name) + '"', "")}
+        <div><div class="nm">${esc(r.name)}</div><div class="sub">${esc(r.title || r.role || "")}${r.email ? " · " + esc(r.email) : ""}</div>
+        <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${r.role ? `<span class="tag">${esc(r.role)}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
+      <div class="rd-cols">
+        <div><h3>Associate Information</h3><div class="infgrid">
+          ${inf("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
+          ${inf("bi-geo-alt", "Home Address", r.address)}${inf("bi-mortarboard", "Education", r.education)}
+          ${inf("bi-person-plus", "Onboard", r.on ? fmtDate(r.onboard) : "")}${inf("bi-patch-check", "Seniority", senTxt)}
+          ${r.hometown ? inf("bi-house-heart", "Hometown", r.hometown) : ""}${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
+          ${bank}
+          ${bdays.length ? `<div class="inf span2"><i class="bi bi-cake"></i><div><small>Other people also have birthdays in ${bmName} (${bdays.length})</small>${avatarRow(bdays, 14)}</div></div>` : ""}
+        </div></div>
+        <div><h3>Organization</h3><div class="infgrid">
+          ${inf("bi-people", "Group / Allocation", grp)}
+          <div class="inf"><i class="bi bi-person-badge"></i><div><small>Manager / Coach</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
+        </div>
+        ${peers.length ? `<div class="orgblock"><div class="t">Other people also in ${esc(grp)} (${peers.length})</div>${avatarRow(peers, 14)}</div>` : ""}
+        ${reports.length ? `<div class="orgblock"><div class="t">Other people also reporting to ${esc(mgrName)} (${reports.length})</div>${avatarRow(reports, 14)}</div>` : ""}
+        </div>
+      </div>`;
+  }
+  function selectRes(key, scroll) {
+    resSel = key; renderResList(); renderResDetail();
+    if (scroll) { const el = $("resItems").querySelector(`.res-item[data-key="${CSS.escape(key)}"]`); if (el) { const c = $("resItems"); if (el.offsetTop < c.scrollTop || el.offsetTop + el.offsetHeight > c.scrollTop + c.clientHeight) c.scrollTop = el.offsetTop - 8; } }
+  }
+  function renderResources() {
+    renderKpis(); renderResList(); renderResDetail();
+  }
+  async function ensureResources(force) {
+    if (resLoaded && !force) return;
+    if (!RESOURCE_URL) { resErr = "RESOURCE_URL is not configured"; renderResources(); return; }
+    if (resReq) return resReq;
+    const view = $("view-cesbook"); view.classList.add("res-loading");
+    resReq = (async () => {
+      try {
+        const accessToken = await getToken();
+        const j = await postJSON(RESOURCE_URL, { accessToken, clientVersion: APP_VERSION });
+        RESOURCES = prepResources(Array.isArray(j.resources) ? j.resources : []);
+        resLoaded = true; resErr = "";
+        const years = RESOURCES.map(r => r.on && r.on.getFullYear()).filter(Boolean), cur = new Date().getFullYear();
+        if (!resYearInit) {
+          const first = Math.max(Math.min(...years, cur), cur - 7), items = [];
+          for (let y = cur; y >= first; y--) items.push({ v: String(y), c: "", n: String(y), i: "bi-calendar3" });
+          makeDD("resYear", items, String(cur)); resYearInit = true;
+          $("resYear").onchange = () => { resYear = Number($("resYear").value); renderKpis(); };
+        }
+        if (!RESOURCES.some(r => r.key === resSel)) {
+          const mine = RESOURCES.find(r => me && me.email && r.email && String(r.email).toLowerCase() === me.email.toLowerCase());
+          resSel = (mine || RESOURCES.find(r => !isLeftNow(r)) || RESOURCES[0] || {}).key || "";
+        }
+      } catch (e) { resErr = (e && e.message) || String(e); toast("Resources load failed: " + resErr, false); }
+      finally { view.classList.remove("res-loading"); resReq = null; renderResources(); if (resSel) selectRes(resSel, true); }
+    })();
+    return resReq;
+  }
+  $("resRefresh").onclick = () => ensureResources(true);
+  $("resSearch").oninput = e => { resQuery = e.target.value; renderResList(); };
+  $("resItems").onclick = e => { if (e.target.closest("#resRetry")) { ensureResources(true); return; } const it = e.target.closest(".res-item"); if (it) selectRes(it.dataset.key, false); };
+  $("resDetail").onclick = e => {
+    const c = e.target.closest("[data-copy]");
+    if (c) { try { navigator.clipboard.writeText(c.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
+    const a = e.target.closest(".rav[data-key]"); if (a) selectRes(a.dataset.key, true);
+  };
+  renderKpis(); renderResList();
+
   // ===== init =====
-  renderLegend(); renderTable(); renderHistory(); renderPoliciesModal();
+  renderLegend(); renderTable(); renderHistory();
   if (READ_URL) {
     setLoading(true);
-    teamsReady.then(() => {
-      loadPoliciesAndHolidays(true).then(() => {
-        if ($("policyModal").classList.contains("show")) renderPoliciesModal();
-      });
-      if (inTeams) return refresh(true);
-      setLoading(false);
-    }).catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); });
+    teamsReady.then(() => { if (inTeams) return refresh(true); setLoading(false); })   // on the web the user clicks Refresh (avoids a blocked login popup)
+      .catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); });
   }
 </script>
 </body>
