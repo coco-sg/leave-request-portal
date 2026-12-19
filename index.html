@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v31)</title>
+<title>Leave Request Portal (v33)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -212,12 +212,13 @@
   .btn i { font-size:17px; }
   .btn { display:inline-flex; align-items:center; gap:8px; font:inherit; font-weight:700; font-size:13.5px; border-radius:12px; padding:7px 18px; cursor:pointer; border:1px solid var(--border); color: var(--text); background: var(--glass-strong); }
   .btn.primary { border:0; color: var(--on-accent); background: var(--accent); }
+  #refresh, #resRefresh { border:0; }
   .btn:disabled { opacity:.6; cursor:wait; }
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
   /* history + 3-layer column chart */
   .histbody { display: flex; flex-direction: column; flex: 1; }
-  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 6px 0 10px; height:74px; min-height:74px; max-height:74px; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; }
+  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 6px 0 10px; height:112px; min-height:112px; max-height:112px; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; }
   .chip { width:33px; padding:3px 0; border-radius:12px; text-align:center; background: var(--input); border:0; cursor:default; transition: transform .12s; }
   .chip:hover { transform: translateY(-2px); }
   .chip small { display:block; font-size:7.5px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
@@ -322,6 +323,9 @@
   .pol-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 0; }
   .pol-table th { text-align: left; padding: 9px 12px; background: var(--glass-strong); color: var(--text); border-bottom: 1px solid var(--border); }
   .pol-table td { padding: 8px 12px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align: top; }
+  .pol-ic { margin-right:8px; color: var(--accent); }
+  .pol-no { color: var(--muted); width:28px; }
+  .pol-more { margin:10px auto 2px; display:flex; }
   .pol-table tr.emph td { background: color-mix(in srgb, var(--text) 4%, transparent); }
   .pol-sub { color: var(--muted); font-size: 11.5px; display: block; margin-top: 2px; }
   .acc-item { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
@@ -412,12 +416,12 @@
   .glegend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
   .pie { width:104px; height:104px; border-radius:50%; flex:none; }
 
-  .res-main { display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap:18px; align-items:start; }
+  .res-main { display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap:18px; align-items:stretch; }
   .res-list { display:flex; flex-direction:column; gap:12px; padding:16px; }
   .res-search { position:relative; }
   .res-search i { position:absolute; left:13px; top:50%; transform:translateY(-50%); color: var(--muted); pointer-events:none; }
   .res-search input { padding-left:38px; }
-  .res-items { display:flex; flex-direction:column; gap:2px; max-height: min(72vh, 760px); overflow-y:auto; scrollbar-width:thin; margin:0 -6px; padding:0 6px; }
+  .res-items { display:flex; flex-direction:column; gap:2px; flex:1 1 0; min-height:200px; overflow-y:auto; scrollbar-width:thin; margin:0 -6px; padding:0 6px; }
   .res-item { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:14px; cursor:pointer; border:0; background:none; color:inherit; font:inherit; text-align:left; width:100%; }
   .res-item:hover { background: var(--glass-strong); }
   .res-item.sel { background: color-mix(in srgb, var(--accent) 16%, transparent); }
@@ -452,7 +456,7 @@
   .orgblock .t { font-size:13.5px; font-weight:600; }
   .res-loading .panel::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5;
     background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--text) 9%, transparent) 50%, transparent 70%); background-size:200% 100%; animation: shimmer 1.3s linear infinite; }
-  @media (max-width: 1100px) { .res-main { grid-template-columns: 1fr; } .res-items { max-height: 340px; } .rd-cols { grid-template-columns: 1fr; } }
+  @media (max-width: 1100px) { .res-main { grid-template-columns: 1fr; } .res-items { flex:none; max-height: 196px; min-height:0; } .rd-cols { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .infgrid { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .blob { animation:none; } * { animation-duration:.01ms !important; animation-delay:0s !important; } }
 
@@ -469,7 +473,11 @@
   .hl li img.fl { width:12px; height:12px; border-radius:50%; align-self:center; }
   .hcal .hc.ph { background-size:cover; background-position:center; color:#fff; font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.9); box-shadow: inset 0 0 0 100px rgba(0,0,0,.28); position:relative; }
   .hcal .hc.ph.ext { box-shadow: inset 0 0 0 100px rgba(0,0,0,.5); font-weight:600; }
-  .hcal .hc.ph.hol { background-color: var(--accent); }
+  .hcal .hc.hol { background: var(--accent); color: var(--on-accent); font-weight:800; }
+  .hcal .hc.hl-ext { background: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--text); }
+  .hcal .hc.evt { background: var(--teal); color:#fff; font-weight:800; }
+  .hcal .hc.ph { background-color: var(--accent); }
+  .hcal .hc.evt.ph { background-color: var(--teal); }
   .hol-months { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:12px; margin-bottom:14px; }
   .hol-m { padding:10px 12px 12px; border-radius:14px; background: var(--input); min-width:0; }
   .hol-m.cur { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent); }
@@ -525,7 +533,12 @@
   .gwrap2 .gc { position:absolute; text-align:center; line-height:1.1; pointer-events:none; }
   .gwrap2 .gc b { font-size:20px; font-weight:800; display:block; } .gwrap2 .gc small { font-size:10px; color: var(--muted); }
   .mb.l3 .bx i { background: linear-gradient(to bottom, var(--b) 0 33.3%, color-mix(in srgb, var(--b) 68%, transparent) 33.3% 66.6%, color-mix(in srgb, var(--b) 38%, transparent) 66.6% 100%); }
-  .mb.l3 { --b: var(--teal); } .mb.l3.hi { --b: var(--accent); }
+  .mb.l3 { --b: var(--teal); } .mb.l3.past { --b: var(--c-past); } .mb.l3.hi { --b: var(--accent); }
+  .inf .cp { margin-left:8px; font-size:13px; color: var(--muted); cursor:pointer; opacity:0; transition:opacity .15s; }
+  .inf:hover .cp, .inf .cp:focus { opacity:1; } .inf .cp:hover { color: var(--accent); }
+  @media (hover:none) { .inf .cp { opacity:.7; } }
+  .inf .inline { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; }
+  .inf .inline .sep { color: var(--muted); }
 
   @keyframes shimmer { from { background-position:-200% 0; } to { background-position:200% 0; } }
   @keyframes spin { to { transform:rotate(360deg); } }
@@ -741,7 +754,7 @@
     </div>
     <div class="res-main">
       <section class="glass panel res-list">
-        <div class="res-search"><i class="bi bi-search"></i><input class="ctl" id="resSearch" type="search" placeholder="Search name, email, title..." autocomplete="off"></div>
+        <div class="res-search"><i class="bi bi-search"></i><input class="ctl" id="resSearch" type="search" placeholder="Search account, email, title..." autocomplete="off"></div>
         <div class="res-items" id="resItems"></div>
       </section>
       <section class="glass panel res-detail" id="resDetail"><div class="empty">Open this tab to load resources</div></section>
@@ -779,8 +792,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION  = "v31";
-  const APP_BUILD    = "2026-12-19i";
+  const APP_VERSION  = "v33";
+  const APP_BUILD    = "2026-12-19k";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -928,7 +941,7 @@
   $("foot").textContent = "Leave Request Portal · " + APP_VERSION + " · build " + APP_BUILD;
 
   // ===== Policies & Holidays (English only, loaded on demand with the user's token) =====
-  let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [];
+  let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [], polShowAll = false;
   let policiesLoaded = false, holidaysLoaded = false, polReq = null, holReq = null, polErr = "", holErr = "";
   const truthy = v => v === true || /^(1|true|yes|y)$/i.test(String(v ?? "").trim());
   const en = (e, v) => String(e || v || "");
@@ -936,7 +949,7 @@
   function normalizePolicies(raw) {
     const pol = Array.isArray(raw?.policies) ? raw.policies : [], nts = Array.isArray(raw?.policies_note) ? raw.policies_note : (Array.isArray(raw?.notes) ? raw.notes : []);
     POLICY_ROWS = pol.filter(x => x && typeof x === "object").map(x => ({
-      sort: Number(x.sort) || 0, nameVi: x.nameVi ?? "", nameEn: x.nameEn ?? "", allowed: x.allowed ?? "", emphasis: truthy(x.emphasis), group: x.group ?? ""
+      sort: Number(x.sort) || 0, nameVi: x.nameVi ?? "", nameEn: x.nameEn ?? "", allowed: x.allowed ?? "", emphasis: truthy(x.emphasis), group: x.group ?? "", priority: truthy(x.priority ?? x.Priority ?? x.prio ?? "")
     })).sort((a, b) => a.sort - b.sort);
     POLICY_NOTES = nts.filter(x => x && typeof x === "object").map(x => ({
       section: x.section ?? "", sort: Number(x.sort) || 0, type: x.type ?? "", titleVi: x.titleVi ?? "", titleEn: x.titleEn ?? "",
@@ -985,9 +998,15 @@
         : '<div class="empty">Loading policies...</div>';
       return;
     }
-    const rowsHtml = POLICY_ROWS.length
-      ? POLICY_ROWS.map(r => `<tr class="${r.emphasis ? "emph" : ""}"><td>${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`).join("")
-      : '<tr><td colspan="2" class="empty">No policy rows</td></tr>';
+    const hasPrio = POLICY_ROWS.some(r => r.priority), shown = hasPrio && !polShowAll ? POLICY_ROWS.filter(r => r.priority) : POLICY_ROWS;
+    const polType = r => { const t = [r.nameEn, r.nameVi, r.group].join(" ");
+      return /non.?paid|unpaid|không lương|npto/i.test(t) ? "NPTO" : /sick|\bsl\b|\bốm\b/i.test(t) ? "SL" : /work from home|\bwfh\b/i.test(t) ? "WFH" : /marri|wedding|kết hôn/i.test(t) ? "MAR"
+        : /maternity|thai sản/i.test(t) ? "MAT" : /paternity/i.test(t) ? "PAT" : /bereave|funeral|tang/i.test(t) ? "BVM" : /paid|pto|annual|phép năm/i.test(t) ? "PTO" : ""; };
+    const rowsHtml = shown.length
+      ? shown.map((r, i) => { const c = polType(r), ic = c ? `<i class="bi ${typeOf(c).i} pol-ic"></i>` : '<i class="bi bi-calendar-check pol-ic"></i>';
+          return `<tr class="${r.emphasis ? "emph" : ""}"><td class="nw pol-no">${i + 1}</td><td>${ic}${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`; }).join("")
+      : '<tr><td colspan="3" class="empty">No policy rows</td></tr>';
+    const moreBtn = hasPrio ? `<button type="button" class="btn pol-more" id="polToggle">${polShowAll ? "Show priority only" : "Show all (" + POLICY_ROWS.length + ")"}</button>` : "";
 
     // notes: group by section (first-appearance order), blocks ordered by Sort_Order inside a section
     const sections = [], map = new Map();
@@ -1039,12 +1058,13 @@
       </div>`;
     }).join("");
 
-    box.innerHTML = `<table class="pol-table"><thead><tr><th>Request Name</th><th class="nw">Allowed</th></tr></thead><tbody>${rowsHtml}</tbody></table>`
+    box.innerHTML = `<table class="pol-table"><thead><tr><th class="nw">#</th><th>Request Name</th><th class="nw">Allowed</th></tr></thead><tbody>${rowsHtml}</tbody></table>${moreBtn}`
       + (accHtml || '<div class="empty">No policy notes were returned by the flow.</div>');
   }
   $("policyBody").onclick = e => {
     const hd = e.target.closest(".acc-hd"); if (hd) { hd.parentElement.classList.toggle("open"); return; }
     if (e.target.closest("#polRetry")) openPolicies(true);
+    if (e.target.closest("#polToggle")) { polShowAll = !polShowAll; renderPoliciesModal(); }
   };
   async function openPolicies(force) {
     $("policyModal").classList.add("show"); renderPoliciesModal();
@@ -1058,7 +1078,8 @@
   // ----- Holidays popup: current year + future, location filter, one-year calendars -----
   let holLoc = "", holScroll = true;
   const FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
-  const flagOf = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? FLAG_US : FLAG_VN;
+  const flagKey = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? "US" : "VN";
+  const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
   const isoKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   const holItems = () => { const cy = new Date().getFullYear(); return HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && x.d.getFullYear() >= cy).sort((a, b) => a.d - b.d); };
   function updateHolBadge() {
@@ -1066,37 +1087,48 @@
     const n = holidaysLoaded ? holItems().filter(x => /holiday/i.test(x.h.type) && x.d.getFullYear() === now.getFullYear() && x.d.getMonth() === now.getMonth()).length : 0;
     b.hidden = !n; b.textContent = n; b.dataset.tip = n + (n === 1 ? " holiday" : " holidays") + " this month";
   }
+  // "Tet Holiday (5 days-off)" / "Tet Holiday is coming in two weeks" -> name "Tet Holiday", span 5 days
+  const holSpan = t => { const m = String(t || "").match(/(\d+)\s*[- ]?\s*days?[- ]?\s*off/i); return m ? Math.min(Math.max(parseInt(m[1], 10), 1), 31) : 1; };
+  const holName = t => String(t || "").replace(/\(?\s*\d+\s*[- ]?\s*days?[- ]?\s*off\s*\)?/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
+  const isEventT = t => /event/i.test(String(t || ""));
   function renderHolidayCal() {
     const box = $("holidayBody"), all = holItems();
-    const list = holLoc ? all.filter(x => String(x.h.location || "").trim() === holLoc) : all;
+    const list = holLoc ? all.filter(x => flagKey(x.h.location) === holLoc) : all;
     const now = new Date(), cy = now.getFullYear(), t0 = new Date(cy, now.getMonth(), now.getDate());
     const maxY = Math.max(cy + 1, ...all.map(x => x.d.getFullYear()));
-    // photo map: holiday day gets its own photo; weekend days adjoining a holiday borrow it
-    const ph = {};
-    list.forEach(x => { const u = imgSrc(x.h.photo); if (u) ph[isoKey(x.d)] = { u, ext: false, n: x.h.holiday }; });
-    list.forEach(x => { const u = imgSrc(x.h.photo); if (!u) return;
-      [1, -1].forEach(st => { const d = new Date(x.d); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; const k = isoKey(d); if (!ph[k]) ph[k] = { u, ext: true, n: x.h.holiday }; } }); });
-    const by = {}; list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (by[k] = by[k] || []).push(x); });
+    // marks: holiday (+ days-off span, + weekends touching it) share the photo; an event only marks its own cell(s)
+    const mark = {}, byMonth = {}, put = (d, v) => { const k = isoKey(d); if (!mark[k]) mark[k] = v; };
+    list.forEach(x => { const ev = isEventT(x.h.type), u = imgSrc(x.h.photo), name = holName(x.h.holiday), n = holSpan(x.h.holiday);
+      for (let i = 0; i < n; i++) { const d = new Date(x.d); d.setDate(d.getDate() + i); put(d, { kind: ev ? "ev" : "hol", u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); } });
+    list.forEach(x => { if (isEventT(x.h.type)) return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
+      const a = new Date(x.d), b = new Date(x.d); b.setDate(b.getDate() + n - 1);
+      [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", u, n: name }); } }); });
+    list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (byMonth[k] = byMonth[k] || []).push(x); });
     let html = "";
     for (let y = cy; y <= maxY; y++) {
-      html += `<div class="hol-yr">${y}</div><div class="hol-months">`;
+      let mh = "";
       for (let m = 0; m < 12; m++) {
-        const items = by[y + "-" + m] || [], first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
-        const byDay = {}; items.forEach(x => (byDay[x.d.getDate()] = byDay[x.d.getDate()] || []).push(x));
-        let g = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + '<div></div>'.repeat(off);
-        for (let d = 1; d <= dim; d++) {
-          const dt = new Date(y, m, d), w = dt.getDay(), hs = byDay[d];
-          const pk = ph[isoKey(dt)];
-          const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (hs ? " hol" + (dt < t0 ? " past" : "") : "") + (pk ? " ph" + (pk.ext ? " ext" : "") : "");
-          const tip = hs ? hs.map(x => x.h.holiday + (x.h.location ? " (" + x.h.location + ")" : "")).join("\n") : (pk ? pk.n : "");
-          g += `<div class="${cls}" ${tip ? `data-tip="${esc(tip)}"` : ""} ${pk ? `style="background-image:url('${esc(pk.u)}')"` : ""}>${d}</div>`;
+        const items = byMonth[y + "-" + m] || [], first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+        const isCur = y === cy && m === now.getMonth();
+        const cells = []; for (let i = 0; i < off; i++) cells.push(null); for (let d = 1; d <= dim; d++) cells.push(d); while (cells.length % 7) cells.push(null);
+        let g = "", any = false;
+        for (let r = 0; r < cells.length; r += 7) {
+          const wk = cells.slice(r, r + 7);
+          if (!wk.some(d => d && mark[isoKey(new Date(y, m, d))])) continue;   // only weeks that carry a holiday / event / adjoining weekend
+          any = true;
+          g += wk.map(d => { if (!d) return "<div></div>"; const dt = new Date(y, m, d), w = dt.getDay(), mk = mark[isoKey(dt)];
+            const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (mk ? " hl-" + mk.kind + (mk.kind !== "ev" ? " hol" : " evt") + (mk.u ? " ph" : "") + (mk.kind === "ext" ? " ext" : "") + (dt < t0 ? " past" : "") : "");
+            return `<div class="${cls}" ${mk ? `data-tip="${esc(mk.n)}"` : ""} ${mk && mk.u ? `style="background-image:url('${esc(mk.u)}')"` : ""}>${d}</div>`; }).join("");
         }
-        const li = items.map(x => `<li class="${x.d < t0 ? "past" : ""}"><b>${pad(x.d.getDate())}</b><span class="n" data-tip="${esc(x.h.holiday)}">${esc(x.h.holiday)}</span>${x.h.location ? `<img class="fl" alt="${esc(x.h.location)}" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}</li>`).join("");
-        html += `<div class="hol-m ${y === cy && m === now.getMonth() ? "cur" : ""}"><h4>${first.toLocaleDateString("en-US", { month:"long" })}${items.length ? `<span>${items.length}</span>` : ""}</h4><div class="hcal">${g}</div>${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
+        if (!any && !isCur) continue;
+        if (any) g = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + g;
+        const li = items.map(x => { const nm = holName(x.h.holiday), n = holSpan(x.h.holiday);
+          return `<li class="${x.d < t0 ? "past" : ""}"><b>${pad(x.d.getDate())}</b><span class="n" data-tip="${esc(nm)}">${esc(nm)}</span>${x.h.location ? `<img class="fl" alt="${esc(x.h.location)}" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}</li>`; }).join("");
+        mh += `<div class="hol-m ${isCur ? "cur" : ""}"><h4>${first.toLocaleDateString("en-US", { month:"long" })}${items.length ? `<span>${items.length}</span>` : ""}</h4>${any ? `<div class="hcal">${g}</div>` : '<div class="pol-sub">No holidays</div>'}${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
       }
-      html += "</div>";
+      if (mh) html += `<div class="hol-yr">${y}</div><div class="hol-months">${mh}</div>`;
     }
-    box.innerHTML = html;
+    box.innerHTML = html || '<div class="empty">No holidays</div>';
   }
   function scrollToCurrentMonth() {
     const box = $("holidayBody"), cur = box.querySelector(".hol-m.cur"); if (cur) box.scrollTop = Math.max(0, cur.offsetTop - 56);
@@ -1110,11 +1142,7 @@
         : '<div class="empty">Loading holidays...</div>';
       return;
     }
-    const locs = [...new Set(holItems().map(x => String(x.h.location || "").trim()).filter(Boolean))].sort();
-    if (!locs.includes(holLoc)) holLoc = "";
-    if (locs.length) {
-      lb.innerHTML = '<div class="holflags">' + locs.map(l => `<button type="button" class="flagbtn ${l === holLoc ? "on" : ""}" data-loc="${esc(l)}" data-tip="${esc(l)}" aria-label="${esc(l)}"><img alt="${esc(l)}" src="${flagOf(l)}"></button>`).join("") + "</div>";
-    } else lb.innerHTML = "";
+    lb.innerHTML = '<div class="holflags">' + [["VN", "Vietnam", FLAG_VN], ["US", "America", FLAG_US]].map(([k, n, f]) => `<button type="button" class="flagbtn ${k === holLoc ? "on" : ""}" data-loc="${k}" data-tip="${n}" aria-label="${n}"><img alt="${n}" src="${f}"></button>`).join("") + "</div>";
     renderHolidayCal();
   }
   async function openHolidays(force) {
@@ -1603,7 +1631,7 @@
   function barChart(items) {   // items: [{label, value, hi, tip}]
     const mx = Math.max(1, ...items.map(i => i.value));
     return `<div class="mbars">${items.map((i, ix) => { const h = (i.value / mx * 78).toFixed(1);
-      return `<div class="mb ${i.hi ? "hi" : ""} ${i.l3 ? "l3" : ""}" data-tip="${esc(i.tip || (i.label + ": " + i.value))}"><div class="bx"><b style="bottom:${h}%">${i.value}</b><i style="height:${h}%;animation-delay:${ix * 40}ms"></i></div><small>${esc(i.label)}</small></div>`; }).join("")}</div>`;
+      return `<div class="mb ${i.hi ? "hi" : ""} ${i.l3 ? "l3" : ""} ${i.grey ? "past" : ""}" data-tip="${esc(i.tip || (i.label + ": " + i.value))}"><div class="bx"><b style="bottom:${h}%">${i.value}</b><i style="height:${h}%;animation-delay:${ix * 40}ms"></i></div><small>${esc(i.label)}</small></div>`; }).join("")}</div>`;
   }
   function lineChart(values, labels, hiIdx) {
     const n = values.length, mx = Math.max(1, ...values), pad = 100 / n / 2;
@@ -1677,7 +1705,7 @@
 
     box.innerHTML = `
       <div class="kpi"><h4>Headcount</h4><div class="num">${hc[yi]}</div>${deltaHTML(hc[yi], prev(hc), true)}
-        <div class="chart">${barChart(years.map((yy, i) => ({ label: String(yy), value: hc[i], hi: i === yi, l3: true, tip: "Headcount " + yy + ": " + hc[i] })))}</div></div>
+        <div class="chart">${barChart(years.map((yy, i) => ({ label: String(yy), value: hc[i], hi: i === yi, l3: true, grey: i !== yi, tip: "Headcount " + yy + ": " + hc[i] })))}</div></div>
       <div class="kpi"><h4>Hires</h4><div class="num">${hires[yi]}</div>${deltaHTML(hires[yi], prev(hires), true)}
         <div class="chart">${lineChart(hires, years, yi)}</div></div>
       <div class="kpi"><h4>Terminations</h4><div class="num">${terms[yi]}</div>${deltaHTML(terms[yi], prev(terms), false)}
@@ -1699,23 +1727,25 @@
     }
     const q = resQuery.trim().toLowerCase();
     const mail = String(me.email || "").toLowerCase();
-    const list = RESOURCES.filter(r => /current/i.test(String(r.status || "")) && (!q || [r.name, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q))))
+    const list = RESOURCES.filter(r => /current/i.test(String(r.status || "")) && (!q || [r.name, r.account, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q))))
       .sort((a, b) => ((String(b.email || "").toLowerCase() === mail) - (String(a.email || "").toLowerCase() === mail)) || String(a.email || a.name).toLowerCase().localeCompare(String(b.email || b.name).toLowerCase()));
     box.innerHTML = list.length ? list.map(r => `<button type="button" class="res-item ${r.key === resSel ? "sel" : ""} ${isLeftNow(r) ? "left" : ""}" data-key="${esc(r.key)}">
-      ${rav(r, 44).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="tx"><span class="nm">${esc(r.name)}</span><span class="ti">${esc(r.title || r.role || "")}</span><span class="em">${esc(r.email || "")}</span></span></button>`).join("")
+      ${rav(r, 44).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="tx"><span class="nm">${esc(r.account || r.name)}</span><span class="ti">${esc(r.title || r.role || "")}</span><span class="em">${esc(r.email || "")}</span></span></button>`).join("")
       : '<div class="empty">No matches</div>';
   }
   function renderResDetail() {
     const box = $("resDetail"), r = RESOURCES.find(x => x.key === resSel);
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
     if (!r) { box.innerHTML = '<div class="empty">Select an associate</div>'; return; }
+    const cpi = v => v ? `<i class="bi bi-copy cp" tabindex="0" role="button" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
+    const infCp = (icon, label, val) => `<div class="inf"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}${cpi(val)}</div></div></div>`;
     const inf = (icon, label, val, extra) => `<div class="inf ${extra || ""}"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}</div></div></div>`;
     let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = Math.floor((Date.now() - ws) / (365.25 * 864e5)); }
     const senTxt = sen === null ? "" : (Math.round(sen * 10) / 10) + (Math.round(sen * 10) / 10 === 1 ? " year" : " years");
     const left = isLeftNow(r);
     const bankLogo = imgSrc(r.bankLogo), qr = imgSrc(r.bankQR), acct = String(r.bankAccount || "").trim();
     const bank = (r.bankName || acct) ? `<div class="inf span2">${bankLogo ? `<img class="bank-logo" alt="" src="${esc(bankLogo)}" onerror="this.remove()">` : '<i class="bi bi-bank"></i>'}
-        <div><small>Bank Account Number</small><div class="v">${esc(r.bankName || "")}</div>${acct ? `<div class="v copy" data-copy="${esc(acct)}" data-tip="Click to copy">${esc(acct)}</div>` : ""}${qr ? `<img class="qr" alt="Bank QR" src="${esc(qr)}" onerror="this.remove()">` : ""}</div></div>` : "";
+        <div><small>Bank Account Number</small><div class="v inline"><span>${esc(r.bankName || "")}</span>${r.bankName && acct ? '<span class="sep">·</span>' : ""}${acct ? `<span>${esc(acct)}</span>${cpi(acct)}` : ""}</div>${qr ? `<img class="qr" alt="Bank QR" src="${esc(qr)}" onerror="this.remove()">` : ""}</div></div>` : "";
     const bm = r.birth ? r.birth.getMonth() : -1;
     const bdays = bm < 0 ? [] : RESOURCES.filter(x => x !== r && x.birth && x.birth.getMonth() === bm && !isLeftNow(x));
     const bmName = bm < 0 ? "" : r.birth.toLocaleDateString("en-US", { month: "short" });
@@ -1730,12 +1760,11 @@
         <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${r.role ? `<span class="tag">${esc(r.role)}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
       <div class="rd-cols">
         <div><h3>Associate Information</h3><div class="infgrid">
-          ${inf("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
+          ${infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
           ${inf("bi-geo-alt", "Home Address", r.address)}${inf("bi-mortarboard", "Education", r.education)}
           ${inf("bi-person-plus", "Onboard", r.on ? fmtDate(r.onboard) : "")}${inf("bi-patch-check", "Seniority", senTxt)}
           ${r.hometown ? inf("bi-house-heart", "Hometown", r.hometown) : ""}${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
           ${bank}
-          ${bdays.length ? `<div class="inf span2"><i class="bi bi-cake"></i><div><small>Other people also have birthdays in ${bmName} (${bdays.length})</small>${avatarRow(bdays, 14)}</div></div>` : ""}
         </div></div>
         <div><h3>Organization</h3><div class="infgrid">
           ${inf("bi-people", "Group / Allocation", grp)}
@@ -1743,6 +1772,7 @@
         </div>
         ${peers.length ? `<div class="orgblock"><div class="t">Other people also in ${esc(grp)} (${peers.length})</div>${avatarRow(peers, 14)}</div>` : ""}
         ${reports.length ? `<div class="orgblock"><div class="t">Other people also reporting to ${esc(mgrName)} (${reports.length})</div>${avatarRow(reports, 14)}</div>` : ""}
+        ${bdays.length ? `<div class="orgblock"><div class="t">Other people also have birthdays in ${bmName} (${bdays.length})</div>${avatarRow(bdays, 14)}</div>` : ""}
         </div>
       </div>`;
   }
