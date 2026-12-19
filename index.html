@@ -472,6 +472,19 @@
   .ben-card.static .pk-row { padding:5px 0; gap:8px; } .ben-card.static .pk-h { font-size:13px; } .ben-card.static .ct-ic, .ben-card.static .ct-ic img { width:22px; height:22px; font-size:16px; }
   .pk-notes { font-size:11.5px; color: var(--muted); line-height:1.35; margin-top:2px; }
   .ct-btn { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tv-box { width: min(520px, 100vw) !important; }
+  .tv-av { position:relative; display:inline-flex; flex:none; } .tv-bd { position:absolute; top:-5px; right:-6px; min-width:15px; height:15px; padding:0 3px; border-radius:8px; background: var(--accent); color:#fff; font-size:9px; font-weight:800; display:grid; place-items:center; border:1.5px solid var(--pop); line-height:1; }
+  .tv-visa2 { flex-direction:column !important; gap:8px !important; } .tv-visa2 .top { display:flex; align-items:center; gap:16px; } .tv-visa2 .vc { height:130px !important; flex:none !important; width:100%; }
+  .tv-visa2 .vs { margin-top:0 !important; } .tv-visa2 .vs i { width:auto !important; height:auto !important; background:none !important; font-size:13px; }
+  .tvc { position:relative; width:100%; height:100%; display:flex; flex-direction:column; } .tvc .plot { position:relative; flex:1; min-height:0; }
+  .tvc svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .tvc polyline { fill:none; stroke: var(--accent); stroke-width:2; vector-effect: non-scaling-stroke; }
+  .tvc .dot { position:absolute; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background: var(--accent); } .tvc .dot.hi { width:9px; height:9px; margin:-4.5px 0 0 -4.5px; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .tvc .pv { position:absolute; transform:translate(-50%, -150%); font-size:10.5px; font-weight:800; line-height:1; }
+  .tvc .cols { position:absolute; inset:0; display:flex; } .tvc .cols i { flex:1; position:relative; } .tvc .cols i:hover::before { content:""; position:absolute; left:50%; top:0; bottom:0; border-left:1.5px dashed var(--muted); }
+  .tvc .xl { display:flex; margin-top:4px; } .tvc .xl span { flex:1; text-align:center; font-size:10px; color: var(--muted); } .tvc .xl span.hi { color: var(--text); font-weight:800; }
+  .tv-pager { display:flex; align-items:center; gap:8px; } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
+  .cpb { margin-left:5px; font-size:12px; color: var(--muted); cursor:pointer; opacity:.7; } .cpb:hover { color: var(--accent); opacity:1; }
+  .ct-hd .ct-logo { background:#fff; border-radius:8px; padding:4px 8px; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:start; }
   .res-overview { position:relative; overflow:hidden; }
@@ -708,7 +721,7 @@
     <nav class="nav-group" aria-label="Portal sections">
       <button type="button" class="nav-btn active" data-nav="leave"><i class="bi bi-calendar2-check"></i><span>Leave Request</span></button>
       <button type="button" class="nav-btn" data-nav="timesheet"><i class="bi bi-clock-history"></i><span>Timesheet</span></button>
-      <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-journal-bookmark"></i><span>CESBook</span></button>
+      <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-journal-bookmark"></i><span>Resources</span></button>
       <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Benefits</span></button>
     </nav>
     <div class="spacer"></div>
@@ -2074,6 +2087,7 @@
     return trvReq;
   }
   const resByEmail = e => (typeof RESOURCES !== "undefined" && RESOURCES || []).find(r => r.email && String(r.email).toLowerCase() === e);
+  function tvCount(o) { const k = o.email || o.name; const rs = TRAVEL.filter(x => (x.email || x.name) === k); return Math.max(0, ...rs.map(x => x.traveled), rs.filter(x => x.done).length); }
   function tvChip(o) {
     const r = resByEmail(o.email), acc = (r && (r.account || r.name)) || o.name || o.email.split("@")[0];
     const who = r || { key: o.email, name: o.name || acc, photoSrc: "" };
@@ -2081,7 +2095,8 @@
       : o.done ? '<i class="bi bi-check-circle-fill ic" style="color:#22c55e"></i>'
       : o.st === "Waiting" ? '<i class="bi bi-clock-fill ic" style="color:#f59e0b"></i>'
       : '<i class="bi bi-x-circle-fill ic" style="color:var(--muted)" data-tip="Cancelled - personal issue"></i>';
-    return `<span class="tv-chip">${rav(who, 24).replace(/ data-tip="[^"]*"/, "").replace(/ data-key="[^"]*"/, "")}${esc(acc)}${mark}</span>`;
+    const n = tvCount(o);
+    return `<span class="tv-chip"><span class="tv-av">${rav(who, 24).replace(/ data-tip="[^"]*"/, "").replace(/ data-key="[^"]*"/, "")}${n ? `<b class="tv-bd">${n}</b>` : ""}</span>${esc(acc)}${mark}</span>`;
   }
   function tvGroups(rows) {   // group people travelling together on one trip
     const m = new Map();
@@ -2106,33 +2121,44 @@
     ensureTravel(force);
   }
   const iconHtml = v => { const u = imgSrc(v); return u ? `<img alt="" src="${esc(u)}" onerror="this.remove()">` : esc(v || ""); };
+  function linkNote(note, url, lt) {
+    const lines = String(note || "").split(/<br\s*\/?>|\n/), a = t => benLink(url, t);
+    if (!url) return lines.map(esc).join("<br>");
+    lt = String(lt || "").trim();
+    if (!lt && note && lines.length === 1) lt = String(note).trim();
+    if (!lt) return (note ? lines.map(esc).join("<br>") + " " : "") + a("");
+    let done = false;
+    const out = lines.map(l => { if (!done && l.includes(lt)) { done = true; const i = l.indexOf(lt); return esc(l.slice(0, i)) + a(lt) + esc(l.slice(i + lt.length)); } return esc(l); });
+    return done ? out.join("<br>") : (note ? out.join("<br>") + " " : "") + a(lt);
+  }
   function perksHtml() {
     const order = [], map = new Map(), foot = [];
     PERKS.forEach(p => {
       if (!p.perk && !p.amount) { foot.push(p); return; }
       const k = (p.perk || "").trim().toLowerCase(); let g = map.get(k);
-      if (!g) { g = { perk: p.perk, icon: "", amounts: [], notes: [], links: [] }; map.set(k, g); order.push(g); }
+      if (!g) { g = { perk: p.perk, icon: "", amounts: [], lines: [] }; map.set(k, g); order.push(g); }
       if (p.icon && !g.icon) g.icon = p.icon;
       if (p.amount && !g.amounts.includes(p.amount)) g.amounts.push(p.amount);
-      if (p.notes) g.notes.push(p.notes);
-      if (p.url) g.links.push(benLink(p.url, p.linkText));
+      if (p.notes || p.url) g.lines.push(linkNote(p.notes, p.url, p.linkText));
     });
-    const rows = order.map(g => `<div class="pk-row"><span class="ct-ic">${iconHtml(g.icon)}</span><div style="flex:1;min-width:0"><div class="pk-h"><span class="pk-n">${esc(g.perk)}</span><span class="pk-v">${g.amounts.map(esc).join("<br>")}</span></div>${g.links.length ? `<div>${g.links.join(" ")}</div>` : ""}${g.notes.length ? `<div class="pk-notes">${g.notes.map(n => `<div>${fmtMultiline(n)}</div>`).join("")}</div>` : ""}</div></div>`).join("");
-    const ft = foot.map(f => `<div class="pk-foot">${fmtMultiline(f.notes)}${f.url ? " " + benLink(f.url, f.linkText) : ""}</div>`).join("");
+    const rows = order.map(g => `<div class="pk-row"><span class="ct-ic">${iconHtml(g.icon)}</span><div style="flex:1;min-width:0"><div class="pk-h"><span class="pk-n">${esc(g.perk)}</span><span class="pk-v">${g.amounts.map(esc).join("<br>")}</span></div>${g.lines.length ? `<div class="pk-notes">${g.lines.map(n => `<div>${n}</div>`).join("")}</div>` : ""}</div></div>`).join("");
+    const ft = foot.map(f => `<div class="pk-foot">${linkNote(f.notes, f.url, f.linkText)}</div>`).join("");
     return rows + (ft ? `<div style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px">${ft}</div>` : "") || '<div class="empty">No data</div>';
   }
   function contactGroups() {
     const m = new Map(); CONTACTS.forEach(c => { const k = c.org || "(Other)"; if (!m.has(k)) m.set(k, []); m.get(k).push(c); }); return [...m.entries()];
   }
-  const mediaHtml = (v, cls) => { const u = imgSrc(v) || (/^https?:\/\//i.test(String(v || "").trim()) ? String(v).trim() : ""); return u ? `<img class="${cls}" alt="" src="${esc(u)}" referrerpolicy="no-referrer" onerror="this.remove()">` : esc(v || ""); };
+  const mediaHtml = (v, cls, alt) => { const u = imgSrc(v) || (/^https?:\/\//i.test(String(v || "").trim()) ? String(v).trim() : ""); return u ? `<img class="${cls}" alt="${esc(alt || "")}" src="${esc(u)}" onerror="this.outerHTML=${cls === "ct-logo" ? "'<b>' + this.alt.replace(/[<>&'&quot;]/g, '') + '</b>'" : "''"}">` : esc(v || ""); };
+  const cpIc = v => v ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
   function contactsHtml() {
     return contactGroups().map(([org, list]) => {
       const logo = (list.find(c => c.logo) || {}).logo, btnRow = list.find(c => c.url), people = list.filter(c => c.role);
-      const btnLabel = btnRow ? (btnRow.linkText || btnRow.notes || "Open") : "";
-      const btn = btnRow ? `<a class="ct-btn" href="${esc(btnRow.url)}" target="_blank" rel="noopener noreferrer" title="${esc(btnLabel)}">${esc(btnLabel)}</a>` : "";
-      return `<div class="ct-org"><div class="ct-hd">${logo ? mediaHtml(logo, "ct-logo") : `<b>${esc(org)}</b>`}${btn}</div>${people.map(c => {
-        const showNote = c.notes && !(c === btnRow && !c.linkText);
-        return `<div class="ct-row"><span class="ct-ic">${c.icon ? mediaHtml(c.icon, "ct-i") : ""}</span><div><div class="ct-r">${esc(c.role)}</div><div class="ct-l">${c.phone ? `<span><i class="bi bi-telephone"></i> ${esc(c.phone)}</span>` : ""}${c.email ? `<a href="mailto:${esc(c.email)}"><i class="bi bi-envelope"></i> ${esc(c.email)}</a>` : ""}</div>${showNote ? `<div class="pk-note">${fmtMultiline(c.notes)}</div>` : ""}${c.url && c !== btnRow ? `<div>${benLink(c.url, c.linkText)}</div>` : ""}</div></div>`; }).join("")}</div>`;
+      let label = "";
+      if (btnRow) { label = btnRow.linkText || btnRow.notes || "Open"; const t = btnRow.linkText.replace(/(\.\.\.|…)$/, ""); if (/(\.\.\.|…)$/.test(btnRow.linkText) && btnRow.notes.startsWith(t)) label = btnRow.notes; }
+      const btn = btnRow ? `<a class="ct-btn" href="${esc(btnRow.url)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}">${esc(label)}</a>` : "";
+      return `<div class="ct-org"><div class="ct-hd">${logo ? mediaHtml(logo, "ct-logo", org) : `<b>${esc(org)}</b>`}${btn}</div>${people.map(c => {
+        const showNote = c.notes && !(c === btnRow && c.notes === label);
+        return `<div class="ct-row"><span class="ct-ic">${c.icon ? mediaHtml(c.icon, "ct-i") : ""}</span><div><div class="ct-r">${esc(c.role)}</div><div class="ct-l">${c.phone ? `<span><i class="bi bi-telephone"></i> ${esc(c.phone)}${cpIc(c.phone)}</span>` : ""}${c.email ? `<span><a href="mailto:${esc(c.email)}"><i class="bi bi-envelope"></i> ${esc(c.email)}</a>${cpIc(c.email)}</span>` : ""}</div>${showNote ? `<div class="pk-note">${fmtMultiline(c.notes)}</div>` : ""}${c.url && c !== btnRow ? `<div>${linkNote("", c.url, c.linkText)}</div>` : ""}</div></div>`; }).join("")}</div>`;
     }).join("") || '<div class="empty">No data</div>';
   }
   function visaRing(A, R, W) {
@@ -2154,6 +2180,14 @@
     h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
     box.innerHTML = h;
   }
+  function tvArea(vals, labels, hi) {
+    const n = vals.length, X = i => ((i + .5) / n * 100).toFixed(2), Y = v => (100 - v * 0.72).toFixed(2);
+    const pts = vals.map((v, i) => X(i) + "," + Y(v)).join(" ");
+    return `<div class="tvc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="tvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><polygon points="${X(0)},100 ${pts} ${X(n - 1)},100" fill="url(#tvg)"/><polyline points="${pts}"/></svg>
+      <div class="cols">${vals.map(() => "<i></i>").join("")}</div>
+      ${vals.map((v, i) => `<span class="dot${i === hi ? " hi" : ""}" style="left:${X(i)}%;top:${Y(v)}%"></span><span class="pv" style="left:${X(i)}%;top:${Y(v)}%">${v}%</span>`).join("")}</div>
+      <div class="xl">${labels.map((l, i) => `<span class="${i === hi ? "hi" : ""}">${esc(l)}</span>`).join("")}</div></div>`;
+  }
   function renderTravel() {
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
     if (!trvLoaded) { body.innerHTML = `<div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div>`; return; }
@@ -2164,20 +2198,22 @@
     const list = q ? rows : rows.filter(o => o.y === trvYear), gs = tvGroups(list);
     const ys = [...new Set(TRAVEL.map(o => o.y).filter(Boolean))].sort((a, b) => a - b).filter(y => TRAVEL.some(o => o.y === y && (o.st === "Approved" || o.st === "Rejected"))).slice(-8);
     const rate = y => { const a = TRAVEL.filter(o => o.y === y && o.st === "Approved").length, r = TRAVEL.filter(o => o.y === y && o.st === "Rejected").length; return a + r ? Math.round(a / (a + r) * 100) : 0; };
-    const nm = y => TRAVEL.filter(o => o.y === y && o.st === "Rejected").map(o => o.name || o.email);
-    body.innerHTML = `<div class="tv-visa2"><div class="vl"><span class="k">Visa pass rate</span><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b>
-        <div class="vs"><span><i style="background:#22c55e"></i>${A} approved</span><span><i style="background:#ef4444"></i>${R} rejected</span><span><i style="background:#f59e0b"></i>${W} waiting</span></div></div>
-        <div class="vc">${ys.length ? lineChart(ys.map(rate), ys.map(String), ys.indexOf(trvYear), ys.map(nm)) : ""}</div></div>
-      ${q ? "" : `<div class="tv-chips">${years.map(y => `<button type="button" class="tv-year${y === trvYear ? " on" : ""}" data-y="${y}">${y}</button>`).join("")}</div>`}
+    const pg = Math.floor(years.indexOf(trvYear) / 2), pair = years.slice(pg * 2, pg * 2 + 2), older = years[pg * 2 + 2], newer = pg > 0 ? years[(pg - 1) * 2] : null;
+    body.innerHTML = `<div class="tv-visa2"><div class="top"><div class="vl"><span class="k">Visa pass rate</span><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b></div>
+        <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
+        <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), ys.indexOf(trvYear)) : ""}</div></div>
+      ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pg="${older || ""}" ${older ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-left"></i></button>${pair.map(y => `<button type="button" class="tv-year${y === trvYear ? " on" : ""}" data-y="${y}">${y}</button>`).join("")}<button type="button" class="nv" data-pg="${newer || ""}" ${newer ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-right"></i></button></div>`}
       <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
   }
   $("benGrid").addEventListener("click", e => {
+    const cp = e.target.closest("[data-copy]");
+    if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
   $("closeBen").onclick = () => $("benModal").classList.remove("show");
   $("benModal").onclick = e => { if (e.target === $("benModal")) $("benModal").classList.remove("show"); };
   $("closeTravel").onclick = () => $("travelModal").classList.remove("show");
-  $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const y = e.target.closest(".tv-year"); if (y) { trvYear = +y.dataset.y; renderTravel(); } };
+  $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const y = e.target.closest(".tv-year"); if (y) { trvYear = +y.dataset.y; renderTravel(); } const pgb = e.target.closest("[data-pg]"); if (pgb && pgb.dataset.pg) { trvYear = +pgb.dataset.pg; renderTravel(); } };
   $("tvSearch").oninput = e => { trvQ = e.target.value; renderTravel(); };
   function setResTab(t) {
     resTab = t; document.querySelectorAll(".res-tab").forEach(b => b.classList.toggle("on", b.dataset.rt === t));
