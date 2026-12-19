@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v36)</title>
+<title>Leave Request Portal (v37)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -67,7 +67,8 @@
   .top-header {
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     padding: 8px 14px 8px 18px; margin-bottom: 18px;
-    border-radius: var(--radius); position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 45;
+    border-radius: var(--radius); position: sticky; top: 0; z-index: 45;
+    background: color-mix(in srgb, var(--pop) 94%, transparent) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
   .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .nav-btn {
@@ -429,17 +430,19 @@
   .res-tab { display:inline-flex; align-items:center; gap:7px; border:0; background: var(--input); color: var(--muted); font:inherit; font-weight:700; font-size:13px; padding:8px 14px; border-radius:12px; cursor:pointer; }
   .res-tab:hover { color: var(--text); } .res-tab.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
   .res-org { height: min(660px, 82vh); overflow:auto; scrollbar-width:thin; display:block; }
+  .org-row7 { display:grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap:10px; align-items:start; }
+  .org-row7 .org-card { padding:10px 9px 6px; } .org-row7 .org-card h5 { font-size:13px; }
   .org-row5 { display:grid; grid-auto-flow:column; grid-auto-columns: minmax(230px, 1fr); gap:12px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; }
   .org-row { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
   .org-cols { display:flex; gap:12px; align-items:flex-start; min-width:min-content; }
   .org-col { flex:0 0 270px; display:flex; flex-direction:column; gap:12px; }
-  .org-role { display:flex; align-items:center; gap:8px; padding:4px 0; }
-  .org-role .rl { flex:0 0 58px; font-size:11.5px; font-weight:800; color: var(--muted); } .org-role .rl small { margin-left:4px; font-weight:600; opacity:.8; }
+  .org-role { display:block; padding:4px 0; }
+  .org-role .rl { display:block; margin-bottom:3px; font-size:11.5px; font-weight:800; color: var(--muted); } .org-role .rl small { margin-left:4px; font-weight:600; opacity:.8; }
   .org-role .stack { display:flex; flex-wrap:wrap; padding-left:10px; }
   .org-av { border:0; background:none; padding:0; margin-left:-10px; margin-bottom:4px; border-radius:50%; cursor:pointer; box-shadow: 0 0 0 2px var(--input); transition: transform .12s; position:relative; }
   .org-av:hover { transform: translateY(-3px) scale(1.12); z-index:5; }
-  .org-av.lead { box-shadow: 0 0 0 2px var(--accent); z-index:1; }
-  .org-card .coach i, .lead-ic { color: var(--accent); font-size:10px; }
+  .org-av.lead { box-shadow: 0 0 0 2px var(--tc, var(--accent)); z-index:1; }
+  .org-card .coach i { font-size:9px; margin-right:3px; } .lead-ic { color: var(--accent); font-size:7px; vertical-align:middle; }
   .org-m .ob { margin-left:auto; font-size:10.5px; color: var(--muted); white-space:nowrap; }
   .res-org[hidden] { display:none; }
   .org-card { background: var(--input); border-radius:16px; padding:12px 12px 8px; min-width:0; }
@@ -581,9 +584,11 @@
   .inf .inline { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; }
   .inf .inline .sep { color: var(--muted); }
 
-  /* Holidays palette: grey/white (VN = strong, US = softer), photo visible behind glass plates */
-  .hol-m h4, .hol-m .hcal, .hol-m .hl, .hol-m .pol-sub { background: color-mix(in srgb, var(--pop) 66%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius:10px; }
-  .hol-m h4 { padding:5px 8px; } .hol-m .hcal { padding:4px; } .hol-m .hl { padding:7px 9px; } .hol-m .hcal .hc.we { color: color-mix(in srgb, var(--text) 62%, transparent); }
+  /* Holidays palette: grey/white (VN = strong, US = softer); faded lazy photo behind */
+  .hol-m { position:relative; overflow:hidden; } .hol-m > *:not(.hbg) { position:relative; z-index:1; }
+  .hol-m .hbg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .6s; pointer-events:none; z-index:0; }
+  .hol-m .hbg.ld { opacity:.13; }
+    .hol-m h4 { padding:2px 2px 4px; } .hol-m .hcal { padding:2px; } .hol-m .hl { padding:6px 2px 0; } .hol-m .hcal .hc.we { color: color-mix(in srgb, var(--text) 62%, transparent); }
   .hol-m .hcal .hc.hol { color: var(--pop); } .hol-m .hcal .hc.hl-ext { color: var(--text); } .hol-m .hcal .hc.evt { color:#fff; }
   .hcal .hc.hol { background: color-mix(in srgb, var(--text) 88%, transparent); color: var(--pop); font-weight:800; }
   .hcal .hc.hol.loc-US { background: color-mix(in srgb, var(--text) 46%, transparent); color: var(--pop); }
@@ -856,8 +861,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION  = "v36";
-  const APP_BUILD    = "2026-12-19n";
+  const APP_VERSION  = "v37";
+  const APP_BUILD    = "2026-12-19o";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1202,10 +1207,10 @@
         if (!any && !isCur) continue;
         if (any) g = ["M","T","W","T","F","S","S"].map(x => `<div class="dow">${x}</div>`).join("") + g;
         const pick = items.find(x => flagKey(x.h.location) === "VN" && imgSrc(x.h.photo)) || items.find(x => imgSrc(x.h.photo));
-        const bg = pick ? ` style="background-image:linear-gradient(color-mix(in srgb, var(--pop) 12%, transparent), color-mix(in srgb, var(--pop) 38%, transparent)), url('${esc(imgSrc(pick.h.photo))}')"` : "";
+        const bg = pick ? `<img class="hbg" alt="" loading="lazy" decoding="async" src="${esc(imgSrc(pick.h.photo))}" onload="this.classList.add('ld')" onerror="this.remove()">` : "";
         const li = items.map(x => { const nm = holName(x.h.holiday), n = holSpan(x.h.holiday);
           return `<li class="${x.d < t0 ? "past" : ""}"><b>${pad(x.d.getDate())}</b><span class="n" data-tip="${esc(nm)}">${esc(nm)}</span>${x.h.location ? `<img class="fl" alt="${esc(x.h.location)}" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}</li>`; }).join("");
-        mh += `<div class="hol-m ${isCur ? "cur" : ""}"${bg}><h4><b class="mn ${isCur ? "curm" : ""}">${first.toLocaleDateString("en-US", { month:"long" })}</b>${offDays ? `<span class="cnt" data-tip="${offDays} working day${offDays > 1 ? "s" : ""} off">${offDays}</span>` : ""}</h4>${any ? `<div class="hcal">${g}</div>` : '<div class="pol-sub">No holidays</div>'}${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
+        mh += `<div class="hol-m ${isCur ? "cur" : ""}">${bg}<h4><b class="mn ${isCur ? "curm" : ""}">${first.toLocaleDateString("en-US", { month:"long" })}</b>${offDays ? `<span class="cnt" data-tip="${offDays} working day${offDays > 1 ? "s" : ""} off">${offDays}</span>` : ""}</h4>${any ? `<div class="hcal">${g}</div>` : '<div class="pol-sub">No holidays</div>'}${li ? `<ul class="hl">${li}</ul>` : ""}</div>`;
       }
       if (mh) html += `<div class="hol-yr">${y}<span class="tot" data-tip="Working days off in ${y}">${yTotal}</span></div><div class="hol-months">${mh}</div>`;
     }
@@ -1764,6 +1769,9 @@
     if (/^is\b|information\s*system/i.test(t)) return "IS";
     const w = t.split(/\s+/); return w.length > 1 ? w.map(x => x[0]).join("").toUpperCase().slice(0, 4) : (t.length <= 3 ? t.toUpperCase() : t.slice(0, 5));
   }
+  const isISGroup = r => /(^|[^a-z])is([^a-z]|$)/i.test(String(r[RES_GROUP_FIELD] || ""));
+  const roleKey = r => isISGroup(r) ? "IS" : roleAbbr(r.role);
+  const fmtMY = d => d ? d.toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "";
   function setResYear(y) {
     y = Math.min(Math.max(y, resYearMin), resYearMax); resYear = y;
     if ($("resYear").value !== String(y)) $("resYear").value = String(y);
@@ -1784,7 +1792,7 @@
     const act = RESOURCES.filter(r => activeAtYear(r, y));
     const prev = a => yi > 0 ? a[yi - 1] : null;
 
-    const roleMap = {}; act.forEach(r => { const k = roleAbbr(r.role); roleMap[k] = (roleMap[k] || 0) + 1; });
+    const roleMap = {}; act.forEach(r => { const k = roleKey(r); roleMap[k] = (roleMap[k] || 0) + 1; });
     let roles = Object.entries(roleMap).sort((a, b) => b[1] - a[1]);
     if (roles.length > 8) { const rest = roles.slice(7).reduce((t, x) => t + x[1], 0); roles = roles.slice(0, 7).concat([["Other", rest]]); }
     const rmax = roles.length ? roles[0][1] : 0;
@@ -1858,7 +1866,7 @@
         <div><h3>Associate Information</h3><div class="infgrid">
           ${infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
           ${inf("bi-geo-alt", "Home Address", r.address)}${inf("bi-mortarboard", "Education", r.education)}
-          ${inf("bi-person-plus", "Onboard", r.on ? fmtDate(r.onboard) : "")}${inf("bi-patch-check", "Seniority", senTxt)}
+          ${inf("bi-person-plus", "Onboard", fmtMY(r.on))}${inf("bi-patch-check", "Seniority", senTxt)}
           ${r.hometown ? inf("bi-house-heart", "Hometown", r.hometown) : ""}${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
           ${bank}
         </div></div>
@@ -1881,30 +1889,34 @@
   const ORG_COLORS = [/yellow/i, /orange/i, /green/i, /purple/i, /gr[ae]y/i];
   const ROLE_COLS = [["DEV"], ["QA"], ["IS"], ["UAT", "Ops"], ["Infra", "PM/BA/SM"]];
   const byOnboard = (a, b) => (a.on ? a.on.getTime() : 9e15) - (b.on ? b.on.getTime() : 9e15);
-  const memTip = r => [r.account || r.name, r.name !== (r.account || r.name) ? r.name : "", r.title, r.email, r.on ? "Onboard " + fmtDate(r.onboard) : ""].filter(Boolean).join("\n");
+  const memTip = r => (r.account || r.name);
+  const TEAM_COL = ["#facc15", "#fb923c", "#4ade80", "#a78bfa", "#9ca3af"], GR_ORDER = ["DEV", "QA", "UAT/Ops"];
+  const grpRole = r => { const k = roleAbbr(r.role); return k === "UAT" || k === "Ops" ? "UAT/Ops" : k; };
   function renderOrg() {
     const box = $("resOrg"); if (resTab === "dir") return;
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
     const cur = RESOURCES.filter(r => /current/i.test(String(r.status || "")));
     if (resTab === "group") {
       const groups = {}; cur.forEach(r => { const k = String(r[RES_GROUP_FIELD] || "").trim() || "No group"; (groups[k] = groups[k] || []).push(r); });
-      const rank = k => { const i = ORG_COLORS.findIndex(re => re.test(k)); return i >= 0 ? i : /\b(ba|pm|sm)\b/i.test(k) ? 5 : /(^|\b)is(\b|$)/i.test(k) ? 6 : 7; };
+      const rank = k => { const i = ORG_COLORS.findIndex(re => re.test(k)); return i >= 0 ? i : /\b(ba|pm|sm)\b/i.test(k) ? 5 : /(^|[^a-z])is([^a-z]|$)/i.test(k) ? 6 : 7; };
       const keys = Object.keys(groups).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-      const card = k => { const mem = groups[k].slice().sort(byOnboard), lead = mem.find(r => /micro.?team.?lead/i.test(r.title || "")) || mem.find(isLeadR);
-        const roles = {}; mem.forEach(r => { const rk = roleAbbr(r.role); (roles[rk] = roles[rk] || []).push(r); });
-        const rows = Object.keys(roles).sort((a, b) => roles[b].length - roles[a].length || a.localeCompare(b)).map(rk => {
-          const list = roles[rk].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b));
-          return `<div class="org-role"><span class="rl">${esc(rk)}<small>${list.length}</small></span><span class="stack">${list.map(r => `<button type="button" class="org-av ${isLeadR(r) ? "lead" : ""}" data-key="${esc(r.key)}" data-tip="${esc(memTip(r))}">${rav(r, 32).replace(/ data-tip="[^"]*"/, "")}</button>`).join("")}</span></div>`; }).join("");
-        return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${lead ? `<div class="coach"><i class="bi bi-star-fill"></i> ${esc(lead.account || lead.name)}</div>` : ""}${rows}</div>`; };
-      const colored = keys.filter(k => rank(k) < 5), others = keys.filter(k => rank(k) >= 5);
-      box.innerHTML = (colored.length ? `<div class="org-row5">${colored.map(card).join("")}</div>` : "") + (others.length ? `<div class="org-row">${others.map(card).join("")}</div>` : "") || '<div class="empty">No data</div>';
+      const card = k => { const rk = rank(k), color = rk < 5 ? TEAM_COL[rk] : rk === 5 ? "#3b82f6" : rk === 6 ? "var(--text)" : "var(--muted)";
+        const mem = groups[k].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b)), lead = mem.find(r => /micro.?team.?lead/i.test(r.title || "")) || mem.find(isLeadR);
+        const av = (r, tip) => `<button type="button" class="org-av ${r === lead ? "lead" : ""}" data-key="${esc(r.key)}" data-tip="${esc(tip)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}</button>`;
+        let body;
+        if (rk === 6) body = `<div class="org-role"><span class="stack">${mem.map(r => av(r, (r.account || r.name) + (r.role ? "\n" + r.role : ""))).join("")}</span></div>`;   // IS: everyone in one stack, role shown on hover
+        else { const roles = {}; mem.forEach(r => { const g = grpRole(r); (roles[g] = roles[g] || []).push(r); });
+          const ord = Object.keys(roles).sort((a, b) => { const ia = GR_ORDER.indexOf(a), ib = GR_ORDER.indexOf(b); return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib) || roles[b].length - roles[a].length || a.localeCompare(b); });
+          body = ord.map(g => `<div class="org-role"><span class="rl">${esc(g)}<small>${roles[g].length}</small></span><span class="stack">${roles[g].map(r => av(r, r.account || r.name)).join("")}</span></div>`).join(""); }
+        return `<div class="org-card" style="--tc:${color}"><h5>${esc(k)}<span>${mem.length}</span></h5>${lead ? `<div class="coach"><i class="bi bi-circle-fill" style="color:${color}"></i> Team lead: ${esc(lead.account || lead.name)}</div>` : ""}${body}</div>`; };
+      box.innerHTML = keys.length ? `<div class="org-row7">${keys.map(card).join("")}</div>` : '<div class="empty">No data</div>';
       return;
     }
-    const roles = {}; cur.forEach(r => { const k = roleAbbr(r.role); (roles[k] = roles[k] || []).push(r); });
+    const roles = {}; cur.forEach(r => { const k = roleKey(r); (roles[k] = roles[k] || []).push(r); });
     const used = new Set(), cols = ROLE_COLS.map(c => c.filter(k => roles[k])).filter(c => c.length); cols.forEach(c => c.forEach(k => used.add(k)));
     Object.keys(roles).filter(k => !used.has(k)).sort().forEach(k => cols.push([k]));
     const rcard = k => { const mem = roles[k].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b));
-      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}" data-tip="${esc(memTip(r))}">${rav(r, 30).replace(/ data-tip="[^"]*"/, "")}<span class="t"><b>${esc(r.account || r.name)}${isLeadR(r) ? ' <i class="bi bi-star-fill lead-ic"></i>' : ""}</b><small>${esc(r.title || "")}</small></span><span class="ob">${r.on ? r.on.toLocaleDateString("en-US", { month: "short", year: "2-digit" }) : ""}</span></button>`).join("")}</div>`; };
+      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}" data-tip="${esc(r.account || r.name)}">${rav(r, 30).replace(/ data-tip="[^"]*"/, "")}<span class="t"><b>${esc(r.account || r.name)}${isLeadR(r) ? ' <i class="bi bi-circle-fill lead-ic"></i>' : ""}</b><small>${esc(r.title || "")}</small></span><span class="ob">${fmtMY(r.on)}</span></button>`).join("")}</div>`; };
     box.innerHTML = `<div class="org-cols">${cols.map(c => `<div class="org-col">${c.map(rcard).join("")}</div>`).join("")}</div>` || '<div class="empty">No data</div>';
   }
   function setResTab(t) {
