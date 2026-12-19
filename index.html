@@ -462,7 +462,7 @@
   .ct-ic { width:26px; height:26px; flex:none; display:grid; place-items:center; font-size:18px; } .ct-ic img { width:26px; height:26px; object-fit:contain; } .ct-hd .ct-logo { max-height:34px; max-width:150px; object-fit:contain; }
   .ct-r { font-weight:700; font-size:13px; } .ct-l { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; color: var(--muted); margin-top:2px; } .ct-l a { color:inherit; text-decoration:none; } .ct-l a:hover { color: var(--accent); }
   .ben-mini { display:flex; flex-direction:column; gap:4px; font-size:12px; } .ben-mini div { display:flex; justify-content:space-between; gap:10px; } .ben-mini span:last-child { color: var(--muted); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .ben-card.static { cursor:default; } .ben-card.static:hover { transform:none; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .ben-card.static { cursor:default; } .ben-card.static:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
   .tv-visa { display:flex; align-items:center; gap:14px; } .tv-vl { display:flex; flex-direction:column; gap:2px; font-size:12px; } .tv-vl b { font-size:12.5px; } .tv-vl span { display:flex; align-items:center; gap:6px; color: var(--muted); } .tv-vl i { width:8px; height:8px; border-radius:50%; display:inline-block; }
   .tv-visa2 { display:flex; align-items:stretch; gap:16px; background: var(--input); border-radius:18px; padding:14px 16px; }
   .tv-visa2 .vl { display:flex; flex-direction:column; gap:3px; min-width:128px; } .tv-visa2 .k { font-size:12px; font-weight:700; color: var(--muted); } .tv-visa2 b { font-size:38px; font-weight:800; line-height:1.05; }
@@ -480,11 +480,15 @@
   .tvc svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .tvc polyline { fill:none; stroke: var(--accent); stroke-width:2; vector-effect: non-scaling-stroke; }
   .tvc .dot { position:absolute; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background: var(--accent); } .tvc .dot.hi { width:9px; height:9px; margin:-4.5px 0 0 -4.5px; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
   .tvc .pv { position:absolute; transform:translate(-50%, -150%); font-size:10.5px; font-weight:800; line-height:1; }
-  .tvc .cols { position:absolute; inset:0; display:flex; } .tvc .cols i { flex:1; position:relative; } .tvc .cols i:hover::before { content:""; position:absolute; left:50%; top:0; bottom:0; border-left:1.5px dashed var(--muted); }
+  .tvc .cols { position:absolute; inset:0; display:flex; } .tvc .cols i { flex:1; position:relative; } .tvc .cols i:hover::before { content:""; position:absolute; left:50%; top:var(--t,0); bottom:0; border-left:1.5px dashed var(--muted); }
   .tvc .xl { display:flex; margin-top:4px; } .tvc .xl span { flex:1; text-align:center; font-size:10px; color: var(--muted); } .tvc .xl span.hi { color: var(--text); font-weight:800; }
   .tv-pager { display:flex; align-items:center; gap:8px; } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
   .cpb { margin-left:5px; font-size:12px; color: var(--muted); cursor:pointer; opacity:.7; } .cpb:hover { color: var(--accent); opacity:1; }
   .ct-hd .ct-logo { background:#fff; border-radius:8px; padding:4px 8px; }
+  .ben-card.static .ct-org { padding:6px 0; } .ben-card.static .ct-hd { min-height:28px; margin-bottom:2px; gap:8px; } .ben-card.static .ct-hd .ct-logo { max-height:26px; padding:2px 6px; } .ben-card.static .ct-row { padding:3px 0; gap:8px; } .ben-card.static .ct-r { font-size:12.5px; } .ben-card.static .ct-l { font-size:12px; margin-top:0; }
+  .tv-visa2 .vs { flex-direction:row !important; flex-wrap:wrap; gap:4px 14px !important; }
+  .tvc .cols i:hover::before { top: var(--t) !important; }
+  .tv-sum { font-size:12px; color: var(--muted); display:flex; align-items:center; gap:6px; } .tv-visa2 .tv-sum b { color: var(--text); font-size:inherit; font-weight:800; line-height:1.2; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:start; }
   .res-overview { position:relative; overflow:hidden; }
@@ -620,11 +624,17 @@
   .kpi .chart, .kpi.nonum .chart { flex:1 1 0; min-height:0; height:auto; display:flex; margin-top:4px; }
   .kpi .chart > * { flex:1; min-width:0; min-height:0; }
   @media (max-width: 1100px) { .kpis { grid-auto-columns: minmax(210px, 70%); } }
-  @media (max-width: 560px) { .kpis { grid-auto-columns: 82%; } }
+  @media (max-width: 560px) { .kpis { grid-auto-columns: 148px; gap:8px; } .kpi { padding:8px 8px 6px; border-radius:14px; } .kpi h4 { font-size:11.5px; } .kpi .num { font-size:21px; } .kpi .delta { font-size:10px; } }
+  .org-m .t small.onb { display:none; }
+  @media (max-width: 760px) {
+    .org-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap:8px; } .org-col { gap:8px; }
+    .org-m .t small.ttl { display:none; } .org-m .t small.onb { display:block; } .org-m .ob { display:none; }
+    .org-col .org-card { padding:10px 8px 6px; } .org-col .org-m { gap:6px; padding:5px 3px; }
+  }
   .lc { position:relative; width:100%; height:100%; display:flex; flex-direction:column; }
   .lc .plot { position:relative; flex:1; min-height:0; }
   .lc svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-  .lc polygon.ar { fill: color-mix(in srgb, var(--text) 13%, transparent); stroke:none; }
+  .lc polygon.ar { fill: url(#lcg); stroke:none; }
   .lc polyline { fill:none; stroke: var(--text); stroke-width:1.6; vector-effect: non-scaling-stroke; opacity:.85; }
   .lc .dot::after { content:""; position:absolute; inset:-9px; }
   .lc .dot { position:absolute; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; background: var(--text); }
@@ -659,7 +669,7 @@
   /* Holidays palette: grey/white (VN = strong, US = softer); faded lazy photo behind */
   .hol-m { position:relative; overflow:hidden; } .hol-m > *:not(.hbg) { position:relative; z-index:1; }
   .hol-m .hbg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .6s; pointer-events:none; z-index:0; }
-  .hol-m .hbg.ld { opacity:.13; }
+  .hol-m .hbg.ld { opacity:.06; }
     .hol-m h4 { padding:2px 2px 4px; } .hol-m .hcal { padding:2px; } .hol-m .hl { padding:6px 2px 0; } .hol-m .hcal .hc.we { color: color-mix(in srgb, var(--text) 62%, transparent); }
   .hol-m .hcal .hc.hol { color: var(--pop); } .hol-m .hcal .hc.hl-ext { color: var(--text); } .hol-m .hcal .hc.evt { color:#fff; }
   .hcal .hc.hol { background: color-mix(in srgb, var(--text) 88%, transparent); color: var(--pop); font-weight:800; }
@@ -894,7 +904,7 @@
       <div class="kpis" id="kpis"></div>
     </div>
     <div class="res-tabs" id="resTabs">
-      <button type="button" class="res-tab on" data-rt="dir"><img class="ben-ic" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/live-chat.png?raw=true">Directory</button>
+      <button type="button" class="res-tab on" data-rt="dir"><i class="bi bi-person-lines-fill"></i>Directory</button>
       <button type="button" class="res-tab" data-rt="group"><i class="bi bi-diagram-3"></i>By Group</button>
       <button type="button" class="res-tab" data-rt="role"><i class="bi bi-person-badge"></i>By Role</button>
     </div>
@@ -950,7 +960,7 @@
 <div class="modal-backdrop" id="holidayModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
   <div class="modal-box hol-box">
     <div class="modal-hd">
-      <h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays</span></h3>
+      <div style="display:flex;align-items:center;gap:12px"><h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays</span></h3><div class="langtog" id="holView"><button type="button" class="on" data-v="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-3x3-gap-fill"></i></button><button type="button" data-v="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div></div>
       <div style="display:flex;align-items:center;gap:8px"><div id="holLoc"></div>
       <button type="button" class="modal-close" id="closeHolidays" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
     </div>
@@ -1259,7 +1269,7 @@
   $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
 
   // ----- Holidays popup: current year + future, location filter, one-year calendars -----
-  let holLoc = "", holScroll = true;
+  let holLoc = "", holScroll = true, holView = "card";
   const FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
   const flagKey = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? "US" : "VN";
   const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
@@ -1274,9 +1284,16 @@
   const holSpan = t => { const m = String(t || "").match(/(\d+)\s*[- ]?\s*days?[- ]?\s*off|off\s*(\d+)\s*days?/i); return m ? Math.min(Math.max(parseInt(m[1] || m[2], 10), 1), 31) : 1; };
   const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\([^)]*\)/g, "").replace(/\b(Vietnamese|American|America)\s+/ig, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
   const isEventT = t => /event/i.test(String(t || ""));
+  function renderHolidayTable(list) {
+    const box = $("holidayBody"), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    box.innerHTML = list.length ? `<table class="pol-table"><thead><tr><th class="nw">Date</th><th>Holiday</th><th class="nw">Days off</th><th class="nw">Type</th></tr></thead><tbody>${list.map(x => {
+      const n = holSpan(x.h.holiday), ev = isEventT(x.h.type);
+      return `<tr style="${x.d < t0 ? "opacity:.5" : ""}"><td class="nw">${x.d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}</td><td>${x.h.location ? `<img class="fl" alt="" src="${flagOf(x.h.location)}" style="width:16px;height:16px;vertical-align:-3px;margin-right:6px" onerror="this.remove()">` : ""}${esc(holName(x.h.holiday))}</td><td class="nw">${ev ? "-" : n}</td><td class="nw">${esc(x.h.type || "")}</td></tr>`; }).join("")}</tbody></table>` : '<div class="empty">No holidays</div>';
+  }
   function renderHolidayCal() {
     const box = $("holidayBody"), all = holItems();
     const list = holLoc ? all.filter(x => flagKey(x.h.location) === holLoc) : all;
+    if (holView === "table") { renderHolidayTable(list); return; }
     const now = new Date(), cy = now.getFullYear(), t0 = new Date(cy, now.getMonth(), now.getDate());
     const maxY = Math.max(cy + 1, ...all.map(x => x.d.getFullYear()));
     // marks: holiday (+ days-off span, + weekends touching it) share the photo; an event only marks its own cell(s)
@@ -1340,6 +1357,7 @@
     try { await loadHolidays(force); updateHolBadge(); } catch (e) { toast("Holidays load failed: " + e.message, false); }
     renderHolidays(); scrollToCurrentMonth();
   }
+  $("holView").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; holView = b.dataset.v; $("holView").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolidayCal(); if (holView === "card") scrollToCurrentMonth(); };
   $("openHolidays").onclick = () => openHolidays(false);
   $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
   $("holidayModal").onclick = e => { if (e.target === $("holidayModal")) $("holidayModal").classList.remove("show"); };
@@ -1830,7 +1848,7 @@
     const n = values.length, mx = Math.max(1, ...values), pad = 100 / n / 2;
     const xp = i => pad + i * (100 - 2 * pad) / Math.max(1, n - 1), yp = v => 100 - v / mx * 72;   // 0 sits on the x axis
     const pts = values.map((v, i) => xp(i).toFixed(2) + "," + yp(v).toFixed(2)).join(" "), area = xp(0).toFixed(2) + ",100 " + pts + " " + xp(n - 1).toFixed(2) + ",100";
-    return `<div class="lc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon class="ar" points="${area}"/><polyline points="${pts}"/></svg>${values.map((v, i) =>
+    return `<div class="lc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="lcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--text);stop-opacity:.26"/><stop offset="1" style="stop-color:var(--text);stop-opacity:0"/></linearGradient></defs><polygon class="ar" points="${area}"/><polyline points="${pts}"/></svg>${values.map((v, i) =>
       `<span class="dot ${i === hiIdx ? "hi" : ""}" style="left:${xp(i).toFixed(2)}%;top:${yp(v).toFixed(2)}%" data-tip="${esc(labels[i] + ": " + v + (names && names[i] && names[i].length ? "\n" + names[i].slice(0, 12).join("\n") + (names[i].length > 12 ? "\n+" + (names[i].length - 12) + " more" : "") : ""))}"></span><span class="pv" style="left:${xp(i).toFixed(2)}%;top:${yp(v).toFixed(2)}%;${i === hiIdx ? "" : "opacity:.7"}">${v}</span>`).join("")}</div>
       <div class="xl">${labels.map((l, i) => `<span class="${i === hiIdx ? "hi" : ""}" data-tip="${esc(l)}">${esc(String(l).slice(-2))}</span>`).join("")}</div></div>`;
   }
@@ -2025,7 +2043,7 @@
     const used = new Set(), cols = ROLE_COLS.map(c => c.filter(k => roles[k])).filter(c => c.length); cols.forEach(c => c.forEach(k => used.add(k)));
     Object.keys(roles).filter(k => !used.has(k)).sort().forEach(k => cols.push([k]));
     const rcard = k => { const mem = roles[k].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b));
-      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}" data-tip="${esc(r.account || r.name)}">${rav(r, 24).replace(/ data-tip="[^"]*"/, "")}<span class="t"><b>${esc(r.account || r.name)}${isLeadR(r) ? `<i class="bi bi-circle-fill lead-ic" style="color:${teamCol(r[RES_GROUP_FIELD])}"></i>` : ""}</b><small>${esc(shortTitle(r.title))}</small></span><span class="ob">${fmtMY(r.on)}</span></button>`).join("")}</div>`; };
+      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}" data-tip="${esc(r.account || r.name)}">${rav(r, 24).replace(/ data-tip="[^"]*"/, "")}<span class="t"><b>${esc(r.account || r.name)}${isLeadR(r) ? `<i class="bi bi-circle-fill lead-ic" style="color:${teamCol(r[RES_GROUP_FIELD])}"></i>` : ""}</b><small class="ttl">${esc(shortTitle(r.title))}</small><small class="onb">${fmtMY(r.on)}</small></span><span class="ob">${fmtMY(r.on)}</span></button>`).join("")}</div>`; };
     box.innerHTML = `<div class="org-cols">${cols.map(c => `<div class="org-col">${c.map(rcard).join("")}</div>`).join("")}</div>` || '<div class="empty">No data</div>';
   }
 
@@ -2087,13 +2105,16 @@
     return trvReq;
   }
   const resByEmail = e => (typeof RESOURCES !== "undefined" && RESOURCES || []).find(r => r.email && String(r.email).toLowerCase() === e);
-  function tvCount(o) { const k = o.email || o.name; const rs = TRAVEL.filter(x => (x.email || x.name) === k); return Math.max(0, ...rs.map(x => x.traveled), rs.filter(x => x.done).length); }
+  function tvCount(o) {   // times travelled; a pending (Waiting) trip counts ahead of time, a completed one is already in the table
+    const k = o.email || o.name, rs = TRAVEL.filter(x => (x.email || x.name) === k);
+    return Math.max(0, ...rs.map(x => x.traveled), rs.filter(x => x.done).length) + (o.st === "Waiting" && !o.done ? 1 : 0);
+  }
   function tvChip(o) {
     const r = resByEmail(o.email), acc = (r && (r.account || r.name)) || o.name || o.email.split("@")[0];
     const who = r || { key: o.email, name: o.name || acc, photoSrc: "" };
     const mark = o.st === "Rejected" ? '<i class="bi bi-x-circle-fill ic" style="color:#ef4444" data-tip="Visa Rejected"></i>'
-      : o.done ? '<i class="bi bi-check-circle-fill ic" style="color:#22c55e"></i>'
-      : o.st === "Waiting" ? '<i class="bi bi-clock-fill ic" style="color:#f59e0b"></i>'
+      : o.done ? '<i class="bi bi-check-circle-fill ic" style="color:#22c55e" data-tip="Completed"></i>'
+      : o.st === "Waiting" ? '<i class="bi bi-clock-fill ic" style="color:#f59e0b" data-tip="Waiting"></i>'
       : '<i class="bi bi-x-circle-fill ic" style="color:var(--muted)" data-tip="Cancelled - personal issue"></i>';
     const n = tvCount(o);
     return `<span class="tv-chip"><span class="tv-av">${rav(who, 24).replace(/ data-tip="[^"]*"/, "").replace(/ data-key="[^"]*"/, "")}${n ? `<b class="tv-bd">${n}</b>` : ""}</span>${esc(acc)}${mark}</span>`;
@@ -2181,28 +2202,37 @@
     box.innerHTML = h;
   }
   function tvArea(vals, labels, hi) {
-    const n = vals.length, X = i => ((i + .5) / n * 100).toFixed(2), Y = v => (100 - v * 0.72).toFixed(2);
+    const n = vals.length, X = i => ((i + .5) / n * 100).toFixed(2), Y = v => (100 - v * 0.72).toFixed(2); const isHi = i => Array.isArray(hi) ? hi.includes(i) : i === hi;
     const pts = vals.map((v, i) => X(i) + "," + Y(v)).join(" ");
     return `<div class="tvc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="tvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><polygon points="${X(0)},100 ${pts} ${X(n - 1)},100" fill="url(#tvg)"/><polyline points="${pts}"/></svg>
-      <div class="cols">${vals.map(() => "<i></i>").join("")}</div>
-      ${vals.map((v, i) => `<span class="dot${i === hi ? " hi" : ""}" style="left:${X(i)}%;top:${Y(v)}%"></span><span class="pv" style="left:${X(i)}%;top:${Y(v)}%">${v}%</span>`).join("")}</div>
-      <div class="xl">${labels.map((l, i) => `<span class="${i === hi ? "hi" : ""}">${esc(l)}</span>`).join("")}</div></div>`;
+      <div class="cols">${vals.map(v => `<i style="--t:${Y(v)}%"></i>`).join("")}</div>
+      ${vals.map((v, i) => `<span class="dot${isHi(i) ? " hi" : ""}" style="left:${X(i)}%;top:${Y(v)}%"></span><span class="pv" style="left:${X(i)}%;top:${Y(v)}%">${v}%</span>`).join("")}</div>
+      <div class="xl">${labels.map((l, i) => `<span class="${isHi(i) ? "hi" : ""}">${esc(l)}</span>`).join("")}</div></div>`;
   }
+  let trvSel = null, trvPg = null;   // trvSel: pair index, or -1 = all years
   function renderTravel() {
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
     if (!trvLoaded) { body.innerHTML = `<div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div>`; return; }
     const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
     const rows = TRAVEL.filter(hit), A = TRAVEL.filter(o => o.st === "Approved").length, R = TRAVEL.filter(o => o.st === "Rejected").length, W = TRAVEL.filter(o => o.st === "Waiting").length;
     const years = [...new Set(TRAVEL.map(o => o.y).filter(Boolean).concat(cy))].sort((a, b) => b - a);
-    if (trvYear === null || !years.includes(trvYear)) trvYear = cy;
-    const list = q ? rows : rows.filter(o => o.y === trvYear), gs = tvGroups(list);
+    const pairs = []; for (let i = 0; i < years.length; i += 2) pairs.push(years.slice(i, i + 2));
+    if (trvSel === null) trvSel = Math.max(0, pairs.findIndex(pr => pr.includes(cy)));
+    if (trvSel >= pairs.length) trvSel = 0;
+    if (trvPg === null) trvPg = Math.floor(Math.max(0, trvSel) / 2);
+    const selYears = trvSel === -1 ? years : pairs[trvSel];
+    const list = q ? rows : rows.filter(o => selYears.includes(o.y)), gs = tvGroups(list);
+    if (selYears.length > 1) gs.sort((a, b) => ((b.d || 0) - (a.d || 0)) || a.trip.localeCompare(b.trip));
+    const doneTrips = new Set(TRAVEL.filter(o => o.done).map(o => o.trip)).size;
     const ys = [...new Set(TRAVEL.map(o => o.y).filter(Boolean))].sort((a, b) => a - b).filter(y => TRAVEL.some(o => o.y === y && (o.st === "Approved" || o.st === "Rejected"))).slice(-8);
     const rate = y => { const a = TRAVEL.filter(o => o.y === y && o.st === "Approved").length, r = TRAVEL.filter(o => o.y === y && o.st === "Rejected").length; return a + r ? Math.round(a / (a + r) * 100) : 0; };
-    const pg = Math.floor(years.indexOf(trvYear) / 2), pair = years.slice(pg * 2, pg * 2 + 2), older = years[pg * 2 + 2], newer = pg > 0 ? years[(pg - 1) * 2] : null;
+    const hiIdx = ys.map((y, i) => selYears.includes(y) ? i : -1).filter(i => i >= 0);
+    const shown = pairs.slice(trvPg * 2, trvPg * 2 + 2), pl = pr => pr.length > 1 ? pr[0] + "-" + pr[pr.length - 1] : String(pr[0]);
     body.innerHTML = `<div class="tv-visa2"><div class="top"><div class="vl"><span class="k">Visa pass rate</span><b>${A + R ? Math.round(A / (A + R) * 100) + "%" : "-"}</b></div>
         <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
-        <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), ys.indexOf(trvYear)) : ""}</div></div>
-      ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pg="${older || ""}" ${older ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-left"></i></button>${pair.map(y => `<button type="button" class="tv-year${y === trvYear ? " on" : ""}" data-y="${y}">${y}</button>`).join("")}<button type="button" class="nv" data-pg="${newer || ""}" ${newer ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-right"></i></button></div>`}
+        <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), hiIdx) : ""}</div>
+        <div class="tv-sum"><i class="bi bi-check-circle-fill" style="color:#22c55e"></i><b>${doneTrips}</b> trips completed</div></div>
+      ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
       <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
   }
   $("benGrid").addEventListener("click", e => {
@@ -2213,7 +2243,7 @@
   $("closeBen").onclick = () => $("benModal").classList.remove("show");
   $("benModal").onclick = e => { if (e.target === $("benModal")) $("benModal").classList.remove("show"); };
   $("closeTravel").onclick = () => $("travelModal").classList.remove("show");
-  $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const y = e.target.closest(".tv-year"); if (y) { trvYear = +y.dataset.y; renderTravel(); } const pgb = e.target.closest("[data-pg]"); if (pgb && pgb.dataset.pg) { trvYear = +pgb.dataset.pg; renderTravel(); } };
+  $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const ps = e.target.closest("[data-ps]"); if (ps) { trvSel = +ps.dataset.ps; renderTravel(); } const pp = e.target.closest("[data-pp]"); if (pp && !pp.disabled) { trvPg = +pp.dataset.pp; renderTravel(); } };
   $("tvSearch").oninput = e => { trvQ = e.target.value; renderTravel(); };
   function setResTab(t) {
     resTab = t; document.querySelectorAll(".res-tab").forEach(b => b.classList.toggle("on", b.dataset.rt === t));
