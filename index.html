@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v46)</title>
+<title>Leave Request Portal (v47)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -511,7 +511,13 @@
   .bdg { display:inline-block; min-width:46px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; color:#fff; text-align:center; } .bdg.g { background:#14b8a6; } .bdg.p { background:#ec4899; }
   .sy-up { color: var(--text); } .sy-dn { color:#ef4444; } .ins-c .sy-up { color:#ef4444; }
   .ins-note { font-size:12.5px; font-style:italic; color: var(--muted); text-align:center; margin-top:6px; }
-  .ins-tot td { font-weight:800; } .ben-card.rent .cnt { margin-left:auto; font-size:11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:1px 9px; font-weight:600; } .ben-card.rent h4 i { color: var(--accent); } .ins-tbl td.r { text-align:right; }
+  .ins-tot td { font-weight:800; }
+  .ic-inv { background:#fff; border-radius:5px; padding:1px 2px; } [data-theme=dark] .ic-inv { filter: invert(1); background:transparent; padding:0; }
+  .ben-card.rent .cbg.ld { opacity:.16; } .ben-card.rent .ins-c .amt, .ben-card.ins .ins-c .amt { font-size:32px; }
+  .ben-card.ins .ins-c .amt small { font-size:16px; }
+  .rent-ex { margin-top:10px; padding-top:6px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); font-size:13px; } .rent-ex > div { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); } .rent-ex > div .e { font-size:18px; width:24px; text-align:center; } .rent-ex > div b { margin-left:auto; } .rent-ex .tt { border-bottom:0; font-weight:800; font-size:12.5px; padding-left:32px; }
+  .ben-card.ins .ins-who { text-align:left; } .ben-col > .ben-card:last-child { flex:1; } .ben-card.ins .ins-c, .ben-card.rent .ins-c { }
+  .ben-col { align-self:stretch !important; } .ins-who { align-self:stretch; } .ben-col > .ben-card:last-child .ins-c { flex:1; justify-content:center; } .ben-card.rent .cnt { white-space:nowrap; margin-left:auto; font-size:11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:1px 9px; font-weight:600; } .ben-card.rent h4 i { color: var(--accent); } .ins-tbl td.r { text-align:right; }
   .ben-card.ins { padding-top:14px; } .ben-card.ins .cbg.ld { opacity:.16; } .ins-bn { height:50px; margin:0 -16px; display:flex; align-items:center; padding:0 16px; background: color-mix(in srgb, var(--input) 60%, transparent); } .ins-bn img { height:50px; max-width:100%; object-fit:contain; object-position:left center; opacity:1 !important; } .ins-bn h4 { margin:0; }
   .ins-who { font-size:12px; color: var(--muted); max-width:100%; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); line-height:1.5; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
@@ -998,8 +1004,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v46";
-  const APP_BUILD = "2026-12-19x";
+  const APP_VERSION = "v47";
+  const APP_BUILD = "2026-12-19y";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2211,8 +2217,9 @@
   }
   // ===== Office Rental =====
   let RENT = [], rentLoaded = false;
-  const normRent = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { year: pick(m, "year"), name: pick(m, "name"), room: pick(m, "room"), desks: pick(m, "desks", "ofdesk", "desk"), dur: pick(m, "duration", "durationmonth"), end: pick(m, "enddate", "end"), retail: pick(m, "retailrate", "retail"), disc: pick(m, "discount"), monthly: pick(m, "monthlyfee", "monthlyfeeafterdiscount"), perDesk: pick(m, "perdesk", "monthlyfeeperdesk"), deposit: pick(m, "deposit"), setup: pick(m, "setupfee", "setup"), conf: pick(m, "conferencecredit"), print: pick(m, "printcopycredit", "printcredit"), cur: pick(m, "current"), exFee: pick(m, "extramembershipfee"), exN: pick(m, "ofextramembership", "extramembership", "extramembershipcount"), exMonthly: pick(m, "monthlyextramembershipfee"), locker: pick(m, "lockerfee", "locker"), parkFee: pick(m, "monthlyparkingfee", "parkingfee"), parkN: pick(m, "monthlyparkingslot", "parkingslot", "parkingslots") }; });
-  const rentMoney = t => { t = String(t == null ? "" : t).trim(); if (!t) return ""; if (/[^\d.,\s-]/.test(t)) return t; return insNum(t).toLocaleString("en-US") + " đ"; };
+  const normRent = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { year: pick(m, "year"), name: pick(m, "name"), room: pick(m, "room"), desks: pick(m, "desks", "ofdesk", "desk"), dur: pick(m, "duration", "durationmonth"), end: pick(m, "enddate", "end"), retail: pick(m, "retailrate", "retail"), disc: pick(m, "discount"), monthly: pick(m, "monthlyfee", "monthlyfeeafterdiscount"), perDesk: pick(m, "perdesk", "monthlyfeeperdesk"), deposit: pick(m, "deposit"), setup: pick(m, "setupfee", "setup"), conf: pick(m, "conferencecredit"), print: pick(m, "printcopycredit", "printcredit"), cur: pick(m, "current"), exFee: pick(m, "extramembershipfee"), exN: pick(m, "ofextramembership", "extramembership", "extramembershipcount"), exMonthly: pick(m, "monthlyextramembershipfee"), locker: pick(m, "lockerfee", "locker"), lockerN: pick(m, "lockercount", "oflocker", "lockers", "lockerslot"), parkFee: pick(m, "monthlyparkingfee", "parkingfee"), parkN: pick(m, "monthlyparkingslot", "parkingslot", "parkingslots") }; });
+  const rentFmt = (n, ref) => { const usd = /\$/.test(String(ref || "")), dec = Math.abs(n - Math.round(n)) > 0.004; const t = n.toLocaleString("en-US", { minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: 2 }); return usd ? "$" + t : t + " đ"; };
+  const rentMoney = t => { t = String(t == null ? "" : t).trim(); if (!t) return ""; if (/[^\d.,\s-]/.test(t)) return t; return rentFmt(insNum(t), t); };
   const rentCurrent = () => { if (!RENT.length) return null; const cy = new Date().getFullYear(); const flag = RENT.filter(r => /^(true|yes|y|1|x|✔|✓|current)$/i.test(r.cur.trim()));
     return flag.sort((a, b) => perOf(b.year).b - perOf(a.year).b)[0] || RENT.find(r => r.year === pickPeriod(RENT.map(x => x.year), cy)) || RENT[0]; };
   const rentDates = r => { const e = parseDate(r.end), n = parseInt(r.dur, 10) || 0; if (!e) return { s: null, e: null, n };
@@ -2220,20 +2227,17 @@
   const rentExtras = r => { const exM = r.exMonthly ? insNum(r.exMonthly) : insNum(r.exFee) * insNum(r.exN), park = insNum(r.parkFee) * insNum(r.parkN), lock = insNum(r.locker), base = insNum(r.monthly);
     return { exM, park, lock, base, total: base + exM + park + lock }; };
   function rentCard() {
-    const r = rentCurrent(); if (!r) return ""; const d = rentDates(r), fd = x => x ? fmtDate(x) : "";
-    return `<button type="button" class="ben-card static rent" id="rentCard" style="cursor:pointer"><h4><i class="bi bi-building" style="font-size:20px"></i>Office Rental${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
-      <div class="ins-c"><div class="amt" style="font-size:22px">${esc(rentMoney(r.monthly))}<small style="font-size:12px;color:var(--muted);font-weight:600"> / month</small></div><div class="sub" style="margin:0">${d.s || d.e ? esc(fd(d.s) + (d.s && d.e ? " - " : "") + fd(d.e)) : ""}${d.n ? ` (${d.n} ${d.n === 1 ? "month" : "months"})` : ""}</div></div></button>`;
+    const r = rentCurrent(); if (!r) return ""; const d = rentDates(r), x = rentExtras(r), fd = v => v ? fmtDate(v) : "";
+    const ref = [r.parkFee, r.exMonthly, r.exFee, r.locker, r.monthly].find(v => /\$/.test(v)) || r.parkFee || r.monthly, M = n => rentFmt(n, ref);
+    const lines = [["🛵", "Parking" + (r.parkN ? ` (${esc(r.parkN)})` : ""), x.park], ["💳", "Extra Cards" + (r.exN ? ` (${esc(r.exN)})` : ""), x.exM], ["🔐", "Locker" + (r.lockerN ? ` (${esc(r.lockerN)})` : ""), x.lock]].filter(l => l[2] > 0);
+    const tot = x.park + x.exM + x.lock;
+    return `<div class="ben-card bg static rent" id="rentCard"><img class="cbg" alt="" src="https://cdn-images.wework.com/images/86D813A6-F5BF-11EE-9080-0A82A7DE2B1D/86d813a6-f5bf-11ee-9080-0a82a7de2b1d_0.jpg?width=800" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic ic-inv" alt="" src="${IC_WE}" onerror="this.outerHTML='<i class=&quot;bi bi-building&quot;></i>'">Office Rental${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
+      <div class="ins-c"><div class="amt">${esc(rentMoney(r.monthly))}<small style="font-size:13px;color:var(--muted);font-weight:600"> / month</small></div>
+      <div class="sub" style="margin:0">${d.s || d.e ? esc(fd(d.s) + (d.s && d.e ? " - " : "") + fd(d.e)) : ""}${d.n ? ` (${d.n} ${d.n === 1 ? "month" : "months"})` : ""}</div>
+      ${r.perDesk ? `<div class="sub" style="margin:0">Monthly fee per desk (after discount): <b style="color:var(--text)">${esc(rentMoney(r.perDesk))}</b></div>` : ""}</div>
+      ${lines.length ? `<div class="rent-ex">${lines.map(l => `<div><span class="e">${l[0]}</span><span>${l[1]}:</span><b>${esc(M(l[2]))}</b></div>`).join("")}<div class="tt"><span>TOTAL EXTRA FEES:</span><b>${esc(M(tot))}</b></div></div>` : ""}</div>`;
   }
-  function rentPanel() {
-    const r = rentCurrent(); if (!r) return '<div class="empty">No data</div>'; const d = rentDates(r), x = rentExtras(r), fd = v => v ? fmtDate(v) : "";
-    const kv = (k, v) => v === "" || v == null ? "" : `<tr><td>${esc(k)}</td><td class="r">${v}</td></tr>`;
-    const disc = r.disc ? (pctNum(r.disc) ? pctNum(r.disc) + "%" : r.disc) : "";
-    const main = kv("Room", esc(r.room)) + kv("Desks", esc(r.desks)) + kv("Period", d.s || d.e ? esc(fd(d.s) + " - " + fd(d.e)) + (d.n ? ` (${d.n} months)` : "") : "") + kv("Retail rate", esc(rentMoney(r.retail))) + kv("Discount", esc(disc)) + kv("Monthly fee (after discount)", "<b>" + esc(rentMoney(r.monthly)) + "</b>") + kv("Monthly fee per desk", esc(rentMoney(r.perDesk))) + kv("Deposit", esc(rentMoney(r.deposit))) + kv("Setup fee", esc(rentMoney(r.setup))) + kv("Conference credit", esc(rentMoney(r.conf))) + kv("Print & copy credit", esc(rentMoney(r.print)));
-    const ex = kv("Extra membership fee", esc(rentMoney(r.exFee))) + kv("# of extra membership", esc(r.exN)) + kv("Monthly extra membership fee", esc(rentMoney(x.exM))) + kv("Locker fee", esc(rentMoney(r.locker))) + kv("Monthly parking fee", esc(rentMoney(r.parkFee))) + kv("Monthly parking slot", esc(r.parkN)) + kv("Monthly extra parking fee", esc(rentMoney(x.park)));
-    return `<div class="ins-sec"><h5>${esc(r.name || "OFFICE RENTAL")}${r.year ? " (" + esc(r.year) + ")" : ""}</h5><table class="ins-tbl"><tbody>${main}</tbody></table></div>
-      <div class="ins-sec"><h5>ADDITIONAL FEES</h5><table class="ins-tbl"><tbody>${ex}<tr class="ins-tot"><td>TOTAL MONTHLY (fee + extras)</td><td class="r">${esc(rentMoney(x.total))}</td></tr></tbody></table></div>`;
-  }
-  const IC_INS = "https://cdn-icons-png.flaticon.com/512/913/913441.png", IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
+  const IC_WE = "https://companieslogo.com/img/orig/WE-ab70196a.png?t=1720244494", IC_INS = "https://cdn-icons-png.flaticon.com/512/913/913441.png", IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
@@ -2302,7 +2306,7 @@
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
-      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances</h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who)}</div>` : ""}</div></button>`; })() : "";
+      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances</h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
     h += `<div class="ben-col"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${insHtml}</div>`;
     h += `<div class="ben-col"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
@@ -2345,7 +2349,6 @@
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
     if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
-    if (e.target.closest("#rentCard")) { $("benTitle").lastElementChild.textContent = "Office Rental"; $("benIc").style.display = "none"; $("benBody").innerHTML = rentPanel(); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
   $("closeBen").onclick = () => $("benModal").classList.remove("show");
