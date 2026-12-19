@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v37)</title>
+<title>Leave Request Portal (v38)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -426,6 +426,13 @@
   .glegend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
   .pie { width:104px; height:104px; border-radius:50%; flex:none; }
 
+  .ben-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap:12px; }
+  .res-overview { position:relative; overflow:hidden; }
+  .res-overview > .ovbg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition: opacity .7s; pointer-events:none; z-index:0; }
+  .res-overview > .ovbg.ld { opacity:.16; }
+  .res-overview > *:not(.ovbg) { position:relative; z-index:1; }
+  .kpi, .org-card, .res-list, .res-detail { transition: transform .18s ease, box-shadow .18s ease; }
+  .kpi:hover, .org-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
   .res-tabs { display:flex; gap:6px; margin:0 0 12px; }
   .res-tab { display:inline-flex; align-items:center; gap:7px; border:0; background: var(--input); color: var(--muted); font:inherit; font-weight:700; font-size:13px; padding:8px 14px; border-radius:12px; cursor:pointer; }
   .res-tab:hover { color: var(--text); } .res-tab.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
@@ -435,23 +442,23 @@
   .org-row5 { display:grid; grid-auto-flow:column; grid-auto-columns: minmax(230px, 1fr); gap:12px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; }
   .org-row { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
   .org-cols { display:flex; gap:12px; align-items:flex-start; min-width:min-content; }
-  .org-col { flex:0 0 270px; display:flex; flex-direction:column; gap:12px; }
+  .org-col { flex:0 0 232px; display:flex; flex-direction:column; gap:12px; }
   .org-role { display:block; padding:4px 0; }
   .org-role .rl { display:block; margin-bottom:3px; font-size:11.5px; font-weight:800; color: var(--muted); } .org-role .rl small { margin-left:4px; font-weight:600; opacity:.8; }
   .org-role .stack { display:flex; flex-wrap:wrap; padding-left:10px; }
   .org-av { border:0; background:none; padding:0; margin-left:-10px; margin-bottom:4px; border-radius:50%; cursor:pointer; box-shadow: 0 0 0 2px var(--input); transition: transform .12s; position:relative; }
   .org-av:hover { transform: translateY(-3px) scale(1.12); z-index:5; }
   .org-av.lead { box-shadow: 0 0 0 2px var(--tc, var(--accent)); z-index:1; }
-  .org-card .coach i { font-size:9px; margin-right:3px; } .lead-ic { color: var(--accent); font-size:7px; vertical-align:middle; }
+  .org-card .coach i { font-size:9px; margin-right:3px; } .lead-ic { font-size:7px; vertical-align:middle; }
   .org-m .ob { margin-left:auto; font-size:10.5px; color: var(--muted); white-space:nowrap; }
   .res-org[hidden] { display:none; }
   .org-card { background: var(--input); border-radius:16px; padding:12px 12px 8px; min-width:0; }
   .org-card h5 { margin:0 0 2px; font-size:14px; font-weight:800; display:flex; justify-content:space-between; gap:8px; }
   .org-card h5 span { font-size:11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius:999px; padding:1px 9px; }
   .org-card .coach { font-size:11.5px; color: var(--muted); margin-bottom:6px; }
-  .org-m { display:flex; align-items:center; gap:9px; width:100%; border:0; background:none; color:inherit; font:inherit; text-align:left; padding:5px 4px; border-radius:10px; cursor:pointer; }
+  .org-m { display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; color:inherit; font:inherit; text-align:left; padding:2px 4px; border-radius:9px; cursor:pointer; }
   .org-m:hover { background: var(--glass-strong); }
-  .org-m .t { min-width:0; display:flex; flex-direction:column; } .org-m .t b { font-size:13px; font-weight:700; } .org-m .t small { font-size:11px; color: var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .org-m .t { min-width:0; display:flex; flex-direction:column; line-height:1.15; } .org-m .t b { font-size:12.5px; font-weight:700; } .org-m .t small { font-size:11px; color: var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .res-main[hidden] { display:none; }
   .res-main { display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap:18px; align-items:stretch; height: min(660px, 82vh); grid-template-rows: minmax(0, 1fr); }
   .res-main > * { min-height:0; }
@@ -546,13 +553,16 @@
   .yrbtn { border:0; background: var(--input); color: var(--text); width:30px; height:30px; border-radius:10px; cursor:pointer; display:grid; place-items:center; }
   .yrbtn:hover:not(:disabled) { background: var(--glass-strong); color: var(--accent); }
   .yrbtn:disabled { opacity:.3; cursor:default; }
-  .kpis { display:grid; grid-auto-flow:column; grid-auto-columns: minmax(176px, 1fr); gap:12px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; padding-bottom:6px; }
-  .kpi { scroll-snap-align:start; }
+  .kpis { display:grid; grid-auto-flow:column; grid-auto-columns: minmax(190px, 1fr); gap:12px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; padding-bottom:6px; }
+  .kpi { scroll-snap-align:start; aspect-ratio: 1 / 1; align-self:start; }
+  .kpi .chart, .kpi.nonum .chart { flex:1 1 0; min-height:0; height:auto; display:flex; margin-top:4px; }
+  .kpi .chart > * { flex:1; min-width:0; min-height:0; }
   @media (max-width: 1100px) { .kpis { grid-auto-columns: minmax(210px, 70%); } }
   @media (max-width: 560px) { .kpis { grid-auto-columns: 82%; } }
   .lc { position:relative; width:100%; height:100%; display:flex; flex-direction:column; }
   .lc .plot { position:relative; flex:1; min-height:0; }
   .lc svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .lc polygon.ar { fill: color-mix(in srgb, var(--text) 13%, transparent); stroke:none; }
   .lc polyline { fill:none; stroke: var(--text); stroke-width:1.6; vector-effect: non-scaling-stroke; opacity:.85; }
   .lc .dot::after { content:""; position:absolute; inset:-9px; }
   .lc .dot { position:absolute; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; background: var(--text); }
@@ -650,6 +660,7 @@
       <button type="button" class="nav-btn active" data-nav="leave"><i class="bi bi-calendar2-check"></i><span>Leave Request</span></button>
       <button type="button" class="nav-btn" data-nav="timesheet"><i class="bi bi-clock-history"></i><span>Timesheet</span></button>
       <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-journal-bookmark"></i><span>CESBook</span></button>
+      <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Benefits</span></button>
     </nav>
     <div class="spacer"></div>
     <div class="hello">
@@ -803,9 +814,18 @@
     </div>
   </section>
 
+  <!-- VIEW 4: Benefits (small dashboard cards, to be added) -->
+  <section id="view-benefits" class="view-section">
+    <div class="glass panel res-overview" style="margin-bottom:18px">
+      <div class="res-head"><h2 class="ptitle">Benefits</h2></div>
+      <div class="ben-grid" id="benGrid"><div class="empty">Benefit cards will appear here</div></div>
+    </div>
+  </section>
+
   <!-- VIEW 3: CESBook (Resources dashboard) -->
   <section id="view-cesbook" class="view-section res-boot">
     <div class="glass panel res-overview" style="margin-bottom:18px">
+      <img class="ovbg" alt="" loading="lazy" decoding="async" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/ces_bg.jpeg?raw=true" onload="this.classList.add('ld')" onerror="this.remove()">
       <div class="res-head">
         <h2 class="ptitle">Overview</h2>
         <div class="yrnav"><button type="button" class="yrbtn" id="yrPrev" aria-label="Previous year"><i class="bi bi-chevron-left"></i></button><div class="dd compact" id="resYear"></div><button type="button" class="yrbtn" id="yrNext" aria-label="Next year"><i class="bi bi-chevron-right"></i></button></div>
@@ -861,8 +881,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION  = "v37";
-  const APP_BUILD    = "2026-12-19o";
+  const APP_VERSION  = "v38";
+  const APP_BUILD    = "2026-12-19p";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1724,9 +1744,9 @@
   }
   function lineChart(values, labels, hiIdx, names) {
     const n = values.length, mx = Math.max(1, ...values), pad = 100 / n / 2;
-    const xp = i => pad + i * (100 - 2 * pad) / Math.max(1, n - 1), yp = v => 78 - v / mx * 56;   // percent coords
-    const pts = values.map((v, i) => xp(i).toFixed(2) + "," + yp(v).toFixed(2)).join(" ");
-    return `<div class="lc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts}"/></svg>${values.map((v, i) =>
+    const xp = i => pad + i * (100 - 2 * pad) / Math.max(1, n - 1), yp = v => 100 - v / mx * 72;   // 0 sits on the x axis
+    const pts = values.map((v, i) => xp(i).toFixed(2) + "," + yp(v).toFixed(2)).join(" "), area = xp(0).toFixed(2) + ",100 " + pts + " " + xp(n - 1).toFixed(2) + ",100";
+    return `<div class="lc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon class="ar" points="${area}"/><polyline points="${pts}"/></svg>${values.map((v, i) =>
       `<span class="dot ${i === hiIdx ? "hi" : ""}" style="left:${xp(i).toFixed(2)}%;top:${yp(v).toFixed(2)}%" data-tip="${esc(labels[i] + ": " + v + (names && names[i] && names[i].length ? "\n" + names[i].slice(0, 12).join("\n") + (names[i].length > 12 ? "\n+" + (names[i].length - 12) + " more" : "") : ""))}"></span><span class="pv" style="left:${xp(i).toFixed(2)}%;top:${yp(v).toFixed(2)}%;${i === hiIdx ? "" : "opacity:.7"}">${v}</span>`).join("")}</div>
       <div class="xl">${labels.map((l, i) => `<span class="${i === hiIdx ? "hi" : ""}" data-tip="${esc(l)}">${esc(String(l).slice(-2))}</span>`).join("")}</div></div>`;
   }
@@ -1740,7 +1760,8 @@
     const cls = d === 0 ? "flat" : ((d > 0) === goodUp ? "good" : "bad"), arrow = d > 0 ? "↑" : d < 0 ? "↓" : "→";
     return `<div class="delta ${cls}">ΔPY ${pct === null ? "n/a" : (pct > 0 ? "+" : "") + pct + "%"} | ${d > 0 ? "+" : ""}${d}${arrow}</div>`;
   }
-  const bucketize = (vals, defs) => defs.map(([label, lo, hi]) => ({ label, value: vals.filter(v => v >= lo && v < hi).length }));
+  const bucketize = (vals, defs) => defs.map(([label, lo, hi]) => { const m = vals.filter(x => x.v >= lo && x.v < hi); return { label, value: m.length, names: m.map(x => x.n) }; });
+  const nameTip = a => a.length ? "\n" + a.slice(0, 14).join("\n") + (a.length > 14 ? "\n+" + (a.length - 14) + " more" : "") : "";
 
   function donutSvg(segs) {   // rounded-cap ring segments
     const live = segs.filter(x => x[1] > 0), tot = live.reduce((t, x) => t + x[1], 0), R = 40, SW = 14, C = 2 * Math.PI * R, gap = 3;
@@ -1763,14 +1784,14 @@
     if (/\buat\b/i.test(t)) return "UAT";
     if (/\bops?\b|operation/i.test(t)) return "Ops";
     if (/\bqa\b|test|quality/i.test(t)) return "QA";
-    if (/business\s*analy|project\s*man|product\s*man|scrum|^(ba|pm|sm)\b/i.test(t)) return "PM/BA/SM";
+    if (/business\s*analy|project\s*man|product\s*man|scrum|^(ba|pm|sm)\b/i.test(t)) return "BA/PM/SM";
     if (/infra|network|sys\s*admin/i.test(t)) return "Infra";
     if (/dev|engineer|program/i.test(t)) return "DEV";
     if (/^is\b|information\s*system/i.test(t)) return "IS";
     const w = t.split(/\s+/); return w.length > 1 ? w.map(x => x[0]).join("").toUpperCase().slice(0, 4) : (t.length <= 3 ? t.toUpperCase() : t.slice(0, 5));
   }
   const isISGroup = r => /(^|[^a-z])is([^a-z]|$)/i.test(String(r[RES_GROUP_FIELD] || ""));
-  const roleKey = r => isISGroup(r) ? "IS" : roleAbbr(r.role);
+  const roleKey = r => { if (isISGroup(r)) return "IS"; const k = roleAbbr(r.role); return k === "UAT" || k === "Ops" ? "UAT/Ops" : k; };
   const fmtMY = d => d ? d.toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "";
   function setResYear(y) {
     y = Math.min(Math.max(y, resYearMin), resYearMax); resYear = y;
@@ -1801,8 +1822,8 @@
     const refD = refDate(y);
     const yrsFrom = d => d ? Math.max(0, (refD - d) / (365.25 * 864e5)) : null;
     // Working Seniority = tenure at CES; Years of Experience = career years (Working Start)
-    const senVals = act.map(r => { const n = numOf(r.cesYrs); return n !== null ? n : yrsFrom(r.on); }).filter(v => v !== null);
-    const expVals = act.map(r => { let n = numOf(r.yearsExp); if (n === null) n = numOf(r.seniority); return n !== null ? n : yrsFrom(parseDate(r.workingStart)); }).filter(v => v !== null);
+    const senVals = act.map(r => { const n = numOf(r.cesYrs); return { v: n !== null ? n : yrsFrom(r.on), n: r.account || r.name }; }).filter(x => x.v !== null);
+    const expVals = act.map(r => { let n = numOf(r.yearsExp); if (n === null) n = numOf(r.seniority); return { v: n !== null ? n : yrsFrom(parseDate(r.workingStart)), n: r.account || r.name }; }).filter(x => x.v !== null);
     const sen = bucketize(senVals, [["<1", 0, 1], ["1-3", 1, 3], ["3-5", 3, 5], ["5-10", 5, 10], ["10+", 10, 1e9]]);
     const exp = bucketize(expVals, [["<2", 0, 2], ["2-5", 2, 5], ["5-10", 5, 10], ["10-15", 10, 15], ["15+", 15, 1e9]]);
     const hiMax = arr => { const m = Math.max(...arr.map(i => i.value)); return arr.map(i => Object.assign(i, { hi: m > 0 && i.value === m })); };
@@ -1818,8 +1839,8 @@
       <div class="kpi nonum"><h4>Gender</h4><div class="chart"><div class="gwrap">
         <div class="glegend"><span data-tip="Male: ${g.Male}"><i style="background:var(--c-past)"></i>Male ${g.Male}</span><span data-tip="Female: ${g.Female}"><i style="background:var(--pink)"></i>Female ${g.Female}</span>${g.Other ? `<span><i style="background:var(--teal)"></i>Other ${g.Other}</span>` : ""}</div>
         <div class="gwrap2">${donutSvg([["Female", g.Female, "var(--pink)"], ["Male", g.Male, "var(--c-past)"], ["Other", g.Other, "var(--teal)"]])}<div class="gc"><b>${gTot}</b><small>Total</small></div></div></div></div></div>
-      <div class="kpi nonum"><h4>Working Seniority</h4><div class="chart">${barChart(hiMax(sen).map(i => Object.assign(i, { l3: true, tip: i.label + " years: " + i.value })))}</div></div>
-      <div class="kpi nonum"><h4>Years of Experience</h4><div class="chart">${barChart(hiMax(exp).map(i => Object.assign(i, { l3: true, tip: i.label + " years: " + i.value })))}</div></div>`;
+      <div class="kpi nonum"><h4>Working Seniority</h4><div class="chart">${barChart(hiMax(sen).map(i => Object.assign(i, { l3: true, tip: i.label + " years: " + i.value + nameTip(i.names) })))}</div></div>
+      <div class="kpi nonum"><h4>Years of Experience</h4><div class="chart">${barChart(hiMax(exp).map(i => Object.assign(i, { l3: true, tip: i.label + " years: " + i.value + nameTip(i.names) })))}</div></div>`;
   }
 
   // ---- list + detail ----
@@ -1844,8 +1865,8 @@
     const cpi = v => v ? `<i class="bi bi-copy cp" tabindex="0" role="button" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
     const infCp = (icon, label, val) => `<div class="inf"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}${cpi(val)}</div></div></div>`;
     const inf = (icon, label, val, extra) => `<div class="inf ${extra || ""}"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}</div></div></div>`;
-    let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = Math.floor((Date.now() - ws) / (365.25 * 864e5)); }
-    const senTxt = sen === null ? "" : (Math.round(sen * 10) / 10) + (Math.round(sen * 10) / 10 === 1 ? " year" : " years");
+    let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
+    const senTxt = sen === null ? "" : (sen < 1 ? (Math.max(0, Math.round(sen * 12)) + (Math.round(sen * 12) === 1 ? " month" : " months")) : (Math.round(sen * 10) / 10) + (Math.round(sen * 10) / 10 === 1 ? " year" : " years"));
     const left = isLeftNow(r);
     const bankLogo = imgSrc(r.bankLogo), qr = imgSrc(r.bankQR), acct = String(r.bankAccount || "").trim();
     const bank = (r.bankName || acct) ? `<div class="inf span2">${bankLogo ? `<img class="bank-logo" alt="" src="${esc(bankLogo)}" onerror="this.remove()">` : '<i class="bi bi-bank"></i>'}
@@ -1887,11 +1908,14 @@
   let resTab = "dir";
   const isLeadR = r => /lead/i.test(String(r.title || ""));
   const ORG_COLORS = [/yellow/i, /orange/i, /green/i, /purple/i, /gr[ae]y/i];
-  const ROLE_COLS = [["DEV"], ["QA"], ["IS"], ["UAT", "Ops"], ["Infra", "PM/BA/SM"]];
+  const ROLE_COLS = [["DEV"], ["QA"], ["UAT/Ops"], ["BA/PM/SM"], ["IS"]];
   const byOnboard = (a, b) => (a.on ? a.on.getTime() : 9e15) - (b.on ? b.on.getTime() : 9e15);
   const memTip = r => (r.account || r.name);
   const TEAM_COL = ["#facc15", "#fb923c", "#4ade80", "#a78bfa", "#9ca3af"], GR_ORDER = ["DEV", "QA", "UAT/Ops"];
   const grpRole = r => { const k = roleAbbr(r.role); return k === "UAT" || k === "Ops" ? "UAT/Ops" : k; };
+  const grpRank = k => { const i = ORG_COLORS.findIndex(re => re.test(k)); return i >= 0 ? i : /\b(ba|pm|sm)\b/i.test(k) ? 5 : /(^|[^a-z])is([^a-z]|$)/i.test(k) ? 6 : 7; };
+  const teamCol = k => { const rk = grpRank(String(k || "")); return rk < 5 ? TEAM_COL[rk] : rk === 5 ? "#3b82f6" : rk === 6 ? "var(--text)" : "var(--muted)"; };
+  const shortTitle = t => String(t || "").split("/")[0].trim();
   function renderOrg() {
     const box = $("resOrg"); if (resTab === "dir") return;
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
@@ -1904,10 +1928,11 @@
         const mem = groups[k].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b)), lead = mem.find(r => /micro.?team.?lead/i.test(r.title || "")) || mem.find(isLeadR);
         const av = (r, tip) => `<button type="button" class="org-av ${r === lead ? "lead" : ""}" data-key="${esc(r.key)}" data-tip="${esc(tip)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}</button>`;
         let body;
+        const detail = rk === 5 || rk === 6;
         if (rk === 6) body = `<div class="org-role"><span class="stack">${mem.map(r => av(r, (r.account || r.name) + (r.role ? "\n" + r.role : ""))).join("")}</span></div>`;   // IS: everyone in one stack, role shown on hover
         else { const roles = {}; mem.forEach(r => { const g = grpRole(r); (roles[g] = roles[g] || []).push(r); });
           const ord = Object.keys(roles).sort((a, b) => { const ia = GR_ORDER.indexOf(a), ib = GR_ORDER.indexOf(b); return (ia < 0 ? 9 : ia) - (ib < 0 ? 9 : ib) || roles[b].length - roles[a].length || a.localeCompare(b); });
-          body = ord.map(g => `<div class="org-role"><span class="rl">${esc(g)}<small>${roles[g].length}</small></span><span class="stack">${roles[g].map(r => av(r, r.account || r.name)).join("")}</span></div>`).join(""); }
+          body = ord.map(g => `<div class="org-role"><span class="rl">${esc(g)}<small>${roles[g].length}</small></span><span class="stack">${roles[g].map(r => av(r, (r.account || r.name) + (detail && r.role ? "\n" + r.role : ""))).join("")}</span></div>`).join(""); }
         return `<div class="org-card" style="--tc:${color}"><h5>${esc(k)}<span>${mem.length}</span></h5>${lead ? `<div class="coach"><i class="bi bi-circle-fill" style="color:${color}"></i> Team lead: ${esc(lead.account || lead.name)}</div>` : ""}${body}</div>`; };
       box.innerHTML = keys.length ? `<div class="org-row7">${keys.map(card).join("")}</div>` : '<div class="empty">No data</div>';
       return;
@@ -1916,7 +1941,7 @@
     const used = new Set(), cols = ROLE_COLS.map(c => c.filter(k => roles[k])).filter(c => c.length); cols.forEach(c => c.forEach(k => used.add(k)));
     Object.keys(roles).filter(k => !used.has(k)).sort().forEach(k => cols.push([k]));
     const rcard = k => { const mem = roles[k].slice().sort((a, b) => (isLeadR(b) - isLeadR(a)) || byOnboard(a, b));
-      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}" data-tip="${esc(r.account || r.name)}">${rav(r, 30).replace(/ data-tip="[^"]*"/, "")}<span class="t"><b>${esc(r.account || r.name)}${isLeadR(r) ? ' <i class="bi bi-circle-fill lead-ic"></i>' : ""}</b><small>${esc(r.title || "")}</small></span><span class="ob">${fmtMY(r.on)}</span></button>`).join("")}</div>`; };
+      return `<div class="org-card"><h5>${esc(k)}<span>${mem.length}</span></h5>${mem.map(r => `<button type="button" class="org-m" data-key="${esc(r.key)}" data-tip="${esc(r.account || r.name)}">${rav(r, 24).replace(/ data-tip="[^"]*"/, "")}<span class="t"><b>${isLeadR(r) ? `<i class="bi bi-circle-fill lead-ic" style="color:${teamCol(r[RES_GROUP_FIELD])}"></i> ` : ""}${esc(r.account || r.name)}</b><small>${esc(shortTitle(r.title))}</small></span><span class="ob">${fmtMY(r.on)}</span></button>`).join("")}</div>`; };
     box.innerHTML = `<div class="org-cols">${cols.map(c => `<div class="org-col">${c.map(rcard).join("")}</div>`).join("")}</div>` || '<div class="empty">No data</div>';
   }
   function setResTab(t) {
