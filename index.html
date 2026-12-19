@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v25)</title>
+<title>Leave Request Portal (v26)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -52,7 +52,6 @@
   .b3 { width: 38vw; height: 38vw; left: 28vw; bottom: -16vw; background: var(--blob3); animation-delay: -13s; }
   @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3vw,-2vw) scale(1.08); } }
 
-  /* Full width trên màn hình lớn */
   .wrap { position: relative; z-index: 1; width: 100%; max-width: none; margin: 0 auto; }
 
   .glass {
@@ -73,14 +72,14 @@
   .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .nav-btn {
     display: inline-flex; align-items: center; gap: 7px;
-    border: 1px solid transparent; background: transparent; color: var(--muted);
-    font: inherit; font-size: 13px; font-weight: 700; padding: 7px 13px;
-    border-radius: 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+    border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 700; padding: 7px 14px;
+    border-radius: 12px; cursor: pointer; transition: background .15s, color .15s;
   }
   .nav-btn:hover { color: var(--text); background: var(--glass-strong); }
   .nav-btn.active {
-    background: color-mix(in srgb, var(--accent) 16%, transparent);
-    color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
   }
   .spacer { flex: 1; }
   .hello { color:var(--muted); font-size:13.5px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
@@ -110,8 +109,8 @@
   .blank-page h2 { margin: 0; font-size: 22px; font-weight: 800; }
   .blank-page p { margin: 0; color: var(--muted); font-size: 14px; max-width: 420px; }
 
-  /* Grid 3 cards + full table */
-  .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: stretch; }
+  /* Grid: chiều cao 3 cards tự do theo nội dung */
+  .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: start; }
   .span-all { grid-column: 1 / -1; }
   .grid > * { min-width: 0; }
   .grid > .panel.p-bal { grid-column:1; grid-row:1; }
@@ -123,7 +122,7 @@
 
   /* Title + Note cân đối với Icon */
   .card-head { margin-bottom: 16px; }
-  .card-head-inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .card-head-inline { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .title-block { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .title-block .ico { width: 34px; height: 34px; object-fit: contain; flex: none; }
   .title-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -132,6 +131,21 @@
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
   .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
+
+  /* Month range filter trên History card */
+  .mrange {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--input); border-radius: 11px; padding: 4px 8px; font-size: 11.5px; color: var(--muted);
+  }
+  .mrange input[type="month"] {
+    border: 0; background: transparent; color: var(--text); font: inherit; font-size: 11.5px;
+    padding: 2px 3px; border-radius: 6px; outline: none; width: 106px; cursor: pointer;
+  }
+  .mrange .clr-m {
+    border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 2px 4px;
+    border-radius: 6px; display: grid; place-items: center; font-size: 13px;
+  }
+  .mrange .clr-m:hover { color: var(--text); background: var(--glass-strong); }
 
   /* balance */
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
@@ -148,12 +162,6 @@
   .balrow .big { font-size:34px; font-weight:800; line-height:1; }
   .balrow ul { list-style:none; margin:10px 0 0; padding:0; color:var(--muted); font-size:13px; display:grid; gap:10px; }
   .used .lbl, .used .big { color: var(--muted); } .avail .lbl, .avail .big { color: var(--teal); }
-
-  .grid > .panel:not(.span-all) { display:flex; flex-direction:column; }
-  .p-hist .histbody { flex:1; min-height:0; display:flex; flex-direction:column; }
-  .p-hist .histbody > div:first-child { flex:1; min-height:0; display:flex; flex-direction:column; }
-  .p-hist .chips { flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; }
-  .p-hist .legend { margin-top:auto !important; }
 
   /* form */
   .field { display:grid; grid-template-columns: 110px 1fr; align-items:start; gap:10px; margin-bottom:12px; }
@@ -211,7 +219,7 @@
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
   /* history + 3-layer column chart */
-  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 6px 0 6px; min-height:40px; }
+  .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 6px 0 10px; min-height:40px; }
   .chip { width:33px; padding:3px 0; border-radius:12px; text-align:center; background: var(--input); border:0; cursor:default; transition: transform .12s; }
   .chip:hover { transform: translateY(-2px); }
   .chip small { display:block; font-size:7.5px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
@@ -225,7 +233,6 @@
     width:100%; max-width:34px; border-radius:8px 8px 0 0; overflow:hidden; position:relative;
     transition: opacity .15s, filter .15s; transform-origin:bottom;
     animation: colGrow .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 55ms);
-    /* 3 lớp layer đậm -> vừa -> nhạt cùng tông */
     background: linear-gradient(
       to bottom,
       var(--col-l1) 0%,   var(--col-l1) 33.3%,
@@ -233,21 +240,9 @@
       var(--col-l3) 66.6%, var(--col-l3) 100%
     );
   }
-  .bar.past {
-    --col-l1: color-mix(in srgb, var(--c-past) 100%, transparent);
-    --col-l2: color-mix(in srgb, var(--c-past) 68%, transparent);
-    --col-l3: color-mix(in srgb, var(--c-past) 38%, transparent);
-  }
-  .bar.cur {
-    --col-l1: color-mix(in srgb, var(--teal) 100%, transparent);
-    --col-l2: color-mix(in srgb, var(--teal) 68%, transparent);
-    --col-l3: color-mix(in srgb, var(--teal) 36%, transparent);
-  }
-  .bar.fut {
-    --col-l1: color-mix(in srgb, var(--accent) 100%, transparent);
-    --col-l2: color-mix(in srgb, var(--accent) 68%, transparent);
-    --col-l3: color-mix(in srgb, var(--accent) 36%, transparent);
-  }
+  .bar.past { --col-l1: var(--c-past); --col-l2: color-mix(in srgb, var(--c-past) 68%, transparent); --col-l3: color-mix(in srgb, var(--c-past) 38%, transparent); }
+  .bar.cur  { --col-l1: var(--teal);   --col-l2: color-mix(in srgb, var(--teal) 68%, transparent);   --col-l3: color-mix(in srgb, var(--teal) 36%, transparent); }
+  .bar.fut  { --col-l1: var(--accent); --col-l2: color-mix(in srgb, var(--accent) 68%, transparent); --col-l3: color-mix(in srgb, var(--accent) 36%, transparent); }
   .bar.cur small { color: var(--teal); font-weight:800; }
   .bar.zero b { visibility:hidden; } .bar.zero .col { display:none; } .bar small { font-size:9.5px; white-space:nowrap; }
   @keyframes colGrow { from { transform:scaleY(0); } to { transform:scaleY(1); } }
@@ -263,17 +258,17 @@
   .durchip.d3 { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
   .durchip.dl { background: color-mix(in srgb, var(--pink) 18%, transparent); color: var(--pink); }
 
-  /* Cột Message kèm Approver profile icon + comment */
-  .msg-cell { display:flex; align-items:flex-start; gap:8px; min-width:0; }
+  /* Cột Approver: avatar nhỏ cân bằng với dòng message */
+  .msg-cell { display:flex; align-items:flex-start; gap:7px; min-width:0; }
   .ap-av {
-    width:24px; height:24px; min-width:24px; border-radius:50%;
-    display:grid; place-items:center; font-size:10px; font-weight:800;
+    width:20px; height:20px; min-width:20px; border-radius:50%;
+    display:grid; place-items:center; font-size:9px; font-weight:800;
     background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal);
-    border:1px solid color-mix(in srgb, var(--teal) 35%, transparent); overflow:hidden; margin-top:1px;
+    border:1px solid color-mix(in srgb, var(--teal) 35%, transparent); overflow:hidden; margin-top:2px;
   }
   .ap-av img { width:100%; height:100%; object-fit:cover; display:block; }
   .msg-body { display:flex; flex-direction:column; gap:2px; min-width:0; }
-  .msgtxt { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--text); font-size:13px; }
+  .msgtxt { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--text); font-size:12.5px; }
   .ap-comment { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: var(--muted); font-size:11.5px; }
   .ap-comment b { color: var(--text); font-weight:600; }
 
@@ -360,6 +355,8 @@
     .filters .ddm { left:0; right:0; width:auto; }
     th, td { padding: 8px 6px; font-size: 12px; }
     .msgtxt, .ap-comment { max-width: 130px; }
+    .mrange { width: 100%; justify-content: space-between; }
+    .mrange input[type="month"] { flex: 1; width: auto; }
   }
 </style>
 </head>
@@ -433,7 +430,7 @@
             <div class="balrow avail">
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
-                <li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Last year: <b id="bLast">-</b></li>
+                <li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
                 <li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
               </ul>
             </div>
@@ -482,10 +479,15 @@
             <img class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
               <h2 class="ptitle">History <span class="count" id="hCount">( 0 )</span></h2>
-              <p class="note">Current year and upcoming requests</p>
+              <p class="note">Current year and upcoming</p>
             </div>
           </div>
-          <div class="dd compact" id="hType"></div>
+          <div class="mrange" title="Filter month range">
+            <input type="month" id="hFrom" aria-label="From month">
+            <span>→</span>
+            <input type="month" id="hTo" aria-label="To month">
+            <button type="button" class="clr-m" id="hClr" title="Reset range"><i class="bi bi-x-lg"></i></button>
+          </div>
         </div>
         <div class="histbody">
           <div>
@@ -503,7 +505,7 @@
           <div class="filters"><div class="dd compact" id="fType"></div><div class="dd compact" id="fStatus"></div></div>
         </div>
         <div class="tablewrap"><table>
-          <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
+          <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Created Time</th><th>Approver</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table></div>
         <button class="showall" id="showAll" type="button" hidden></button>
@@ -536,13 +538,13 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v25";
-  const APP_BUILD   = "2026-12-19b";
+  const APP_VERSION = "v26";
+  const APP_BUILD   = "2026-12-19d";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID   = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
-  const SCOPES      = ["User.Read"];
+  const SCOPES      = ["User.Read"]; // Thêm "User.ReadBasic.All" nếu đã cấp quyền đọc ảnh đồng nghiệp
 
   const TYPES = [
     { c:"PTO",  n:"Paid Time Off",    i:"bi-sun" },
@@ -664,10 +666,10 @@
     document.addEventListener("click", e => { if (!e.composedPath().includes(el)) close(); });
     paint();
   }
-  makeDD("type", ITEMS_TYPE, "PTO"); makeDD("hType", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
+  makeDD("type", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
   $("foot").textContent = "Leave Request Portal · " + APP_VERSION + " · build " + APP_BUILD;
 
-  // ===== date range picker =====
+  // ===== date range picker (Create) =====
   let rs = null, re = null, viewY, viewM, picking = false, hover = null;
   const today = new Date(); viewY = today.getFullYear(); viewM = today.getMonth();
   const pop = $("pop"), rangeBtn = $("rangeBtn");
@@ -748,8 +750,53 @@
   };
   document.addEventListener("click", e => { if (!e.composedPath().includes($("about"))) $("about").classList.remove("show"); });
 
+  // ===== approver photo loader (Graph API) =====
+  const approverPhotoCache = new Map(); // email -> objectURL | null | Promise
+
+  function extractApproverEmail(r) {
+    const raw = r.approver || r.approverEmail || r.Approver || r.ApproverEmail || "";
+    const s = String(raw).trim();
+    return s.includes("@") ? s.toLowerCase() : "";
+  }
+
+  function approverLabel(r) {
+    const raw = String(r.approver || r.approverName || r.Approver || r.ApproverName || "").trim();
+    if (!raw) return "";
+    return raw.includes("@") ? raw.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : raw;
+  }
+
+  async function loadApproverPhoto(email) {
+    if (!email) return null;
+    if (approverPhotoCache.has(email)) {
+      const v = approverPhotoCache.get(email);
+      return v instanceof Promise ? v : v;
+    }
+    const p = (async () => {
+      try {
+        const token = await getToken();
+        const url = `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(email)}/photo/$value`;
+        const res = await fetch(url, { headers: { Authorization: "Bearer " + token } });
+        if (!res.ok) {
+          approverPhotoCache.set(email, null);
+          return null;
+        }
+        const objUrl = URL.createObjectURL(await res.blob());
+        approverPhotoCache.set(email, objUrl);
+        document.querySelectorAll(`.ap-av[data-email="${CSS.escape(email)}"]`).forEach(el => {
+          el.innerHTML = `<img alt="" src="${objUrl}">`;
+        });
+        return objUrl;
+      } catch (_) {
+        approverPhotoCache.set(email, null);
+        return null;
+      }
+    })();
+    approverPhotoCache.set(email, p);
+    return p;
+  }
+
   // ===== data panels =====
-  let HISTORY = [], REQUESTS = [];
+  let HISTORY = [], REQUESTS = [], selectedHistoryType = "PTO";
   const ARC_C = 2 * Math.PI * 48;
   function renderBalance(b) {
     if (!b) return;
@@ -766,8 +813,7 @@
   }
   let showAllRows = false;
   function renderLegend() {
-    const sel = $("hType").value;
-    $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === sel ? "sel" : ""}" data-c="${t.c}" data-tip="${esc(t.c + " - " + t.n)}"><i class="bi ${t.i}"></i><b>${t.c}</b></div>`).join("");
+    $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === selectedHistoryType ? "sel" : ""}" data-c="${t.c}" data-tip="${esc(t.c + " - " + t.n)}"><i class="bi ${t.i}"></i><b>${t.c}</b></div>`).join("");
   }
   const fullDate = d => d.toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", year:"numeric" });
   const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -776,12 +822,21 @@
   const dayCls = d => mkey(d) === curKey ? "cur" : (d < startOfToday ? "past" : "fut");
 
   function renderHistory() {
-    const sel = $("hType").value;
     const curYear = today.getFullYear();
+    const fromVal = $("hFrom").value; // YYYY-MM
+    const toVal   = $("hTo").value;   // YYYY-MM
+
     const rows = HISTORY.filter(h => {
-      if (h.type !== sel) return false;
+      if (h.type !== selectedHistoryType) return false;
       const d = parseDate(h.start);
-      return d && d.getFullYear() >= curYear; // năm hiện tại + các tháng tương lai nếu có
+      if (!d) return false;
+      const mk = mkey(d);
+      if (fromVal || toVal) {
+        if (fromVal && mk < fromVal) return false;
+        if (toVal && mk > toVal) return false;
+        return true;
+      }
+      return d.getFullYear() >= curYear;
     }).sort((a, b) => (parseDate(b.start) || 0) - (parseDate(a.start) || 0));
 
     $("hCount").textContent = "( " + rows.length + " )";
@@ -790,13 +845,22 @@
       return `<div class="chip ${dayCls(d)}" data-tip="${esc(fullDate(d))}"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>`;
     }).join("") : '<div class="empty">No data yet</div>';
 
-    // Trục X: T1 -> T12 của năm hiện tại + chỉ thêm tháng tương lai thực sự có request
     const byM = {};
     rows.forEach(r => { const d = parseDate(r.start); if (d) { const k = mkey(d); (byM[k] = byM[k] || []).push(d.getDate()); } });
     const keys = [];
-    for (let m = 0; m < 12; m++) keys.push(mkey(new Date(curYear, m, 1)));
-    const futureKeys = Object.keys(byM).filter(k => Number(k.slice(0, 4)) > curYear).sort();
-    keys.push(...futureKeys);
+    if (fromVal && toVal && fromVal <= toVal) {
+      let [y, m] = fromVal.split("-").map(Number);
+      const [ey, em] = toVal.split("-").map(Number);
+      while (y < ey || (y === ey && m <= em)) {
+        keys.push(y + "-" + pad(m));
+        m++; if (m > 12) { m = 1; y++; }
+        if (keys.length > 36) break;
+      }
+    } else {
+      for (let m = 0; m < 12; m++) keys.push(mkey(new Date(curYear, m, 1)));
+      const futureKeys = Object.keys(byM).filter(k => Number(k.slice(0, 4)) > curYear).sort();
+      keys.push(...futureKeys);
+    }
 
     const mx = Math.max(1, ...keys.map(k => (byM[k] || []).length));
     $("bars").innerHTML = keys.map((k, ix) => {
@@ -809,25 +873,39 @@
     }).join("");
     renderLegend();
   }
+
+  $("hFrom").onchange = renderHistory;
+  $("hTo").onchange = renderHistory;
+  $("hClr").onclick = () => { $("hFrom").value = ""; $("hTo").value = ""; renderHistory(); };
+
   const statusCat = s => /approv/i.test(s) ? "approved" : /rej|den/i.test(s) ? "rejected" : /cancel/i.test(s) ? "canceled" : "pending";
   function fmtCreated(v) {
     const d = parseDate(v); if (!d) return { full:"", short:"" };
     const h = d.getHours(), h12 = h % 12 || 12, ap = h < 12 ? "AM" : "PM";
     const mon = d.toLocaleDateString("en-US", { month:"short" }), dd = pad(d.getDate());
     const full = mon + " " + dd + ", " + d.getFullYear() + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap;
-    const short = mon + " " + dd + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap; // MMM dd HH:MM AM/PM
+    const short = mon + " " + dd + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap;
     return { full, short };
   }
   function renderMsgCell(r) {
-    const approver = r.approver || r.approvedBy || r.approverName || "";
-    const approverPhoto = r.approverPhoto || r.approverAvatar || "";
-    const comment = r.comment || r.approverComment || "";
+    const email = extractApproverEmail(r);
+    const approver = approverLabel(r);
+    const comment = r.comment || r.approverComment || r.Comment || r.ApproverComment || "";
     const msg = r.message || "";
     if (!approver && !comment && !msg) return "";
+
+    const cachedUrl = email && typeof approverPhotoCache.get(email) === "string" ? approverPhotoCache.get(email) : "";
+    if (email && !approverPhotoCache.has(email) && !new URLSearchParams(location.search).has("demo")) {
+      loadApproverPhoto(email);
+    }
+
     const av = approver
-      ? `<span class="ap-av" data-tip="${esc("Approver: " + approver)}">${approverPhoto ? `<img alt="" src="${esc(approverPhoto)}">` : esc(initials(approver))}</span>`
+      ? `<span class="ap-av" ${email ? `data-email="${esc(email)}"` : ""} data-tip="${esc("Approver: " + (email || approver))}">${
+          cachedUrl ? `<img alt="" src="${esc(cachedUrl)}">` : esc(initials(approver))
+        }</span>`
       : "";
-    const tipAll = [msg && ("Message: " + msg), approver && ("Approver: " + approver), comment && ("Comment: " + comment)].filter(Boolean).join("\n");
+
+    const tipAll = [msg && ("Message: " + msg), (email || approver) && ("Approver: " + (email || approver)), comment && ("Comment: " + comment)].filter(Boolean).join("\n");
     return `<div class="msg-cell" data-tip="${esc(tipAll)}">
       ${av}
       <div class="msg-body">
@@ -865,9 +943,11 @@
     const sa = $("showAll"); sa.hidden = all.length <= 10; sa.textContent = showAllRows ? "Show less" : "Show all (" + all.length + ")";
   }
   function renderAll() { renderHistory(); renderTable(); }
-  $("hType").onchange = renderHistory; $("fType").onchange = () => { showAllRows = false; renderTable(); }; $("fStatus").onchange = () => { showAllRows = false; renderTable(); };
+  $("fType").onchange = () => { showAllRows = false; renderTable(); };
+  $("fStatus").onchange = () => { showAllRows = false; renderTable(); };
   $("legend").onclick = e => {
-    const el = e.target.closest(".lg"); if (el) { $("hType").value = el.dataset.c; renderHistory(); }
+    const el = e.target.closest(".lg");
+    if (el) { selectedHistoryType = el.dataset.c; renderHistory(); }
   };
   $("showAll").onclick = () => { showAllRows = !showAllRows; renderTable(); };
 
@@ -893,9 +973,9 @@
     const out = {
       balance: { used:14, taken:14, expired:0, available:3, lastYear:5, expiresSoon:2 },
       history: [
-        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00", approver:"Minh Tran", comment:"OK, keep Teams active" },
-        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip", approver:"Lan Nguyen", comment:"Peak season, please reschedule" },
-        { type:"PTO", start:d(2026,12,30), end:d(2026,12,30), status:"Approved", created:"2026-12-03T09:11:00", approver:"Lan Nguyen", comment:"Approved" },
+        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00", approver:"minh.tran@company.com", comment:"OK, keep Teams active" },
+        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip", approver:"lan.nguyen@company.com", comment:"Peak season, please reschedule" },
+        { type:"PTO", start:d(2026,12,30), end:d(2026,12,30), status:"Approved", created:"2026-12-03T09:11:00", approver:"lan.nguyen@company.com", comment:"Approved" },
         { type:"PTO", start:d(2026,12,31), end:d(2026,12,31), status:"Waiting for Approval", created:"2026-12-03T09:10:00" },
         { type:"PTO", start:d(2026,12,9), end:d(2026,12,9), status:"Approved", created:"2026-12-01T10:00:00" },
         { type:"PTO", start:d(2026,8,31), end:d(2026,8,31), status:"Approved", created:"2026-08-20T10:00:00" },
