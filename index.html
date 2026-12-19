@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v24)</title>
+<title>Leave Request Portal (v25)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -42,7 +42,8 @@
   body {
     font-family: var(--font); color: var(--text); min-height: 100vh;
     background: linear-gradient(135deg, var(--bg1), var(--bg2)) fixed;
-    padding: max(16px, env(safe-area-inset-top)) 16px 28px; position: relative; overflow-x: hidden;
+    padding: max(16px, env(safe-area-inset-top)) clamp(12px, 2vw, 28px) 28px;
+    position: relative; overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
   .blob { position: fixed; border-radius: 50%; filter: blur(100px); opacity: .5; z-index: 0; pointer-events: none; animation: float 22s ease-in-out infinite; }
@@ -50,7 +51,9 @@
   .b2 { width: 42vw; height: 42vw; right: -10vw; top: 18vh; background: var(--blob2); animation-delay: -7s; }
   .b3 { width: 38vw; height: 38vw; left: 28vw; bottom: -16vw; background: var(--blob3); animation-delay: -13s; }
   @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3vw,-2vw) scale(1.08); } }
-  .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; }
+
+  /* Full width trên màn hình lớn */
+  .wrap { position: relative; z-index: 1; width: 100%; max-width: none; margin: 0 auto; }
 
   .glass {
     position: relative; background: var(--glass); border: 0; border-radius: var(--radius);
@@ -79,10 +82,6 @@
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   }
-  .nav-tag {
-    font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-    padding: 2px 6px; border-radius: 999px; background: var(--glass-strong); color: var(--muted);
-  }
   .spacer { flex: 1; }
   .hello { color:var(--muted); font-size:13.5px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
   .hello .ico { width:22px; height:22px; object-fit:contain; }
@@ -99,6 +98,18 @@
   .about dt { color: var(--muted); } .about dd { margin:0; font-weight:600; text-align:right; white-space:nowrap; }
   .avatar { width:30px; height:30px; min-width:30px; padding:0; overflow:hidden; appearance:none; -webkit-appearance:none; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:12px; color: var(--text); background: var(--glass-strong); border:1px solid var(--border); }
 
+  /* Views */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+  .blank-page {
+    min-height: 55vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 48px 24px; gap: 12px;
+  }
+  .blank-page i { font-size: 46px; color: var(--accent); opacity: .85; }
+  .blank-page h2 { margin: 0; font-size: 22px; font-weight: 800; }
+  .blank-page p { margin: 0; color: var(--muted); font-size: 14px; max-width: 420px; }
+
   /* Grid 3 cards + full table */
   .grid { display:grid; grid-template-columns: 1fr 1.15fr 1fr; gap:18px; align-items: stretch; }
   .span-all { grid-column: 1 / -1; }
@@ -109,15 +120,18 @@
   @container (max-width: 470px) { .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; } }
 
   .panel { padding: 22px; }
-  .card-head { margin-bottom: 14px; }
+
+  /* Title + Note cân đối với Icon */
+  .card-head { margin-bottom: 16px; }
   .card-head-inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .ptitle { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:700; margin:0; }
+  .title-block { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .title-block .ico { width: 34px; height: 34px; object-fit: contain; flex: none; }
+  .title-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ptitle { display:flex; align-items:center; gap:8px; font-size:16px; font-weight:700; margin:0; line-height:1.25; }
   .ptitle .ico { width:28px; height:28px; object-fit:contain; flex:none; }
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
+  .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
   .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
-
-  .note { margin: 8px 0 0; display:flex; align-items:flex-start; gap:7px; font-size:12px; line-height:1.4; color:var(--muted); }
-  .note i { font-size:13.5px; flex:none; color: var(--accent); margin-top:1px; }
 
   /* balance */
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
@@ -196,34 +210,73 @@
   .btn:disabled { opacity:.6; cursor:wait; }
   .btn:hover:not(:disabled) { filter: brightness(1.08); }
 
-  /* history */
+  /* history + 3-layer column chart */
   .chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:5px; margin: 6px 0 6px; min-height:40px; }
   .chip { width:33px; padding:3px 0; border-radius:12px; text-align:center; background: var(--input); border:0; cursor:default; transition: transform .12s; }
   .chip:hover { transform: translateY(-2px); }
   .chip small { display:block; font-size:7.5px; letter-spacing:.08em; color:var(--muted); font-weight:700; }
   .chip b { font-size:13px; }
-  .bars { display:flex; align-items:flex-end; gap:6px; margin-bottom:8px; padding:12px 2px 0; min-height:40px; }
-  .bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted); cursor:default; }
-  .bar .track { width:100%; height:64px; position:relative; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); }
-  .bar .track b { position:absolute; left:0; right:0; text-align:center; line-height:1; padding-bottom:3px; animation: numIn .5s ease both; animation-delay: calc(var(--i,0) * 55ms + .35s); }
-  .bar .col { width:100%; max-width:34px; border-radius:8px 8px 0 0; background: var(--accent); opacity:.85; transition: opacity .15s, filter .15s; transform-origin:bottom; animation: colGrow .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 55ms); }
-  .bar.past .col { background: var(--c-past); } .bar.fut .col { background: var(--accent); }
-  .bar.cur .col { background: var(--teal); opacity:1; }
+  .bars-wrap { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .bars { display:flex; align-items:flex-end; gap:5px; margin-bottom:8px; padding:16px 2px 0; min-height:40px; width:100%; }
+  .bar { flex:1; min-width: 18px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--muted); cursor:default; }
+  .bar .track { width:100%; height:72px; position:relative; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid var(--border); }
+  .bar .track b { position:absolute; left:0; right:0; text-align:center; line-height:1; padding-bottom:4px; font-size:11.5px; color:var(--text); animation: numIn .5s ease both; animation-delay: calc(var(--i,0) * 55ms + .35s); }
+  .bar .col {
+    width:100%; max-width:34px; border-radius:8px 8px 0 0; overflow:hidden; position:relative;
+    transition: opacity .15s, filter .15s; transform-origin:bottom;
+    animation: colGrow .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i,0) * 55ms);
+    /* 3 lớp layer đậm -> vừa -> nhạt cùng tông */
+    background: linear-gradient(
+      to bottom,
+      var(--col-l1) 0%,   var(--col-l1) 33.3%,
+      var(--col-l2) 33.3%, var(--col-l2) 66.6%,
+      var(--col-l3) 66.6%, var(--col-l3) 100%
+    );
+  }
+  .bar.past {
+    --col-l1: color-mix(in srgb, var(--c-past) 100%, transparent);
+    --col-l2: color-mix(in srgb, var(--c-past) 68%, transparent);
+    --col-l3: color-mix(in srgb, var(--c-past) 38%, transparent);
+  }
+  .bar.cur {
+    --col-l1: color-mix(in srgb, var(--teal) 100%, transparent);
+    --col-l2: color-mix(in srgb, var(--teal) 68%, transparent);
+    --col-l3: color-mix(in srgb, var(--teal) 36%, transparent);
+  }
+  .bar.fut {
+    --col-l1: color-mix(in srgb, var(--accent) 100%, transparent);
+    --col-l2: color-mix(in srgb, var(--accent) 68%, transparent);
+    --col-l3: color-mix(in srgb, var(--accent) 36%, transparent);
+  }
   .bar.cur small { color: var(--teal); font-weight:800; }
-  .bar.zero b { visibility:hidden; } .bar.zero .col { display:none; } .bar small { font-size:10px; }
+  .bar.zero b { visibility:hidden; } .bar.zero .col { display:none; } .bar small { font-size:9.5px; white-space:nowrap; }
   @keyframes colGrow { from { transform:scaleY(0); } to { transform:scaleY(1); } }
   @keyframes numIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
   .chip.past { color: var(--c-past); } .chip.past small { color: var(--c-past); }
   .chip.fut { background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .chip.cur { background: color-mix(in srgb, var(--teal) 14%, transparent); }
   .chip.cur small { color: var(--teal); }
-  .bar:hover .col { opacity:1; filter: brightness(1.1); }
-  .bar b { color: var(--text); font-size:12px; }
+  .bar:hover .col { filter: brightness(1.12); }
+
   .durchip { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
   .durchip.d1 { background: color-mix(in srgb, var(--c-past) 22%, transparent); color: var(--muted); }
   .durchip.d3 { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
   .durchip.dl { background: color-mix(in srgb, var(--pink) 18%, transparent); color: var(--pink); }
-  .msgtxt { display:inline-block; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--muted); }
+
+  /* Cột Message kèm Approver profile icon + comment */
+  .msg-cell { display:flex; align-items:flex-start; gap:8px; min-width:0; }
+  .ap-av {
+    width:24px; height:24px; min-width:24px; border-radius:50%;
+    display:grid; place-items:center; font-size:10px; font-weight:800;
+    background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal);
+    border:1px solid color-mix(in srgb, var(--teal) 35%, transparent); overflow:hidden; margin-top:1px;
+  }
+  .ap-av img { width:100%; height:100%; object-fit:cover; display:block; }
+  .msg-body { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .msgtxt { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; color: var(--text); font-size:13px; }
+  .ap-comment { display:inline-block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: var(--muted); font-size:11.5px; }
+  .ap-comment b { color: var(--text); font-weight:600; }
+
   tbody tr { transition: background .15s; } tbody tr:hover td { background: var(--glass-strong); }
   .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
 
@@ -255,7 +308,7 @@
   .tablewrap { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:560px; }
   th { text-align:left; color:var(--muted); font-size:12px; font-weight:700; padding:8px 12px; border-bottom:1px solid var(--border); }
-  td { padding:12px; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+  td { padding:12px; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align:middle; }
   tr:last-child td { border-bottom:0; }
   .tp { display:inline-flex; align-items:center; gap:8px; font-weight:700; } .tp i { font-size:18px; color: var(--muted); }
   .st { display:inline-flex; align-items:center; gap:7px; font-weight:600; }
@@ -288,7 +341,7 @@
     .p-hist .legend { border-top:0; margin-top:0; padding-top:0; }
     table { min-width: 0; font-size: 12.5px; }
     th, td { padding: 9px 8px; }
-    .msgtxt { max-width: 150px; }
+    .msgtxt, .ap-comment { max-width: 180px; }
     .date-full { display: none; }
     .date-short { display: inline; }
   }
@@ -306,7 +359,7 @@
     .filters, .filters .dd { width:100%; }
     .filters .ddm { left:0; right:0; width:auto; }
     th, td { padding: 8px 6px; font-size: 12px; }
-    .msgtxt { max-width: 96px; }
+    .msgtxt, .ap-comment { max-width: 130px; }
   }
 </style>
 </head>
@@ -320,11 +373,11 @@
       <button type="button" class="nav-btn active" data-nav="leave">
         <i class="bi bi-calendar2-check"></i><span>Leave Request</span>
       </button>
-      <button type="button" class="nav-btn" data-nav="timesheet" aria-disabled="true">
-        <i class="bi bi-clock-history"></i><span>Timesheet</span><span class="nav-tag">TBD</span>
+      <button type="button" class="nav-btn" data-nav="timesheet">
+        <i class="bi bi-clock-history"></i><span>Timesheet</span>
       </button>
-      <button type="button" class="nav-btn" data-nav="cesbook" aria-disabled="true">
-        <i class="bi bi-journal-bookmark"></i><span>CESBook</span><span class="nav-tag">TBD</span>
+      <button type="button" class="nav-btn" data-nav="cesbook">
+        <i class="bi bi-journal-bookmark"></i><span>CESBook</span>
       </button>
     </nav>
     <div class="spacer"></div>
@@ -347,97 +400,135 @@
     </div>
   </header>
 
-  <main class="grid">
-    <!-- Balance -->
-    <section class="glass panel p-bal">
-      <div class="card-head">
-        <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/8968/8968525.png" alt="" onerror="this.style.visibility='hidden'">Current PTO Balance</h2>
-        <p class="note"><i class="bi bi-info-circle"></i>Last year PTO expires end of June (max 5 days rollover).</p>
-      </div>
-      <div class="bal">
-        <div class="donut">
-          <svg viewBox="0 0 120 120">
-            <circle class="arc used" id="arcUsed" cx="60" cy="60" r="48" stroke-dasharray="0 302"/>
-            <circle class="arc avail" id="arcAvail" cx="60" cy="60" r="48" stroke-dasharray="0 302"/>
-          </svg>
-          <div class="pct"><b id="pctNum">--</b><small>used</small></div>
-        </div>
-        <div class="balcols">
-          <div class="balrow used">
-            <div class="hd"><span class="lbl">Used</span><span class="big" id="bUsed">-</span></div>
-            <ul>
-              <li data-tip="Days of leave already taken"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/17434/17434197.png" alt="" onerror="this.style.visibility='hidden'">Taken: <b id="bTaken">-</b></li>
-              <li data-tip="Days that expired unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/5129/5129775.png" alt="" onerror="this.style.visibility='hidden'">Expired: <b id="bExp">-</b></li>
-            </ul>
-          </div>
-          <div class="balrow avail">
-            <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
-            <ul>
-              <li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Last year: <b id="bLast">-</b></li>
-              <li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
-            </ul>
+  <!-- VIEW 1: Leave Request -->
+  <main id="view-leave" class="view-section active">
+    <div class="grid">
+      <!-- Balance -->
+      <section class="glass panel p-bal">
+        <div class="card-head">
+          <div class="title-block">
+            <img class="ico" src="https://cdn-icons-png.flaticon.com/512/8968/8968525.png" alt="" onerror="this.style.visibility='hidden'">
+            <div class="title-text">
+              <h2 class="ptitle">Current PTO Balance</h2>
+              <p class="note">Last year PTO expires end of June (max 5 days rollover)</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="bal">
+          <div class="donut">
+            <svg viewBox="0 0 120 120">
+              <circle class="arc used" id="arcUsed" cx="60" cy="60" r="48" stroke-dasharray="0 302"/>
+              <circle class="arc avail" id="arcAvail" cx="60" cy="60" r="48" stroke-dasharray="0 302"/>
+            </svg>
+            <div class="pct"><b id="pctNum">--</b><small>used</small></div>
+          </div>
+          <div class="balcols">
+            <div class="balrow used">
+              <div class="hd"><span class="lbl">Used</span><span class="big" id="bUsed">-</span></div>
+              <ul>
+                <li data-tip="Days of leave already taken"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/17434/17434197.png" alt="" onerror="this.style.visibility='hidden'">Taken: <b id="bTaken">-</b></li>
+                <li data-tip="Days that expired unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/5129/5129775.png" alt="" onerror="this.style.visibility='hidden'">Expired: <b id="bExp">-</b></li>
+              </ul>
+            </div>
+            <div class="balrow avail">
+              <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
+              <ul>
+                <li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Last year: <b id="bLast">-</b></li>
+                <li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- Create -->
-    <section class="glass panel p-create">
-      <div class="card-head">
-        <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">Create New Request</h2>
-        <p class="note"><i class="bi bi-info-circle"></i>Please also log the record in the RETAIL-ALL Locator.</p>
-      </div>
-      <div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
-      <div class="field">
-        <label>Duration *</label>
-        <div class="pickwrap">
-          <div class="ctl rangebtn" id="rangeBtn" tabindex="0" role="button" aria-haspopup="dialog">
-            <i class="bi bi-calendar-range"></i><span id="rangeText" class="ph">Select a date or date range</span>
-          </div>
-          <div class="durnote" id="durChip" hidden></div>
-          <div class="pop" id="pop" role="dialog" aria-label="Select date range">
-            <div class="calhd"><button type="button" id="prevM" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="monthLbl"></span><button type="button" id="nextM" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
-            <div class="cal" id="cal"></div>
-            <div class="popft"><span></span><span style="display:inline-flex;gap:8px;white-space:nowrap"><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
+      <!-- Create -->
+      <section class="glass panel p-create">
+        <div class="card-head">
+          <div class="title-block">
+            <img class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">
+            <div class="title-text">
+              <h2 class="ptitle">Create New Request</h2>
+              <p class="note">Please also log the record in the RETAIL-ALL Locator</p>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="3" placeholder="Reason / notes (optional)"></textarea></div>
-      <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
-      <div class="actions">
-        <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
-        <button class="btn" id="refresh"><i class="bi bi-arrow-clockwise"></i>Refresh</button>
-      </div>
-    </section>
-
-    <!-- History -->
-    <section class="glass panel p-hist">
-      <div class="card-head card-head-inline">
-        <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">History <span class="count" id="hCount">( 0 )</span></h2>
-        <div class="dd compact" id="hType"></div>
-      </div>
-      <div class="histbody">
-        <div>
-          <div class="chips" id="chips"></div>
-          <div class="bars" id="bars"></div>
+        <div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
+        <div class="field">
+          <label>Duration *</label>
+          <div class="pickwrap">
+            <div class="ctl rangebtn" id="rangeBtn" tabindex="0" role="button" aria-haspopup="dialog">
+              <i class="bi bi-calendar-range"></i><span id="rangeText" class="ph">Select a date or date range</span>
+            </div>
+            <div class="durnote" id="durChip" hidden></div>
+            <div class="pop" id="pop" role="dialog" aria-label="Select date range">
+              <div class="calhd"><button type="button" id="prevM" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="monthLbl"></span><button type="button" id="nextM" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
+              <div class="cal" id="cal"></div>
+              <div class="popft"><span></span><span style="display:inline-flex;gap:8px;white-space:nowrap"><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
+            </div>
+          </div>
         </div>
-        <div class="legend" id="legend"></div>
-      </div>
-    </section>
+        <div class="field top"><label for="note">Message</label><textarea class="ctl" id="note" rows="3" placeholder="Reason / notes (optional)"></textarea></div>
+        <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
+        <div class="actions">
+          <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
+          <button class="btn" id="refresh"><i class="bi bi-arrow-clockwise"></i>Refresh</button>
+        </div>
+      </section>
 
-    <!-- Table -->
-    <section class="glass panel span-all">
-      <div class="phead">
-        <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
-        <div class="filters"><div class="dd compact" id="fType"></div><div class="dd compact" id="fStatus"></div></div>
-      </div>
-      <div class="tablewrap"><table>
-        <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table></div>
-      <button class="showall" id="showAll" type="button" hidden></button>
-    </section>
+      <!-- History -->
+      <section class="glass panel p-hist">
+        <div class="card-head card-head-inline">
+          <div class="title-block">
+            <img class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">
+            <div class="title-text">
+              <h2 class="ptitle">History <span class="count" id="hCount">( 0 )</span></h2>
+              <p class="note">Current year and upcoming requests</p>
+            </div>
+          </div>
+          <div class="dd compact" id="hType"></div>
+        </div>
+        <div class="histbody">
+          <div>
+            <div class="chips" id="chips"></div>
+            <div class="bars-wrap"><div class="bars" id="bars"></div></div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </section>
+
+      <!-- Table -->
+      <section class="glass panel span-all">
+        <div class="phead">
+          <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
+          <div class="filters"><div class="dd compact" id="fType"></div><div class="dd compact" id="fStatus"></div></div>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Type</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Created Time</th><th>Message</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table></div>
+        <button class="showall" id="showAll" type="button" hidden></button>
+      </section>
+    </div>
   </main>
+
+  <!-- VIEW 2: Timesheet (Blank Page) -->
+  <section id="view-timesheet" class="view-section">
+    <div class="glass panel blank-page">
+      <i class="bi bi-clock-history"></i>
+      <h2>Timesheet</h2>
+      <p>This page is currently blank and ready for future modules</p>
+    </div>
+  </section>
+
+  <!-- VIEW 3: CESBook (Blank Page) -->
+  <section id="view-cesbook" class="view-section">
+    <div class="glass panel blank-page">
+      <i class="bi bi-journal-bookmark"></i>
+      <h2>CESBook</h2>
+      <p>This page is currently blank and ready for future modules</p>
+    </div>
+  </section>
+
   <footer id="foot"></footer>
 </div>
 <div id="tip"></div>
@@ -445,8 +536,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v24";
-  const APP_BUILD   = "2026-12-19";
+  const APP_VERSION = "v25";
+  const APP_BUILD   = "2026-12-19b";
   const FLOW_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL    = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const CLIENT_ID   = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -509,9 +600,10 @@
     const d = new Date(s); return isNaN(d) ? null : d;
   }
   const fmtDate = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short", day:"2-digit", year:"numeric" }) : ""; };
-  const fmtDateShort = s => { const d = parseDate(s); return d ? (d.getMonth() + 1) + "/" + d.getDate() : ""; };
+  const fmtDateShort = s => { const d = parseDate(s); return d ? d.toLocaleDateString("en-US", { month:"short" }) + " " + pad(d.getDate()) : ""; };
   const dayDiff = (a, b) => Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5) + 1;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  const initials = s => String(s || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
 
   let toastT;
   function toast(msg, ok) {
@@ -524,16 +616,12 @@
   window.addEventListener("error", e => toast("Error: " + e.message, false));
   window.addEventListener("unhandledrejection", e => toast("Error: " + (e.reason && e.reason.message || e.reason), false));
 
-  // ===== header nav TBD =====
+  // ===== header nav switching =====
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.nav;
-      if (target === "leave") {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
-        return;
-      }
-      const label = target === "timesheet" ? "Timesheet" : "CESBook";
-      toast(`${label} is TBD (coming soon).`, true);
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".view-section").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
     });
   });
 
@@ -689,12 +777,11 @@
 
   function renderHistory() {
     const sel = $("hType").value;
-    const winStart = new Date(today.getFullYear(), 0, 1);
-    const winEnd   = new Date(today.getFullYear() + 1, 5, 30, 23, 59, 59); // 18 tháng tính từ tháng 1 năm hiện tại
+    const curYear = today.getFullYear();
     const rows = HISTORY.filter(h => {
       if (h.type !== sel) return false;
       const d = parseDate(h.start);
-      return d && d >= winStart && d <= winEnd;
+      return d && d.getFullYear() >= curYear; // năm hiện tại + các tháng tương lai nếu có
     }).sort((a, b) => (parseDate(b.start) || 0) - (parseDate(a.start) || 0));
 
     $("hCount").textContent = "( " + rows.length + " )";
@@ -703,13 +790,14 @@
       return `<div class="chip ${dayCls(d)}" data-tip="${esc(fullDate(d))}"><small>${d.toLocaleDateString("en-US", { month:"short" }).toUpperCase()}</small><b>${pad(d.getDate())}</b></div>`;
     }).join("") : '<div class="empty">No data yet</div>';
 
+    // Trục X: T1 -> T12 của năm hiện tại + chỉ thêm tháng tương lai thực sự có request
     const byM = {};
     rows.forEach(r => { const d = parseDate(r.start); if (d) { const k = mkey(d); (byM[k] = byM[k] || []).push(d.getDate()); } });
     const keys = [];
-    for (let i = 0; i < 18; i++) {
-      const dt = new Date(today.getFullYear(), i, 1);
-      keys.push(mkey(dt));
-    }
+    for (let m = 0; m < 12; m++) keys.push(mkey(new Date(curYear, m, 1)));
+    const futureKeys = Object.keys(byM).filter(k => Number(k.slice(0, 4)) > curYear).sort();
+    keys.push(...futureKeys);
+
     const mx = Math.max(1, ...keys.map(k => (byM[k] || []).length));
     $("bars").innerHTML = keys.map((k, ix) => {
       const [y, m] = k.split("-").map(Number), days = (byM[k] || []).sort((a, b) => a - b), n = days.length;
@@ -725,9 +813,28 @@
   function fmtCreated(v) {
     const d = parseDate(v); if (!d) return { full:"", short:"" };
     const h = d.getHours(), h12 = h % 12 || 12, ap = h < 12 ? "AM" : "PM";
-    const full = d.toLocaleDateString("en-US", { month:"short" }) + " " + pad(d.getDate()) + ", " + d.getFullYear() + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap;
-    const short = (d.getMonth() + 1) + "/" + d.getDate() + " " + h12 + ":" + pad(d.getMinutes()) + ap;
+    const mon = d.toLocaleDateString("en-US", { month:"short" }), dd = pad(d.getDate());
+    const full = mon + " " + dd + ", " + d.getFullYear() + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap;
+    const short = mon + " " + dd + " " + pad(h12) + ":" + pad(d.getMinutes()) + " " + ap; // MMM dd HH:MM AM/PM
     return { full, short };
+  }
+  function renderMsgCell(r) {
+    const approver = r.approver || r.approvedBy || r.approverName || "";
+    const approverPhoto = r.approverPhoto || r.approverAvatar || "";
+    const comment = r.comment || r.approverComment || "";
+    const msg = r.message || "";
+    if (!approver && !comment && !msg) return "";
+    const av = approver
+      ? `<span class="ap-av" data-tip="${esc("Approver: " + approver)}">${approverPhoto ? `<img alt="" src="${esc(approverPhoto)}">` : esc(initials(approver))}</span>`
+      : "";
+    const tipAll = [msg && ("Message: " + msg), approver && ("Approver: " + approver), comment && ("Comment: " + comment)].filter(Boolean).join("\n");
+    return `<div class="msg-cell" data-tip="${esc(tipAll)}">
+      ${av}
+      <div class="msg-body">
+        ${msg ? `<span class="msgtxt">${esc(msg)}</span>` : ""}
+        ${comment ? `<span class="ap-comment">${approver ? `<b>${esc(approver)}:</b> ` : ""}${esc(comment)}</span>` : (approver && !msg ? `<span class="ap-comment"><b>${esc(approver)}</b></span>` : "")}
+      </div>
+    </div>`;
   }
   function renderTable() {
     const ft = $("fType").value, fs = $("fStatus").value;
@@ -744,7 +851,6 @@
         let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
         dur = `<span class="durchip ${wd <= 1 ? "d1" : wd <= 3 ? "d3" : "dl"}">${wd} ${wd === 1 ? "day" : "days"}</span>`;
       }
-      const msg = r.message ? `<span class="msgtxt" data-tip="${esc(r.message)}">${esc(r.message)}</span>` : "";
       const cr = fmtCreated(r.created);
       return `<tr>
         <td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td>
@@ -753,7 +859,7 @@
         <td class="nw">${dur}</td>
         <td class="nw"><span class="st ${cls}">${esc(st)}</span></td>
         <td class="nw"><span class="date-full">${cr.full}</span><span class="date-short">${cr.short}</span></td>
-        <td>${msg}</td>
+        <td>${renderMsgCell(r)}</td>
       </tr>`;
     }).join("") : '<tr><td colspan="7" class="empty">No requests yet</td></tr>';
     const sa = $("showAll"); sa.hidden = all.length <= 10; sa.textContent = showAllRows ? "Show less" : "Show all (" + all.length + ")";
@@ -787,9 +893,9 @@
     const out = {
       balance: { used:14, taken:14, expired:0, available:3, lastYear:5, expiresSoon:2 },
       history: [
-        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00" },
-        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip" },
-        { type:"PTO", start:d(2026,12,30), end:d(2026,12,30), status:"Approved", created:"2026-12-03T09:11:00" },
+        { type:"WFH", start:d(2026,12,22), end:d(2026,12,22), status:"Approved", created:"2026-12-17T08:30:00", approver:"Minh Tran", comment:"OK, keep Teams active" },
+        { type:"PTO", start:d(2027,2,1), end:d(2027,2,3), status:"Reject", created:"2026-12-03T12:14:00", message:"Family trip", approver:"Lan Nguyen", comment:"Peak season, please reschedule" },
+        { type:"PTO", start:d(2026,12,30), end:d(2026,12,30), status:"Approved", created:"2026-12-03T09:11:00", approver:"Lan Nguyen", comment:"Approved" },
         { type:"PTO", start:d(2026,12,31), end:d(2026,12,31), status:"Waiting for Approval", created:"2026-12-03T09:10:00" },
         { type:"PTO", start:d(2026,12,9), end:d(2026,12,9), status:"Approved", created:"2026-12-01T10:00:00" },
         { type:"PTO", start:d(2026,8,31), end:d(2026,8,31), status:"Approved", created:"2026-08-20T10:00:00" },
