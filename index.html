@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v41)</title>
+<title>Leave Request Portal (v44)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -492,9 +492,22 @@
   .tv-sum { font-size:12px; color: var(--muted); display:flex; align-items:center; gap:6px; } .tv-visa2 .tv-sum b { color: var(--text); font-size:inherit; font-weight:800; line-height:1.2; }
   .yrnav { display:inline-flex; align-items:center; gap:2px; background: var(--input); border-radius:10px; padding:2px; }
   .yrnav button { border:0; background:none; color: var(--text); width:26px; height:28px; border-radius:8px; cursor:pointer; } .yrnav button:hover:not(:disabled) { background: var(--glass-strong); } .yrnav button:disabled { opacity:.35; cursor:default; }
-  .yrnav select { border:0; background:none; color: var(--text); font:inherit; font-weight:800; font-size:12.5px; padding:4px 2px; cursor:pointer; outline:none; } .yrnav select option { color:#111; }
+  .yrnav select { appearance:none; -webkit-appearance:none; -moz-appearance:none; text-align:center; padding:4px 6px !important; border:0; background:none; color: var(--text); font:inherit; font-weight:800; font-size:12.5px; padding:4px 2px; cursor:pointer; outline:none; } .yrnav select option { color:#111; }
   .ct-btns { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
   .ct-btns .ct-btn { margin-left:0; }
+  .tv-cen { display:flex; justify-content:center; gap:26px; text-align:center; } .tv-cen span { display:flex; flex-direction:column; font-size:11.5px; color: var(--muted); align-items:center; } .tv-cen b { font-size:26px; font-weight:800; color: var(--text); line-height:1.1; }
+  .tv-trip.next { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius:12px; padding:8px 10px !important; margin:0 -4px; border-top-color:transparent; box-shadow: inset 3px 0 0 var(--accent); }
+  .ben-col { display:flex; flex-direction:column; gap:16px; align-self:start; min-width:0; }
+  /* Insurances */
+  .ins-c { text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0 2px; } .ins-c .amt { font-size:26px; font-weight:800; line-height:1.15; } .ins-c .cnts { display:flex; gap:18px; font-size:12.5px; color: var(--muted); } .ins-c .cnts b { color: var(--text); }
+  #benModal .tv-box { width: min(560px, 100vw) !important; } #benBody { overflow-x:hidden; } .ins-c .amt small { font-size:14px; font-weight:800; }
+  .ins-sec { margin-bottom:18px; } .ins-sec h5 { margin:0 0 6px; text-align:center; font-size:14px; font-weight:800; letter-spacing:.2px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .ins-tbl { width:100%; border-collapse:collapse; font-size:13.5px; } .ins-tbl th { text-align:left; padding:8px 6px; font-weight:800; border-top:1px solid var(--border); border-bottom:1px solid var(--border); } .ins-tbl td { padding:7px 6px; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); vertical-align:middle; } .ins-tbl th.c, .ins-tbl td.c { text-align:center; } .ins-tbl tr.old td { color: var(--muted); }
+  .ins-p { display:flex; align-items:center; gap:8px; } .ins-p img, .ins-p .em { width:26px; height:26px; object-fit:contain; flex:none; font-size:20px; text-align:center; }
+  .bdg { display:inline-block; min-width:46px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; color:#fff; text-align:center; } .bdg.g { background:#14b8a6; } .bdg.p { background:#ec4899; }
+  .sy-up { color: var(--text); } .sy-dn { color:#ef4444; } .ins-c .sy-up { color:#ef4444; }
+  .ins-note { font-size:12.5px; font-style:italic; color: var(--muted); text-align:center; margin-top:6px; }
+  .ins-tot td { font-weight:800; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:start; }
   .res-overview { position:relative; overflow:hidden; }
@@ -966,7 +979,7 @@
 <div class="modal-backdrop" id="holidayModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
   <div class="modal-box hol-box">
     <div class="modal-hd">
-      <div style="display:flex;align-items:center;gap:12px"><h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays</span></h3><div class="langtog" id="holView"><button type="button" class="on" data-v="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-calendar3"></i></button><button type="button" data-v="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div><div class="yrnav" id="holYr"></div></div>
+      <div style="display:flex;align-items:center;gap:12px"><h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays</span></h3><div class="langtog" id="holView"><button type="button" class="on" data-v="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-1x2-fill"></i></button><button type="button" data-v="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div><div class="yrnav" id="holYr"></div></div>
       <div style="display:flex;align-items:center;gap:8px"><div id="holLoc"></div>
       <button type="button" class="modal-close" id="closeHolidays" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
     </div>
@@ -979,8 +992,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v41";
-  const APP_BUILD = "2026-12-19s";
+  const APP_VERSION = "v44";
+  const APP_BUILD = "2026-12-19v";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1059,7 +1072,7 @@
     const s = String(raw || "").trim();
     if (!s) return "?";
     const local = s.includes("@") ? s.split("@")[0] : s;
-    const parts = local.split(/[._-]+/).filter(Boolean);
+    const parts = local.split(/[\s._-]+/).filter(Boolean);
     if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
     const letters = local.replace(/[^a-zA-Z0-9]/g, "");
     return (letters.slice(0, 2) || local.slice(0, 2)).toUpperCase();
@@ -1292,7 +1305,7 @@
   const isEventT = t => /event/i.test(String(t || ""));
   function holYears() { const cy = new Date().getFullYear(); return [...new Set(holItems().map(x => x.d.getFullYear()).concat(cy))].sort((a, b) => a - b); }
   function renderHolYr() {
-    const el = $("holYr"); if (!holidaysLoaded) { el.innerHTML = ""; return; }
+    const el = $("holYr"); el.hidden = holView !== "table"; if (!holidaysLoaded) { el.innerHTML = ""; return; }
     const ys = holYears(), cy = new Date().getFullYear(), y = holYear ?? cy, i = ys.indexOf(y);
     el.innerHTML = `<button type="button" data-yd="-1" ${i > 0 ? "" : "disabled"} aria-label="Previous year"><i class="bi bi-chevron-left"></i></button><select id="holYsel" aria-label="Year">${ys.map(v => `<option value="${v}" ${v === y ? "selected" : ""}>${v}</option>`).join("")}</select><button type="button" data-yd="1" ${i < ys.length - 1 ? "" : "disabled"} aria-label="Next year"><i class="bi bi-chevron-right"></i></button>`;
   }
@@ -1320,7 +1333,7 @@
       [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", loc: flagKey(x.h.location), u, n: name }); } }); });
     list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (byMonth[k] = byMonth[k] || []).push(x); });
     let html = "";
-    for (let y = holYear ?? cy; y <= (holYear ?? cy); y++) {
+    for (let y = cy; y <= maxY; y++) {
       let mh = "", yTotal = 0;
       for (let m = 0; m < 12; m++) {
         const items = byMonth[y + "-" + m] || [], first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
@@ -1368,10 +1381,10 @@
   async function openHolidays(force) {
     $("holidayModal").classList.add("show"); renderHolidays();
     try { await loadHolidays(force); updateHolBadge(); } catch (e) { toast("Holidays load failed: " + e.message, false); }
-    renderHolidays(); if ((holYear ?? new Date().getFullYear()) === new Date().getFullYear()) scrollToCurrentMonth(); else $("holidayBody").scrollTop = 0;
+    renderHolidays(); scrollToCurrentMonth();
   }
-  $("holView").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; holView = b.dataset.v; $("holView").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolidayCal(); if (holView === "card") scrollToCurrentMonth(); };
-  const setHolYear = y => { holYear = y; renderHolYr(); renderHolidayCal(); $("holidayBody").scrollTop = 0; if (holView === "card" && y === new Date().getFullYear()) scrollToCurrentMonth(); };
+  $("holView").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; holView = b.dataset.v; $("holView").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolYr(); renderHolidayCal(); if (holView === "card") scrollToCurrentMonth(); };
+  const setHolYear = y => { holYear = y; renderHolYr(); renderHolidayCal(); $("holidayBody").scrollTop = 0; };
   $("holYr").onclick = e => { const b = e.target.closest("[data-yd]"); if (!b || b.disabled) return; const ys = holYears(), i = ys.indexOf(holYear ?? new Date().getFullYear()) + (+b.dataset.yd); if (ys[i] !== undefined) setHolYear(ys[i]); };
   $("holYr").onchange = e => { if (e.target.id === "holYsel") setHolYear(+e.target.value); };
   $("holidayBody").addEventListener("click", e => { if (e.target.closest("#holAllBtn")) { holAll = !holAll; renderHolidayCal(); } });
@@ -1851,7 +1864,7 @@
   const activeAtYear = (r, y) => { const d = refDate(y); return (!r.on || r.on <= d) && (!r.off || r.off > d) && !(y >= new Date().getFullYear() && leftByStatus(r) && !r.off); };
   const initialsOf = n => firstTwoChars(n);
 
-  const rav = (r, size) => `<span class="rav" style="--s:${size}px" data-key="${esc(r.key)}" data-tip="${esc(r.name)}">${esc(initialsOf(r.name))}${r.photoSrc ? `<img alt="" src="${esc(r.photoSrc)}" onerror="this.remove()">` : ""}</span>`;
+  const rav = (r, size) => `<span class="rav" style="--s:${size}px" data-key="${esc(r.key)}" data-tip="${esc(r.name)}">${esc(initialsOf(r.account || r.name))}${r.photoSrc ? `<img alt="" src="${esc(r.photoSrc)}" onerror="this.remove()">` : ""}</span>`;
   const avatarRow = (list, max) => list.length
     ? `<div class="avrow">${list.slice(0, max).map(r => rav(r, 30)).join("")}${list.length > max ? `<span class="more">+${list.length - max}</span>` : ""}</div>` : "";
 
@@ -2116,6 +2129,7 @@
         TRAVEL = normTravel(arr); trvLoaded = true; trvErr = "";
         if (Array.isArray(j.perks)) { PERKS = normPerks(j.perks); perkLoaded = true; }
         if (Array.isArray(j.contacts)) { CONTACTS = normContacts(j.contacts); ctLoaded = true; }
+        if (Array.isArray(j.insurances)) { INS = normIns(j.insurances); insLoaded = true; }
       } catch (e) { trvErr = (e && e.message) || String(e); toast("Business Travel load failed: " + trvErr, false); }
       finally { trvReq = null; renderBenefits(); if ($("travelModal").classList.contains("show")) renderTravel(); }
     })();
@@ -2147,6 +2161,47 @@
     return TRAVEL.filter(o => !o.done && o.st !== "Rejected" && (o.d ? (o.d >= new Date(now.getFullYear(), now.getMonth(), 1) && o.d <= end) : (!o.y || (o.y >= cy && o.y <= cy + 1))));
   }
   // ----- Perks & Benefits / Contact Person -----
+  // ===== Insurances (one row per Year x Category x Item) =====
+  let INS = [], insLoaded = false;
+  const normIns = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { year: pick(m, "year", "period"), cat: pick(m, "category"), item: pick(m, "item", "iteminsuredperson", "insuredperson"), cov: pick(m, "coverage", "insurancecoverage"), pays: pick(m, "cespays", "pays"), value: pick(m, "value"), people: pick(m, "people"), unit: pick(m, "unitprice", "unit"), notes: pick(m, "notes"), icon: pick(m, "icon") }; });
+  const symHtml = t => esc(t).replace(/▲/g, `<span class="sy-up">▲</span>`).replace(/(🔻|▼)/g, '<span class="sy-dn">🔻</span>');
+  const pctNum = t => {   // "100%", "80 %", or a raw Excel percent cell (1 = 100%, 0.8 = 80%)
+    const x = String(t == null ? "" : t).trim(), m = x.match(/(\d+(?:\.\d+)?)\s*%/); if (m) return m[1];
+    if (/^\d*\.?\d+$/.test(x)) { const n = parseFloat(x); return String(n <= 1 ? Math.round(n * 1000) / 10 : n); }
+    return "";
+  };
+  const pctBadge = t => { const n = pctNum(t); return n ? `<span class="bdg ${+n === 100 ? "g" : "p"}">${n}%</span>` : esc(String(t || "")); };
+  const catKey = c => /co-?insur/i.test(c) ? "co" : /benefit/i.test(c) ? "ben" : /total/i.test(c) ? "tot" : /price/i.test(c) ? "price" : "other";
+  const insNum = t => { const m = String(t || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/); return m ? +m[0] : 0; };
+  const moneyTxt = v => Math.round(v).toLocaleString("en-US") + " đ";
+  const perOf = y => { const m = String(y || "").match(/(\d{4})(?:\s*-\s*(\d{4}))?/); return m ? { a: +m[1], b: +(m[2] || m[1]) } : { a: 0, b: 0 }; };
+  const pickPeriod = (labels, cy) => {   // the period that covers this year, else the latest one before it, else the newest
+    const L = [...new Set(labels)]; if (!L.length) return "";
+    return L.find(l => { const p = perOf(l); return p.a <= cy && cy <= p.b; }) || L.filter(l => perOf(l).b <= cy).sort((x, y) => perOf(y).b - perOf(x).b)[0] || L.sort((x, y) => perOf(y).b - perOf(x).b)[0];
+  };
+  function insSummary() {
+    const cy = new Date().getFullYear(), rows = INS.filter(r => ["price", "tot"].includes(catKey(r.cat))), per = pickPeriod(rows.map(r => r.year), cy), cur = rows.filter(r => r.year === per);
+    const tot = cur.find(r => catKey(r.cat) === "tot"), price = cur.filter(r => catKey(r.cat) === "price");
+    const emp = price.filter(r => /associate/i.test(r.item)).reduce((t, r) => t + insNum(r.people), 0), dep = price.filter(r => !/associate/i.test(r.item)).reduce((t, r) => t + insNum(r.people), 0);
+    const tv = tot ? (tot.value || "") : "";
+    return { amt: tot ? moneyTxt(insNum(tv)) : "", rest: tv.replace(/^\s*[\d,\.]+/, "").trim() || (tot && tot.notes) || "", emp, dep, per };
+  }
+  function insPanel() {
+    const cy = new Date().getFullYear(), person = r => `<div class="ins-p"><span>${r.icon ? mediaHtml(r.icon, "ct-i") : ""}</span><span>${esc(r.item)}</span></div>`;
+    const by = k => INS.filter(r => catKey(r.cat) === k), co = by("co").sort((x, y) => perOf(y.year).b - perOf(x.year).b), ben = by("ben"), pr = by("price"), tots = by("tot");
+    let h = "";
+    if (co.length) { const note = (co.find(r => r.notes) || {}).notes || "";
+      h += `<div class="ins-sec"><h5>${esc(co[0].cat.toUpperCase())}*</h5><table class="ins-tbl"><thead><tr><th>Year</th><th><span class="ins-p"><i class="bi bi-person-circle" style="font-size:24px;color:var(--muted)"></i>Insured Person</span></th><th class="c">Insurance Coverage</th><th class="c">CES Pays</th></tr></thead><tbody>${co.map(r => `<tr class="${perOf(r.year).b < cy ? "old" : ""}"><td>${esc(r.year)}</td><td>${person(r)}</td><td class="c">${pctBadge(r.cov)}</td><td class="c">${pctBadge(r.pays)}</td></tr>`).join("")}</tbody></table>${note ? `<div class="ins-note">${fmtMultiline(note)}</div>` : ""}</div>`; }
+    if (ben.length) {
+      const labels = [...new Set(ben.map(r => r.year))].sort((x, y) => perOf(y).b - perOf(x).b), curL = pickPeriod(labels, cy), prevL = labels[labels.indexOf(curL) + 1] || "";
+      const items = [...new Set(ben.filter(r => r.year === curL || r.year === prevL).map(r => r.item))], get = (it, l) => (ben.find(r => r.item === it && r.year === l) || {});
+      const url = ((ben.find(r => /https?:\/\//.test(r.notes)) || {}).notes || "").match(/https?:\/\/\S+/);
+      h += `<div class="ins-sec"><h5>${esc(ben[0].cat.toUpperCase())}${url ? ` <a class="ben-a" href="${esc(url[0])}" target="_blank" rel="noopener noreferrer">View Contract</a>` : ""}</h5><table class="ins-tbl"><thead><tr><th>Benefits</th><th>${esc(curL)}</th>${prevL ? `<th>${esc(prevL)}</th>` : ""}</tr></thead><tbody>${items.map(it => { const c = get(it, curL), pv = get(it, prevL); return `<tr><td>${person(c.item ? c : pv)}</td><td>${symHtml(c.value || "")}</td>${prevL ? `<td>${symHtml(pv.value || "")}</td>` : ""}</tr>`; }).join("")}</tbody></table></div>`; }
+    const priceRows = pr.concat(tots), per = pickPeriod(priceRows.map(r => r.year), cy), curP = pr.filter(r => r.year === per), curT = tots.find(r => r.year === per);
+    if (curP.length || curT) h += `<div class="ins-sec"><h5>DETAILS OF PRICE${per ? " (" + esc(per) + ")" : ""}</h5><table class="ins-tbl"><thead><tr><th><span class="ins-p"><i class="bi bi-person-circle" style="font-size:24px;color:var(--muted)"></i>Insured Person</span></th><th>People</th><th>Unit Price</th></tr></thead><tbody>${curP.map(r => `<tr><td>${person(r)}</td><td>${symHtml(r.people)}</td><td>${esc(r.unit)}</td></tr>`).join("")}${curT ? `<tr class="ins-tot"><td colspan="2">TOTAL PRICE</td><td>${esc(moneyTxt(insNum(curT.value)))} ${symHtml(curT.value.replace(/^\s*[\d,\.]+/, "").trim() || curT.notes || "")}</td></tr>` : ""}</tbody></table></div>`;
+    by("other").forEach(r => { h += `<div class="ins-sec"><h5>${esc(r.cat.toUpperCase())}</h5><div class="ins-note">${esc(r.item)} ${symHtml(r.value || r.people || r.cov)}</div></div>`; });
+    return h || '<div class="empty">No data</div>';
+  }
   const IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
@@ -2209,13 +2264,18 @@
     if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4><div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div></div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
+      const doneRows = TRAVEL.filter(o => o.done), doneTrips = new Set(doneRows.map(o => o.trip)).size, doneEmp = new Set(doneRows.map(o => o.email || o.name)).size;
       h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="cnt">${ppl} ${ppl === 1 ? "person" : "people"}</span></h4>
+      <div class="tv-cen"><span><b>${doneTrips}</b>trips</span><span><b>${doneEmp}</b>employees travelled</span></div>
       <div class="sub">Next 12 months</div>
-      <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
+      <div>${show.length ? show.map((g, gi) => `<div class="tv-trip${gi === 0 ? " next" : ""}"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
     h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
-    h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
+    h += `<div class="ben-col"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
+    if (insLoaded) { const sm = insSummary();
+      h += `<button type="button" class="ben-card bg" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><i class="bi bi-shield-check"></i>Insurances</h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div></div></button>`; }
+    h += `</div>`;
     box.innerHTML = h;
   }
   function tvArea(vals, labels, hi) {
@@ -2256,6 +2316,7 @@
   $("benGrid").addEventListener("click", e => {
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
+    if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
   $("closeBen").onclick = () => $("benModal").classList.remove("show");
