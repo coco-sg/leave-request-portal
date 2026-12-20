@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v53)</title>
+<title>Leave Request Portal (v54)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -83,6 +83,7 @@
     background: color-mix(in srgb, var(--accent) 18%, transparent);
     color: var(--accent);
   }
+  @media (min-width: 761px) and (max-width: 1100px) { .nav-btn { height:38px; } .top-header { padding-top:4px; padding-bottom:4px; } }
   .spacer { flex: 1; }
   .hello { color:var(--muted); font-size:13.5px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
   .hello .ico { width:22px; height:22px; object-fit:contain; }
@@ -118,7 +119,10 @@
   .grid > .panel.p-bal { grid-column:1; grid-row:1; display:flex; flex-direction:column; }
   .grid > .p-create { grid-column:2; grid-row:1; z-index: 20; container-type: inline-size; display:flex; flex-direction:column; }
   .grid > .p-hist { grid-column:3; grid-row:1; z-index: 15; display:flex; flex-direction:column; }
-  @container (max-width: 470px) { .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; } }
+  .fpair { display:contents; }
+  @container (max-width: 470px) { .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
+    .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:0; right:0; width:auto; min-width:0; top: calc(100% + 6px); }
+    .field label { line-height:1.2; } #note { height:70px; min-height:56px; } .fpair + .field { margin-top:12px; } }
 
   .panel { padding: 22px; }
 
@@ -426,7 +430,7 @@
   .lchart text { font-size:8px; fill: var(--muted); text-anchor:middle; }
   .lchart text.v { fill: var(--text); font-size:9px; font-weight:700; }
   .kpi .chart { overflow:hidden; } .gwrap { min-width:0; }
-  @media (max-width: 560px) { .gsvg { width:84px; height:84px; } .glegend { gap:3px 8px; font-size:10.5px; } .gwrap { gap:4px; } .gwrap2 .gc b { font-size:16px; } }
+  @media (max-width: 560px) { .gwrap { height:100%; justify-content:center; } .gsvg { width:62px; height:62px; } .gwrap2 .gc small { display:none; } .glegend { gap:3px 8px; font-size:10.5px; } .gwrap { gap:4px; } .gwrap2 .gc b { font-size:16px; } }
   .gwrap { display:flex; flex-direction:column; align-items:center; gap:8px; width:100%; }
   .glegend { display:flex; gap:12px; font-size:11.5px; color: var(--muted); flex-wrap:wrap; justify-content:center; }
   .glegend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
@@ -493,9 +497,9 @@
   .tv-cnt { justify-items:center; text-align:center; } .tv-cnt .vl { align-items:center; }
   .tv-bd { background:#3b82f6 !important; } .nx-bdg { margin-left:8px; font-size:10px; font-weight:800; color:#fff; background:var(--accent); border-radius:999px; padding:1px 8px; vertical-align:middle; }
   .tv-trip.next { background:none !important; box-shadow:none !important; margin:0 !important; padding:inherit; }
-  .ben-card { position:relative; } .ben-card .dtl { position:absolute !important; top:10px; right:12px; margin:0 !important; transform:none !important; z-index:2; } .ben-card.ins h4, #tvCard h4 { padding-right:70px; }
+  .ben-card { position:relative; } .ben-card .dtl { position:absolute !important; top:8px; right:8px; margin:0 !important; transform:none !important; z-index:2; width:26px; height:26px; padding:0 !important; border-radius:50%; justify-content:center; } .ben-card .dtl i { font-size:12px; } .ben-card.ins h4, #tvCard h4 { padding-right:30px; }
   .ben-grid > *, .ben-right > * { min-width:0; max-width:100%; box-sizing:border-box; } #tvCard { width:100%; display:flex; flex-direction:column; align-items:stretch; text-align:left; } #tvCard .tv-trip { width:100%; }
-  @media (max-width: 1000px) { .ben-card h4 { justify-content:center; position:relative; }  .ben-card.rent h4 .cnt { margin-left:8px; } } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
+  @media (max-width: 1000px) { .ben-card h4 { justify-content:center; position:relative; padding-right:0 !important; } .ben-card.rent h4 .cnt { position:absolute; right:0; top:50%; transform:translateY(-50%); margin:0; } .ben-card.rent h4 { padding:0 0 !important; } } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
   .cpb { margin-left:5px; font-size:12px; color: var(--muted); cursor:pointer; opacity:.7; } .cpb:hover { color: var(--accent); opacity:1; }
   .ct-hd .ct-logo { background:#fff; border-radius:8px; padding:4px 8px; }
   .ben-card.static .ct-org { padding:9px 0; } .ben-card.static .ct-hd { min-height:28px; margin-bottom:2px; gap:8px; } .ben-card.static .ct-hd .ct-logo { max-height:26px; padding:2px 6px; } .ben-card.static .ct-row { padding:6px 0; gap:8px; } .ben-card.static .ct-r { font-size:12.5px; } .ben-card.static .ct-l { font-size:12px; margin-top:0; }
@@ -507,6 +511,7 @@
   .yrnav { display:inline-flex; align-items:center; gap:2px; background: var(--input); border-radius:10px; padding:2px; }
   .yrnav > button { border:0; background:none; color: var(--text); width:26px; height:28px; border-radius:8px; cursor:pointer; } .yrnav > button:hover:not(:disabled) { background: var(--glass-strong); } .yrnav > button:disabled { opacity:.35; cursor:default; }
   .yrnav select { appearance:none; -webkit-appearance:none; -moz-appearance:none; text-align:center; padding:4px 6px !important; border:0; background:none; color: var(--text); font:inherit; font-weight:800; font-size:12.5px; padding:4px 2px; cursor:pointer; outline:none; } .yrnav select option { color:#111; }
+  .ct-org, .ben-card.static .ct-org { border-top:0 !important; } .ct-row, .ben-card.static .ct-row { border-top:0 !important; } .ct-row + .ct-row, .ben-card.static .ct-row + .ct-row { border-top:1px solid color-mix(in srgb, var(--border) 55%, transparent) !important; }
   .ct-btns { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
   .ct-btns .ct-btn { margin-left:0; }
   .tv-cen { display:flex; justify-content:center; gap:26px; text-align:center; } .tv-cen span { display:flex; flex-direction:column; font-size:11.5px; color: var(--muted); align-items:center; } .tv-cen b { font-size:26px; font-weight:800; color: var(--text); line-height:1.1; }
@@ -638,6 +643,7 @@
   .hol-months { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:12px; margin-bottom:14px; }
   .modal-body { position: relative; }
   #holidayBody { padding-top:0; }
+  @media (max-width: 900px) { #holidayModal .modal-hd { flex-wrap:nowrap; align-items:flex-start; gap:8px; } #holidayModal .modal-hd > div:first-child { flex:1; flex-wrap:wrap !important; gap:6px 8px !important; min-width:0; } #holTitle { font-size:15px; } .hol-filt { flex-basis:100%; } #holidayModal .modal-hd > div:last-child { flex:none; gap:4px !important; } }
   .hol-filt { display:flex; align-items:center; gap:8px; } .hol-filt .dd.compact { display:inline-block; } #holType .ddm { left:0; right:auto; min-width:140px; }
   .hol-yr { position:sticky; top:0; z-index:3; padding:14px 2px 8px; margin:0 0 6px; font-size:15px; font-weight:800; background: var(--pop); box-shadow: 0 -1px 0 var(--pop); }
   .holflags { display:flex; gap:6px; }
@@ -753,7 +759,7 @@
     .grid > .panel.p-bal, .grid > .p-create { grid-column:auto; grid-row:auto; }
     .grid > .p-hist { grid-column: 1 / -1; grid-row:auto; }
     .p-hist .histbody { display:flex; flex-direction:row; flex-wrap:wrap; gap:12px 24px; align-items:flex-start; }
-    .p-hist .histbody > div:first-child { flex:1 1 440px; min-width:0; } .p-hist .legend { flex:1 1 280px; min-width:0; border-top:0; margin-top:0; padding-top:0; align-self:center; }
+    .p-hist .histbody > div:first-child { flex:1 1 440px; min-width:0; } .p-hist .legend { flex:1 1 280px; min-width:0; border-top:0; margin-top:0; padding-top:0; align-self:flex-end; }
     table { min-width: 0; font-size: 12.5px; }
     th, td { padding: 9px 8px; }
     .msgtxt, .ap-comment { max-width: 180px; }
@@ -769,6 +775,7 @@
     .p-hist .legend { border-top:1px solid var(--border); padding-top:12px; margin-top:4px; flex-basis:100%; }
     .panel { padding:18px; }
     .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
+    .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:0; right:0; width:auto; min-width:0; top: calc(100% + 6px); } .field label { line-height:1.2; } #note { height:70px; min-height:56px; } .fpair + .field { margin-top:12px; }
     .actions .btn { flex:1; justify-content:center; }
     .pop { width:100%; min-width:0; }
     .filters { width:100%; flex-wrap:nowrap; gap:8px; } .filters .dd { flex:1 1 0; min-width:0; width:auto; }
@@ -866,7 +873,7 @@
             </div>
           </div>
         </div>
-        <div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
+        <div class="fpair"><div class="field"><label for="type">Request Type</label><div class="dd" id="type"></div></div>
         <div class="field">
           <label>Duration *</label>
           <div class="pickwrap" id="cPickWrap">
@@ -880,6 +887,7 @@
               <div class="popft"><span></span><span style="display:inline-flex;gap:8px;white-space:nowrap"><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
             </div>
           </div>
+        </div>
         </div>
         <div class="field top"><label for="note">Message *</label><textarea class="ctl" id="note" rows="5" placeholder="Reason / notes (required)" required></textarea></div>
         <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
@@ -1028,8 +1036,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v53";
-  const APP_BUILD = "2026-12-20e";
+  const APP_VERSION = "v54";
+  const APP_BUILD = "2026-12-20f";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2359,13 +2367,13 @@
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
       const doneRows = TRAVEL.filter(o => o.done), doneTrips = new Set(doneRows.map(o => o.trip)).size, doneEmp = new Set(doneRows.map(o => o.email || o.name)).size;
-      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="dtl">Detail <i class="bi bi-arrows-angle-expand"></i></span></h4>
+      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4>
       <div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
-      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances<span class="dtl" style="margin-left:auto">Detail <i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
+      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
     h += `<div class="ben-right"><div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
     h += `<div class="ben-card static"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
