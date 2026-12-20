@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v65)</title>
+<title>Leave Request Portal (v67)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -828,6 +828,13 @@
   .rd-h { display:flex; align-items:center; gap:10px; } .rd-edit { border:0; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); width:26px; height:26px; border-radius:50%; cursor:pointer; display:grid; place-items:center; font-size:11px; padding:0; } .rd-edit:hover { background: color-mix(in srgb, var(--accent) 32%, transparent); }
   .rd-in { width:100%; box-sizing:border-box; border:0; background: var(--input); color: var(--text); font:inherit; font-size:13.5px; padding:8px 10px; border-radius:10px; margin-top:2px; outline:none; } .rd-in:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent); }
   .rd-act { display:flex; gap:10px; margin-top:16px; } .rd-act .btn { height:38px; padding:0 18px; }
+  .rq-cancel { border:0; background:none; color: var(--muted); width:22px; height:22px; margin-left:6px; border-radius:50%; cursor:pointer; font-size:11px; padding:0; vertical-align:middle; } .rq-cancel:hover { background: color-mix(in srgb, #ef4444 20%, transparent); color:#ef4444; }
+  #cancelModal { align-items:center; justify-content:center; } .cn-box { max-width:400px; width:calc(100% - 32px); padding:24px 22px 20px; text-align:center; border-radius:20px; }
+  .cn-ic { width:52px; height:52px; border-radius:50%; margin:0 auto 10px; display:grid; place-items:center; font-size:24px; color:#f59e0b; background: color-mix(in srgb, #f59e0b 18%, transparent); } .cn-box h3 { margin:0 0 12px; font-size:18px; font-weight:800; }
+  .cn-sum { background: var(--input); border-radius:14px; padding:12px 14px; font-size:14px; } .cn-sum b { margin:0 8px 0 6px; } .cn-d { color: var(--muted); font-size:13px; margin-top:4px; }
+  .cn-note { font-size:12.5px; color: var(--muted); margin:12px 0 16px; } .cn-act { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; } .cn-act .btn { height:40px; padding:0 18px; }
+  .btn.danger { background:#ef4444; color:#fff; } .btn.danger:hover { background:#dc2626; } .btn.danger:disabled { opacity:.6; cursor:default; }
+  .cn-box { height:auto !important; max-height:90vh; border-radius:20px !important; box-shadow:0 20px 60px rgba(0,0,0,.45) !important; } #cancelModal.show .cn-box { animation: cnIn .2s ease both; } @keyframes cnIn { from { opacity:0; transform: scale(.94); } to { opacity:1; transform:none; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1042,6 +1049,15 @@
 </div>
 
 <!-- Leave Policies Modal (English only, data from the Policies flow) -->
+<div class="modal-backdrop" id="cancelModal" role="alertdialog" aria-modal="true" aria-labelledby="cnTitle">
+  <div class="modal-box cn-box">
+    <div class="cn-ic"><i class="bi bi-exclamation-triangle-fill"></i></div>
+    <h3 id="cnTitle">Cancel this request?</h3>
+    <div class="cn-sum" id="cnSum"></div>
+    <p class="cn-note">The request will be marked as <b>Cancelled</b>. This cannot be undone from here.</p>
+    <div class="cn-act"><button type="button" class="btn" id="cnKeep">Keep it</button><button type="button" class="btn danger" id="cnYes"><i class="bi bi-x-circle"></i>Yes, cancel request</button></div>
+  </div>
+</div>
 <div class="modal-backdrop" id="benModal" role="dialog" aria-modal="true" aria-labelledby="benTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
@@ -1093,8 +1109,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v65";
-  const APP_BUILD = "2026-12-20q";
+  const APP_VERSION = "v67";
+  const APP_BUILD = "2026-12-20s";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1102,6 +1118,8 @@
   const TRAVEL_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/30/workflows/0a80bf5a31f34f488171f0dd37d91775/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TiH-9DAZGz7aI6zz2fHq308UKT3jH5Y3cwwO1F1qZK0";
   const RESOURCE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/10/workflows/0ed189b11bec494f977aab40910d45a1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7irP1HpMB_rJKRWT4rI17f6u0lbPeE3bZVbuC7knr4Y";
   // Power Automate HTTP flow that updates ONLY the caller's own row (phone/address/education). Paste its URL here.
+  // Power Automate HTTP flow that cancels the caller's own request (paste URL here)
+  const CANCEL_URL = "";
   const RESOURCE_UPDATE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/991121adb6b448da8421d28240cd49a2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TG8pC9d4VPeI0Mp4YMc1ElYubt0LlIthh2jY9wF80m8";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1801,6 +1819,27 @@
       </div>
     </div>`;
   }
+  const canCancel = r => { const c = statusCat(String(r.status || "")); if (c !== "approved" && c !== "pending") return false; const e = parseDate(r.end) || parseDate(r.start); if (!e) return false; const t = new Date(); t.setHours(0, 0, 0, 0); return e >= t; };
+  let cnReq = null;
+  function openCancel(r) {
+    cnReq = r; const a = parseDate(r.start), b = parseDate(r.end) || a; let wd = 0;
+    if (a && b) for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
+    $("cnSum").innerHTML = `<div><i class="bi ${typeOf(r.type).i}"></i><b>${esc(r.type)}</b><span class="durchip ${wd <= 1 ? "d1" : wd <= 3 ? "d3" : "dl"}">${wd} ${wd === 1 ? "day" : "days"}</span></div><div class="cn-d">${fmtDate(r.start)}${r.end && fmtDate(r.end) !== fmtDate(r.start) ? " &rarr; " + fmtDate(r.end) : ""}</div><div class="cn-d">${esc(String(r.status || ""))}</div>`;
+    $("cnYes").disabled = false; $("cnYes").classList.remove("busy"); $("cancelModal").classList.add("show");
+  }
+  const closeCancel = () => { $("cancelModal").classList.remove("show"); cnReq = null; };
+  $("cnKeep").onclick = closeCancel; $("cancelModal").addEventListener("click", e => { if (e.target === $("cancelModal")) closeCancel(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $("cancelModal").classList.contains("show")) closeCancel(); });
+  $("cnYes").onclick = async () => {
+    const r = cnReq; if (!r) return; const b = $("cnYes"); b.disabled = true; b.classList.add("busy");
+    try {
+      if (!CANCEL_URL) throw new Error("the cancel flow is not configured yet");
+      const accessToken = await getToken();
+      await postJSON(CANCEL_URL, { accessToken, clientVersion: APP_VERSION, id: r.id || r.requestId || r.ID || "", type: r.type, startDate: r.start, endDate: r.end || r.start, created: r.created, message: r.message || "" });
+      r.status = "Cancelled"; closeCancel(); renderAll(); toast("Request cancelled", true);
+    } catch (e) { b.disabled = false; b.classList.remove("busy"); toast("Could not cancel: " + e.message, false); }
+  };
+  $("tbody").addEventListener("click", e => { const b = e.target.closest(".rq-cancel"); if (!b) return; const r = REQUESTS[+b.dataset.i]; if (r) openCancel(r); });
   function renderTable() {
     const ft = $("fType").value, fs = $("fStatus").value;
     const skey = r => { const d = parseDate(r.start); return d ? d.getTime() : 0; }, ckey = r => { const c = parseDate(r.created); return c ? c.getTime() : 0; };
@@ -1829,7 +1868,7 @@
         <td class="nw"><span class="date-full">${fmtDate(r.start)}</span><span class="date-short">${fmtDateShort(r.start)}</span></td>
         <td class="nw"><span class="date-full">${fmtDate(r.end || r.start)}</span><span class="date-short">${fmtDateShort(r.end || r.start)}</span></td>
         <td class="nw">${dur}</td>
-        <td class="nw"><span class="st ic ${cls}"><i class="bi ${gi[1]}" style="color:${gi[2]}"></i>${esc(st)}</span></td>
+        <td class="nw"><span class="st ic ${cls}"><i class="bi ${gi[1]}" style="color:${gi[2]}"></i>${esc(st)}</span>${canCancel(r) ? `<button type="button" class="rq-cancel" data-i="${REQUESTS.indexOf(r)}" data-tip="Cancel this request" aria-label="Cancel this request"><i class="bi bi-x-lg"></i></button>` : ""}</td>
         <td class="nw"><span class="date-full">${cr.full}</span><span class="date-short">${cr.short}</span></td>
         <td>${renderMsgCell(r)}</td>
       </tr>`;
@@ -2148,12 +2187,12 @@
         <div><div class="nm">${esc(r.name)}</div><div class="sub">${r.email ? esc(r.email) : ""}</div>
         <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${r.role ? `<span class="tag">${esc(r.role)}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
       <div class="rd-cols">
-        <div><h3 class="rd-h">Associate Information${mine && !editing ? '<button type="button" class="rd-edit" id="rdEdit" data-tip="Edit my info" aria-label="Edit my info"><i class="bi bi-pencil-fill"></i></button>' : ""}</h3><div class="assoc${bank ? " hasbank" : ""}"><div class="infgrid">
+        <div><h3 class="rd-h">Associate Information${mine && !editing ? '<button type="button" class="rd-edit" id="rdEdit" data-tip="Edit my info" aria-label="Edit my info"><i class="bi bi-pencil-fill"></i></button>' : ""}</h3><div class="assoc${bank || editing ? " hasbank" : ""}"><div class="infgrid">
           ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
           ${editing ? einp("bi-geo-alt", "Home Address", "rdAddr", r.address) : inf("bi-geo-alt", "Home Address", r.address)}${editing ? einp("bi-mortarboard", "Education", "rdEdu", r.education) : inf("bi-mortarboard", "Education", r.education)}
           <div class="inf"><i class="bi bi-person-plus"></i><div><small>Onboard</small><div class="v">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${senTxt ? ` <span class="tag" style="margin:0 0 0 4px">${esc(senTxt)}</span>` : ""}</div></div></div>
           ${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
-        </div>${bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
+        </div>${editing ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
           ${inf("bi-people", "Group / Allocation", grp)}
           <div class="inf"><i class="bi bi-person-badge"></i><div><small>Manager / Coach</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
@@ -2701,7 +2740,7 @@
     if (e.target.closest("#rdEdit")) { resEdit = true; resEditKey = r.key; renderResDetail(); const i = $("rdPhone"); if (i) i.focus(); return; }
     if (e.target.closest("#rdCancel")) { resEdit = false; renderResDetail(); return; }
     const sv = e.target.closest("#rdSave"); if (!sv) return;
-    const vals = { phone: $("rdPhone").value.trim(), address: $("rdAddr").value.trim(), education: $("rdEdu").value.trim() };
+    const vals = { phone: $("rdPhone").value.trim(), address: $("rdAddr").value.trim(), education: $("rdEdu").value.trim(), bankName: $("rdBank").value.trim(), bankAccount: $("rdAcct").value.trim() };
     sv.disabled = true; sv.classList.add("busy");
     try {
       if (!RESOURCE_UPDATE_URL) throw new Error("the update flow is not configured yet");
