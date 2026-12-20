@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v67)</title>
+<title>Leave Request Portal (v69)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1109,8 +1109,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v67";
-  const APP_BUILD = "2026-12-20s";
+  const APP_VERSION = "v69";
+  const APP_BUILD = "2026-12-20u";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1119,7 +1119,7 @@
   const RESOURCE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/10/workflows/0ed189b11bec494f977aab40910d45a1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7irP1HpMB_rJKRWT4rI17f6u0lbPeE3bZVbuC7knr4Y";
   // Power Automate HTTP flow that updates ONLY the caller's own row (phone/address/education). Paste its URL here.
   // Power Automate HTTP flow that cancels the caller's own request (paste URL here)
-  const CANCEL_URL = "";
+  const CANCEL_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/e25d44e14a85419f810dd23649dca9e4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=B1K3GbtHruPSgO8bAsCPp3CmvayFl8YwjCD0ueldBOs";
   const RESOURCE_UPDATE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/991121adb6b448da8421d28240cd49a2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TG8pC9d4VPeI0Mp4YMc1ElYubt0LlIthh2jY9wF80m8";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1820,6 +1820,7 @@
     </div>`;
   }
   const canCancel = r => { const c = statusCat(String(r.status || "")); if (c !== "approved" && c !== "pending") return false; const e = parseDate(r.end) || parseDate(r.start); if (!e) return false; const t = new Date(); t.setHours(0, 0, 0, 0); return e >= t; };
+  const reqIdOf = r => { for (const k of Object.keys(r)) if (/^request_?id$/i.test(k.replace(/[^a-z0-9_]/gi, ""))) return r[k]; return r.id || r.ID || ""; };
   let cnReq = null;
   function openCancel(r) {
     cnReq = r; const a = parseDate(r.start), b = parseDate(r.end) || a; let wd = 0;
@@ -1834,8 +1835,9 @@
     const r = cnReq; if (!r) return; const b = $("cnYes"); b.disabled = true; b.classList.add("busy");
     try {
       if (!CANCEL_URL) throw new Error("the cancel flow is not configured yet");
+      if (!reqIdOf(r)) throw new Error("this request has no RequestID in the data returned by the flow");
       const accessToken = await getToken();
-      await postJSON(CANCEL_URL, { accessToken, clientVersion: APP_VERSION, id: r.id || r.requestId || r.ID || "", type: r.type, startDate: r.start, endDate: r.end || r.start, created: r.created, message: r.message || "" });
+      await postJSON(CANCEL_URL, { accessToken, clientVersion: APP_VERSION, requestId: reqIdOf(r), type: r.type, startDate: r.start, endDate: r.end || r.start, created: r.created, message: r.message || "" });
       r.status = "Cancelled"; closeCancel(); renderAll(); toast("Request cancelled", true);
     } catch (e) { b.disabled = false; b.classList.remove("busy"); toast("Could not cancel: " + e.message, false); }
   };
