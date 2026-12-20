@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v52)</title>
+<title>Leave Request Portal (v53)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -86,7 +86,7 @@
   .spacer { flex: 1; }
   .hello { color:var(--muted); font-size:13.5px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
   .hello .ico { width:22px; height:22px; object-fit:contain; }
-  .hello b { color: var(--text); }
+  .hello b { color: var(--text); } .hello .hey { display:none; }
   .iconbtn { border:0; background:none; color: var(--muted); padding:4px; display:grid; place-items:center; cursor:pointer; font-size:19px; transition: transform .15s, color .15s; }
   .iconbtn:hover { color: var(--accent); transform: scale(1.07); }
   .avwrap { position:relative; }
@@ -370,7 +370,7 @@
   .st { display:inline-flex; align-items:center; gap:7px; font-weight:600; }
   .pol-click { cursor:pointer; } .pol-flash { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius:8px; transition: background .4s; }
   .st.ic::before { display:none; } .st.ic i { font-size:14px; flex:none; }
-  tr.grp td { padding:12px 8px 6px; font-weight:800; font-size:12.5px; border-bottom:0; background:transparent; } tr.grp td i { margin-right:8px; } tr.grp .gc { margin-left:8px; font-size:11px; font-weight:700; color:var(--muted); background: var(--input); border-radius:999px; padding:1px 8px; }
+  tr.grp { cursor:pointer; } tr.grp .gch { margin:0 0 0 auto !important; color:var(--muted); font-size:12px; } tr.grp td { display:table-cell; padding:12px 8px 6px; font-weight:800; font-size:12.5px; border-bottom:0; background:transparent; } tr.grp td i { margin-right:8px; } tr.grp .gc { margin-left:8px; font-size:11px; font-weight:700; color:var(--muted); background: var(--input); border-radius:999px; padding:1px 8px; }
   .st::before { content:""; width:8px; height:8px; border-radius:50%; background: var(--muted); flex:none; }
   .st.ok::before { background: var(--ok); } .st.bad::before { background: var(--bad); } .st.wait::before { background: var(--warn); }
 
@@ -491,9 +491,11 @@
   .tvc .xl { display:flex; margin-top:4px; } .tvc .xl span { flex:1; text-align:center; font-size:10px; color: var(--muted); } .tvc .xl span.hi { color: var(--text); font-weight:800; }
   .tv-pager { display:flex; align-items:center; justify-content:center; gap:8px; }
   .tv-cnt { justify-items:center; text-align:center; } .tv-cnt .vl { align-items:center; }
-  .tv-bd { background:#3b82f6 !important; }
+  .tv-bd { background:#3b82f6 !important; } .nx-bdg { margin-left:8px; font-size:10px; font-weight:800; color:#fff; background:var(--accent); border-radius:999px; padding:1px 8px; vertical-align:middle; }
+  .tv-trip.next { background:none !important; box-shadow:none !important; margin:0 !important; padding:inherit; }
+  .ben-card { position:relative; } .ben-card .dtl { position:absolute !important; top:10px; right:12px; margin:0 !important; transform:none !important; z-index:2; } .ben-card.ins h4, #tvCard h4 { padding-right:70px; }
   .ben-grid > *, .ben-right > * { min-width:0; max-width:100%; box-sizing:border-box; } #tvCard { width:100%; display:flex; flex-direction:column; align-items:stretch; text-align:left; } #tvCard .tv-trip { width:100%; }
-  @media (max-width: 1000px) { .ben-card h4 { justify-content:center; position:relative; } .ben-card h4 .dtl { position:absolute; right:0; top:50%; transform:translateY(-50%); margin:0; } .ben-card.rent h4 .cnt { margin-left:8px; } } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
+  @media (max-width: 1000px) { .ben-card h4 { justify-content:center; position:relative; }  .ben-card.rent h4 .cnt { margin-left:8px; } } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
   .cpb { margin-left:5px; font-size:12px; color: var(--muted); cursor:pointer; opacity:.7; } .cpb:hover { color: var(--accent); opacity:1; }
   .ct-hd .ct-logo { background:#fff; border-radius:8px; padding:4px 8px; }
   .ben-card.static .ct-org { padding:9px 0; } .ben-card.static .ct-hd { min-height:28px; margin-bottom:2px; gap:8px; } .ben-card.static .ct-hd .ct-logo { max-height:26px; padding:2px 6px; } .ben-card.static .ct-row { padding:6px 0; gap:8px; } .ben-card.static .ct-r { font-size:12.5px; } .ben-card.static .ct-l { font-size:12px; margin-top:0; }
@@ -576,7 +578,7 @@
   .yr-h { font-size:11px; font-weight:800; color: var(--muted); margin:8px 0 2px 4px; display:flex; align-items:center; gap:6px; } .yr-h small { font-weight:700; opacity:.75; } .org-col .yr-h:first-of-type { margin-top:0; }
   @media (max-width: 1100px) { .org-merge, .org-col.merge { display:flex; flex-direction:column; gap:10px; min-width:0; } }
   @media (max-width: 760px) { .org-row7 .org-av .rav { --s:22px !important; } .org-inl { gap:6px; } .org-row7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .org-col.merge { gap:8px; } }
-  .res-overview .yrnav { background:none; } #resYear .ctl { background:transparent !important; box-shadow:none !important; border:0 !important; } #resYear .chev { display:none !important; }
+  .res-overview .yrnav { background:none; } .res-overview > *:has(#resYear .ddm.show) { z-index:60 !important; } #resYear .ddm { background: var(--pop) !important; box-shadow: var(--shadow); } #resYear .ctl { background:transparent !important; box-shadow:none !important; border:0 !important; } #resYear .chev { display:none !important; }
   .res-main[hidden] { display:none; }
   .res-main { display:grid; grid-template-columns: minmax(300px, 400px) 1fr; gap:18px; align-items:stretch; height: min(660px, 82vh); grid-template-rows: minmax(0, 1fr); }
   .res-main > * { min-height:0; }
@@ -750,8 +752,8 @@
     .grid { grid-template-columns: 1fr 1fr; align-items: start; }
     .grid > .panel.p-bal, .grid > .p-create { grid-column:auto; grid-row:auto; }
     .grid > .p-hist { grid-column: 1 / -1; grid-row:auto; }
-    .p-hist .histbody { display:block; }
-    .p-hist .legend { border-top:1px solid var(--border); padding-top:12px; margin-top:10px; }
+    .p-hist .histbody { display:flex; flex-direction:row; flex-wrap:wrap; gap:12px 24px; align-items:flex-start; }
+    .p-hist .histbody > div:first-child { flex:1 1 440px; min-width:0; } .p-hist .legend { flex:1 1 280px; min-width:0; border-top:0; margin-top:0; padding-top:0; align-self:center; }
     table { min-width: 0; font-size: 12.5px; }
     th, td { padding: 9px 8px; }
     .msgtxt, .ap-comment { max-width: 180px; }
@@ -761,17 +763,16 @@
   @media (max-width: 760px) {
     body { padding-left:12px; padding-right:12px; }
     .top-header { padding: 8px 12px; gap: 8px; }
-    .hello .hi { display: none; }
-    .nav-btn span { display:none; } .nav-btn { padding:0 14px; flex-direction:column; justify-content:center; gap:1px; } .nav-btn i { font-size:19px; } .nav-btn.active span { display:block; font-size:8.5px; line-height:1; font-weight:800; white-space:nowrap; } .nav-group { flex-wrap:nowrap; }
+    .hello .hi, .hello .ico { display: none; } .hello .hey { display:inline; } .hello { gap:4px; font-size:13px; } .hello b { max-width:84px; overflow:hidden; text-overflow:ellipsis; } .top-header { flex-wrap:nowrap; gap:4px !important; } .nav-group { gap:0 !important; min-width:0; } .spacer { min-width:0; }
+    .nav-btn span { display:none; } .nav-btn { padding:0 10px; flex-direction:column; justify-content:center; gap:1px; } .nav-btn i { font-size:19px; } .nav-btn.active span { display:block; font-size:8.5px; line-height:1; font-weight:800; white-space:nowrap; } .nav-group { flex-wrap:nowrap; }
     .grid { grid-template-columns: 1fr; gap:14px; }
-    .p-hist .histbody { display:block; }
-    .p-hist .legend { border-top:1px solid var(--border); padding-top:12px; margin-top:10px; }
+    .p-hist .legend { border-top:1px solid var(--border); padding-top:12px; margin-top:4px; flex-basis:100%; }
     .panel { padding:18px; }
     .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
     .actions .btn { flex:1; justify-content:center; }
     .pop { width:100%; min-width:0; }
-    .filters, .filters .dd { width:100%; }
-    .filters .ddm { left:0; right:0; width:auto; }
+    .filters { width:100%; flex-wrap:nowrap; gap:8px; } .filters .dd { flex:1 1 0; min-width:0; width:auto; }
+    .filters .ddm { left:0; right:auto; width:max-content; min-width:100%; max-width:90vw; }
     th, td { padding: 8px 6px; font-size: 12px; }
     .msgtxt, .ap-comment { max-width: 130px; }
   }
@@ -792,7 +793,7 @@
     <div class="spacer"></div>
     <div class="hello">
       <img class="ico" src="https://cdn-icons-png.flaticon.com/512/9267/9267412.png" alt="" onerror="this.style.display='none'">
-      <span class="hi">Hello, </span><b id="helloName">User</b>
+      <span class="hi">Hello, </span><span class="hey">Hey</span><b id="helloName">User</b>
     </div>
     <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
     <div class="avwrap">
@@ -1014,7 +1015,7 @@
 <div class="modal-backdrop" id="holidayModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
   <div class="modal-box hol-box">
     <div class="modal-hd">
-      <div style="display:flex;align-items:center;gap:12px"><h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays &amp; Events</span></h3><div class="langtog" id="holView"><button type="button" class="on" data-v="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-1x2-fill"></i></button><button type="button" data-v="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div><div class="hol-filt"><div class="dd compact" id="holType"></div><div class="yrnav" id="holYr"></div></div></div>
+      <div style="display:flex;align-items:center;gap:12px"><h3 id="holTitle"><i class="bi bi-calendar-event" style="color:var(--accent)"></i><span>Holidays &amp; Events</span></h3><div class="langtog" id="holView"><button type="button" class="on" data-v="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-1x2-fill"></i></button><button type="button" data-v="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div><div class="hol-filt"><div class="langtog" id="holType"><button type="button" class="on" data-t="">All</button><button type="button" data-t="holiday">Holiday only</button></div><div class="yrnav" id="holYr"></div></div></div>
       <div style="display:flex;align-items:center;gap:8px"><div id="holLoc"></div>
       <button type="button" class="modal-close" id="closeHolidays" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
     </div>
@@ -1027,8 +1028,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v52";
-  const APP_BUILD = "2026-12-20d";
+  const APP_VERSION = "v53";
+  const APP_BUILD = "2026-12-20e";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1333,7 +1334,7 @@
 
   // ----- Holidays popup: current year + future, location filter, one-year calendars -----
   let holLoc = "", holScroll = true, holView = "card", holYear = null, holType = "", holTblInit = false;
-  const typeOk = x => !holType || (holType === "event" ? isEventT(x.h.type) : /holiday/i.test(x.h.type) && !isEventT(x.h.type));
+  const typeOk = x => !holType || (/holiday/i.test(x.h.type) && !isEventT(x.h.type));
   const FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
   const flagKey = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? "US" : "VN";
   const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
@@ -1432,12 +1433,11 @@
     try { await loadHolidays(force); updateHolBadge(); } catch (e) { toast("Holidays load failed: " + e.message, false); }
     renderHolidays(); scrollToCurrentMonth();
   }
-  $("holView").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; holView = b.dataset.v; if (holView === "table" && !holTblInit) { holTblInit = true; holType = "holiday"; $("holType").value = "holiday"; } $("holView").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolYr(); renderHolidayCal(); if (holView === "card") scrollToCurrentMonth(); };
+  $("holView").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b) return; holView = b.dataset.v; $("holView").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolYr(); renderHolidayCal(); if (holView === "card") scrollToCurrentMonth(); };
   const setHolYear = y => { holYear = y; renderHolYr(); renderHolidayCal(); $("holidayBody").scrollTop = 0; };
   $("holYr").onclick = e => { const b = e.target.closest("[data-yd]"); if (!b || b.disabled) return; const ys = holYears(), i = ys.indexOf(holYear ?? new Date().getFullYear()) + (+b.dataset.yd); if (ys[i] !== undefined) setHolYear(ys[i]); };
   $("holYr").onchange = e => { if (e.target.id === "holYsel") setHolYear(+e.target.value); };
-  makeDD("holType", [{ v: "", c: "", n: "All types", i: "bi-grid" }, { v: "holiday", c: "", n: "Holiday", i: "bi-calendar-event" }, { v: "event", c: "", n: "Event", i: "bi-stars" }], "");
-  $("holType").onchange = () => { holType = $("holType").value; renderHolidayCal(); $("holidayBody").scrollTop = 0; if (holView === "card") scrollToCurrentMonth(); };
+  $("holType").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return; holType = b.dataset.t; $("holType").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolidayCal(); $("holidayBody").scrollTop = 0; if (holView === "card") scrollToCurrentMonth(); };
   $("openHolidays").onclick = () => openHolidays(false);
   $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
   $("holidayModal").onclick = e => { if (e.target === $("holidayModal")) $("holidayModal").classList.remove("show"); };
@@ -1695,7 +1695,7 @@
     renderLegend();
   }
 
-  const statusCat = s => /approv/i.test(s) ? "approved" : /rej|den/i.test(s) ? "rejected" : /cancel/i.test(s) ? "canceled" : "pending";
+  const statusCat = s => /wait|pend|submit/i.test(s) ? "pending" : /approv/i.test(s) ? "approved" : /rej|den/i.test(s) ? "rejected" : /cancel/i.test(s) ? "canceled" : "pending";
   function fmtCreated(v) {
     const d = parseDate(v); if (!d) return { full:"", short:"" };
     const h = d.getHours(), h12 = h % 12 || 12, ap = h < 12 ? "AM" : "PM";
@@ -1743,10 +1743,11 @@
     $("pCount").textContent = "( " + all.length + (all.length !== REQUESTS.length ? " / " + REQUESTS.length : "") + " )";
     const SINFO = { pending: ["Waiting", "bi-clock-fill", "#f59e0b"], approved: ["Approved", "bi-check-circle-fill", "#22c55e"], rejected: ["Rejected", "bi-x-circle-fill", "#ef4444"], canceled: ["Cancelled", "bi-x-circle-fill", "#8b8f98"] };
     const gcount = {}; all.forEach(r => { const k = statusCat(String(r.status || "")); gcount[k] = (gcount[k] || 0) + 1; });
-    let lastG = null;
+    let lastG = null; const col = window.__gCol = window.__gCol || {};
     $("tbody").innerHTML = rows.length ? rows.map(r => {
       const gk = statusCat(String(r.status || "")), gi = SINFO[gk]; let gh = "";
-      if (gk !== lastG) { lastG = gk; gh = `<tr class="grp"><td colspan="7"><i class="bi ${gi[1]}" style="color:${gi[2]}"></i>${gi[0]}<span class="gc">${gcount[gk]}</span></td></tr>`; }
+      if (gk !== lastG) { lastG = gk; gh = `<tr class="grp" data-g="${gk}"><td colspan="7"><i class="bi ${gi[1]}" style="color:${gi[2]}"></i>${gi[0]}<span class="gc">${gcount[gk]}</span><i class="bi ${col[gk] ? "bi-chevron-right" : "bi-chevron-down"} gch"></i></td></tr>`; }
+      if (col[gk]) return gh;
       const t = typeOf(r.type), st = String(r.status || ""), cls = { approved:"ok", rejected:"bad", pending:"wait", canceled:"off" }[statusCat(st)];
       const a = parseDate(r.start), b = parseDate(r.end) || a;
       let dur = "-";
@@ -1768,6 +1769,7 @@
     const sa = $("showAll"); sa.hidden = all.length <= 10; sa.textContent = showAllRows ? "Show less" : "Show all (" + all.length + ")";
   }
   function renderAll() { renderHistory(); renderTable(); }
+  $("tbody").addEventListener("click", e => { const g = e.target.closest("tr.grp"); if (!g) return; const c = window.__gCol = window.__gCol || {}; c[g.dataset.g] = !c[g.dataset.g]; renderTable(); });
   $("fType").onchange = () => { showAllRows = false; renderTable(); };
   $("fStatus").onchange = () => { showAllRows = false; renderTable(); };
   $("legend").onclick = e => { const el = e.target.closest(".lg"); if (el) { selectedHistoryType = el.dataset.c; renderHistory(); } };
@@ -2371,7 +2373,7 @@
   function tvArea(vals, labels, hi) {
     const n = vals.length, X = i => ((i + .5) / n * 100).toFixed(2), Y = v => (100 - v * 0.72).toFixed(2); const isHi = i => Array.isArray(hi) ? hi.includes(i) : i === hi;
     const pts = vals.map((v, i) => X(i) + "," + Y(v)).join(" ");
-    return `<div class="tvc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="tvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><polygon points="0,100 0,${Y(vals[0])} ${pts} 100,${Y(vals[n - 1])} 100,100" fill="url(#tvg)"/><polyline points="0,${Y(vals[0])} ${pts} 100,${Y(vals[n - 1])}"/></svg>
+    return `<div class="tvc"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="tvh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="${X(0)}%" stop-color="#fff"/><stop offset="${X(n - 1)}%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="tvs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset="${X(0)}%" style="stop-color:var(--accent)"/><stop offset="${X(n - 1)}%" style="stop-color:var(--accent)"/><stop offset="100%" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient><mask id="tvm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="url(#tvh)"/></mask><linearGradient id="tvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><polygon points="0,100 0,${Y(vals[0])} ${pts} 100,${Y(vals[n - 1])} 100,100" fill="url(#tvg)" mask="url(#tvm)"/><polyline style="stroke:url(#tvs)" points="0,${Y(vals[0])} ${pts} 100,${Y(vals[n - 1])}"/></svg>
       <div class="cols">${vals.map(v => `<i style="--t:${Y(v)}%"></i>`).join("")}</div>
       ${vals.map((v, i) => `<span class="dot${isHi(i) ? " hi" : ""}" style="left:${X(i)}%;top:${Y(v)}%"></span><span class="pv" style="left:${X(i)}%;top:${Y(v)}%">${v}%</span>`).join("")}</div>
       <div class="xl">${labels.map((l, i) => `<span class="${isHi(i) ? "hi" : ""}">${esc(l)}</span>`).join("")}</div></div>`;
@@ -2400,7 +2402,7 @@
         <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), hiIdx) : ""}</div>
         <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
       ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
-      <div>${gs.length ? gs.map(g => `<div class="tv-trip${g.trip === nextKey ? " next" : ""}"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
+      <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt"><span>${esc(tvTitle(g.trip))}${g.trip === nextKey ? '<span class="nx-bdg">Next</span>' : ""}</span><small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
   }
   $("benGrid").addEventListener("click", e => {
     const cp = e.target.closest("[data-copy]");
