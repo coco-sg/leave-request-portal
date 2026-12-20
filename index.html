@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v60)</title>
+<title>Leave Request Portal (v61)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -85,6 +85,7 @@
   }
   @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .nav-btn { height:42px !important; border-radius:10px; line-height:1.15; } .top-header { padding-top:2px !important; padding-bottom:2px !important; } }
   @media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) { .nav-btn { height:34px !important; border-radius:10px; } .top-header { padding-top:6px !important; padding-bottom:6px !important; } }
+  @media (max-width: 760px) { .nav-btn { height:36px !important; } .top-header { padding-top:5px !important; padding-bottom:5px !important; } }
   .spacer { flex: 1; }
   .hello { color:var(--muted); font-size:13.5px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
   .hello .ico { width:22px; height:22px; object-fit:contain; }
@@ -764,7 +765,7 @@
   #refresh.busy i { animation: spin .8s linear infinite; }
 
   @media (max-width: 1100px) {
-    .grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    .grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
     .grid > .panel.p-bal, .grid > .p-create { grid-column:auto; grid-row:auto; }
     .grid > .p-hist { grid-column: 1 / -1; grid-row:auto; }
     .p-hist .histbody { display:flex; flex-direction:row; flex-wrap:wrap; gap:12px 24px; align-items:flex-start; }
@@ -1046,8 +1047,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v60";
-  const APP_BUILD = "2026-12-20l";
+  const APP_VERSION = "v61";
+  const APP_BUILD = "2026-12-20m";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
