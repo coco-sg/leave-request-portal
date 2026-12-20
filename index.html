@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v61)</title>
+<title>Leave Request Portal (v62)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -793,6 +793,38 @@
     th, td { padding: 8px 6px; font-size: 12px; }
     .msgtxt, .ap-comment { max-width: 130px; }
   }
+
+  /* ===== Timesheet / Office Days ===== */
+  .ts-panel { padding:18px 18px 14px; }
+  .ts-head { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .ts-ttl { display:flex; gap:12px; align-items:center; min-width:0; flex:1 1 320px; } .ts-ttl > i { font-size:28px; color: var(--accent); } .ts-ttl h2 { margin:0; font-size:20px; font-weight:800; } .ts-ttl .sub { font-size:12.5px; color: var(--muted); margin-top:2px; }
+  .ts-ctl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .ts-nav { display:inline-flex; align-items:center; gap:2px; background: var(--input); border-radius:12px; padding:3px; font-weight:800; font-size:13.5px; } .ts-nav span { min-width:120px; text-align:center; } .ts-nav button { border:0; background:none; color: var(--text); width:30px; height:30px; border-radius:9px; cursor:pointer; } .ts-nav button:hover { background: var(--glass-strong); }
+  .ts-btn { border:0; background: var(--input); color: var(--text); font:inherit; font-weight:700; font-size:13px; height:36px; padding:0 14px; border-radius:12px; cursor:pointer; } .ts-btn.ico { width:36px; padding:0; } .ts-btn:hover { background: var(--glass-strong); }
+  .ts-q { border:0; background: var(--input); color: var(--text); font:inherit; font-size:13px; height:36px; padding:0 12px; border-radius:12px; width:150px; min-width:0; outline:none; }
+  .ts-chip { font-size:12px; font-weight:700; color: var(--muted); min-width:74px; } .ts-chip.err { color: var(--bad); cursor:pointer; } .ts-chip.ok { color: var(--ok); }
+  .ts-legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color: var(--muted); margin-bottom:10px; } .ts-legend span { display:inline-flex; align-items:center; gap:6px; } .ts-dot { width:14px; height:14px; border-radius:5px; display:inline-grid; place-items:center; font-size:8px; font-weight:800; color:#fff; }
+  .ts-wrap { overflow:auto; max-height:calc(100vh - 290px); min-height:180px; border-radius:14px; -webkit-overflow-scrolling:touch; }
+  .ts-tbl { border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-size:12px; }
+  .ts-tbl th, .ts-tbl td { padding:0; text-align:center; }
+  .ts-tbl thead th { position:sticky; top:0; z-index:3; background: var(--pop); height:42px; min-width:32px; font-weight:700; color: var(--muted); border-bottom:1px solid var(--border); } .ts-tbl thead th small { display:block; font-size:9.5px; font-weight:700; opacity:.8; } .ts-tbl thead th b { font-size:12.5px; color: var(--text); }
+  .ts-tbl th.wk, .ts-tbl td.wk { background: color-mix(in srgb, var(--muted) 10%, transparent); } .ts-tbl thead th.wk { background: color-mix(in srgb, var(--muted) 14%, var(--pop)); }
+  .ts-tbl th.today b { color: var(--accent); } .ts-tbl th.today { box-shadow: inset 0 -2px 0 var(--accent); } .ts-tbl td.today { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--accent) 50%, transparent), inset -1px 0 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  .ts-tbl .nm { position:sticky; left:0; z-index:2; background: var(--pop); text-align:left; min-width:150px; max-width:190px; padding:0 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ts-tbl thead .nm { z-index:4; }
+  .ts-tbl tbody tr:hover td, .ts-tbl tbody tr:hover .nm { background-color: color-mix(in srgb, var(--accent) 7%, transparent); } .ts-tbl tbody tr:hover .nm { background: color-mix(in srgb, var(--accent) 7%, var(--pop)); }
+  .ts-tbl tr.me .nm { font-weight:800; box-shadow: inset 3px 0 0 var(--accent); }
+  .ts-nmi { display:flex; align-items:center; gap:8px; height:34px; } .ts-nmi span.t { overflow:hidden; text-overflow:ellipsis; }
+  .ts-tbl td.c { height:34px; min-width:32px; cursor:pointer; border-bottom:1px solid color-mix(in srgb, var(--border) 50%, transparent); position:relative; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  .ts-tbl td.c .m { display:grid; place-items:center; width:24px; height:24px; margin:auto; border-radius:8px; font-size:9.5px; font-weight:800; color:#fff; }
+  .ts-tbl td.c:hover .m:empty { background: color-mix(in srgb, var(--ok) 22%, transparent); }
+  .ts-tbl td.c.has-note::after { content:""; position:absolute; top:3px; right:4px; border:3px solid transparent; border-top-color: var(--text); border-right-color: var(--text); opacity:.7; }
+  .ts-tbl td.c.pend { opacity:.6; }
+  .ts-tbl tfoot td, .ts-tbl tfoot th { position:sticky; bottom:0; z-index:3; background: var(--pop); height:30px; font-weight:800; font-size:12px; border-top:1px solid var(--border); } .ts-tbl tfoot th.nm { z-index:4; left:0; color: var(--muted); }
+  .st-Office { background: var(--ok); } .st-PTO { background:#f59e0b; } .st-SL { background:#ef4444; } .st-WFH { background:#3b82f6; }
+  .ts-menu { position:fixed; z-index:200; background: var(--pop); border:1px solid var(--border); border-radius:14px; box-shadow: var(--shadow); padding:8px; width:236px; } .ts-menu[hidden] { display:none; }
+  .ts-menu .h { font-size:11.5px; color: var(--muted); padding:2px 6px 6px; } .ts-menu button.o { display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; color: var(--text); font:inherit; font-size:13px; font-weight:700; padding:7px 8px; border-radius:9px; cursor:pointer; text-align:left; } .ts-menu button.o:hover, .ts-menu button.o.on { background: var(--glass-strong); }
+  .ts-menu input { width:100%; box-sizing:border-box; border:0; background: var(--input); color: var(--text); font:inherit; font-size:12.5px; padding:8px 10px; border-radius:9px; margin-top:6px; outline:none; }
+  @media (max-width: 760px) { .ts-panel { padding:12px 10px; } .ts-tbl .nm { min-width:104px; max-width:120px; padding:0 6px; } .ts-nmi .rav { display:none; } .ts-q { width:100%; flex:1 1 100%; order:9; } .ts-nav span { min-width:104px; } .ts-wrap { max-height:calc(100vh - 330px); } }
 </style>
 </head>
 <body class="loading boot">
@@ -954,11 +986,22 @@
 
   <!-- VIEW 2: Timesheet -->
   <section id="view-timesheet" class="view-section">
-    <div class="glass panel blank-page">
-      <i class="bi bi-clock-history"></i><h2>Timesheet</h2>
-      <p>This page is currently blank and ready for future modules</p>
+    <div class="glass panel ts-panel">
+      <div class="ts-head">
+        <div class="ts-ttl"><i class="bi bi-building-check"></i><div><h2>Office Days</h2><div class="sub">Tap a day to mark Office. Press and hold (or right-click) for PTO / SL / WFH and a note. Changes save automatically.</div></div></div>
+        <div class="ts-ctl">
+          <div class="ts-nav"><button type="button" id="tsPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="tsMonth"></span><button type="button" id="tsNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
+          <button type="button" class="ts-btn" id="tsToday">Today</button>
+          <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
+          <span class="ts-chip" id="tsChip"></span>
+          <button type="button" class="ts-btn ico" id="tsRefresh" aria-label="Refresh" data-tip="Refresh"><i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+      </div>
+      <div class="ts-legend" id="tsLegend"></div>
+      <div class="ts-wrap" id="tsWrap"><div class="empty">Loading...</div></div>
     </div>
   </section>
+  <div class="ts-menu" id="tsMenu" hidden></div>
 
   <!-- VIEW 4: Benefits (small dashboard cards, to be added) -->
   <section id="view-benefits" class="view-section">
@@ -1047,8 +1090,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v61";
-  const APP_BUILD = "2026-12-20m";
+  const APP_VERSION = "v62";
+  const APP_BUILD = "2026-12-20n";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1152,6 +1195,7 @@
       document.querySelectorAll(".view-section").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
       if (target === "cesbook" && typeof ensureResources === "function") ensureResources(false);
       if (target === "benefits" && typeof ensureBenefits === "function") ensureBenefits(false);
+      if (target === "timesheet" && typeof tsEnter === "function") tsEnter();
     });
   });
 
@@ -2223,6 +2267,152 @@
     }).catch(() => { const el = $("locMap"); if (el) el.innerHTML = '<div class="empty" style="padding:30px 0">Map unavailable - showing list only</div>'; });
   }
 
+
+  // ===== Timesheet / Office Days (SharePoint list office_days via Microsoft Graph) =====
+  const TS_HOST = "cesltd2.sharepoint.com", TS_SITE = "/sites/CESVNSharing2", TS_LIST = "office_days";
+  const TS_SCOPES = ["Sites.ReadWrite.All"];
+  const TS_DEMO = new URLSearchParams(location.search).has("tsdemo");
+  const TS_ST = [["Office", "bi-check-lg", ""], ["PTO", "", "PTO"], ["SL", "", "SL"], ["WFH", "", "WFH"]];
+  const TS = { month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), cells: new Map(), opt: new Map(), want: new Map(), run: new Set(), loaded: false, err: "", sid: "", lid: "", q: "", timer: null, scrolled: "", demo: new Map(), chipT: null };
+  const p2 = n => String(n).padStart(2, "0"), ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  const tsKey = (email, d) => String(email).toLowerCase() + "|" + d;
+  let sitesTok = { token: null, exp: 0 };
+  async function getSitesToken() {
+    if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return sitesTok.token;
+    await teamsReady;
+    const app = await getMsal(); let token = null;
+    if (inTeams) {
+      try { token = (await app.ssoSilent({ scopes: TS_SCOPES, loginHint })).accessToken; } catch (e) { console.warn("ssoSilent(sites) fail", e); }
+      if (!token) token = await microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint) + "&scopes=" + encodeURIComponent(TS_SCOPES.join(",")), width: 600, height: 535 });
+    } else {
+      const acc = app.getAllAccounts()[0];
+      try { if (acc) token = (await app.acquireTokenSilent({ scopes: TS_SCOPES, account: acc })).accessToken; } catch (_) {}
+      if (!token) token = (await app.loginPopup({ scopes: TS_SCOPES })).accessToken;
+    }
+    sitesTok = { token, exp: jwtExp(token) }; return token;
+  }
+  async function tsG(method, path, body) {
+    const t = await getSitesToken();
+    const r = await fetch(path.startsWith("http") ? path : "https://graph.microsoft.com/v1.0" + path, { method, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json", Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly" }, body: body ? JSON.stringify(body) : undefined });
+    if (r.status === 204) return {};
+    const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
+    if (!r.ok) { const e = new Error((j.error && j.error.message) || ("HTTP " + r.status)); e.status = r.status; e.code = j.error && j.error.code; throw e; }
+    return j;
+  }
+  async function tsIds() {
+    if (TS.lid) return;
+    const s = await tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id");
+    const l = await tsG("GET", "/sites/" + s.id + "/lists/" + encodeURIComponent(TS_LIST) + "?$select=id");
+    TS.sid = s.id; TS.lid = l.id;
+  }
+  const tsFromItem = it => { const f = it.fields || {}; let k = String(f.Key || "").toLowerCase(); if (!k.includes("|") && f.Title && f.Date) k = String(f.Title).toLowerCase() + "|" + String(f.Date).slice(0, 10); return [k, { id: it.id, status: f.Status || "Office", note: f.Note || "" }]; };
+  async function tsFetchMonth() {
+    const m = TS.month, a = new Date(m.getFullYear(), m.getMonth(), 0), b = new Date(m.getFullYear(), m.getMonth() + 1, 1), out = new Map();
+    if (TS_DEMO) { TS.demo.forEach((v, k) => { const d = k.split("|")[1]; if (d >= ymd(a) && d <= ymd(b)) out.set(k, Object.assign({}, v)); }); return out; }
+    await tsIds();
+    let url = "/sites/" + TS.sid + "/lists/" + TS.lid + "/items?$expand=fields($select=Title,Status,Note,Key,Date)&$filter=" + encodeURIComponent("fields/Date ge '" + ymd(a) + "T00:00:00Z' and fields/Date le '" + ymd(b) + "T00:00:00Z'") + "&$top=999";
+    for (let n = 0; url && n < 10; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => { const [k, v] = tsFromItem(it); out.set(k, v); }); url = j["@odata.nextLink"] || ""; }
+    return out;
+  }
+  async function tsLoad(silent) {
+    const mk = ymd(TS.month);
+    if (!silent) { TS.loaded = false; TS.err = ""; tsRender(); }
+    try { const m = await tsFetchMonth(); if (mk !== ymd(TS.month)) return; TS.cells = m; TS.loaded = true; TS.err = ""; }
+    catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = e.status === 403 || e.status === 401 ? "You don't have access to the office_days list. Please ask the admin to add you to the members group." : "Could not load office days: " + e.message; } }
+    tsRender();
+  }
+  const sameSt = (a, b) => (!a && !b) || (a && b && a.status === b.status && (a.note || "") === (b.note || ""));
+  async function tsPersist(key, cur, want) {
+    const [email, d] = key.split("|");
+    if (!want) { if (!cur) return; if (TS_DEMO) TS.demo.delete(key); else { await tsIds(); await tsG("DELETE", "/sites/" + TS.sid + "/lists/" + TS.lid + "/items/" + cur.id); } TS.cells.delete(key); return; }
+    if (cur && sameSt(cur, want)) return;
+    if (TS_DEMO) { await new Promise(r => setTimeout(r, 350)); const v = { id: (cur && cur.id) || "d" + Date.now() + Math.random(), status: want.status, note: want.note || "" }; TS.demo.set(key, v); TS.cells.set(key, Object.assign({}, v)); return; }
+    await tsIds();
+    if (cur) { await tsG("PATCH", "/sites/" + TS.sid + "/lists/" + TS.lid + "/items/" + cur.id + "/fields", { Status: want.status, Note: want.note || "" }); TS.cells.set(key, { id: cur.id, status: want.status, note: want.note || "" }); return; }
+    const fields = { Title: email, Date: d + "T00:00:00Z", Status: want.status, Key: key }; if (want.note) fields.Note = want.note;
+    try { const it = await tsG("POST", "/sites/" + TS.sid + "/lists/" + TS.lid + "/items", { fields }); TS.cells.set(key, { id: it.id, status: want.status, note: want.note || "" }); }
+    catch (e) { if (e.status === 409 || /unique|already/i.test(e.message || "")) { const m = await tsFetchMonth(); const ex = m.get(key); if (ex) { TS.cells.set(key, ex); await tsPersist(key, ex, want); return; } } throw e; }
+  }
+  function tsChip(kind, txt) { const c = $("tsChip"); clearTimeout(TS.chipT); c.className = "ts-chip " + (kind || ""); c.textContent = txt || ""; if (kind === "ok") TS.chipT = setTimeout(() => { c.textContent = ""; }, 1800); }
+  function tsSet(key, want) { TS.opt.set(key, want); TS.want.set(key, want); tsRender(); tsPump(key); }
+  async function tsPump(key) {
+    if (TS.run.has(key)) return; TS.run.add(key); tsChip("", "Saving...");
+    try { while (TS.want.has(key)) { const want = TS.want.get(key); TS.want.delete(key); await tsPersist(key, TS.cells.get(key), want); } TS.opt.delete(key); }
+    catch (e) { TS.want.delete(key); TS.opt.delete(key); console.warn("office_days save", e); toast("Could not save: " + (e.status === 403 ? "no permission on the office_days list" : e.message), false); tsChip("err", "Save failed - retry"); TS.run.delete(key); tsLoad(true); return; }
+    TS.run.delete(key); if (!TS.run.size) tsChip("ok", "Saved"); tsRender();
+  }
+  const tsShown = key => TS.opt.has(key) ? TS.opt.get(key) : TS.cells.get(key);
+  function tsRows() {
+    const cur = RESOURCES.filter(r => /current/i.test(String(r.status || ""))), q = TS.q.trim().toLowerCase();
+    const myE = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
+    const isMe = r => myE && String(r.email || "").toLowerCase() === myE;
+    return cur.filter(r => !q || [r.name, r.account, r.email].some(v => String(v || "").toLowerCase().includes(q)))
+      .sort((a, b) => (isMe(b) - isMe(a)) || a.name.localeCompare(b.name)).map(r => ({ r, me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
+  }
+  function tsRender() {
+    const box = $("tsWrap"); if (!box) return;
+    const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
+    if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty">${esc(TS.err)}<div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
+    if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    if (!TS.loaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    const rows = tsRows(), nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = ymd(new Date()), days = [];
+    for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i); days.push({ d: ymd(d), n: i, w: "SMTWTFS"[d.getDay()], wk: d.getDay() === 0 || d.getDay() === 6, t: ymd(d) === today }); }
+    const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""}"><small>${x.w}</small><b>${x.n}</b></th>`).join("");
+    const cnt = days.map(() => 0);
+    const body = rows.map(o => `<tr class="${o.me ? "me" : ""}"><th class="nm" title="${esc(o.r.name)}"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th>${days.map((x, i) => {
+      const k = tsKey(o.email, x.d), v = tsShown(k), pend = TS.opt.has(k);
+      if (v && v.status === "Office") cnt[i]++;
+      const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : "";
+      return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${v && v.note ? "has-note" : ""} ${pend ? "pend" : ""}" data-k="${esc(k)}"${v && v.note ? ` title="${esc(v.note)}"` : ""}><span class="m ${v ? "st-" + esc(v.status) : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
+    const keepL = box.scrollLeft, keepT = box.scrollTop;
+    box.innerHTML = `<table class="ts-tbl"><thead><tr><th class="nm">Associate (${rows.length})</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 1}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
+    const sk = ymd(m);
+    if (TS.scrolled !== sk) { TS.scrolled = sk; const th = box.querySelector("th.today"); box.scrollLeft = th ? Math.max(0, th.offsetLeft - 190) : 0; } else { box.scrollLeft = keepL; box.scrollTop = keepT; }
+  }
+  // popover (press & hold / right click)
+  let tsMenuKey = "";
+  function tsOpenMenu(td) {
+    const key = td.dataset.k, v = tsShown(key), menu = $("tsMenu"), [email, d] = key.split("|"), r = RESOURCES.find(x => String(x.email || x.key || "").toLowerCase() === email);
+    tsMenuKey = key;
+    menu.innerHTML = `<div class="h">${esc((r && (r.account || r.name)) || email)} · ${esc(new Date(d + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}</div>` +
+      TS_ST.map(([n, ic, t]) => `<button type="button" class="o ${v && v.status === n ? "on" : ""}" data-st="${n}"><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "Office" : n === "PTO" ? "PTO - Paid Time Off" : n === "SL" ? "SL - Sick Leave" : "WFH - Work From Home"}</button>`).join("") +
+      `<input id="tsNote" type="text" maxlength="120" placeholder="Note (optional)" value="${esc((v && v.note) || "")}"><button type="button" class="o" data-st="" style="margin-top:4px"><i class="bi bi-x-circle" style="color:var(--muted)"></i>Clear</button>`;
+    menu.hidden = false; const rc = td.getBoundingClientRect(), w = 236, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left + rc.width / 2 - w / 2)) + "px"; menu.style.top = Math.max(8, Math.min(innerHeight - h - 8, rc.bottom + 6 + h > innerHeight ? rc.top - h - 6 : rc.bottom + 6)) + "px";
+  }
+  const tsCloseMenu = () => { $("tsMenu").hidden = true; tsMenuKey = ""; };
+  function tsNoteCommit() { if (!tsMenuKey) return; const v = tsShown(tsMenuKey), note = ($("tsNote") || {}).value || ""; if (!v && !note.trim()) return; if (v && (v.note || "") === note.trim()) return; tsSet(tsMenuKey, { status: v ? v.status : "Office", note: note.trim() }); }
+  function tsInit() {
+    const wrap = $("tsWrap"); let lp = null, lpFired = false;
+    wrap.addEventListener("click", e => {
+      if (e.target.closest("#tsRetry")) { tsLoad(); return; }
+      const td = e.target.closest("td.c"); if (!td) return;
+      if (lpFired) { lpFired = false; return; }
+      const k = td.dataset.k, v = tsShown(k); tsCloseMenu(); tsSet(k, v ? null : { status: "Office", note: "" });
+    });
+    wrap.addEventListener("contextmenu", e => { const td = e.target.closest("td.c"); if (!td) return; e.preventDefault(); tsOpenMenu(td); });
+    wrap.addEventListener("touchstart", e => { const td = e.target.closest("td.c"); if (!td) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { lpFired = true; tsOpenMenu(td); }, 450); }, { passive: true });
+    ["touchend", "touchmove", "touchcancel"].forEach(t => wrap.addEventListener(t, () => clearTimeout(lp), { passive: true }));
+    wrap.addEventListener("scroll", () => clearTimeout(lp), { passive: true });
+    $("tsMenu").addEventListener("click", e => { const b = e.target.closest("button.o"); if (!b || !tsMenuKey) return; const st = b.dataset.st, note = ($("tsNote").value || "").trim(), k = tsMenuKey; tsCloseMenu(); tsSet(k, st ? { status: st, note } : null); });
+    $("tsMenu").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tsNote") { tsNoteCommit(); tsCloseMenu(); } });
+    $("tsMenu").addEventListener("focusout", e => { if (e.target.id === "tsNote") tsNoteCommit(); });
+    document.addEventListener("pointerdown", e => { if (!$("tsMenu").hidden && !e.target.closest("#tsMenu")) { tsNoteCommit(); tsCloseMenu(); } });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") tsCloseMenu(); });
+    const mv = n => { TS.month = new Date(TS.month.getFullYear(), TS.month.getMonth() + n, 1); tsLoad(); };
+    $("tsPrev").onclick = () => mv(-1); $("tsNext").onclick = () => mv(1);
+    $("tsToday").onclick = () => { const n = new Date(); if (ymd(TS.month).slice(0, 7) !== ymd(n).slice(0, 7)) { TS.month = new Date(n.getFullYear(), n.getMonth(), 1); TS.scrolled = ""; tsLoad(); } else { TS.scrolled = ""; tsRender(); } };
+    $("tsRefresh").onclick = () => tsLoad(); $("tsQ").oninput = e => { TS.q = e.target.value; tsRender(); };
+    $("tsChip").onclick = () => { if ($("tsChip").classList.contains("err")) { tsChip("", ""); tsLoad(); } };
+  }
+  function tsEnter() {
+    if (typeof ensureResources === "function") ensureResources(false);
+    if (!TS.loaded) tsLoad(); else { tsRender(); tsLoad(true); }
+    clearInterval(TS.timer); TS.timer = setInterval(() => { if (!$("view-timesheet").classList.contains("active") || document.hidden || TS.run.size || TS.want.size) return; tsLoad(true); }, 25000);
+  }
+  tsInit(); tsRender();
+
   // ===== Benefits: Business Travel (table biz_travel) =====
   let TRAVEL = [], trvLoaded = false, trvErr = "", trvReq = null, trvTab = "hist", trvYear = null, trvQ = "";
   const MON = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
@@ -2497,7 +2687,7 @@
   $("resTabs").onclick = e => { const b = e.target.closest(".res-tab"); if (b) setResTab(b.dataset.rt); };
   $("resOrg").onclick = e => { const m = e.target.closest(".org-m, .org-av[data-key]"); if (m) { setResTab("dir"); selectRes(m.dataset.key, true); } };
   function renderResources() {
-    renderKpis(); renderResList(); renderResDetail(); renderOrg();
+    renderKpis(); renderResList(); renderResDetail(); renderOrg(); if (typeof tsRender === "function") tsRender();
   }
   async function ensureResources(force) {
     if (resLoaded && !force) return;
