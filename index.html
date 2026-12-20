@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v64)</title>
+<title>Leave Request Portal (v65)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1093,8 +1093,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v64";
-  const APP_BUILD = "2026-12-20p";
+  const APP_VERSION = "v65";
+  const APP_BUILD = "2026-12-20q";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2705,7 +2705,7 @@
     sv.disabled = true; sv.classList.add("busy");
     try {
       if (!RESOURCE_UPDATE_URL) throw new Error("the update flow is not configured yet");
-      const accessToken = await getToken(); await postJSON(RESOURCE_UPDATE_URL, Object.assign({ accessToken, clientVersion: APP_VERSION }, vals));
+      const accessToken = await getToken(); await postJSON(RESOURCE_UPDATE_URL, Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, vals));
       Object.assign(r, vals); resEdit = false; toast("Your information was updated", true);
     } catch (err) { toast("Could not save: " + err.message, false); sv.disabled = false; sv.classList.remove("busy"); return; }
     renderResDetail(); renderResList();
