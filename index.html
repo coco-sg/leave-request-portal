@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v54)</title>
+<title>Leave Request Portal (v55)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -119,9 +119,9 @@
   .grid > .panel.p-bal { grid-column:1; grid-row:1; display:flex; flex-direction:column; }
   .grid > .p-create { grid-column:2; grid-row:1; z-index: 20; container-type: inline-size; display:flex; flex-direction:column; }
   .grid > .p-hist { grid-column:3; grid-row:1; z-index: 15; display:flex; flex-direction:column; }
-  .fpair { display:contents; }
+  .fpair { display:contents; } #type .ddm { right:auto; width:max-content; min-width:100%; max-width:min(340px, 88vw); } #type .ddm * { white-space:nowrap; }
   @container (max-width: 470px) { .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
-    .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:0; right:0; width:auto; min-width:0; top: calc(100% + 6px); }
+    .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:auto; right:0; width:310px; max-width:100%; min-width:0; top: calc(100% + 6px); }
     .field label { line-height:1.2; } #note { height:70px; min-height:56px; } .fpair + .field { margin-top:12px; } }
 
   .panel { padding: 22px; }
@@ -430,7 +430,7 @@
   .lchart text { font-size:8px; fill: var(--muted); text-anchor:middle; }
   .lchart text.v { fill: var(--text); font-size:9px; font-weight:700; }
   .kpi .chart { overflow:hidden; } .gwrap { min-width:0; }
-  @media (max-width: 560px) { .gwrap { height:100%; justify-content:center; } .gsvg { width:62px; height:62px; } .gwrap2 .gc small { display:none; } .glegend { gap:3px 8px; font-size:10.5px; } .gwrap { gap:4px; } .gwrap2 .gc b { font-size:16px; } }
+  @media (max-width: 560px) { .gwrap { height:100%; justify-content:center; } .gsvg { width:48px !important; height:48px !important; } .gwrap2 .gc small { display:none; } .glegend { gap:3px 8px; font-size:10.5px; } .gwrap { gap:4px; } .gwrap2 .gc b { font-size:12px !important; } }
   .gwrap { display:flex; flex-direction:column; align-items:center; gap:8px; width:100%; }
   .glegend { display:flex; gap:12px; font-size:11.5px; color: var(--muted); flex-wrap:wrap; justify-content:center; }
   .glegend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
@@ -497,9 +497,9 @@
   .tv-cnt { justify-items:center; text-align:center; } .tv-cnt .vl { align-items:center; }
   .tv-bd { background:#3b82f6 !important; } .nx-bdg { margin-left:8px; font-size:10px; font-weight:800; color:#fff; background:var(--accent); border-radius:999px; padding:1px 8px; vertical-align:middle; }
   .tv-trip.next { background:none !important; box-shadow:none !important; margin:0 !important; padding:inherit; }
-  .ben-card { position:relative; } .ben-card .dtl { position:absolute !important; top:8px; right:8px; margin:0 !important; transform:none !important; z-index:2; width:26px; height:26px; padding:0 !important; border-radius:50%; justify-content:center; } .ben-card .dtl i { font-size:12px; } .ben-card.ins h4, #tvCard h4 { padding-right:30px; }
+  .ben-card { position:relative; } .ben-card .dtl { position:absolute !important; top:8px; right:8px; margin:0 !important; transform:none !important; z-index:2; width:26px; height:26px; padding:0 !important; border-radius:50%; justify-content:center; } .ben-card .dtl i { font-size:12px; } .ben-card.ins h4, #tvCard h4 { padding-right:30px; position:static !important; } .ben-card .dtl { top:6px !important; right:6px !important; }
   .ben-grid > *, .ben-right > * { min-width:0; max-width:100%; box-sizing:border-box; } #tvCard { width:100%; display:flex; flex-direction:column; align-items:stretch; text-align:left; } #tvCard .tv-trip { width:100%; }
-  @media (max-width: 1000px) { .ben-card h4 { justify-content:center; position:relative; padding-right:0 !important; } .ben-card.rent h4 .cnt { position:absolute; right:0; top:50%; transform:translateY(-50%); margin:0; } .ben-card.rent h4 { padding:0 0 !important; } } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
+  @media (max-width: 1000px) { .ben-card h4 { justify-content:center; position:relative; padding-right:0 !important; } .ben-card.ins h4, #tvCard h4 { position:static !important; } .ben-card.rent h4 .cnt { position:absolute; right:0; top:50%; transform:translateY(-50%); margin:0; } .ben-card.rent h4 { padding:0 0 !important; } } .tv-pager button.nv { border:0; background: var(--input); color: var(--text); width:28px; height:28px; border-radius:50%; cursor:pointer; } .tv-pager button.nv:disabled { opacity:.35; cursor:default; }
   .cpb { margin-left:5px; font-size:12px; color: var(--muted); cursor:pointer; opacity:.7; } .cpb:hover { color: var(--accent); opacity:1; }
   .ct-hd .ct-logo { background:#fff; border-radius:8px; padding:4px 8px; }
   .ben-card.static .ct-org { padding:9px 0; } .ben-card.static .ct-hd { min-height:28px; margin-bottom:2px; gap:8px; } .ben-card.static .ct-hd .ct-logo { max-height:26px; padding:2px 6px; } .ben-card.static .ct-row { padding:6px 0; gap:8px; } .ben-card.static .ct-r { font-size:12.5px; } .ben-card.static .ct-l { font-size:12px; margin-top:0; }
@@ -617,7 +617,8 @@
   .inf > i { font-size:22px; color: var(--muted); flex:none; margin-top:2px; }
   .inf small { display:block; font-size:12.5px; color: var(--muted); }
   .inf .v { font-size:14.5px; font-weight:600; overflow-wrap:anywhere; }
-  .inf.span2 { grid-column: 1 / -1; }
+  .inf.span2 { grid-column: 1 / -1; } .assoc-bank { margin-top:18px; }
+  @media (max-width: 1100px) { .assoc.hasbank { display:grid; grid-template-columns: 1fr 1fr; gap:14px; align-items:start; } .assoc.hasbank > .infgrid:first-child { grid-template-columns: 1fr; gap:14px; } .assoc-bank { margin-top:0; grid-template-columns:1fr; } .assoc-bank .qr { width:110px; } }
   .inf .copy { cursor:pointer; } .inf .copy:hover { color: var(--accent); }
   .bank-logo { width:36px; height:36px; border-radius:50%; object-fit:contain; background:#fff; flex:none; }
   .qr { width:130px; height:auto; border-radius:10px; background:#fff; padding:4px; margin-top:8px; display:block; }
@@ -643,7 +644,8 @@
   .hol-months { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:12px; margin-bottom:14px; }
   .modal-body { position: relative; }
   #holidayBody { padding-top:0; }
-  @media (max-width: 900px) { #holidayModal .modal-hd { flex-wrap:nowrap; align-items:flex-start; gap:8px; } #holidayModal .modal-hd > div:first-child { flex:1; flex-wrap:wrap !important; gap:6px 8px !important; min-width:0; } #holTitle { font-size:15px; } .hol-filt { flex-basis:100%; } #holidayModal .modal-hd > div:last-child { flex:none; gap:4px !important; } }
+  @media (max-width: 900px) { #holidayModal .modal-hd { flex-wrap:nowrap; align-items:center; gap:6px; padding:10px 12px; } #holidayModal .modal-hd > div:first-child { flex:1; flex-wrap:nowrap !important; gap:5px !important; min-width:0; overflow:hidden; } #holTitle { font-size:13px; gap:5px; white-space:nowrap; } #holTitle > i { display:none; } .hol-filt { flex-basis:auto; gap:4px; flex:none; } #holidayModal .langtog button { padding:4px 7px; font-size:11px; } #holidayModal .yrnav button, #holidayModal .yrnav span { font-size:12px; } #holidayModal .yrnav > button { width:24px; height:24px; } #holidayModal .flagbtn { width:28px; height:26px; } #holidayModal .modal-close { width:28px; height:28px; } #holidayModal .modal-hd > div:last-child { flex:none; gap:4px !important; } }
+  @media (max-width: 480px) { #holTitle > i { display:inline !important; } #holTitle > span { display:none; } #holidayModal .modal-hd { padding:10px 8px; } }
   .hol-filt { display:flex; align-items:center; gap:8px; } .hol-filt .dd.compact { display:inline-block; } #holType .ddm { left:0; right:auto; min-width:140px; }
   .hol-yr { position:sticky; top:0; z-index:3; padding:14px 2px 8px; margin:0 0 6px; font-size:15px; font-weight:800; background: var(--pop); box-shadow: 0 -1px 0 var(--pop); }
   .holflags { display:flex; gap:6px; }
@@ -775,7 +777,7 @@
     .p-hist .legend { border-top:1px solid var(--border); padding-top:12px; margin-top:4px; flex-basis:100%; }
     .panel { padding:18px; }
     .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
-    .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:0; right:0; width:auto; min-width:0; top: calc(100% + 6px); } .field label { line-height:1.2; } #note { height:70px; min-height:56px; } .fpair + .field { margin-top:12px; }
+    .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:auto; right:0; width:310px; max-width:100%; min-width:0; top: calc(100% + 6px); } .field label { line-height:1.2; } #note { height:70px; min-height:56px; } .fpair + .field { margin-top:12px; }
     .actions .btn { flex:1; justify-content:center; }
     .pop { width:100%; min-width:0; }
     .filters { width:100%; flex-wrap:nowrap; gap:8px; } .filters .dd { flex:1 1 0; min-width:0; width:auto; }
@@ -884,7 +886,7 @@
             <div class="pop" id="pop" role="dialog" aria-label="Select date range">
               <div class="calhd"><button type="button" id="prevM" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="monthLbl"></span><button type="button" id="nextM" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
               <div class="cal" id="cal"></div>
-              <div class="popft"><span></span><span style="display:inline-flex;gap:8px;white-space:nowrap"><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
+              <div class="popft" style="justify-content:space-between"><span class="pophint" style="font-size:10.5px;opacity:.8">Select a date or date range</span><span style="display:inline-flex;gap:8px;white-space:nowrap"><button type="button" class="clr" id="clrBtn">Clear</button><button type="button" id="okBtn">Done</button></span></div>
             </div>
           </div>
         </div>
@@ -1036,8 +1038,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v54";
-  const APP_BUILD = "2026-12-20f";
+  const APP_VERSION = "v55";
+  const APP_BUILD = "2026-12-20g";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2080,16 +2082,15 @@
 
     box.innerHTML = `
       <div class="rd-top">${rav(r, 64).replace(' data-tip="' + esc(r.name) + '"', "")}
-        <div><div class="nm">${esc(r.name)}</div><div class="sub">${esc(r.title || r.role || "")}${r.email ? " · " + esc(r.email) : ""}</div>
+        <div><div class="nm">${esc(r.name)}</div><div class="sub">${r.email ? esc(r.email) : ""}</div>
         <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${r.role ? `<span class="tag">${esc(r.role)}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
       <div class="rd-cols">
-        <div><h3>Associate Information</h3><div class="infgrid">
+        <div><h3>Associate Information</h3><div class="assoc${bank ? " hasbank" : ""}"><div class="infgrid">
           ${infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
           ${inf("bi-geo-alt", "Home Address", r.address)}${inf("bi-mortarboard", "Education", r.education)}
           ${inf("bi-person-plus", "Onboard", fmtMY(r.on))}${inf("bi-patch-check", "Seniority", senTxt)}
-          ${r.hometown ? inf("bi-house-heart", "Hometown", r.hometown) : ""}${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
-          ${bank}
-        </div></div>
+          ${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
+        </div>${bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
           ${inf("bi-people", "Group / Allocation", grp)}
           <div class="inf"><i class="bi bi-person-badge"></i><div><small>Manager / Coach</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
