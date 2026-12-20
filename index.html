@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v57)</title>
+<title>Leave Request Portal (v58)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -83,7 +83,8 @@
     background: color-mix(in srgb, var(--accent) 18%, transparent);
     color: var(--accent);
   }
-  @media (max-width: 1100px) { .nav-btn { height:42px !important; border-radius:10px; line-height:1.15; } .top-header { padding-top:2px !important; padding-bottom:2px !important; } }
+  @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .nav-btn { height:42px !important; border-radius:10px; line-height:1.15; } .top-header { padding-top:2px !important; padding-bottom:2px !important; } }
+  @media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) { .nav-btn { height:34px !important; border-radius:10px; } .top-header { padding-top:6px !important; padding-bottom:6px !important; } }
   .spacer { flex: 1; }
   .hello { color:var(--muted); font-size:13.5px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
   .hello .ico { width:22px; height:22px; object-fit:contain; }
@@ -123,7 +124,7 @@
   .loc-pin { background:none; border:0; } .lp { position:absolute; transform:translate(-50%,-100%); display:flex; align-items:center; gap:4px; padding:3px 8px 3px 4px; border-radius:999px; background: var(--pop); border:1px solid var(--border); box-shadow:0 4px 12px rgba(0,0,0,.3); white-space:nowrap; } .lp .lf { display:inline-flex; } .lp .lf > * { margin-left:-8px; } .lp .lf > *:first-child { margin-left:0; } .lp b { font-size:12px; color: var(--text); }
   .loc-pop .t { font-weight:800; margin-bottom:6px; } .loc-pop .stack { display:flex; flex-wrap:wrap; gap:4px; }
   th .sh { display:none !important; } @media (max-width: 900px) { th .sh { display:inline !important; } th .lg { display:none !important; } }
-  .fpair { display:contents; } @container (max-width: 700px) { .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { grid-template-columns:1fr; gap:6px; margin-bottom:0; } .fpair .field label { line-height:1.2; } .fpair .pickwrap { position:static; } .fpair .pop { left:auto; right:0; width:310px; max-width:100%; min-width:0; top: calc(100% + 6px); } .fpair + .field { margin-top:12px; } } #type .ddm { right:auto; width:max-content; min-width:100%; max-width:min(340px, 88vw); } #type .ddm * { white-space:nowrap; }
+  .fpair { display:contents; } @container (max-width: 700px) { .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { grid-template-columns:1fr; gap:6px; margin-bottom:0; } .fpair .field label { line-height:1.2; } .fpair .pickwrap { position:static; } .fpair .pop { left:auto; right:0; width:310px; max-width:100%; min-width:0; top: calc(100% + 6px); } .fpair + .field { margin-top:12px; } .field.top { grid-template-columns:1fr; gap:6px; } .checkrow, .actions { margin-left:0; } } #type .ddm { right:auto; width:max-content; min-width:100%; max-width:min(340px, 88vw); } #type .ddm * { white-space:nowrap; }
   @container (max-width: 470px) { .field { grid-template-columns: 1fr; gap:6px; } .checkrow, .actions { margin-left:0; }
     .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:auto; right:0; width:310px; max-width:100%; min-width:0; top: calc(100% + 6px); }
     .field label { line-height:1.2; } #note { height:70px; min-height:56px; } .fpair + .field { margin-top:12px; } }
@@ -1045,8 +1046,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v57";
-  const APP_BUILD = "2026-12-20i";
+  const APP_VERSION = "v58";
+  const APP_BUILD = "2026-12-20j";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2172,10 +2173,10 @@
     ["Binh Thanh", /binh thanh/, 10.8106, 106.7091, "HCMC"], ["Tan Binh", /tan binh/, 10.8014, 106.6526, "HCMC"], ["Tan Phu", /tan phu/, 10.79, 106.6281, "HCMC"], ["Phu Nhuan", /phu nhuan/, 10.7991, 106.6802, "HCMC"],
     ["Go Vap", /go vap/, 10.8387, 106.6653, "HCMC"], ["Binh Tan", /binh tan/, 10.7653, 106.6032, "HCMC"], ["Thu Duc", /thu duc/, 10.8494, 106.7537, "HCMC"], ["Nha Be", /nha be/, 10.695, 106.737, "HCMC"],
     ["Hoc Mon", /hoc mon/, 10.883, 106.592, "HCMC"], ["Cu Chi", /cu chi/, 10.973, 106.493, "HCMC"], ["Binh Chanh", /binh chanh/, 10.687, 106.574, "HCMC"], ["Can Gio", /can gio/, 10.411, 106.954, "HCMC"],
-    ["Di An", /di an/, 10.905, 106.769, "Binh Duong"], ["Thuan An", /thuan an/, 10.937, 106.713, "Binh Duong"], ["Thu Dau Mot", /thu dau mot/, 10.9804, 106.6519, "Binh Duong"], ["Bien Hoa", /bien hoa/, 10.9574, 106.8426, "Dong Nai"],
+    ["Di An", /di an/, 10.905, 106.769, "HCMC"], ["Thuan An", /thuan an/, 10.937, 106.713, "HCMC"], ["Thu Dau Mot", /thu dau mot/, 10.9804, 106.6519, "HCMC"], ["Bien Hoa", /bien hoa/, 10.9574, 106.8426, "HCMC"],
     ["Tan An", /tan an|long an/, 10.535, 106.413, "Long An"], ["Vung Tau", /vung tau/, 10.346, 107.0843, "Ba Ria - Vung Tau"], ["Ha Noi", /ha noi|hanoi/, 21.0285, 105.8542, "Ha Noi"], ["Da Nang", /da nang|danang/, 16.0544, 108.2022, "Da Nang"],
     ["Hai Phong", /hai phong/, 20.8449, 106.6881, "Hai Phong"], ["Hue", /\bhue\b/, 16.4637, 107.5909, "Hue"], ["Nha Trang", /nha trang|khanh hoa/, 12.2388, 109.1967, "Khanh Hoa"], ["Da Lat", /da lat|lam dong/, 11.9404, 108.4583, "Lam Dong"], ["Can Tho", /can tho/, 10.0452, 105.7469, "Can Tho"],
-    ["Binh Duong", /binh duong/, 10.98, 106.65, "Binh Duong"], ["Dong Nai", /dong nai/, 10.95, 106.84, "Dong Nai"]
+    ["Binh Duong", /binh duong/, 10.98, 106.65, "HCMC"], ["Dong Nai", /dong nai/, 10.95, 106.84, "HCMC"]
   ];
   const noDia = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
   function locOf(r) {
