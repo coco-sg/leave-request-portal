@@ -14,7 +14,7 @@
 <div id="err"></div>
 <!-- auth v2: nhớ giữ CLIENT_ID/TENANT_ID khớp với index.html -->
 <script>
-  const AUTH_VERSION = "v2";
+  const AUTH_VERSION = "v3";
   const CLIENT_ID = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES = ["User.Read"];
@@ -65,7 +65,8 @@
         return;
       }
       const hint = new URLSearchParams(location.search).get("loginHint") || undefined;
-      await app.loginRedirect({ scopes: SCOPES, loginHint: hint });
+      const qs = new URLSearchParams(location.search).get("scopes");
+      await app.loginRedirect({ scopes: qs ? qs.split(",") : SCOPES, loginHint: hint });
     } catch (e) { fail(e); }
   })();
 </script>
