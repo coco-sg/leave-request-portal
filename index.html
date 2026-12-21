@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v96)</title>
+<title>Leave Request Portal (v97)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -876,6 +876,10 @@
   .cn-note { font-size:12.5px; color: var(--muted); margin:12px 0 16px; } .cn-act { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; } .cn-act .btn { height:40px; padding:0 18px; }
   .btn.danger { background:#ef4444; color:#fff; } .btn.danger:hover { background:#dc2626; } .btn.danger:disabled { opacity:.6; cursor:default; }
   .cn-box { height:auto !important; max-height:90vh; border-radius:20px !important; box-shadow:0 20px 60px rgba(0,0,0,.45) !important; } #cancelModal.show .cn-box { animation: cnIn .2s ease both; } @keyframes cnIn { from { opacity:0; transform: scale(.94); } to { opacity:1; transform:none; } }
+  /* Create form: Request Type and Duration stay aligned before/after a range is picked (the duration note always reserves its line) */
+  .fpair { align-items:start; } .fpair .field { align-content:start; }
+  #type > .ctl, #rangeBtn { min-height:46px; box-sizing:border-box; display:flex; align-items:center; }
+  #durChip.durnote { min-height:18px; line-height:18px; } #durChip.durnote[hidden] { display:block !important; visibility:hidden; }
 </style>
 </head>
 <body class="loading boot">
@@ -1162,8 +1166,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v96";
-  const APP_BUILD = "2026-12-22a";
+  const APP_VERSION = "v97";
+  const APP_BUILD = "2026-12-22b";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
