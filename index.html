@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v97)</title>
+<title>Leave Request Portal (v99)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -880,6 +880,20 @@
   .fpair { align-items:start; } .fpair .field { align-content:start; }
   #type > .ctl, #rangeBtn { min-height:46px; box-sizing:border-box; display:flex; align-items:center; }
   #durChip.durnote { min-height:18px; line-height:18px; } #durChip.durnote[hidden] { display:block !important; visibility:hidden; }
+  /* v99: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
+  .seg { display:inline-flex; gap:2px; padding:3px; border-radius:11px; background: var(--input); } .seg button { border:0; background:none; color: var(--muted); font:inherit; font-size:12px; font-weight:700; height:26px; padding:0 11px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; } .seg button.on { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+  .ts-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+  .res-lay { align-self:flex-start; } .res-lay button { padding:0 10px; font-size:14px; }
+  .res-main.tbl { grid-template-columns:1fr; height:auto; grid-template-rows:none; } .res-main.tbl .res-detail { min-height:560px; overflow:visible; } .res-main.tbl .res-items { flex:none; max-height:min(460px,58vh); min-height:0; }
+  .res-tbl { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; } .res-tbl th { text-align:left; font-size:11px; font-weight:800; color: var(--muted); padding:6px 10px; position:sticky; top:0; background: var(--pop); z-index:2; }
+  .res-tbl td { padding:6px 10px; border-top:1px solid var(--border); } .res-tbl .who { display:flex; align-items:center; gap:10px; } .res-tbl .em, .res-tbl .on { white-space:nowrap; color: var(--muted); } .res-tbl tr.res-row { cursor:pointer; } .res-tbl tr.res-row:hover td { background: var(--glass-strong); } .res-tbl tr.res-row.sel td { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .res-tbl tr.gh th { top:auto; position:static; background: color-mix(in srgb, var(--tc, var(--accent)) 30%, var(--pop)); color: var(--text); font-size:12px; padding:5px 10px; } .res-tbl tr.gh th small { color: var(--muted); font-weight:700; margin-left:6px; } .res-tbl tr.gh + tr td { border-top:0; }
+  @media (max-width: 760px) { .res-tbl .em { display:none; } }
+  .ts-tbl .rl { width:72px; min-width:72px; max-width:72px; } @media (max-width: 760px) { .ts-tbl .rl { width:56px; min-width:56px; max-width:56px; } }
+  @media (max-width: 1000px) { .ben-nav { padding:4px; gap:4px; border-radius:14px; } .ben-nav button { height:40px; min-width:50px; gap:2px; font-size:10px; } .ben-nav button i { font-size:16px; } }
+  .ts-tbl tr .rl .tdot { margin-right:4px; width:8px; height:8px; } .ts-tbl .rl { font-size:10px; }
+  @media (max-width: 760px) { .ts-ctl { flex-wrap:nowrap !important; gap:5px; } .ts-nav { flex:none !important; padding:2px; } .ts-nav button { width:24px; } .ts-nav button.ts-mo { width:auto; min-width:0 !important; flex:none; padding:0 4px; font-size:12px; } .ts-btn { padding:0 9px; font-size:12px; } .ts-btn, .ts-btn.ico { height:34px; } .ts-btn.ico { width:32px; } .ts-q { flex:1 1 0 !important; min-width:0 !important; width:auto !important; height:34px; padding:0 9px; font-size:12px; } .ts-right { gap:6px; } }
+  .res-search .res-lay { position:absolute; right:5px; top:50%; transform:translateY(-50%); } .res-search .res-lay i { position:static; transform:none; pointer-events:none; color:inherit; } .res-search input { padding-right:84px; }
 </style>
 </head>
 <body class="loading boot">
@@ -1051,7 +1065,7 @@
           <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
         </div>
       </div>
-      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><span class="ts-chip" id="tsChip"></span></div>
+      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><div class="ts-right"><div class="seg" id="tsView" role="tablist" aria-label="Group by"><button type="button" data-v="group" class="on">Group</button><button type="button" data-v="role">Role</button></div><span class="ts-chip" id="tsChip"></span></div></div>
       <div class="ts-wrap" id="tsWrap"><div class="skel" role="status" aria-label="Loading"><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div></div></div>
       <div class="ts-sum" id="tsSum"></div>
     </div>
@@ -1087,7 +1101,8 @@
     <section class="glass panel res-org" id="resOrg" hidden></section>
     <div class="res-main" id="resMain">
       <section class="glass panel res-list">
-        <div class="res-search"><i class="bi bi-search"></i><input class="ctl" id="resSearch" type="search" placeholder="Search account, email, title..." autocomplete="off"></div>
+        <div class="res-search"><i class="bi bi-search"></i><input class="ctl" id="resSearch" type="search" placeholder="Search account, email, title..." autocomplete="off">
+        <div class="seg res-lay" id="resLay" role="tablist" aria-label="Layout"><button type="button" data-l="card" class="on" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-fill"></i></button><button type="button" data-l="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-list-ul"></i></button></div></div>
         <div class="res-items" id="resItems"></div>
       </section>
       <section class="glass panel res-detail" id="resDetail"><div class="empty">Open this tab to load resources</div></section>
@@ -1166,8 +1181,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v97";
-  const APP_BUILD = "2026-12-22b";
+  const APP_VERSION = "v99";
+  const APP_BUILD = "2026-12-22d";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2260,8 +2275,9 @@
   }
 
   // ---- list + detail ----
+  let resLayout = "card";
   function renderResList() {
-    const box = $("resItems");
+    const box = $("resItems"); $("resMain").classList.toggle("tbl", resLayout === "table");
     if (!resLoaded) {
       box.innerHTML = resErr ? `<div class="empty">Could not load resources.<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>` : skel("rows", 8);
       return;
@@ -2270,6 +2286,14 @@
     const mail = String(me.email || "").toLowerCase();
     const list = RESOURCES.filter(r => isCurrent(r) && (!q || [r.name, r.account, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q))))
       .sort((a, b) => ((String(b.email || "").toLowerCase() === mail) - (String(a.email || "").toLowerCase() === mail)) || String(a.email || a.name).toLowerCase().localeCompare(String(b.email || b.name).toLowerCase()));
+    if (resLayout === "table" && list.length) {
+      const gk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group", myR = list.find(r => String(r.email || "").toLowerCase() === mail), myG = myR ? gk(myR) : "";
+      const sorted = list.slice().sort((a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || ((GR_ORDER.indexOf(grpRole(a)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(a))) - (GR_ORDER.indexOf(grpRole(b)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(b)))) || a.name.localeCompare(b.name));
+      const cnt = {}; sorted.forEach(r => { cnt[gk(r)] = (cnt[gk(r)] || 0) + 1; }); let last = null;
+      box.innerHTML = `<table class="res-tbl"><thead><tr><th>Associate</th><th>Role</th><th class="em">Email</th><th class="on">Onboard</th></tr></thead><tbody>${sorted.map(r => { const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${teamHex(g)}"><th colspan="4"><i class="tdot" style="background:${teamHex(g)}"></i>${esc(g)}<small>${cnt[g]}</small></th></tr>`) : "";
+        return hd + `<tr class="res-row ${r.key === resSel ? "sel" : ""}" data-key="${esc(r.key)}"><td><span class="who">${rav(r, 28).replace(' data-tip="' + esc(r.name) + '"', "")}<b>${esc(r.account || r.name)}</b></span></td><td>${esc(isManaged(r) ? (r.title || roleLabel(r) || "") : (r.role || r.title || ""))}</td><td class="em">${esc(r.email || "")}</td><td class="on">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}</td></tr>`; }).join("")}</tbody></table>`;
+      return;
+    }
     box.innerHTML = list.length ? list.map(r => `<button type="button" class="res-item ${r.key === resSel ? "sel" : ""} ${isLeftNow(r) ? "left" : ""}" data-key="${esc(r.key)}">
       ${rav(r, 44).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="tx"><span class="nm">${esc(r.account || r.name)}</span><span class="ti">${esc(r.title || r.role || "")}</span><span class="em">${esc(r.email || "")}</span></span></button>`).join("")
       : '<div class="empty">No matches</div>';
@@ -2328,7 +2352,7 @@
   }
   function selectRes(key, scroll) {
     resSel = key; renderResList(); renderResDetail();
-    if (scroll) { const el = $("resItems").querySelector(`.res-item[data-key="${CSS.escape(key)}"]`); if (el) { const c = $("resItems"); if (el.offsetTop < c.scrollTop || el.offsetTop + el.offsetHeight > c.scrollTop + c.clientHeight) c.scrollTop = el.offsetTop - 8; } }
+    if (scroll) { const el = $("resItems").querySelector(`.res-item[data-key="${CSS.escape(key)}"], .res-row[data-key="${CSS.escape(key)}"]`); if (el) { const c = $("resItems"); if (el.offsetTop < c.scrollTop || el.offsetTop + el.offsetHeight > c.scrollTop + c.clientHeight) c.scrollTop = el.offsetTop - 8; } }
   }
   let resTab = "dir";
   const isLeadR = r => /lead/i.test(String(r.title || ""));
@@ -2450,7 +2474,7 @@
   const TS_SCOPES = ["Sites.ReadWrite.All"];
   const TS_DEMO = new URLSearchParams(location.search).has("tsdemo");
   const TS_ST = [["Office", "bi-check-lg", ""], ["PTO", "", "PTO"], ["SL", "", "SL"], ["WFH", "", "WFH"]];
-  const TS = { month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), cells: new Map(), opt: new Map(), want: new Map(), run: new Set(), loaded: false, err: "", sid: "", lid: "", q: "", timer: null, team: {}, teamOk: false, scrolled: "", demo: new Map(), chipT: null };
+  const TS = { view: "group", month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), cells: new Map(), opt: new Map(), want: new Map(), run: new Set(), loaded: false, err: "", sid: "", lid: "", q: "", timer: null, team: {}, teamOk: false, scrolled: "", demo: new Map(), chipT: null };
   const p2 = n => String(n).padStart(2, "0"), ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
   const tsKey = (email, d) => String(email).toLowerCase() + "|" + d;
   let sitesTok = { token: null, exp: 0 };
@@ -2553,14 +2577,23 @@
       TS.team = by; TS.teamOk = true; tsRender();
     } catch (e) { console.warn("team leave load", e); }
   }
+  const tsRoleKey = r => grpRole(r) || (isManaged(r) ? titleAbbr(r.title) : "") || "Other";
+  const roleOrd = k => { const i = GR_ORDER.indexOf(k); return i >= 0 ? i : k === "Other" ? 99 : 9; };
+  const ROLE_HEX = { DEV: "#60a5fa", QA: "#f472b6", "UAT/Ops": "#34d399", Other: "#a8a29e" };
+  const roleHex = k => ROLE_HEX[k] || "#a78bfa";
+  const tsHex = g => TS.view === "role" ? roleHex(g) : teamHex(g);
   function tsRows(all) {
     const cur = RESOURCES.filter(r => isCurrent(r)), q = TS.q.trim().toLowerCase();
     const myE = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
     const isMe = r => myE && String(r.email || "").toLowerCase() === myE;
-    const gk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group";
-    const meR = cur.find(isMe), myG = meR ? gk(meR) : "";
+    const tk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group";
+    const byRole = TS.view === "role", gk = byRole ? tsRoleKey : tk;
+    const meR = cur.find(isMe), myG = !byRole && meR ? gk(meR) : "";
+    if (byRole) return cur.filter(r => all || !q || [r.name, r.account, r.email].some(v => String(v || "").toLowerCase().includes(q)))
+      .sort((a, b) => (roleOrd(gk(a)) - roleOrd(gk(b))) || gk(a).localeCompare(gk(b)) || (grpRank(tk(a)) - grpRank(tk(b))) || tk(a).localeCompare(tk(b)) || (isMe(b) - isMe(a)) || a.name.localeCompare(b.name))
+      .map(r => ({ r, g: gk(r), team: tk(r), me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
     return cur.filter(r => all || !q || [r.name, r.account, r.email].some(v => String(v || "").toLowerCase().includes(q)))
-      .sort((a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (GR_ORDER.indexOf(grpRole(a)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(a))) - (GR_ORDER.indexOf(grpRole(b)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(b))) || (isMe(b) - isMe(a)) || a.name.localeCompare(b.name)).map(r => ({ r, g: gk(r), me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
+      .sort((a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (GR_ORDER.indexOf(grpRole(a)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(a))) - (GR_ORDER.indexOf(grpRole(b)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(b))) || (isMe(b) - isMe(a)) || a.name.localeCompare(b.name)).map(r => ({ r, g: gk(r), team: tk(r), me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
   }
   const teamHex = k => { const rk = grpRank(String(k || "")); return rk < 5 ? TEAM_COL[rk] : rk === 5 ? "#3b82f6" : rk === 6 ? "#4b5563" : "#a8a29e"; };
   const inkOn = hex => { const n = parseInt(hex.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)); return l > 150 ? "#111827" : "#fff"; };
@@ -2572,8 +2605,8 @@
     const m = TS.month, nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), rows = tsRows(true), days = [];
     for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i), w = d.getDay(); if (w !== 0 && w !== 6) days.push({ d: ymd(d), w }); }
     const teams = [], by = {};
-    rows.forEach(o => { if (!by[o.g]) { by[o.g] = { g: o.g, n: 0, wd: [0, 0, 0, 0, 0], hex: teamHex(o.g) }; teams.push(by[o.g]); } by[o.g].n++; });
-    rows.forEach(o => days.forEach(x => { const v = tsShown(tsKey(o.email, x.d)); if (v && v.status === "Office") by[o.g].wd[x.w - 1]++; }));
+    rows.forEach(o => { if (!by[o.team]) { by[o.team] = { g: o.team, n: 0, wd: [0, 0, 0, 0, 0], hex: teamHex(o.team) }; teams.push(by[o.team]); } by[o.team].n++; });
+    rows.forEach(o => days.forEach(x => { const v = tsShown(tsKey(o.email, x.d)); if (v && v.status === "Office") by[o.team].wd[x.w - 1]++; }));
     if (!teams.length) { el.innerHTML = ""; return; }
     const wdTot = [0, 0, 0, 0, 0]; teams.forEach(t => { t.wd.forEach((v, i) => { wdTot[i] += v; }); t.sum = t.wd.reduce((a, b) => a + b, 0); });
     const all = teams.flatMap(t => t.wd), mn = Math.min(...all), mx = Math.max(...all), grand = wdTot.reduce((a, b) => a + b, 0);
@@ -2590,7 +2623,7 @@
     const box = $("tsWrap"); if (!box) return;
     try { tsSummary(); } catch (e) { console.warn("ts summary", e); }
     const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-stars" style="font-size:10px;line-height:1"></i></i>Holiday</span><span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
+    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-stars" style="font-size:10px;line-height:1"></i></i>Holiday</span>';
     if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty">${esc(TS.err)}<div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
     if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
     if (!TS.loaded) { box.innerHTML = skel("rows", 10); return; }
@@ -2600,14 +2633,14 @@
     const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` data-tip="${esc(hol.get(x.d))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
     const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
-    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh" style="--tc:${teamHex(o.g)}"><th colspan="2"><i class="tdot" style="background:${teamHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
+    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh" style="--tc:${tsHex(o.g)}"><th colspan="2"><i class="tdot" style="background:${tsHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th>${TS.view === "role" ? `<th class="rl" data-tip="${esc(o.team)}" data-sm="1"><i class="tdot" style="background:${teamHex(o.team)};margin-right:5px"></i>${esc(teamLbl(o.team))}</th>` : `<th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>`}${days.map((x, i) => {
       const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
       const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-stars cele"></i>' : "");
       const tt = v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || "";
       return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` data-tip="${esc(tt)}" data-sm="1"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
     const keepL = box.scrollLeft, keepT = box.scrollTop;
-    box.innerHTML = `<table class="ts-tbl"><thead><tr><th class="nm">Associate (${rows.length})</th><th class="rl">Role</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 2}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th><th class="rl"></th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
+    box.innerHTML = `<table class="ts-tbl"><thead><tr><th class="nm">Associate (${rows.length})</th><th class="rl">${TS.view === "role" ? "Team" : "Role"}</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 2}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th><th class="rl"></th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
     const sk = ymd(m);
     if (TS.scrolled !== sk) { TS.scrolled = sk; const th = box.querySelector("th.today"); box.scrollLeft = th ? Math.max(0, th.offsetLeft - 190) : 0; } else { box.scrollLeft = keepL; box.scrollTop = keepT; }
     if (TS.meSc !== sk && window.matchMedia("(max-width: 1100px)").matches) { const tr = box.querySelector("tr.me"); if (tr) { TS.meSc = sk; box.scrollTop = Math.max(0, tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + tr.offsetHeight / 2); } }
@@ -2635,6 +2668,7 @@
     toast("Pick the request type and submit to send it for approval", true);
   }
   function tsInit() {
+    $("tsView").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b || b.dataset.v === TS.view) return; TS.view = b.dataset.v; TS.meSc = ""; document.querySelectorAll("#tsView button").forEach(x => x.classList.toggle("on", x === b)); tsRender(); });
     const wrap = $("tsWrap"); let lp = null, lpFired = false;
     $("tsSum").addEventListener("toggle", e => { if (e.target.tagName === "DETAILS") TS.sumOpen = e.target.open; }, true);
     wrap.addEventListener("click", e => {
@@ -2974,13 +3008,17 @@
     if (e.target.closest("#rdEdit")) { resEdit = true; resEditKey = r.key; renderResDetail(); const i = $("rdPhone"); if (i) i.focus(); return; }
     if (e.target.closest("#rdCancel")) { resEdit = false; renderResDetail(); return; }
     const sv = e.target.closest("#rdSave"); if (!sv) return;
-    const vals = { phone: $("rdPhone").value.trim(), address: $("rdAddr").value.trim(), education: $("rdEdu").value.trim() }; if (isAdminUser() && $("rdBank")) { vals.bankName = $("rdBank").value.trim(); vals.bankAccount = $("rdAcct").value.trim(); }
+    const vals = { phone: $("rdPhone").value.trim(), address: $("rdAddr").value.trim(), education: $("rdEdu").value.trim() }; 
+    // Bank fields only when an admin actually changed them; targetEmail only when editing someone else. Editing your own info sends the original payload.
+    const bkChanged = isAdminUser() && $("rdBank") && ($("rdBank").value.trim() !== String(r.bankName || "").trim() || $("rdAcct").value.trim() !== String(r.bankAccount || "").trim());
+    const payload = { phone: vals.phone, address: vals.address, education: vals.education };
+    if (bkChanged) { vals.bankName = $("rdBank").value.trim(); vals.bankAccount = $("rdAcct").value.trim(); payload.bankName = vals.bankName; payload.bankAccount = vals.bankAccount; }
     sv.disabled = true; sv.classList.add("busy");
     try {
       if (!RESOURCE_UPDATE_URL) throw new Error("the update flow is not configured yet");
-      const accessToken = await getToken(); await postJSON(RESOURCE_UPDATE_URL, Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education, targetEmail: String(r.email || "").toLowerCase() }, vals));
+      const accessToken = await getToken(); await postJSON(RESOURCE_UPDATE_URL, Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload));
       Object.assign(r, vals); resEdit = false; toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true);
-    } catch (err) { toast("Could not save: " + err.message, false); sv.disabled = false; sv.classList.remove("busy"); return; }
+    } catch (err) { console.error("Update failed", err); toast("Could not save: " + (err && err.message || err), false); sv.disabled = false; sv.classList.remove("busy"); return; }
     renderResDetail(); renderResList();
   });
   function renderResources() {
@@ -3021,7 +3059,8 @@
   }
   $("resRefresh").onclick = () => ensureResources(true);
   $("resSearch").oninput = e => { resQuery = e.target.value; renderResList(); };
-  $("resItems").onclick = e => { if (e.target.closest("#resRetry")) { ensureResources(true); return; } const it = e.target.closest(".res-item"); if (it) selectRes(it.dataset.key, false); };
+  $("resItems").onclick = e => { if (e.target.closest("#resRetry")) { ensureResources(true); return; } const it = e.target.closest(".res-item, .res-row"); if (it) { selectRes(it.dataset.key, false); if (resLayout === "table") { const d = $("resDetail"); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } } };
+  $("resLay").onclick = e => { const b = e.target.closest("button[data-l]"); if (!b) return; resLayout = b.dataset.l; document.querySelectorAll("#resLay button").forEach(x => x.classList.toggle("on", x === b)); renderResList(); };
   $("resDetail").onclick = e => {
     const c = e.target.closest("[data-copy]");
     if (c) { try { navigator.clipboard.writeText(c.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
