@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v78)</title>
+<title>Leave Request Portal (v79)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -548,9 +548,8 @@
   .ins-who { font-size:12px; color: var(--muted); max-width:100%; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); line-height:1.5; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-nav { display:none; } .ben-nav[hidden] { display:none !important; }
-  @media (max-width: 1000px) { .ben-nav { display:flex; gap:6px; position:sticky; top:72px; z-index:40; margin:0 0 14px; padding:6px; border-radius:16px; background: color-mix(in srgb, var(--pop) 92%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border:1px solid var(--border); box-shadow: var(--shadow); overflow-x:auto; scrollbar-width:none; }
-    .ben-nav::-webkit-scrollbar { display:none; } .ben-nav button { flex:1 1 0; min-width:44px; height:42px; border:0; border-radius:12px; background:transparent; color: var(--muted); font:inherit; font-weight:700; font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 10px; transition: background .15s, color .15s; } .ben-nav button i { font-size:18px; } .ben-nav button.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); } .ben-nav button span { display:none; } .ben-nav button.on span { display:inline; } }
-  @media (min-width: 700px) and (max-width: 1000px) { .ben-nav button span { display:inline; } }
+  @media (max-width: 1000px) { .ben-nav { display:flex; gap:6px; position:sticky; top:72px; z-index:40; margin:0 0 14px; padding:6px; border-radius:16px; background: var(--pop); border:1px solid var(--border); box-shadow: var(--shadow); overflow-x:auto; scrollbar-width:none; }
+    .ben-nav::-webkit-scrollbar { display:none; } .ben-nav button { flex:1 1 0; min-width:54px; height:54px; border:0; border-radius:12px; background:transparent; color: var(--muted); font:inherit; font-weight:700; font-size:10.5px; line-height:1.1; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:0 6px; transition: background .15s, color .15s; } .ben-nav button i { font-size:19px; line-height:1; } .ben-nav button.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); } .ben-nav button span { display:block; white-space:nowrap; } }
   .ben-grid { display:grid; grid-template-columns: minmax(300px, 1fr) 2fr; gap:16px; align-items:start; }
   .ben-right { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:16px; align-items:stretch; min-width:0; } .ben-right > .ben-card { align-self:stretch; }
   @media (max-width: 1000px) { .ben-grid { grid-template-columns: 1fr; } }
@@ -826,8 +825,9 @@
   .ts-tbl td.c.has-note::after { content:""; position:absolute; top:3px; right:4px; border:3px solid transparent; border-top-color: var(--text); border-right-color: var(--text); opacity:.7; }
   .ts-tbl td.c.pend { opacity:.6; }
   .ts-tbl tfoot td, .ts-tbl tfoot th { position:sticky; bottom:0; z-index:3; background: var(--pop); height:30px; font-weight:800; font-size:12px; border-top:1px solid var(--border); } .ts-tbl tfoot th.nm { z-index:4; left:0; color: var(--muted); }
+  .cele { font-size:13px; line-height:1; } .tdot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; vertical-align:-1px; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--text) 18%, transparent); }
   .st-hol { background:#e11d48; } .ts-tbl td.c.hol, .ts-tbl thead th.hol { background: color-mix(in srgb, #e11d48 11%, transparent); } .ts-tbl thead th.hol { background: color-mix(in srgb, #e11d48 14%, var(--pop)); } .ts-tbl thead th.hol b { color:#e11d48; }
-  .ts-tbl td.c .m.hd { background:none; color:#e11d48; opacity:.55; font-size:11px; } .ts-tbl td.c[data-lv] { cursor:default; }
+  .ts-tbl td.c .m.hd { background:none; color:#e11d48; opacity:.9; font-size:11px; } .ts-tbl td.c[data-lv] { cursor:default; }
   .st-Office { background: var(--ok); } .st-PTO { background:#f59e0b; } .st-SL { background:#ef4444; } .st-WFH { background:#3b82f6; }
   .ts-menu { position:fixed; z-index:200; background: var(--pop); border:1px solid var(--border); border-radius:14px; box-shadow: var(--shadow); padding:8px; width:236px; } .ts-menu[hidden] { display:none; }
   .ts-menu .h { font-size:11.5px; color: var(--muted); padding:2px 6px 6px; } .ts-menu button.o { display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; color: var(--text); font:inherit; font-size:13px; font-weight:700; padding:7px 8px; border-radius:9px; cursor:pointer; text-align:left; } .ts-menu button.o:hover, .ts-menu button.o.on { background: var(--glass-strong); }
@@ -877,8 +877,8 @@
     <nav class="nav-group" aria-label="Portal sections">
       <button type="button" class="nav-btn active" data-nav="leave"><i class="bi bi-calendar2-check"></i><span>Leave Request</span></button>
       <button type="button" class="nav-btn" data-nav="timesheet"><i class="bi bi-clock-history"></i><span>Timesheet</span></button>
-      <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-people-fill"></i><span>Resources</span></button>
-      <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Benefits</span></button>
+      <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-people-fill"></i><span>Team Space</span></button>
+      <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Associate Care</span></button>
     </nav>
     <div class="spacer"></div>
     <div class="hello">
@@ -1143,8 +1143,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v78";
-  const APP_BUILD = "2026-12-21i";
+  const APP_VERSION = "v79";
+  const APP_BUILD = "2026-12-21j";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2054,11 +2054,36 @@
     if (s.length > 200 && /^[A-Za-z0-9+/=\s]+$/.test(s)) return "data:image/png;base64," + s.replace(/\s+/g, "");
     return "";
   }
+  // ---- Profile photos from Microsoft Graph (delegated User.ReadBasic.All), cached for 3 days; no photos come from the Excel anymore ----
+  const PH = { c: {}, tok: "", exp: 0, off: false, q: [], busy: 0, key: "lrp_photos_v1", TTL: 3 * 864e5, t: null };
+  try { PH.c = JSON.parse(localStorage.getItem(PH.key) || "{}") || {}; } catch (_) { PH.c = {}; }
+  const phSave = () => { clearTimeout(PH.t); PH.t = setTimeout(() => { try { localStorage.setItem(PH.key, JSON.stringify(PH.c)); } catch (_) { PH.c = {}; try { localStorage.removeItem(PH.key); } catch (__) {} } }, 800); };
+  const phGet = em => { const v = PH.c[String(em || "").toLowerCase()]; return v && v[1] ? v[1] : ""; };
+  async function phToken() {
+    if (PH.tok && PH.exp - Date.now() > 300000) return PH.tok;
+    await teamsReady; const app = await getMsal(), sc = ["User.ReadBasic.All"]; let t = null;
+    try { if (inTeams) t = (await app.ssoSilent({ scopes: sc, loginHint })).accessToken; else { const acc = app.getAllAccounts()[0]; if (acc) t = (await app.acquireTokenSilent({ scopes: sc, account: acc })).accessToken; } } catch (e) { console.warn("photo token", e); }
+    if (!t) { phOff(); return null; }
+    PH.tok = t; PH.exp = jwtExp(t); return t;
+  }
+  function phOff() { if (PH.off) return; PH.off = true; try { RESOURCES.forEach(r => { if (!r.photoSrc && r.photoX) { r.photoSrc = r.photoX; phApply(r); } }); } catch (_) {} }   // Graph photos not available (permission not granted yet): fall back to the sheet photo
+  async function phFetch(em) {
+    const t = await phToken(); if (!t) return null;
+    const r = await fetch("https://graph.microsoft.com/v1.0/users/" + encodeURIComponent(em) + "/photos/96x96/$value", { headers: { Authorization: "Bearer " + t } });
+    if (r.status === 404) return "";
+    if (r.status === 401 || r.status === 403) { phOff(); return null; }
+    if (!r.ok) return null;
+    const b = await r.blob(); return await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result)); fr.onerror = () => res(""); fr.readAsDataURL(b); });
+  }
+  function phApply(r) { const u = r.photoSrc; if (!u) return; document.querySelectorAll('.rav[data-key="' + CSS.escape(r.key) + '"]').forEach(el => { if (!el.querySelector("img")) { const im = document.createElement("img"); im.alt = ""; im.src = u; im.onerror = () => im.remove(); el.appendChild(im); } }); }
+  function phLoad() { if (PH.off) return; const now = Date.now(); RESOURCES.forEach(r => { const em = String(r.email || "").toLowerCase(); if (!em) return; const c = PH.c[em]; if (c && now - c[0] < PH.TTL) return; if (!PH.q.includes(em)) PH.q.push(em); }); phPump(); }
+  function phPump() { while (!PH.off && PH.busy < 6 && PH.q.length) { const em = PH.q.shift(); PH.busy++;
+    phFetch(em).then(u => { if (u === null) return; PH.c[em] = [Date.now(), u]; phSave(); const r = RESOURCES.find(x => String(x.email || "").toLowerCase() === em); if (r && u) { r.photoSrc = u; phApply(r); } }).catch(() => {}).finally(() => { PH.busy--; phPump(); }); } }
   function prepResources(arr) {
     return arr.filter(x => x && typeof x === "object").map(x => {
       const name = String(x.fullName || ((x.firstName || "") + " " + (x.lastName || "")).trim() || x.account || x.email || "").trim();
       return Object.assign({}, x, { name, key: String(x.email || x.account || name).toLowerCase(),
-        on: parseDate(x.onboard), off: parseDate(x.endDate), birth: parseDate(x.birthday), photoSrc: imgSrc(x.photo) });
+        on: parseDate(x.onboard), off: parseDate(x.endDate), birth: parseDate(x.birthday), photoSrc: phGet(x.email), photoX: imgSrc(x.photo) });
     });
   }
   const isContractor = r => /contractor|freelanc|^contract$/i.test(String(r.contract || "").trim());
@@ -2480,8 +2505,9 @@
     const myE = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
     const isMe = r => myE && String(r.email || "").toLowerCase() === myE;
     const gk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group";
+    const meR = cur.find(isMe), myG = meR ? gk(meR) : "";
     return cur.filter(r => all || !q || [r.name, r.account, r.email].some(v => String(v || "").toLowerCase().includes(q)))
-      .sort((a, b) => (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (GR_ORDER.indexOf(grpRole(a)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(a))) - (GR_ORDER.indexOf(grpRole(b)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(b))) || (isMe(b) - isMe(a)) || a.name.localeCompare(b.name)).map(r => ({ r, g: gk(r), me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
+      .sort((a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (GR_ORDER.indexOf(grpRole(a)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(a))) - (GR_ORDER.indexOf(grpRole(b)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(b))) || (isMe(b) - isMe(a)) || a.name.localeCompare(b.name)).map(r => ({ r, g: gk(r), me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
   }
   const teamHex = k => { const rk = grpRank(String(k || "")); return rk < 5 ? TEAM_COL[rk] : rk === 5 ? "#3b82f6" : rk === 6 ? "#4b5563" : "#a8a29e"; };
   const inkOn = hex => { const n = parseInt(hex.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)); return l > 150 ? "#111827" : "#fff"; };
@@ -2511,7 +2537,7 @@
     const box = $("tsWrap"); if (!box) return;
     try { tsSummary(); } catch (e) { console.warn("ts summary", e); }
     const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-gift-fill" style="font-size:9px"></i></i>Holiday</span><span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
+    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><span style="font-size:10px;line-height:1">&#127881;</span></i>Holiday</span><span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
     if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty">${esc(TS.err)}<div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
     if (!TS.loaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
@@ -2521,10 +2547,10 @@
     const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` data-tip="${esc(hol.get(x.d))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
     const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
-    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2">${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
+    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2"><i class="tdot" style="background:${teamHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
       const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
-      const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-gift-fill"></i>' : "");
+      const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<span class="cele">&#127881;</span>' : "");
       const tt = v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || "";
       return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` data-tip="${esc(tt)}" data-sm="1"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
     const keepL = box.scrollLeft, keepT = box.scrollTop;
@@ -2809,7 +2835,7 @@
     h += `<div class="ben-right"><div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
     h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
-    const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-person-lines-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"]].filter(x => $(x[0]));
+    const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-telephone-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"]].filter(x => $(x[0]));
     const nv = $("benNav"); if (nv) { nv.hidden = NAVS.length < 2; nv.innerHTML = NAVS.map(x => `<button type="button" data-go="${x[0]}" aria-label="${x[2]}" data-tip="${x[2]}" data-sm="1"><i class="bi ${x[1]}"></i><span>${x[2]}</span></button>`).join(""); benNavSpy(); }
   }
   function benNavTop() { const hd = document.querySelector(".top-header"), r = hd ? hd.getBoundingClientRect() : null; return (r ? r.bottom : 70) + 6; }
@@ -2895,6 +2921,7 @@
   });
   function renderResources() {
     renderKpis(); renderResList(); renderResDetail(); renderOrg(); if (typeof tsRender === "function") tsRender();
+    try { if (resLoaded) phLoad(); } catch (e) { console.warn(e); }
   }
   async function ensureResources(force) {
     if (resLoaded && !force) return;
