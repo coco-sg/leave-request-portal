@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v94)</title>
+<title>Leave Request Portal (v95)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -770,6 +770,10 @@
   body.loading .panel::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:5;
     background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--text) 9%, transparent) 50%, transparent 70%); background-size:200% 100%; animation: shimmer 1.3s linear infinite; }
   body.loading #pctNum, body.loading .balrow .big, body.loading .balrow li b, body.loading #chips, body.loading #bars, body.loading #tbody { opacity:.35; transition: opacity .3s; }
+  .skel { display:grid; gap:10px; padding:14px 6px; } .skel .sk, .skel .sk-av { border-radius:8px; background: linear-gradient(100deg, color-mix(in srgb, var(--text) 7%, transparent) 30%, color-mix(in srgb, var(--text) 15%, transparent) 50%, color-mix(in srgb, var(--text) 7%, transparent) 70%); background-size:200% 100%; animation: shimmer 1.3s linear infinite; }
+  .skel .sk { height:12px; } .skel .sk.tall { height:56px; border-radius:12px; } .skel .sk.map { height:clamp(220px,34vh,360px); border-radius:14px; }
+  .skel .sk-r { display:flex; align-items:center; gap:10px; } .skel .sk-av { width:26px; height:26px; border-radius:50%; flex:none; } .skel .sk-r .sk { flex:1; }
+  .skel.sm { padding:4px 0; gap:8px; }
   body.loading .arc { stroke-dasharray: 0 302 !important; }
   #refresh.busy i { animation: spin .8s linear infinite; }
 
@@ -1044,7 +1048,7 @@
         </div>
       </div>
       <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><span class="ts-chip" id="tsChip"></span></div>
-      <div class="ts-wrap" id="tsWrap"><div class="empty">Loading...</div></div>
+      <div class="ts-wrap" id="tsWrap"><div class="skel" role="status" aria-label="Loading"><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div></div></div>
       <div class="ts-sum" id="tsSum"></div>
     </div>
   </section>
@@ -1054,7 +1058,7 @@
   <!-- VIEW 4: Benefits (small dashboard cards, to be added) -->
   <section id="view-benefits" class="view-section">
     <div class="ben-nav" id="benNav" hidden></div>
-    <div class="ben-grid" id="benGrid"><div class="empty">Loading...</div></div>
+    <div class="ben-grid" id="benGrid"><div class="skel" role="status" aria-label="Loading"><div class="sk tall"></div><div class="sk tall"></div><div class="sk tall"></div></div></div>
   </section>
 
   <!-- VIEW 3: CESBook (Resources dashboard) -->
@@ -1149,8 +1153,17 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v94";
-  const APP_BUILD = "2026-12-21y";
+  // Loading placeholder: shimmering blocks instead of the word "Loading..."  kind: "lines" | "rows" | "cards" | "map"
+  const skel = (kind, n) => {
+    const w = [92, 78, 86, 64, 80, 70, 88, 60]; let h = "";
+    if (kind === "map") h = '<div class="sk map"></div>';
+    else if (kind === "cards") for (let i = 0; i < (n || 3); i++) h += '<div class="sk tall"></div>';
+    else if (kind === "rows") for (let i = 0; i < (n || 8); i++) h += `<div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:${w[i % 8]}%;max-width:${180 + (i % 3) * 60}px"></div><div class="sk" style="opacity:.7"></div></div>`;
+    else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
+    return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
+  };
+  const APP_VERSION = "v95";
+  const APP_BUILD = "2026-12-21z";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1361,7 +1374,7 @@
     if (!policiesLoaded) {
       box.innerHTML = polErr
         ? `<div class="empty">Could not load policies.<br>${esc(polErr)}<br><button type="button" class="btn" id="polRetry" style="margin-top:10px">Retry</button></div>`
-        : '<div class="empty">Loading policies...</div>';
+        : skel("cards", 4);
       return;
     }
     // Sort_Order 1.1, 1.2 ... = sub-items of item 1 (indented, not numbered)
@@ -1563,7 +1576,7 @@
       lb.innerHTML = "";
       box.innerHTML = holErr
         ? `<div class="empty">Could not load holidays.<br>${esc(holErr)}<br><button type="button" class="btn" id="holRetry" style="margin-top:10px">Retry</button></div>`
-        : '<div class="empty">Loading holidays...</div>';
+        : skel("cards", 4);
       return;
     }
     lb.innerHTML = '<div class="holflags">' + [["VN", "Vietnam", FLAG_VN], ["US", "America", FLAG_US]].map(([k, n, f]) => `<button type="button" class="flagbtn ${k === holLoc ? "on" : ""}" data-loc="${k}" data-tip="${n}" aria-label="${n}"><img alt="${n}" src="${f}"></button>`).join("") + "</div>";
@@ -2199,7 +2212,7 @@
   }
   function renderKpis() {
     const box = $("kpis");
-    if (!resLoaded) { box.innerHTML = '<div class="empty">' + (resErr ? esc(resErr) : "Loading resources...") + "</div>"; return; }
+    if (!resLoaded) { box.innerHTML = resErr ? '<div class="empty">' + esc(resErr) + "</div>" : skel("rows", 8); return; }
     const cur = new Date().getFullYear(); if (resYearInit) { $("yrPrev").disabled = resYear <= resYearMin; $("yrNext").disabled = resYear >= resYearMax; }
     const onYears = RESOURCES.map(r => r.on && r.on.getFullYear()).filter(Boolean);
     const first = Math.max(Math.min(...onYears, cur), cur - 7), years = []; for (let y = first; y <= cur; y++) years.push(y);
@@ -2246,7 +2259,7 @@
   function renderResList() {
     const box = $("resItems");
     if (!resLoaded) {
-      box.innerHTML = resErr ? `<div class="empty">Could not load resources.<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>` : '<div class="empty">Loading...</div>';
+      box.innerHTML = resErr ? `<div class="empty">Could not load resources.<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>` : skel("rows", 8);
       return;
     }
     const q = resQuery.trim().toLowerCase();
@@ -2263,7 +2276,7 @@
   const isMeRes = r => { const e = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase(); return !!e && String(r.email || "").toLowerCase() === e; };
   function renderResDetail() {
     const box = $("resDetail"), r = RESOURCES.find(x => x.key === resSel);
-    if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
     if (!r) { box.innerHTML = '<div class="empty">Select an associate</div>'; return; }
     const cpi = v => v ? `<i class="bi bi-copy cp" tabindex="0" role="button" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
     const infCp = (icon, label, val) => `<div class="inf"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}${cpi(val)}</div></div></div>`;
@@ -2327,7 +2340,7 @@
   function renderOrg() {
     const box = $("resOrg"); if (resTab === "dir") return;
     box.classList.toggle("loc", resTab === "loc");
-    if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
     if (resTab === "both") { const a = document.createElement("div"), b = document.createElement("div"); orgInner(a, "group"); orgInner(b, "role"); box.innerHTML = a.innerHTML + '<div style="height:18px"></div>' + b.innerHTML; return; }
     orgInner(box, resTab);
   }
@@ -2408,7 +2421,7 @@
     const okeys = Object.keys(g).filter(k => g[k].l.area !== "HCMC").sort((a, b) => g[b].mem.length - g[a].mem.length || a.localeCompare(b));
     const av = r => `<button type="button" class="org-av" data-key="${esc(r.key)}" data-tip="${esc(r.account || r.name)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}</button>`;
     const cards = okeys.map(k => `<div class="org-card"><h5>${esc(k)}<span>${g[k].mem.length}</span></h5><div class="org-role"><span class="stack">${g[k].mem.map(av).join("")}</span></div></div>`).join("") + (un.length ? `<div class="org-card"><h5>No address / unmapped<span>${un.length}</span></h5><div class="org-role"><span class="stack">${un.map(av).join("")}</span></div></div>` : "");
-    box.innerHTML = `<div class="loc-map" id="locMap"><div class="empty" style="padding:40px 0">Loading map...</div></div>${cards ? `<div class="loc-list">${cards}</div>` : ""}`;
+    box.innerHTML = `<div class="loc-map" id="locMap">${skel("map")}</div>${cards ? `<div class="loc-list">${cards}</div>` : ""}`;
     if (locMap) { try { locMap.remove(); } catch (e) {} locMap = null; }
     if (!keys.length) { $("locMap").style.display = "none"; return; }
     loadLeaflet().then(() => {
@@ -2575,8 +2588,8 @@
     const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
     $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-stars" style="font-size:10px;line-height:1"></i></i>Holiday</span><span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
     if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty">${esc(TS.err)}<div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
-    if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
-    if (!TS.loaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
+    if (!TS.loaded) { box.innerHTML = skel("rows", 10); return; }
     const rows = tsRows(), nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = ymd(new Date()), days = [];
     for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i); days.push({ d: ymd(d), n: i, w: "SMTWTFS"[d.getDay()], wk: d.getDay() === 0 || d.getDay() === 6, t: ymd(d) === today }); }
     const hol = tsHolMap(), lv = tsLeaveMap(hol), tlv = {}; Object.keys(TS.team || {}).forEach(e => { tlv[e] = tsLeaveMap(hol, TS.team[e]); });
@@ -2857,7 +2870,7 @@
   function renderBenefits() {
     const box = $("benGrid"); if (!box) return;
     let h = "";
-    if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4><div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div></div>`;
+    if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4>${trvErr ? `<div class="empty">${esc(trvErr)}</div>` : skel("lines", 3)}</div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
       const doneRows = TRAVEL.filter(o => o.done), doneTrips = new Set(doneRows.map(o => o.trip)).size, doneEmp = new Set(doneRows.map(o => o.email || o.name)).size;
@@ -2868,8 +2881,8 @@
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
       return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
-    h += `<div class="ben-right"><div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>`;
-    h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `<div class="sub">${trvLoaded ? "No data" : "Loading..."}</div>`}</div>${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
+    h += `<div class="ben-right"><div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
+    h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
     const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-telephone-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"]].filter(x => $(x[0]));
     const nv = $("benNav"); if (nv) { nv.hidden = NAVS.length < 2; nv.innerHTML = NAVS.map(x => `<button type="button" data-go="${x[0]}" aria-label="${x[2]}" data-tip="${x[2]}" data-sm="1"><i class="bi ${x[1]}"></i><span>${x[2]}</span></button>`).join(""); benNavSpy(); }
@@ -2897,7 +2910,7 @@
   let trvSel = null, trvPg = null;   // trvSel: pair index, or -1 = all years
   function renderTravel() {
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
-    if (!trvLoaded) { body.innerHTML = `<div class="empty">${trvErr ? esc(trvErr) : "Loading..."}</div>`; return; }
+    if (!trvLoaded) { body.innerHTML = trvErr ? `<div class="empty">${esc(trvErr)}</div>` : skel("lines", 4); return; }
     const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
     const rows = TRAVEL.filter(hit);
     const years = [...new Set(TRAVEL.map(o => o.y).filter(Boolean).concat(cy))].sort((a, b) => b - a);
