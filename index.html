@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v69)</title>
+<title>Leave Request Portal (v71)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -121,7 +121,7 @@
   .grid > .panel.p-bal { grid-column:1; grid-row:1; display:flex; flex-direction:column; }
   .grid > .p-create { grid-column:2; grid-row:1; z-index: 20; container-type: inline-size; display:flex; flex-direction:column; }
   .grid > .p-hist { grid-column:3; grid-row:1; z-index: 15; display:flex; flex-direction:column; }
-  .loc-map { height:380px; border-radius:16px; overflow:hidden; margin-bottom:14px; background: var(--input); z-index:0; position:relative; } .loc-list { display:flex; flex-wrap:wrap; gap:10px; } .loc-list .org-card { flex:0 1 auto; min-width:150px; max-width:100%; }
+  .loc-map { height:clamp(440px, 68vh, 680px); border-radius:16px; overflow:hidden; margin-bottom:14px; background: var(--input); z-index:0; position:relative; } .loc-list { display:flex; flex-wrap:wrap; gap:10px; } .loc-list .org-card { flex:0 1 auto; min-width:150px; max-width:100%; }
   .loc-pin { background:none; border:0; } .lp { position:absolute; transform:translate(-50%,-100%); display:flex; align-items:center; gap:4px; padding:3px 8px 3px 4px; border-radius:999px; background: var(--pop); border:1px solid var(--border); box-shadow:0 4px 12px rgba(0,0,0,.3); white-space:nowrap; } .lp .lf { display:inline-flex; } .lp .lf > * { margin-left:-8px; } .lp .lf > *:first-child { margin-left:0; } .lp b { font-size:12px; color: var(--text); }
   .loc-pop .t { font-weight:800; margin-bottom:6px; } .loc-pop .stack { display:flex; flex-wrap:wrap; gap:4px; }
   th .sh { display:none !important; } @media (max-width: 900px) { th .sh { display:inline !important; } th .lg { display:none !important; } }
@@ -558,7 +558,7 @@
   .res-overview > *:not(.ovbg) { position:relative; z-index:1; }
   .kpi, .org-card, .res-list, .res-detail { transition: transform .18s ease, box-shadow .18s ease; }
   .kpi:hover, .org-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
-  .res-tabs { display:flex; gap:6px; margin:0 0 12px; }
+  .res-tabs { display:flex; gap:6px; margin:0 0 12px; } .rt-w { display:none; } @media (min-width: 1101px) { .rt-w { display:inline-flex; } .rt-n { display:none; } }
   .res-tab { display:inline-flex; align-items:center; gap:7px; border:0; background: var(--input); color: var(--muted); font:inherit; font-weight:700; font-size:13px; padding:8px 14px; border-radius:12px; cursor:pointer; }
   .res-tab:hover { color: var(--text); } .res-tab.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
   .res-org { height: min(660px, 82vh); overflow:auto; scrollbar-width:thin; display:block; }
@@ -820,10 +820,21 @@
   .ts-tbl td.c.has-note::after { content:""; position:absolute; top:3px; right:4px; border:3px solid transparent; border-top-color: var(--text); border-right-color: var(--text); opacity:.7; }
   .ts-tbl td.c.pend { opacity:.6; }
   .ts-tbl tfoot td, .ts-tbl tfoot th { position:sticky; bottom:0; z-index:3; background: var(--pop); height:30px; font-weight:800; font-size:12px; border-top:1px solid var(--border); } .ts-tbl tfoot th.nm { z-index:4; left:0; color: var(--muted); }
+  .st-hol { background:#e11d48; } .ts-tbl td.c.hol, .ts-tbl thead th.hol { background: color-mix(in srgb, #e11d48 11%, transparent); } .ts-tbl thead th.hol { background: color-mix(in srgb, #e11d48 14%, var(--pop)); } .ts-tbl thead th.hol b { color:#e11d48; }
+  .ts-tbl td.c .m.hd { background:none; color:#e11d48; opacity:.55; font-size:11px; } .ts-tbl td.c[data-lv] { cursor:default; }
   .st-Office { background: var(--ok); } .st-PTO { background:#f59e0b; } .st-SL { background:#ef4444; } .st-WFH { background:#3b82f6; }
   .ts-menu { position:fixed; z-index:200; background: var(--pop); border:1px solid var(--border); border-radius:14px; box-shadow: var(--shadow); padding:8px; width:236px; } .ts-menu[hidden] { display:none; }
   .ts-menu .h { font-size:11.5px; color: var(--muted); padding:2px 6px 6px; } .ts-menu button.o { display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; color: var(--text); font:inherit; font-size:13px; font-weight:700; padding:7px 8px; border-radius:9px; cursor:pointer; text-align:left; } .ts-menu button.o:hover, .ts-menu button.o.on { background: var(--glass-strong); }
   .ts-menu input { width:100%; box-sizing:border-box; border:0; background: var(--input); color: var(--text); font:inherit; font-size:12.5px; padding:8px 10px; border-radius:9px; margin-top:6px; outline:none; }
+
+  .ts-lgrow { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; } .ts-lgrow .ts-legend { margin-bottom:0; } .ts-lgrow .ts-chip { text-align:right; white-space:nowrap; min-width:0; }
+  .ts-dot { width:auto !important; min-width:16px; height:16px !important; padding:0 4px; box-sizing:border-box; border-radius:5px; font-size:9px !important; line-height:1; white-space:nowrap; }
+  .ts-tbl td.c .m { width:auto; min-width:26px; padding:0 4px; box-sizing:border-box; white-space:nowrap; font-size:9.5px; } .ts-tbl td.c, .ts-tbl thead th { min-width:36px; }
+  .ts-tbl .nm { width:150px; min-width:150px !important; max-width:150px !important; box-sizing:border-box; } .ts-tbl .rl { position:sticky; left:150px; z-index:2; background: var(--pop); text-align:left; width:68px; min-width:68px; max-width:68px; padding:0 6px; font-size:11px; font-weight:700; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow: 1px 0 0 var(--border); box-sizing:border-box; } .ts-tbl thead .rl { z-index:4; } .ts-tbl tfoot .rl { z-index:4; bottom:0; }
+  .ts-tbl tbody tr:hover .rl { background: color-mix(in srgb, var(--accent) 7%, var(--pop)); }
+  .ts-tbl tr.gh th { position:sticky; left:0; z-index:2; text-align:left; background: color-mix(in srgb, var(--accent) 10%, var(--pop)); font-size:12px; font-weight:800; padding:0 10px; height:26px; white-space:nowrap; border-bottom:1px solid var(--border); } .ts-tbl tr.gh th small { color: var(--muted); font-weight:700; margin-left:6px; } .ts-tbl tr.gh td { background: color-mix(in srgb, var(--accent) 10%, var(--pop)); border-bottom:1px solid var(--border); padding:0; }
+  @media (max-width: 1100px) { .ts-ctl { width:100%; } .ts-nav { flex:1 1 auto; justify-content:space-between; } .ts-nav span { flex:1; } .ts-btn, .ts-btn.ico { height:36px; } .ts-q { flex:1 1 100%; width:100%; order:9; } }
+  @media (max-width: 760px) { .ts-tbl .nm { width:104px; min-width:104px !important; max-width:104px !important; } .ts-tbl .rl { left:104px; width:56px; min-width:56px; max-width:56px; padding:0 4px; font-size:10.5px; } .ts-tbl tr.gh th { padding:0 6px; } }
   @media (max-width: 760px) { .ts-panel { padding:12px 10px; } .ts-tbl .nm { min-width:104px; max-width:120px; padding:0 6px; } .ts-nmi .rav { display:none; } .ts-q { width:100%; flex:1 1 100%; order:9; } .ts-nav span { min-width:104px; } .ts-wrap { max-height:calc(100vh - 330px); } }
   .rd-h { display:flex; align-items:center; gap:10px; } .rd-edit { border:0; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); width:26px; height:26px; border-radius:50%; cursor:pointer; display:grid; place-items:center; font-size:11px; padding:0; } .rd-edit:hover { background: color-mix(in srgb, var(--accent) 32%, transparent); }
   .rd-in { width:100%; box-sizing:border-box; border:0; background: var(--input); color: var(--text); font:inherit; font-size:13.5px; padding:8px 10px; border-radius:10px; margin-top:2px; outline:none; } .rd-in:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent); }
@@ -1002,12 +1013,11 @@
         <div class="ts-ctl">
           <div class="ts-nav"><button type="button" id="tsPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><span id="tsMonth"></span><button type="button" id="tsNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
           <button type="button" class="ts-btn" id="tsToday">Today</button>
-          <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
-          <span class="ts-chip" id="tsChip"></span>
           <button type="button" class="ts-btn ico" id="tsRefresh" aria-label="Refresh" data-tip="Refresh"><i class="bi bi-arrow-clockwise"></i></button>
+          <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
         </div>
       </div>
-      <div class="ts-legend" id="tsLegend"></div>
+      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><span class="ts-chip" id="tsChip"></span></div>
       <div class="ts-wrap" id="tsWrap"><div class="empty">Loading...</div></div>
     </div>
   </section>
@@ -1032,8 +1042,9 @@
     </div>
     <div class="res-tabs" id="resTabs">
       <button type="button" class="res-tab on" data-rt="dir"><i class="bi bi-person-lines-fill"></i>Directory</button>
-      <button type="button" class="res-tab" data-rt="group"><i class="bi bi-diagram-3"></i>By Group</button>
-      <button type="button" class="res-tab" data-rt="role"><i class="bi bi-person-badge"></i>By Role</button>
+      <button type="button" class="res-tab rt-w" data-rt="both"><i class="bi bi-diagram-3"></i>By Group / Role</button>
+      <button type="button" class="res-tab rt-n" data-rt="group"><i class="bi bi-diagram-3"></i>By Group</button>
+      <button type="button" class="res-tab rt-n" data-rt="role"><i class="bi bi-person-badge"></i>By Role</button>
       <button type="button" class="res-tab" data-rt="loc"><i class="bi bi-geo-alt-fill"></i>By Location</button>
     </div>
     <section class="glass panel res-org" id="resOrg" hidden></section>
@@ -1109,8 +1120,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v69";
-  const APP_BUILD = "2026-12-20u";
+  const APP_VERSION = "v71";
+  const APP_BUILD = "2026-12-21b";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1901,7 +1912,7 @@
     window.addEventListener("scroll", hide, true);
   })();
 
-  function applyData(data) { renderBalance(data.balance); HISTORY = data.history || []; REQUESTS = data.requests || data.history || []; renderAll(); }
+  function applyData(data) { renderBalance(data.balance); HISTORY = data.history || []; REQUESTS = data.requests || data.history || []; renderAll(); try { if (typeof tsRender === "function" && TS.loaded) tsRender(); } catch (e) {} }
 
   // ===== auth =====
   let inTeams = false, loginHint = "", msalApp = null, cached = { token:null, exp:0 };
@@ -2223,6 +2234,10 @@
   function renderOrg() {
     const box = $("resOrg"); if (resTab === "dir") return;
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    if (resTab === "both") { const a = document.createElement("div"), b = document.createElement("div"); orgInner(a, "group"); orgInner(b, "role"); box.innerHTML = a.innerHTML + '<div style="height:18px"></div>' + b.innerHTML; return; }
+    orgInner(box, resTab);
+  }
+  function orgInner(box, resTab) {
     const cur = RESOURCES.filter(r => /current/i.test(String(r.status || "")));
     if (resTab === "group") {
       const groups = {}; cur.forEach(r => { const k = String(r[RES_GROUP_FIELD] || "").trim() || "No group"; (groups[k] = groups[k] || []).push(r); });
@@ -2313,7 +2328,7 @@
         const icon = L.divIcon({ className: "loc-pin", html: `<div class="lp"><span class="lf">${faces}</span><b>${mem.length}</b></div>`, iconSize: [0, 0] });
         L.marker([l.lat, l.lng], { icon }).addTo(locMap).bindPopup(`<div class="loc-pop"><div class="t">${esc(k)} <small>${mem.length}</small></div><div class="stack">${mem.map(av).join("")}</div></div>`);
         pts.push([l.lat, l.lng]); });
-      if (pts.length > 1) locMap.fitBounds(pts, { padding: [40, 40], maxZoom: 12 }); locMap.setZoom(Math.max(8, locMap.getZoom() - 1), { animate: false });
+      if (pts.length > 1) locMap.fitBounds(pts, { padding: [40, 40], maxZoom: 12 }); locMap.setZoom(Math.max(7, locMap.getZoom() - 2), { animate: false });
       setTimeout(() => locMap && locMap.invalidateSize(), 80);
     }).catch(() => { const el = $("locMap"); if (el) el.innerHTML = '<div class="empty" style="padding:30px 0">Map unavailable - showing list only</div>'; });
   }
@@ -2393,31 +2408,53 @@
     TS.run.delete(key); if (!TS.run.size) tsChip("ok", "Saved"); tsRender();
   }
   const tsShown = key => TS.opt.has(key) ? TS.opt.get(key) : TS.cells.get(key);
+  // Vietnam public holidays (working days only) -> Map(yyyy-mm-dd -> name)
+  function tsHolMap() {
+    const mp = new Map(); if (!holidaysLoaded) return mp;
+    HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && /holiday/i.test(x.h.type) && !isEventT(x.h.type) && flagKey(x.h.location) === "VN").forEach(x => {
+      if (wkndOnly(x)) return; const d = new Date(x.d); let c = 0, g = 0; const k = holSpan(x.h.holiday);
+      while (c < k && g++ < 60) { const w = d.getDay(); if (w !== 0 && w !== 6) { c++; mp.set(ymd(d), holName(x.h.holiday) || "Holiday"); } d.setDate(d.getDate() + 1); } });
+    return mp;
+  }
+  // The signed-in user's own approved / pending leave (the flow only returns the caller's requests) -> Map(date -> {status, type, pending})
+  function tsLeaveMap(hol) {
+    const mp = new Map();
+    (REQUESTS || []).forEach(r => { const cat = statusCat(String(r.status || "")); if (cat !== "approved" && cat !== "pending") return;
+      const a = parseDate(r.start), b = parseDate(r.end || r.start) || a; if (!a) return;
+      const d = new Date(a.getFullYear(), a.getMonth(), a.getDate()), e = new Date(b.getFullYear(), b.getMonth(), b.getDate()); let g = 0;
+      const st = r.type === "SL" ? "SL" : r.type === "WFH" ? "WFH" : "PTO";
+      while (d <= e && g++ < 120) { const w = d.getDay(), k = ymd(d); if (w !== 0 && w !== 6 && !hol.has(k)) mp.set(k, { status: st, type: typeOf(r.type).n, pending: cat === "pending" }); d.setDate(d.getDate() + 1); } });
+    return mp;
+  }
   function tsRows() {
     const cur = RESOURCES.filter(r => /current/i.test(String(r.status || ""))), q = TS.q.trim().toLowerCase();
     const myE = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
     const isMe = r => myE && String(r.email || "").toLowerCase() === myE;
+    const gk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group";
     return cur.filter(r => !q || [r.name, r.account, r.email].some(v => String(v || "").toLowerCase().includes(q)))
-      .sort((a, b) => (isMe(b) - isMe(a)) || a.name.localeCompare(b.name)).map(r => ({ r, me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
+      .sort((a, b) => (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (GR_ORDER.indexOf(grpRole(a)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(a))) - (GR_ORDER.indexOf(grpRole(b)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(b))) || (isMe(b) - isMe(a)) || a.name.localeCompare(b.name)).map(r => ({ r, g: gk(r), me: isMe(r), email: String(r.email || r.key || "").toLowerCase() }));
   }
   function tsRender() {
     const box = $("tsWrap"); if (!box) return;
     const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
+    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-gift-fill" style="font-size:9px"></i></i>Holiday</span><span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
     if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty">${esc(TS.err)}<div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
     if (!TS.loaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
     const rows = tsRows(), nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = ymd(new Date()), days = [];
     for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i); days.push({ d: ymd(d), n: i, w: "SMTWTFS"[d.getDay()], wk: d.getDay() === 0 || d.getDay() === 6, t: ymd(d) === today }); }
-    const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""}"><small>${x.w}</small><b>${x.n}</b></th>`).join("");
+    const hol = tsHolMap(), lv = tsLeaveMap(hol);
+    const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` title="${esc(hol.get(x.d))}"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
-    const body = rows.map(o => `<tr class="${o.me ? "me" : ""}"><th class="nm" title="${esc(o.r.name)}"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th>${days.map((x, i) => {
-      const k = tsKey(o.email, x.d), v = tsShown(k), pend = TS.opt.has(k);
+    const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
+    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2">${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" title="${esc(o.r.name)}"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" title="${esc(o.r.role || "")}">${esc(roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
+      const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = !sv && o.me ? lv.get(x.d) : null, v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
-      const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : "";
-      return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${v && v.note ? "has-note" : ""} ${pend ? "pend" : ""}" data-k="${esc(k)}"${v && v.note ? ` title="${esc(v.note)}"` : ""}><span class="m ${v ? "st-" + esc(v.status) : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
+      const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-gift-fill"></i>' : "");
+      const tt = v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || "";
+      return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` title="${esc(tt)}"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
     const keepL = box.scrollLeft, keepT = box.scrollTop;
-    box.innerHTML = `<table class="ts-tbl"><thead><tr><th class="nm">Associate (${rows.length})</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 1}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
+    box.innerHTML = `<table class="ts-tbl"><thead><tr><th class="nm">Associate (${rows.length})</th><th class="rl">Role</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 2}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th><th class="rl"></th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
     const sk = ymd(m);
     if (TS.scrolled !== sk) { TS.scrolled = sk; const th = box.querySelector("th.today"); box.scrollLeft = th ? Math.max(0, th.offsetLeft - 190) : 0; } else { box.scrollLeft = keepL; box.scrollTop = keepT; }
   }
@@ -2440,10 +2477,11 @@
       if (e.target.closest("#tsRetry")) { tsLoad(); return; }
       const td = e.target.closest("td.c"); if (!td) return;
       if (lpFired) { lpFired = false; return; }
+      if (td.dataset.lv) { toast("This day comes from an approved leave request"); return; }
       const k = td.dataset.k, v = tsShown(k); tsCloseMenu(); tsSet(k, v ? null : { status: "Office", note: "" });
     });
-    wrap.addEventListener("contextmenu", e => { const td = e.target.closest("td.c"); if (!td) return; e.preventDefault(); tsOpenMenu(td); });
-    wrap.addEventListener("touchstart", e => { const td = e.target.closest("td.c"); if (!td) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { lpFired = true; tsOpenMenu(td); }, 450); }, { passive: true });
+    wrap.addEventListener("contextmenu", e => { const td = e.target.closest("td.c"); if (!td) return; e.preventDefault(); if (!td.dataset.lv) tsOpenMenu(td); });
+    wrap.addEventListener("touchstart", e => { const td = e.target.closest("td.c"); if (!td) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { lpFired = true; if (!td.dataset.lv) tsOpenMenu(td); }, 450); }, { passive: true });
     ["touchend", "touchmove", "touchcancel"].forEach(t => wrap.addEventListener(t, () => clearTimeout(lp), { passive: true }));
     wrap.addEventListener("scroll", () => clearTimeout(lp), { passive: true });
     $("tsMenu").addEventListener("click", e => { const b = e.target.closest("button.o"); if (!b || !tsMenuKey) return; const st = b.dataset.st, note = ($("tsNote").value || "").trim(), k = tsMenuKey; tsCloseMenu(); tsSet(k, st ? { status: st, note } : null); });
@@ -2459,6 +2497,7 @@
   }
   function tsEnter() {
     if (typeof ensureResources === "function") ensureResources(false);
+    if (typeof loadHolidays === "function" && !holidaysLoaded) { try { Promise.resolve(loadHolidays(false)).then(() => tsRender(), () => {}); } catch (e) {} }
     if (!TS.loaded) tsLoad(); else { tsRender(); tsLoad(true); }
     clearInterval(TS.timer); TS.timer = setInterval(() => { if (!$("view-timesheet").classList.contains("active") || document.hidden || TS.run.size || TS.want.size) return; tsLoad(true); }, 25000);
   }
@@ -2731,7 +2770,11 @@
   $("closeTravel").onclick = () => $("travelModal").classList.remove("show");
   $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const ps = e.target.closest("[data-ps]"); if (ps) { trvSel = +ps.dataset.ps; renderTravel(); } const pp = e.target.closest("[data-pp]"); if (pp && !pp.disabled) { trvPg = +pp.dataset.pp; renderTravel(); } };
   $("tvSearch").oninput = e => { trvQ = e.target.value; renderTravel(); };
+  const wideMQ = window.matchMedia("(min-width: 1101px)");
+  const fixResTab = () => { if (wideMQ.matches && (resTab === "group" || resTab === "role")) setResTab("both"); else if (!wideMQ.matches && resTab === "both") setResTab("group"); };
+  (wideMQ.addEventListener ? wideMQ.addEventListener("change", fixResTab) : wideMQ.addListener(fixResTab));
   function setResTab(t) {
+    if (wideMQ.matches && (t === "group" || t === "role")) t = "both"; else if (!wideMQ.matches && t === "both") t = "group";
     resTab = t; document.querySelectorAll(".res-tab").forEach(b => b.classList.toggle("on", b.dataset.rt === t));
     $("resMain").hidden = t !== "dir"; $("resOrg").hidden = t === "dir"; if (t === "dir") { renderResList(); renderResDetail(); } else renderOrg();
   }
