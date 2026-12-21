@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v106)</title>
+<title>Leave Request Portal (v107)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -880,7 +880,7 @@
   .fpair { align-items:start; } .fpair .field { align-content:start; }
   #type > .ctl, #rangeBtn { min-height:46px; box-sizing:border-box; display:flex; align-items:center; }
   #durChip.durnote { min-height:18px; line-height:18px; } #durChip.durnote[hidden] { display:block !important; visibility:hidden; }
-  /* v106: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
+  /* v107: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
   .seg { display:inline-flex; gap:2px; padding:3px; border-radius:11px; background: var(--input); } .seg button { border:0; background:none; color: var(--muted); font:inherit; font-size:12px; font-weight:700; height:26px; padding:0 11px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; } .seg button.on { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
   .ts-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
   .res-lay button { padding:0 10px; font-size:14px; }
@@ -907,10 +907,11 @@
   .res-tbl .cp2 { margin-left:8px; font-size:13px; color: var(--muted); cursor:pointer; } .res-tbl .cp2:hover { color: var(--accent); } .rt-pc { font-size:20px; color: var(--muted); } .res-tbl .bk { display:inline-flex; align-items:center; }
   .res-tbl td.bd { font-weight:800; color: var(--text); } .bd-gift { color:#ec4899; margin-left:4px; } .res-tbl .rt-in { margin:0 4px 0 0; padding:6px 8px; font-size:12.5px; } .res-tbl tr.ed td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
   .res-tbl td.c1, .res-tbl th.c1 { background-color: var(--pop) !important; z-index:4; box-shadow: 6px 0 8px -6px rgba(0,0,0,.18); } .res-tbl thead th.c1 { z-index:6; } .res-tbl tr.gh th { z-index:3; }
-  .res-tbl .ten { display:flex; flex-direction:column; line-height:1.3; } .res-tbl .ten b { font-weight:800; } .res-tbl .ten span { font-size:11.5px; color: var(--muted); }
   .res-tbl td.an { white-space:normal; min-width:150px; max-width:260px; font-size:12.5px; }
   @media (max-width: 1100px) { .res-tbl .fn { display:none; } }
   .res-tbl tr.gh th { position:static !important; } .res-tbl .ghl { position:sticky; left:10px; display:inline-flex; align-items:center; gap:0; }
+  .res-tbl .ten { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; } .res-tbl .ten .tag { margin:0; } .res-tbl td.an { min-width:110px !important; max-width:170px !important; }
+  .res-tbl { width:max-content !important; min-width:0 !important; } .res-tbl th.an-h, .res-tbl td.an { width:150px; max-width:150px !important; min-width:110px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap !important; }
 </style>
 </head>
 <body class="loading boot">
@@ -1199,8 +1200,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v106";
-  const APP_BUILD = "2026-12-22k";
+  const APP_VERSION = "v107";
+  const APP_BUILD = "2026-12-22l";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2327,7 +2328,7 @@
     const cnt = {}; sorted.forEach(r => { cnt[gk(r)] = (cnt[gk(r)] || 0) + 1; }); let last = null;
     const hex = g => byRole ? roleHex(g) : teamHex(g), showGrp = !byGroup, NC = 8 + (showGrp ? 1 : 0) + (admin ? 1 : 0) + 1;
     const inp = (r, f, v, w) => `<input class="rd-in rt-in" data-f="${f}" data-key="${esc(r.key)}" type="text" maxlength="200" value="${esc(v || "")}" style="min-width:${w || 150}px">`;
-    box.innerHTML = `<table class="res-tbl"><thead><tr><th class="c1">Associate</th><th class="fn">Full name</th>${showGrp ? "<th>Group</th>" : ""}<th>Onboard</th><th>Analysis</th><th>Report to</th><th>Phone</th><th>Address</th><th>Birthday</th>${admin ? "<th>Bank account</th>" : ""}<th>Education</th></tr></thead><tbody>${sorted.map(r => {
+    box.innerHTML = `<table class="res-tbl"><thead><tr><th class="c1">Associate</th><th class="fn">Full name</th>${showGrp ? "<th>Group</th>" : ""}<th>Onboard</th><th class="an-h">Analysis</th><th>Report to</th><th>Phone</th><th>Address</th><th>Birthday</th>${admin ? "<th>Bank account</th>" : ""}<th>Education</th></tr></thead><tbody>${sorted.map(r => {
       const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><span class="ghl"><i class="tdot" style="background:${hex(g)}"></i>${esc(g)}<small>${cnt[g]}</small></span></th></tr>`) : "";
       const ces = r.cesLast !== undefined && r.cesLast !== null ? r.cesLast : cesOf(r); let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
       const team = tk(r), th = teamHex(team), ed = resTblEdit && canEditRow(r);
@@ -2335,7 +2336,9 @@
       const bday = r.birth && r.birth.getMonth() === now.getMonth(), cp = v => v ? `<i class="bi bi-copy cp2" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
       const bank = admin ? `<td>${ed ? inp(r, "bankName", r.bankName, 120) + inp(r, "bankAccount", r.bankAccount, 130) : (r.bankName || r.bankAccount ? `<span class="bk">${esc(r.bankName || "")}${r.bankName && r.bankAccount ? " · " : ""}${esc(r.bankAccount || "")}${cp(String(r.bankAccount || "").trim())}</span>` : "")}</td>` : "";
       const an = String(r.analysis !== undefined ? r.analysis : (Object.keys(r).filter(k => /^analy[sz]/i.test(k)).map(k => r[k])[0] || "")).trim();
-      const ten = `<div class="ten"><b>${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}</b><span>CES ${ces === null || ces === undefined ? "-" : esc(fmtYrs(ces))}</span><span>Overall ${sen === null ? "-" : esc(fmtYrs(sen))}</span></div>`;
+      const hasC = ces !== null && ces !== undefined, shown = sen !== null ? sen : (hasC ? ces : null), diff = sen !== null && hasC && Math.abs(sen - ces) >= 0.1;
+      const tip = diff ? "CES service: " + fmtYrs(ces) + "\n" + (r.stints > 1 ? "Overall: " : "Include FPT's service: ") + fmtYrs(sen) : "";
+      const ten = `<span class="ten">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${shown !== null ? ` <span class="tag"${tip ? ` data-tip="${esc(tip)}" data-sm="1"` : ""}>${esc(fmtYrs(shown))}${diff ? " *" : ""}</span>` : ""}</span>`;
       return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}<b>${esc(r.account || r.name)}</b></span></td><td class="fn">${esc(r.name)}</td>${showGrp ? `<td><span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(team)}</span></td>` : ""}<td>${ten}</td><td class="an" ${an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${esc(an)}</td><td>${mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${r.birth ? esc(fmtDate(r.birthday)) : ""}${bday ? ' <i class="bi bi-gift-fill bd-gift" data-tip="Birthday this month"></i>' : ""}</td>${bank}<td>${ed ? inp(r, "education", r.education, 150) : esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
   }
   async function resTblSave() {
