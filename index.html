@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v81)</title>
+<title>Leave Request Portal (v84)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1143,8 +1143,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v81";
-  const APP_BUILD = "2026-12-21l";
+  const APP_VERSION = "v84";
+  const APP_BUILD = "2026-12-21o";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2080,12 +2080,24 @@
   function phPump() { while (!PH.off && PH.busy < 6 && PH.q.length) { const em = PH.q.shift(); PH.busy++;
     phFetch(em).then(u => { if (u === null) return; PH.c[em] = [Date.now(), u]; phSave(); const r = RESOURCES.find(x => String(x.email || "").toLowerCase() === em); if (r && u) { r.photoSrc = u; phApply(r); } }).catch(() => {}).finally(() => { PH.busy--; phPump(); }); } }
   function prepResources(arr) {
-    return arr.filter(x => x && typeof x === "object").map(x => {
+    const out = arr.filter(x => x && typeof x === "object").map(x => {
       const name = String(x.fullName || ((x.firstName || "") + " " + (x.lastName || "")).trim() || x.account || x.email || "").trim();
       return Object.assign({}, x, { name, key: String(x.email || x.account || name).toLowerCase(),
         on: parseDate(x.onboard), off: parseDate(x.endDate), birth: parseDate(x.birthday), photoSrc: phGet(x.email), photoX: imgSrc(x.photo) });
     });
+    // A former employee can share the email of a new hire: current rows come first (so every lookup by email/key finds the current person) and any duplicate key gets a suffix
+    out.sort((a, b) => (isCurrent(b) ? 1 : 0) - (isCurrent(a) ? 1 : 0));
+    const seen = {}; out.forEach(r => { const k = r.key; seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) r.key = k + "#" + seen[k]; });
+    // Same person = email + full name. A rehire has several rows with one pid: CES tenure = sum of all stints
+    const grp = {};
+    out.forEach(r => { r.pid = (String(r.email || r.account || "").trim() + "|" + r.name).toLowerCase().replace(/\s+/g, " "); (grp[r.pid] = grp[r.pid] || []).push(r); });
+    Object.keys(grp).forEach(k => { const g = grp[k]; if (g.length < 2) return;
+      let tot = 0, any = false; g.forEach(r => { if (!r.on) return; const e = r.off && r.off < new Date() ? r.off : new Date(); if (e > r.on) { tot += (e - r.on) / (365.25 * 864e5); any = true; } });
+      if (any) g.forEach(r => { r.cesTot = tot; r.stints = g.length; }); });
+    return out;
   }
+  const cesOf = r => { if (r.cesTot !== undefined) return r.cesTot; const n = numOf(r.cesYrs); if (n !== null) return n; return r.on ? Math.max(0, ((r.off && r.off < new Date() ? r.off : new Date()) - r.on) / (365.25 * 864e5)) : null; };
+  const fmtYrs = v => v === null || v === undefined ? "" : (v < 1 ? (Math.max(0, Math.round(v * 12)) + (Math.round(v * 12) === 1 ? " month" : " months")) : (Math.round(v * 10) / 10) + (Math.round(v * 10) / 10 === 1 ? " year" : " years"));
   const isContractor = r => /contractor|freelanc|^contract$/i.test(String(r.contract || "").trim());
   const isCurrent = r => String(r.status || "").trim().toLowerCase() === "current";   // Status must be exactly "Current" (not "Not current", "Ex-current"...)
   const leftByStatus = r => /terminat|resign|inactive|offboard|\bleft\b/i.test(String(r.status || ""));
@@ -2189,7 +2201,7 @@
     const refD = refDate(y);
     const yrsFrom = d => d ? Math.max(0, (refD - d) / (365.25 * 864e5)) : null;
     // Working Seniority = tenure at CES; Years of Experience = career years (Working Start)
-    const senVals = act.map(r => { const n = numOf(r.cesYrs); return { v: n !== null ? n : yrsFrom(r.on), n: r.account || r.name }; }).filter(x => x.v !== null);
+    const senVals = act.map(r => { const n = cesOf(r); return { v: n, n: r.account || r.name }; }).filter(x => x.v !== null);
     const expVals = act.map(r => { let n = numOf(r.yearsExp); if (n === null) n = numOf(r.seniority); return { v: n !== null ? n : yrsFrom(parseDate(r.workingStart)), n: r.account || r.name }; }).filter(x => x.v !== null);
     const sen = bucketize(senVals, [["<1", 0, 1], ["1-3", 1, 3], ["3-5", 3, 5], ["5-10", 5, 10], ["10+", 10, 1e9]]);
     const exp = bucketize(expVals, [["<2", 0, 2], ["2-5", 2, 5], ["5-10", 5, 10], ["10-15", 10, 15], ["15+", 15, 1e9]]);
@@ -2238,6 +2250,8 @@
     const inf = (icon, label, val, extra) => `<div class="inf ${extra || ""}"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}</div></div></div>`;
     let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
     const senTxt = sen === null ? "" : (sen < 1 ? (Math.max(0, Math.round(sen * 12)) + (Math.round(sen * 12) === 1 ? " month" : " months")) : (Math.round(sen * 10) / 10) + (Math.round(sen * 10) / 10 === 1 ? " year" : " years"));
+    const cesV = cesOf(r), senDiff = sen !== null && cesV !== null && cesV !== undefined && Math.abs(sen - cesV) >= 0.1;
+    const senTip = sen === null ? "" : (senDiff ? "CES: " + fmtYrs(cesV) + (r.stints > 1 ? " (" + r.stints + " stints, rehired)" : "") + "\nSeniority (overall experience): " + fmtYrs(sen) + "\nThe two differ" : "CES yrs and Seniority are the same: " + fmtYrs(sen));
     const left = isLeftNow(r);
     if (resEdit && resEditKey !== r.key) resEdit = false;
     const admin = isAdminUser(), mine = isMeRes(r), canEdit = mine || admin, editing = canEdit && resEdit;
@@ -2261,7 +2275,7 @@
         <div><h3 class="rd-h">Associate Information${canEdit && !editing ? `<button type="button" class="rd-edit" id="rdEdit" data-tip="${mine ? "Edit my info" : "Edit this associate"}" aria-label="Edit info"><i class="bi bi-pencil-fill"></i></button>` : ""}</h3><div class="assoc${bank || (editing && admin) ? " hasbank" : ""}"><div class="infgrid">
           ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
           ${editing ? einp("bi-geo-alt", "Home Address", "rdAddr", r.address) : inf("bi-geo-alt", "Home Address", r.address)}${editing ? einp("bi-mortarboard", "Education", "rdEdu", r.education) : inf("bi-mortarboard", "Education", r.education)}
-          <div class="inf"><i class="bi bi-person-plus"></i><div><small>Onboard</small><div class="v">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${senTxt ? ` <span class="tag" style="margin:0 0 0 4px">${esc(senTxt)}</span>` : ""}</div></div></div>
+          <div class="inf"><i class="bi bi-person-plus"></i><div><small>Onboard</small><div class="v">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${senTxt ? ` <span class="tag" style="margin:0 0 0 4px" data-tip="${esc(senTip)}" data-sm="1">${esc(senTxt)}${senDiff ? " *" : ""}</span>` : ""}</div></div></div>
           ${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
         </div>${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
@@ -2923,6 +2937,10 @@
   function renderResources() {
     renderKpis(); renderResList(); renderResDetail(); renderOrg(); if (typeof tsRender === "function") tsRender();
     try { if (resLoaded) phLoad(); } catch (e) { console.warn(e); }
+    try { if (resLoaded && /[?&]resdebug=1/.test(location.search)) { let d = $("resDebug"); if (!d) { d = document.createElement("div"); d.id = "resDebug"; d.style.cssText = "margin:0 0 12px;padding:10px 14px;border-radius:12px;background:rgba(225,29,72,.12);font:12px/1.5 monospace;word-break:break-all"; $("resTabs").before(d); }
+      const cnt = {}; RESOURCES.forEach(r => { const k = JSON.stringify(r.status === undefined ? "(no status key)" : r.status); cnt[k] = (cnt[k] || 0) + 1; });
+      const left = RESOURCES.filter(r => isLeftNow(r) && isCurrent(r)).map(r => r.account || r.name);
+      d.innerHTML = "DEBUG v82 - total " + RESOURCES.length + " | listed in Directory " + RESOURCES.filter(isCurrent).length + "<br>Status values: " + esc(JSON.stringify(cnt)) + "<br>Status=Current but ended (End Date passed): " + esc(JSON.stringify(left)) + "<br>Keys of 1st row: " + esc(Object.keys(RESOURCES[0] || {}).join(", ")); } } catch (e) { console.warn(e); }
   }
   async function ensureResources(force) {
     if (resLoaded && !force) return;
