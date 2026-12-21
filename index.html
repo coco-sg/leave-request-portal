@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v93)</title>
+<title>Leave Request Portal (v94)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -753,12 +753,12 @@
   .hcal .hc.hol.loc-US { background: color-mix(in srgb, var(--text) 46%, transparent); color: var(--pop); }
   .hcal .hc.hl-ext { background: color-mix(in srgb, var(--text) 26%, transparent); color: var(--text); font-weight:700; }
   .hcal .hc.hl-ext.loc-US { background: color-mix(in srgb, var(--text) 14%, transparent); }
-  .hcal .hc.hol, .hol-m .hcal .hc.hol { background: var(--teal); color:#fff; }
+  .hcal .hc.hol, .hol-m .hcal .hc.hol { background: #facc15; color:#422006; }
   .hcal .hc.hol.loc-US, .hol-m .hcal .hc.hol.loc-US { background: #3b82f6; color:#fff; }
-  .hcal .hc.hl-ext { background: color-mix(in srgb, var(--teal) 38%, transparent); }
+  .hcal .hc.hl-ext { background: color-mix(in srgb, #facc15 42%, transparent); }
   .hcal .hc.hl-ext.loc-US { background: color-mix(in srgb, #3b82f6 34%, transparent); }
   .hcal .hc.evt, .hol-m .hcal .hc.evt { background: color-mix(in srgb, var(--text) 88%, transparent); color: var(--pop); }
-  .hcal .hc.evt.sg, .hol-m .hcal .hc.evt.sg { background: #d9ccfa; color: #3b2a73; }
+  .hcal .hc.evt.sg, .hol-m .hcal .hc.evt.sg { background: var(--teal); color: #fff; }
   .hol-yr .tot, .hol-m h4 .mn.curm { background: color-mix(in srgb, var(--text) 86%, transparent); color: var(--pop); }
   .hol-m h4 .cnt { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); }
   .hl li b { color: var(--text); }
@@ -1149,8 +1149,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v93";
-  const APP_BUILD = "2026-12-21x";
+  const APP_VERSION = "v94";
+  const APP_BUILD = "2026-12-21y";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1519,7 +1519,7 @@
       const d = new Date(x.d); let cnt = 0, guard = 0;
       if (!ev && wkndOnly(x)) { put(d, { kind: "hol", loc, u, n: tn, sg }); return; }
       while (cnt < n && guard++ < 60) { put(d, { kind: ev ? "ev" : "hol", loc, u, n: tn, sg }); const w = d.getDay(); if (w !== 0 && w !== 6) { cnt++; if (!ev) workOff[loc].add(isoKey(d)); } d.setDate(d.getDate() + 1); } });
-    list.forEach(x => { if (isEventT(x.h.type) || wkndOnly(x)) return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
+    list.forEach(x => { if (isEventT(x.h.type) || wkndOnly(x) || flagKey(x.h.location) === "US") return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
       const a = new Date(x.d), b = new Date(x.d); { let cnt = 0, g = 0; const e = new Date(x.d); while (cnt < n && g++ < 60) { b.setTime(e.getTime()); const w = e.getDay(); if (w !== 0 && w !== 6) cnt++; e.setDate(e.getDate() + 1); } }
       [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", loc: flagKey(x.h.location), u, n: name }); } }); });
     list.forEach(x => { const k = x.d.getFullYear() + "-" + x.d.getMonth(); (byMonth[k] = byMonth[k] || []).push(x); });
