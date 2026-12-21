@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v95)</title>
+<title>Leave Request Portal (v96)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1039,7 +1039,7 @@
   <section id="view-timesheet" class="view-section">
     <div class="glass panel ts-panel">
       <div class="ts-head">
-        <div class="ts-ttl"><i class="bi bi-building-check"></i><div><h2>Office Days</h2><div class="sub">Tap a day to mark Office. Press and hold (or right-click) for PTO / SL / WFH and a note. Changes save automatically.</div></div></div>
+        <div class="ts-ttl"><i class="bi bi-building-check"></i><div><h2>Office Days</h2><div class="sub">Tap a day to mark Office. Press and hold (or right-click) on your own day to add a note or request leave. Changes save automatically.</div></div></div>
         <div class="ts-ctl">
           <div class="ts-nav"><button type="button" id="tsPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><button type="button" class="ts-mo" id="tsMonth" aria-label="Pick month"></button><button type="button" id="tsNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
           <button type="button" class="ts-btn" id="tsToday">Today</button>
@@ -1162,8 +1162,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v95";
-  const APP_BUILD = "2026-12-21z";
+  const APP_VERSION = "v96";
+  const APP_BUILD = "2026-12-22a";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1647,7 +1647,7 @@
     $(c.done).onclick = () => { if (S.picking) { S.re = S.rs; S.picking = false; } paint(); changed(); close(); };
     document.addEventListener("click", e => { if (!e.composedPath().includes($(c.wrap))) close(); });
     paint();
-    return { S, reset() { S.rs = S.re = null; S.picking = false; paint(); drawCal(); } };
+    return { S, reset() { S.rs = S.re = null; S.picking = false; paint(); drawCal(); }, set(a, b) { S.rs = a; S.re = b || a; S.picking = false; S.hover = null; const d = parseISO(a); S.y = d.getFullYear(); S.m = d.getMonth(); paint(); drawCal(); changed(); } };
   }
   const createPick = createRangePicker({
     wrap:"cPickWrap", btn:"rangeBtn", text:"rangeText", pop:"pop", cal:"cal", month:"monthLbl", prev:"prevM", next:"nextM", clear:"clrBtn", done:"okBtn",
@@ -2612,15 +2612,24 @@
   let tsMenuKey = "";
   function tsOpenMenu(td) {
     const key = td.dataset.k, v = tsShown(key), menu = $("tsMenu"), [email, d] = key.split("|"), r = RESOURCES.find(x => String(x.email || x.key || "").toLowerCase() === email);
+    const dw = new Date(d + "T00:00:00").getDay(), canLeave = !!(r && isMeRes(r)) && dw !== 0 && dw !== 6 && !tsHolMap().has(d);
     tsMenuKey = key;
     menu.innerHTML = `<div class="h">${esc((r && (r.account || r.name)) || email)} · ${esc(new Date(d + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}</div>` +
-      TS_ST.map(([n, ic, t]) => `<button type="button" class="o ${v && v.status === n ? "on" : ""}" data-st="${n}"><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "Office" : n === "PTO" ? "PTO - Paid Time Off" : n === "SL" ? "SL - Sick Leave" : "WFH - Work From Home"}</button>`).join("") +
+      `<button type="button" class="o ${v && v.status === "Office" ? "on" : ""}" data-st="Office"><i class="ts-dot st-Office"><i class="bi bi-check-lg" style="font-size:9px"></i></i>Office</button>` +
+      (canLeave ? `<button type="button" class="o" data-act="leave"><i class="bi bi-calendar-plus" style="color:var(--accent);font-size:15px"></i>Request leave...</button>` : "") +
       `<input id="tsNote" type="text" maxlength="120" placeholder="Note (optional)" value="${esc((v && v.note) || "")}"><button type="button" class="o" data-st="" style="margin-top:4px"><i class="bi bi-x-circle" style="color:var(--muted)"></i>Clear</button>`;
     menu.hidden = false; const rc = td.getBoundingClientRect(), w = 236, h = menu.offsetHeight;
     menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left + rc.width / 2 - w / 2)) + "px"; menu.style.top = Math.max(8, Math.min(innerHeight - h - 8, rc.bottom + 6 + h > innerHeight ? rc.top - h - 6 : rc.bottom + 6)) + "px";
   }
   const tsCloseMenu = () => { $("tsMenu").hidden = true; tsMenuKey = ""; };
   function tsNoteCommit() { if (!tsMenuKey) return; const v = tsShown(tsMenuKey), note = ($("tsNote") || {}).value || ""; if (!v && !note.trim()) return; if (v && (v.note || "") === note.trim()) return; tsSet(tsMenuKey, { status: v ? v.status : "Office", note: note.trim() }); }
+  // Timesheet -> Leave Request: open the form with the chosen day pre-filled (the real, approved flow; no manual PTO/SL/WFH marks any more)
+  function tsRequestLeave(d) {
+    const btn = document.querySelector('.nav-btn[data-nav="leave"]'); if (btn) btn.click();
+    try { createPick.set(d, d); } catch (_) {}
+    const f = $("type"); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast("Pick the request type and submit to send it for approval", true);
+  }
   function tsInit() {
     const wrap = $("tsWrap"); let lp = null, lpFired = false;
     $("tsSum").addEventListener("toggle", e => { if (e.target.tagName === "DETAILS") TS.sumOpen = e.target.open; }, true);
@@ -2635,7 +2644,9 @@
     wrap.addEventListener("touchstart", e => { const td = e.target.closest("td.c"); if (!td) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { lpFired = true; if (!td.dataset.lv) tsOpenMenu(td); }, 450); }, { passive: true });
     ["touchend", "touchmove", "touchcancel"].forEach(t => wrap.addEventListener(t, () => clearTimeout(lp), { passive: true }));
     wrap.addEventListener("scroll", () => clearTimeout(lp), { passive: true });
-    $("tsMenu").addEventListener("click", e => { const b = e.target.closest("button.o"); if (!b || !tsMenuKey) return; const st = b.dataset.st, note = ($("tsNote").value || "").trim(), k = tsMenuKey; tsCloseMenu(); tsSet(k, st ? { status: st, note } : null); });
+    $("tsMenu").addEventListener("click", e => { const b = e.target.closest("button.o"); if (!b || !tsMenuKey) return;
+      if (b.dataset.act === "leave") { const d = tsMenuKey.split("|")[1]; tsCloseMenu(); tsRequestLeave(d); return; }
+      const st = b.dataset.st, note = ($("tsNote").value || "").trim(), k = tsMenuKey; tsCloseMenu(); tsSet(k, st ? { status: st, note } : null); });
     $("tsMenu").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tsNote") { tsNoteCommit(); tsCloseMenu(); } });
     $("tsMenu").addEventListener("focusout", e => { if (e.target.id === "tsNote") tsNoteCommit(); });
     document.addEventListener("pointerdown", e => { if (!$("tsMenu").hidden && !e.target.closest("#tsMenu")) { tsNoteCommit(); tsCloseMenu(); } });
