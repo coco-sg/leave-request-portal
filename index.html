@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v101)</title>
+<title>Leave Request Portal (v103)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -880,15 +880,15 @@
   .fpair { align-items:start; } .fpair .field { align-content:start; }
   #type > .ctl, #rangeBtn { min-height:46px; box-sizing:border-box; display:flex; align-items:center; }
   #durChip.durnote { min-height:18px; line-height:18px; } #durChip.durnote[hidden] { display:block !important; visibility:hidden; }
-  /* v101: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
+  /* v103: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
   .seg { display:inline-flex; gap:2px; padding:3px; border-radius:11px; background: var(--input); } .seg button { border:0; background:none; color: var(--muted); font:inherit; font-size:12px; font-weight:700; height:26px; padding:0 11px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; } .seg button.on { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
   .ts-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
   .res-lay button { padding:0 10px; font-size:14px; }
-  .res-main.tbl { grid-template-columns:1fr; height:auto; grid-template-rows:none; } .res-main.tbl .res-detail { min-height:560px; overflow:visible; } .res-main.tbl .res-items { flex:none; max-height:min(460px,58vh); min-height:0; }
   .res-tbl { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; } .res-tbl th { text-align:left; font-size:11px; font-weight:800; color: var(--muted); padding:6px 10px; position:sticky; top:0; background: var(--pop); z-index:2; }
   .res-tbl td { padding:6px 10px; border-top:1px solid var(--border); } .res-tbl .who { display:flex; align-items:center; gap:10px; } .res-tbl .em, .res-tbl .on { white-space:nowrap; color: var(--muted); } .res-tbl tr.res-row { cursor:pointer; } .res-tbl tr.res-row:hover td { background: var(--glass-strong); } .res-tbl tr.res-row.sel td { background: color-mix(in srgb, var(--accent) 16%, transparent); }
   .res-tbl tr.gh th { top:auto; position:static; background: color-mix(in srgb, var(--tc, var(--accent)) 30%, var(--pop)); color: var(--text); font-size:12px; padding:5px 10px; } .res-tbl tr.gh th small { color: var(--muted); font-weight:700; margin-left:6px; } .res-tbl tr.gh + tr td { border-top:0; }
-  @media (max-width: 760px) { .res-tbl .em { display:none; } }
+  .res-table[hidden] { display:none; } .res-table { padding:16px; display:flex; flex-direction:column; gap:12px; } .rt-bar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .rt-q { flex:1 1 220px; min-width:180px; } .rt-bar .res-lay { position:static; }
+  .rt-wrap { overflow:auto; max-height:min(680px, 76vh); scrollbar-width:thin; } .res-tbl { min-width:1180px; } .res-tbl td { white-space:nowrap; } .res-tbl .mu { color: var(--muted); } .res-tbl th.c1, .res-tbl td.c1 { position:sticky; left:0; z-index:1; background: var(--pop); } .res-tbl thead th.c1 { z-index:3; } .res-tbl tr.gh th { position:sticky; left:0; }
   .ts-tbl .rl { width:72px; min-width:72px; max-width:72px; } @media (max-width: 760px) { .ts-tbl .rl { width:56px; min-width:56px; max-width:56px; } }
   @media (max-width: 1000px) { .ben-nav { padding:4px; gap:4px; border-radius:14px; } .ben-nav button { height:40px; min-width:50px; gap:2px; font-size:10px; } .ben-nav button i { font-size:16px; } }
   .ts-tbl tr .rl .tdot { margin-right:4px; width:8px; height:8px; } .ts-tbl .rl { font-size:10px; }
@@ -901,6 +901,7 @@
   }
   .ts-legend .lg-t { font-weight:inherit; } @media (max-width: 760px) { .ts-legend .lg-t { display:none; } }
   .ts-tbl.rolev .rl { text-align:center; padding:0; }
+  .res-tabs { flex-wrap:wrap; align-items:center; } .res-tabs .res-lay { margin-left:auto; } .res-tabs .res-lay[hidden] { display:none; } .res-tabs .res-lay i { pointer-events:none; }
 </style>
 </head>
 <body class="loading boot">
@@ -1104,6 +1105,7 @@
       <button type="button" class="res-tab rt-n" data-rt="group"><i class="bi bi-diagram-3"></i>By Group</button>
       <button type="button" class="res-tab rt-n" data-rt="role"><i class="bi bi-person-badge"></i>By Role</button>
       <button type="button" class="res-tab" data-rt="loc"><i class="bi bi-geo-alt-fill"></i>By Location</button>
+    <div class="seg res-lay" id="resLay" role="tablist" aria-label="Directory layout"><button type="button" data-l="card" class="on" data-tip="Card view" aria-label="Card view"><i class="bi bi-layout-sidebar-inset"></i></button><button type="button" data-l="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div>
     </div>
     <section class="glass panel res-org" id="resOrg" hidden></section>
     <div class="res-main" id="resMain">
@@ -1113,6 +1115,7 @@
       </section>
       <section class="glass panel res-detail" id="resDetail"><div class="empty">Open this tab to load resources</div></section>
     </div>
+    <section class="glass panel res-table" id="resTable" hidden></section>
   </section>
 
 </div>
@@ -1187,8 +1190,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v101";
-  const APP_BUILD = "2026-12-22f";
+  const APP_VERSION = "v103";
+  const APP_BUILD = "2026-12-22h";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2281,10 +2284,38 @@
   }
 
   // ---- list + detail ----
-  let resLayout = "card";
-  const resLayHtml = () => `<div class="seg res-lay" id="resLay" role="tablist" aria-label="Layout"><button type="button" data-l="card" class="${resLayout === "card" ? "on" : ""}" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-fill"></i></button><button type="button" data-l="table" class="${resLayout === "table" ? "on" : ""}" data-tip="Table view" aria-label="Table view"><i class="bi bi-list-ul"></i></button></div>`;
+  let resLayout = "card", resTblBy = "group", resTblQ = "";
+  function applyResLayout() { const dir = resTab === "dir"; const lay = $("resLay"); if (lay) { lay.hidden = !dir; lay.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.l === resLayout)); } $("resMain").hidden = !dir || resLayout === "table"; $("resTable").hidden = !dir || resLayout !== "table"; }
+  function renderResTable() {
+    const pn = $("resTable"); if (!pn) return;
+    if (!resLoaded) { pn.innerHTML = skel("rows", 10); return; }
+    if (!pn.querySelector("#resTblBody")) {
+      pn.innerHTML = `<div class="rt-bar"><div class="seg rt-by" id="resTblBy"><button type="button" data-by="group">Group</button><button type="button" data-by="role">Role</button></div><div class="res-search rt-q"><i class="bi bi-search"></i><input class="ctl" id="resTblQ" type="search" placeholder="Filter by name, email, title, group..." autocomplete="off"></div></div><div class="rt-wrap" id="resTblBody"></div>`;
+      $("resTblQ").oninput = e => { resTblQ = e.target.value; renderResTableBody(); };
+    }
+    pn.querySelectorAll("#resTblBy button").forEach(b => b.classList.toggle("on", b.dataset.by === resTblBy));
+    renderResTableBody();
+  }
+  function renderResTableBody() {
+    const box = $("resTblBody"); if (!box) return;
+    const q = resTblQ.trim().toLowerCase(), mail = String(me.email || "").toLowerCase(), byRole = resTblBy === "role";
+    const tk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group", gk = byRole ? tsRoleKey : tk;
+    const list = RESOURCES.filter(r => isCurrent(r) && (!q || [r.name, r.account, r.email, r.title, r.role, tk(r), r[RES_MANAGER_FIELD], r.phone].some(v => String(v || "").toLowerCase().includes(q))));
+    if (!list.length) { box.innerHTML = '<div class="empty">No matches</div>'; return; }
+    const myR = list.find(r => String(r.email || "").toLowerCase() === mail), myG = !byRole && myR ? gk(myR) : "";
+    const ro = r => { const i = GR_ORDER.indexOf(grpRole(r)); return i < 0 ? 9 : i; };
+    const sorted = list.slice().sort(byRole
+      ? (a, b) => (roleOrd(gk(a)) - roleOrd(gk(b))) || gk(a).localeCompare(gk(b)) || (grpRank(tk(a)) - grpRank(tk(b))) || a.name.localeCompare(b.name)
+      : (a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (ro(a) - ro(b)) || a.name.localeCompare(b.name));
+    const cnt = {}; sorted.forEach(r => { cnt[gk(r)] = (cnt[gk(r)] || 0) + 1; }); let last = null;
+    const hex = g => byRole ? roleHex(g) : teamHex(g), NC = 12;
+    box.innerHTML = `<table class="res-tbl"><thead><tr><th class="c1">Associate</th><th>Full name</th><th>Email</th><th>Title</th><th>Role</th><th>Group</th><th>Manager / Coach</th><th>Phone</th><th>Birthday</th><th>Onboard</th><th>CES</th><th>Overall</th></tr></thead><tbody>${sorted.map(r => {
+      const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><i class="tdot" style="background:${hex(g)}"></i>${esc(g)}<small>${cnt[g]}</small></th></tr>`) : "";
+      const ces = r.cesLast !== undefined && r.cesLast !== null ? r.cesLast : cesOf(r); let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
+      return hd + `<tr class="res-row" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}<b>${esc(r.account || r.name)}</b></span></td><td>${esc(r.name)}</td><td class="mu">${esc(r.email || "")}</td><td>${esc(r.title || "")}</td><td>${esc(r.role || "")}</td><td>${esc(tk(r))}</td><td>${esc(r[RES_MANAGER_FIELD] || "")}</td><td class="mu">${esc(r.phone || "")}</td><td class="mu">${r.birth ? esc(fmtDate(r.birthday)) : ""}</td><td class="mu">${fmtMY(r.on) ? esc(fmtMY(r.on)) : ""}</td><td class="mu">${ces === null || ces === undefined ? "" : esc(fmtYrs(ces))}</td><td class="mu">${sen === null ? "" : esc(fmtYrs(sen))}</td></tr>`; }).join("")}</tbody></table>`;
+  }
   function renderResList() {
-    const box = $("resItems"); $("resMain").classList.toggle("tbl", resLayout === "table");
+    const box = $("resItems"); if (resLayout === "table") { renderResTable(); return; }
     if (!resLoaded) {
       box.innerHTML = resErr ? `<div class="empty">Could not load resources.<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>` : skel("rows", 8);
       return;
@@ -2293,14 +2324,6 @@
     const mail = String(me.email || "").toLowerCase();
     const list = RESOURCES.filter(r => isCurrent(r) && (!q || [r.name, r.account, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q))))
       .sort((a, b) => ((String(b.email || "").toLowerCase() === mail) - (String(a.email || "").toLowerCase() === mail)) || String(a.email || a.name).toLowerCase().localeCompare(String(b.email || b.name).toLowerCase()));
-    if (resLayout === "table" && list.length) {
-      const gk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group", myR = list.find(r => String(r.email || "").toLowerCase() === mail), myG = myR ? gk(myR) : "";
-      const sorted = list.slice().sort((a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || ((GR_ORDER.indexOf(grpRole(a)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(a))) - (GR_ORDER.indexOf(grpRole(b)) < 0 ? 9 : GR_ORDER.indexOf(grpRole(b)))) || a.name.localeCompare(b.name));
-      const cnt = {}; sorted.forEach(r => { cnt[gk(r)] = (cnt[gk(r)] || 0) + 1; }); let last = null;
-      box.innerHTML = `<table class="res-tbl"><thead><tr><th>Associate</th><th>Role</th><th class="em">Email</th><th class="on">Onboard</th></tr></thead><tbody>${sorted.map(r => { const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${teamHex(g)}"><th colspan="4"><i class="tdot" style="background:${teamHex(g)}"></i>${esc(g)}<small>${cnt[g]}</small></th></tr>`) : "";
-        return hd + `<tr class="res-row ${r.key === resSel ? "sel" : ""}" data-key="${esc(r.key)}"><td><span class="who">${rav(r, 28).replace(' data-tip="' + esc(r.name) + '"', "")}<b>${esc(r.account || r.name)}</b></span></td><td>${esc(isManaged(r) ? (r.title || roleLabel(r) || "") : (r.role || r.title || ""))}</td><td class="em">${esc(r.email || "")}</td><td class="on">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}</td></tr>`; }).join("")}</tbody></table>`;
-      return;
-    }
     box.innerHTML = list.length ? list.map(r => `<button type="button" class="res-item ${r.key === resSel ? "sel" : ""} ${isLeftNow(r) ? "left" : ""}" data-key="${esc(r.key)}">
       ${rav(r, 44).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="tx"><span class="nm">${esc(r.account || r.name)}</span><span class="ti">${esc(r.title || r.role || "")}</span><span class="em">${esc(r.email || "")}</span></span></button>`).join("")
       : '<div class="empty">No matches</div>';
@@ -2312,7 +2335,7 @@
   function renderResDetail() {
     const box = $("resDetail"), r = RESOURCES.find(x => x.key === resSel);
     if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
-    if (!r) { box.innerHTML = resLayHtml() + '<div class="empty">Select an associate</div>'; return; }
+    if (!r) { box.innerHTML = '<div class="empty">Select an associate</div>'; return; }
     const cpi = v => v ? `<i class="bi bi-copy cp" tabindex="0" role="button" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
     const infCp = (icon, label, val) => `<div class="inf"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}${cpi(val)}</div></div></div>`;
     const inf = (icon, label, val, extra) => `<div class="inf ${extra || ""}"><i class="bi ${icon}"></i><div><small>${label}</small><div class="v">${val ? esc(val) : "-"}</div></div></div>`;
@@ -2336,7 +2359,7 @@
     const peers = grp ? RESOURCES.filter(x => x !== r && String(x[RES_GROUP_FIELD] || "").trim() === grp && !isLeftNow(x)) : [];
     const reports = mgrName ? RESOURCES.filter(x => x !== r && String(x[RES_MANAGER_FIELD] || "").trim().toLowerCase() === mgrName.toLowerCase() && !isLeftNow(x)) : [];
 
-    box.innerHTML = resLayHtml() + `
+    box.innerHTML = `
       <div class="rd-top">${rav(r, 64).replace(' data-tip="' + esc(r.name) + '"', "")}
         <div><div class="nm">${esc(r.name)}</div><div class="sub">${r.email ? esc(r.email) : ""}</div>
         <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${roleLabel(r) ? `<span class="tag">${esc(roleLabel(r))}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
@@ -3006,7 +3029,7 @@
   function setResTab(t) {
     if (wideMQ.matches && (t === "group" || t === "role")) t = "both"; else if (!wideMQ.matches && t === "both") t = "group";
     resTab = t; document.querySelectorAll(".res-tab").forEach(b => b.classList.toggle("on", b.dataset.rt === t));
-    $("resMain").hidden = t !== "dir"; $("resOrg").hidden = t === "dir"; if (t === "dir") { renderResList(); renderResDetail(); } else renderOrg();
+    $("resOrg").hidden = t === "dir"; applyResLayout(); if (t === "dir") { renderResList(); renderResDetail(); } else renderOrg();
   }
   $("resTabs").onclick = e => { const b = e.target.closest(".res-tab"); if (b) setResTab(b.dataset.rt); };
   $("resOrg").onclick = e => { const m = e.target.closest(".org-m, .org-av[data-key]"); if (m) { setResTab("dir"); selectRes(m.dataset.key, true); } };
@@ -3067,7 +3090,11 @@
   $("resRefresh").onclick = () => ensureResources(true);
   $("resSearch").oninput = e => { resQuery = e.target.value; renderResList(); };
   $("resItems").onclick = e => { if (e.target.closest("#resRetry")) { ensureResources(true); return; } const it = e.target.closest(".res-item, .res-row"); if (it) { selectRes(it.dataset.key, false); if (resLayout === "table") { const d = $("resDetail"); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } } };
-  $("resDetail").addEventListener("click", e => { const b = e.target.closest("#resLay button[data-l]"); if (!b || b.dataset.l === resLayout) return; resLayout = b.dataset.l; renderResList(); renderResDetail(); });
+  document.addEventListener("click", e => { const b = e.target.closest(".res-lay button[data-l]"); if (!b || b.dataset.l === resLayout) return; resLayout = b.dataset.l; applyResLayout(); renderResList(); renderResDetail(); });
+  $("resTable").addEventListener("click", e => {
+    const by = e.target.closest("#resTblBy button[data-by]"); if (by) { resTblBy = by.dataset.by; renderResTable(); return; }
+    const row = e.target.closest("tr.res-row"); if (row) { resLayout = "card"; applyResLayout(); selectRes(row.dataset.key, true); }
+  });
   $("resDetail").onclick = e => {
     const c = e.target.closest("[data-copy]");
     if (c) { try { navigator.clipboard.writeText(c.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
