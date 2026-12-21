@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v86)</title>
+<title>Leave Request Portal (v89)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -813,11 +813,11 @@
   .ts-tbl th, .ts-tbl td { padding:0; text-align:center; }
   .ts-tbl thead th { position:sticky; top:0; z-index:3; background: var(--pop); height:42px; min-width:32px; font-weight:700; color: var(--muted); border-bottom:1px solid var(--border); } .ts-tbl thead th small { display:block; font-size:9.5px; font-weight:700; opacity:.8; } .ts-tbl thead th b { font-size:12.5px; color: var(--text); }
   .ts-tbl th.wk, .ts-tbl td.wk { background: color-mix(in srgb, var(--muted) 10%, transparent); } .ts-tbl thead th.wk { background: color-mix(in srgb, var(--muted) 14%, var(--pop)); }
-  .ts-tbl th.today b { color: var(--accent); } .ts-tbl th.today { box-shadow: inset 0 -2px 0 var(--accent); } .ts-tbl td.today { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--accent) 50%, transparent), inset -1px 0 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  .ts-tbl th.today b { color: var(--accent); } .ts-tbl th.today { background-color: color-mix(in srgb, var(--accent) 16%, var(--pop)); } .ts-tbl td.today { background-color: color-mix(in srgb, var(--accent) 12%, transparent); }
   .ts-tbl .nm { position:sticky; left:0; z-index:2; background: var(--pop); text-align:left; min-width:150px; max-width:190px; padding:0 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ts-tbl thead .nm { z-index:4; }
   .ts-tbl tbody tr:hover td, .ts-tbl tbody tr:hover .nm { background-color: color-mix(in srgb, var(--accent) 7%, transparent); } .ts-tbl tbody tr:hover .nm { background: color-mix(in srgb, var(--accent) 7%, var(--pop)); }
-  .ts-tbl tr.me .nm { font-weight:800; box-shadow: inset 3px 0 0 var(--accent); }
-  .ts-tbl tr.me th, .ts-tbl tr.me td { background-color: color-mix(in srgb, var(--accent) 12%, var(--pop)); } .ts-tbl tr.me td.c.wk { background-color: color-mix(in srgb, var(--accent) 8%, var(--pop)); } .ts-tbl tr.me td.c { border-top:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .ts-tbl tr.me .rl { background-color: color-mix(in srgb, var(--accent) 12%, var(--pop)); }
+  .ts-tbl tr.me .nm { font-weight:800; }
+  .ts-tbl tr.me th, .ts-tbl tr.me td, .ts-tbl tr.me .rl { background-color: color-mix(in srgb, var(--tc, var(--accent)) 20%, var(--pop)); } .ts-tbl tr.me td.c.wk { background-color: color-mix(in srgb, var(--tc, var(--accent)) 13%, var(--pop)); } .ts-tbl tr.me td.today { background-color: color-mix(in srgb, var(--tc, var(--accent)) 34%, var(--pop)); }
   .ts-nmi { display:flex; align-items:center; gap:8px; height:34px; } .ts-nmi span.t { overflow:hidden; text-overflow:ellipsis; }
   .ts-tbl td.c { height:34px; min-width:32px; cursor:pointer; border-bottom:1px solid color-mix(in srgb, var(--border) 50%, transparent); position:relative; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .ts-tbl td.c .m { display:grid; place-items:center; width:24px; height:24px; margin:auto; border-radius:8px; font-size:9.5px; font-weight:800; color:#fff; }
@@ -825,7 +825,7 @@
   .ts-tbl td.c.has-note::after { content:""; position:absolute; top:3px; right:4px; border:3px solid transparent; border-top-color: var(--text); border-right-color: var(--text); opacity:.7; }
   .ts-tbl td.c.pend { opacity:.6; }
   .ts-tbl tfoot td, .ts-tbl tfoot th { position:sticky; bottom:0; z-index:3; background: var(--pop); height:30px; font-weight:800; font-size:12px; border-top:1px solid var(--border); } .ts-tbl tfoot th.nm { z-index:4; left:0; color: var(--muted); }
-  .cele { font-size:13px; line-height:1; } .tdot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; vertical-align:-1px; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--text) 18%, transparent); }
+  .cele { font-size:12px; line-height:1; color:#ef4444; } .tdot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; vertical-align:-1px; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--text) 18%, transparent); }
   .st-hol { background:#e11d48; } .ts-tbl td.c.hol, .ts-tbl thead th.hol { background: color-mix(in srgb, #e11d48 11%, transparent); } .ts-tbl thead th.hol { background: color-mix(in srgb, #e11d48 14%, var(--pop)); } .ts-tbl thead th.hol b { color:#e11d48; }
   .ts-tbl td.c .m.hd { background:none; color:#e11d48; opacity:.9; font-size:11px; } .ts-tbl td.c[data-lv] { cursor:default; }
   .st-Office { background: var(--ok); } .st-PTO { background:#f59e0b; } .st-SL { background:#ef4444; } .st-WFH { background:#3b82f6; }
@@ -1143,8 +1143,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v86";
-  const APP_BUILD = "2026-12-21q";
+  const APP_VERSION = "v89";
+  const APP_BUILD = "2026-12-21t";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2566,7 +2566,7 @@
     const box = $("tsWrap"); if (!box) return;
     try { tsSummary(); } catch (e) { console.warn("ts summary", e); }
     const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><span style="font-size:10px;line-height:1">&#127881;</span></i>Holiday</span><span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
+    $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : n}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-stars" style="font-size:10px;line-height:1"></i></i>Holiday</span><span><i class="bi bi-caret-up-fill" style="font-size:8px;transform:rotate(45deg)"></i> Has note</span>';
     if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty">${esc(TS.err)}<div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
     if (!resLoaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
     if (!TS.loaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
@@ -2576,10 +2576,10 @@
     const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` data-tip="${esc(hol.get(x.d))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
     const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
-    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2"><i class="tdot" style="background:${teamHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
+    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2"><i class="tdot" style="background:${teamHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"${o.me ? ` style="--tc:${teamHex(o.g)}"` : ""}><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
       const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
-      const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<span class="cele">&#127881;</span>' : "");
+      const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-stars cele"></i>' : "");
       const tt = v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || "";
       return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` data-tip="${esc(tt)}" data-sm="1"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
     const keepL = box.scrollLeft, keepT = box.scrollTop;
