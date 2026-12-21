@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v71)</title>
+<title>Leave Request Portal (v73)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -121,7 +121,7 @@
   .grid > .panel.p-bal { grid-column:1; grid-row:1; display:flex; flex-direction:column; }
   .grid > .p-create { grid-column:2; grid-row:1; z-index: 20; container-type: inline-size; display:flex; flex-direction:column; }
   .grid > .p-hist { grid-column:3; grid-row:1; z-index: 15; display:flex; flex-direction:column; }
-  .loc-map { height:clamp(440px, 68vh, 680px); border-radius:16px; overflow:hidden; margin-bottom:14px; background: var(--input); z-index:0; position:relative; } .loc-list { display:flex; flex-wrap:wrap; gap:10px; } .loc-list .org-card { flex:0 1 auto; min-width:150px; max-width:100%; }
+  .loc-map { height:clamp(320px, 46vh, 440px); border-radius:16px; overflow:hidden; margin-bottom:14px; background: var(--input); z-index:0; position:relative; } .loc-list { display:flex; flex-wrap:wrap; gap:10px; } .loc-list .org-card { flex:0 1 auto; min-width:150px; max-width:100%; }
   .loc-pin { background:none; border:0; } .lp { position:absolute; transform:translate(-50%,-100%); display:flex; align-items:center; gap:4px; padding:3px 8px 3px 4px; border-radius:999px; background: var(--pop); border:1px solid var(--border); box-shadow:0 4px 12px rgba(0,0,0,.3); white-space:nowrap; } .lp .lf { display:inline-flex; } .lp .lf > * { margin-left:-8px; } .lp .lf > *:first-child { margin-left:0; } .lp b { font-size:12px; color: var(--text); }
   .loc-pop .t { font-weight:800; margin-bottom:6px; } .loc-pop .stack { display:flex; flex-wrap:wrap; gap:4px; }
   th .sh { display:none !important; } @media (max-width: 900px) { th .sh { display:inline !important; } th .lg { display:none !important; } }
@@ -303,7 +303,7 @@
 
   td.nw, th.nw { white-space:nowrap; }
   #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
-  #tip.show { opacity:1; }
+  #tip.show { opacity:1; } #tip.sm { font-size:11px; line-height:1.3; padding:4px 8px; border-radius:9px; max-width:220px; }
   .showall { display:block; margin:12px auto 0; background:none; border:0; color: var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; } .showall:hover { color: var(--text); }
   .legend { display:grid; grid-template-columns: repeat(4, 1fr); gap:2px 4px; margin-top:auto; border-top:1px solid var(--border); padding-top:12px; }
   .lg { display:flex; align-items:center; justify-content:center; gap:5px; padding:4px; border-radius:12px; font-size:12.5px; cursor:pointer; border:1px solid transparent; }
@@ -558,7 +558,7 @@
   .res-overview > *:not(.ovbg) { position:relative; z-index:1; }
   .kpi, .org-card, .res-list, .res-detail { transition: transform .18s ease, box-shadow .18s ease; }
   .kpi:hover, .org-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.16); }
-  .res-tabs { display:flex; gap:6px; margin:0 0 12px; } .rt-w { display:none; } @media (min-width: 1101px) { .rt-w { display:inline-flex; } .rt-n { display:none; } }
+  .res-tabs { display:flex; gap:6px; margin:0 0 12px; } .res-tabs .rt-w { display:none !important; } @media (min-width: 1101px) { .res-tabs .rt-w { display:inline-flex !important; } .res-tabs .rt-n { display:none !important; } }
   .res-tab { display:inline-flex; align-items:center; gap:7px; border:0; background: var(--input); color: var(--muted); font:inherit; font-weight:700; font-size:13px; padding:8px 14px; border-radius:12px; cursor:pointer; }
   .res-tab:hover { color: var(--text); } .res-tab.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
   .res-org { height: min(660px, 82vh); overflow:auto; scrollbar-width:thin; display:block; }
@@ -829,12 +829,12 @@
 
   .ts-lgrow { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; } .ts-lgrow .ts-legend { margin-bottom:0; } .ts-lgrow .ts-chip { text-align:right; white-space:nowrap; min-width:0; }
   .ts-dot { width:auto !important; min-width:16px; height:16px !important; padding:0 4px; box-sizing:border-box; border-radius:5px; font-size:9px !important; line-height:1; white-space:nowrap; }
-  .ts-tbl td.c .m { width:auto; min-width:26px; padding:0 4px; box-sizing:border-box; white-space:nowrap; font-size:9.5px; } .ts-tbl td.c, .ts-tbl thead th { min-width:36px; }
-  .ts-tbl .nm { width:150px; min-width:150px !important; max-width:150px !important; box-sizing:border-box; } .ts-tbl .rl { position:sticky; left:150px; z-index:2; background: var(--pop); text-align:left; width:68px; min-width:68px; max-width:68px; padding:0 6px; font-size:11px; font-weight:700; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow: 1px 0 0 var(--border); box-sizing:border-box; } .ts-tbl thead .rl { z-index:4; } .ts-tbl tfoot .rl { z-index:4; bottom:0; }
+  .ts-tbl td.c .m { width:26px; height:20px !important; min-width:0; padding:0; box-sizing:border-box; white-space:nowrap; font-size:9px; border-radius:7px; } .ts-tbl td.c, .ts-tbl thead th { min-width:36px; }
+  .ts-tbl .nm { width:150px; min-width:150px !important; max-width:150px !important; box-sizing:border-box; } .ts-tbl .rl { position:sticky; left:150px; z-index:2; background: var(--pop); text-align:left; width:96px; min-width:96px; max-width:96px; padding:0 6px; font-size:11px; font-weight:700; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow: 1px 0 0 var(--border); box-sizing:border-box; } .ts-tbl thead .rl { z-index:4; } .ts-tbl tfoot .rl { z-index:4; bottom:0; }
   .ts-tbl tbody tr:hover .rl { background: color-mix(in srgb, var(--accent) 7%, var(--pop)); }
   .ts-tbl tr.gh th { position:sticky; left:0; z-index:2; text-align:left; background: color-mix(in srgb, var(--accent) 10%, var(--pop)); font-size:12px; font-weight:800; padding:0 10px; height:26px; white-space:nowrap; border-bottom:1px solid var(--border); } .ts-tbl tr.gh th small { color: var(--muted); font-weight:700; margin-left:6px; } .ts-tbl tr.gh td { background: color-mix(in srgb, var(--accent) 10%, var(--pop)); border-bottom:1px solid var(--border); padding:0; }
   @media (max-width: 1100px) { .ts-ctl { width:100%; } .ts-nav { flex:1 1 auto; justify-content:space-between; } .ts-nav span { flex:1; } .ts-btn, .ts-btn.ico { height:36px; } .ts-q { flex:1 1 100%; width:100%; order:9; } }
-  @media (max-width: 760px) { .ts-tbl .nm { width:104px; min-width:104px !important; max-width:104px !important; } .ts-tbl .rl { left:104px; width:56px; min-width:56px; max-width:56px; padding:0 4px; font-size:10.5px; } .ts-tbl tr.gh th { padding:0 6px; } }
+  @media (max-width: 760px) { .ts-tbl .nm { width:104px; min-width:104px !important; max-width:104px !important; } .ts-tbl .rl { left:104px; width:72px; min-width:72px; max-width:72px; padding:0 4px; font-size:10.5px; } .ts-tbl tr.gh th { padding:0 6px; } }
   @media (max-width: 760px) { .ts-panel { padding:12px 10px; } .ts-tbl .nm { min-width:104px; max-width:120px; padding:0 6px; } .ts-nmi .rav { display:none; } .ts-q { width:100%; flex:1 1 100%; order:9; } .ts-nav span { min-width:104px; } .ts-wrap { max-height:calc(100vh - 330px); } }
   .rd-h { display:flex; align-items:center; gap:10px; } .rd-edit { border:0; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); width:26px; height:26px; border-radius:50%; cursor:pointer; display:grid; place-items:center; font-size:11px; padding:0; } .rd-edit:hover { background: color-mix(in srgb, var(--accent) 32%, transparent); }
   .rd-in { width:100%; box-sizing:border-box; border:0; background: var(--input); color: var(--text); font:inherit; font-size:13.5px; padding:8px 10px; border-radius:10px; margin-top:2px; outline:none; } .rd-in:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent); }
@@ -1120,8 +1120,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v71";
-  const APP_BUILD = "2026-12-21b";
+  const APP_VERSION = "v73";
+  const APP_BUILD = "2026-12-21d";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1130,6 +1130,8 @@
   const RESOURCE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/10/workflows/0ed189b11bec494f977aab40910d45a1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7irP1HpMB_rJKRWT4rI17f6u0lbPeE3bZVbuC7knr4Y";
   // Power Automate HTTP flow that updates ONLY the caller's own row (phone/address/education). Paste its URL here.
   // Power Automate HTTP flow that cancels the caller's own request (paste URL here)
+  // Flow that returns APPROVED/PENDING leave of the whole team: POST {accessToken, clientVersion, startDate, endDate} -> {ok, leaves:[{email, type, start, end, status}]}
+  const TEAMLEAVE_URL = "";
   const CANCEL_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/e25d44e14a85419f810dd23649dca9e4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=B1K3GbtHruPSgO8bAsCPp3CmvayFl8YwjCD0ueldBOs";
   const RESOURCE_UPDATE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/991121adb6b448da8421d28240cd49a2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TG8pC9d4VPeI0Mp4YMc1ElYubt0LlIthh2jY9wF80m8";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
@@ -1904,11 +1906,11 @@
       else { const r = el.getBoundingClientRect(); x = r.left + r.width / 2 - tw / 2; y = r.top - th - 10; if (y < 8) y = r.bottom + 10; }
       if (y < 8) y = 8; x = Math.max(8, Math.min(x, innerWidth - tw - 8)); tip.style.left = x + "px"; tip.style.top = y + "px";
     }
-    function show(el, ev) { cur = el; tip.textContent = el.dataset.tip; tip.classList.add("show"); place(el, ev); }
+    function show(el, ev) { cur = el; tip.textContent = el.dataset.tip; tip.classList.toggle("sm", el.hasAttribute("data-sm")); tip.classList.add("show"); place(el, ev); }
     function hide() { cur = null; tip.classList.remove("show"); }
     document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el, e); else if (!el) hide(); });
     document.addEventListener("mousemove", e => { if (cur && cur.classList && cur.classList.contains("arc")) place(cur, e); });
-    document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur) show(el, e); else if (!el) hide(); });
+    document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur && !el.closest(".ts-tbl")) show(el, e); else if (!el) hide(); });
     window.addEventListener("scroll", hide, true);
   })();
 
@@ -2101,6 +2103,8 @@
     if (/^is\b|information\s*system/i.test(t)) return "IS";
     const w = t.split(/\s+/); return w.length > 1 ? w.map(x => x[0]).join("").toUpperCase().slice(0, 4) : (t.length <= 3 ? t.toUpperCase() : t.slice(0, 5));
   }
+  const roleLabel = r => { const k = grpRank(String(r[RES_GROUP_FIELD] || "")); return (k === 5 || k === 6) ? (shortTitle(r.title) || r.role || "") : (r.role || ""); };
+  const isManaged = r => { const k = grpRank(String(r[RES_GROUP_FIELD] || "")); return k === 5 || k === 6; };
   const isISGroup = r => /(^|[^a-z])is([^a-z]|$)/i.test(String(r[RES_GROUP_FIELD] || ""));
   const roleKey = r => { if (isISGroup(r)) return "IS"; const k = roleAbbr(r.role); return k === "UAT" || k === "Ops" ? "UAT/Ops" : k; };
   const fmtMY = d => d ? d.toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "";
@@ -2198,7 +2202,7 @@
     box.innerHTML = `
       <div class="rd-top">${rav(r, 64).replace(' data-tip="' + esc(r.name) + '"', "")}
         <div><div class="nm">${esc(r.name)}</div><div class="sub">${r.email ? esc(r.email) : ""}</div>
-        <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${r.role ? `<span class="tag">${esc(r.role)}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
+        <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${roleLabel(r) ? `<span class="tag">${esc(roleLabel(r))}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
       <div class="rd-cols">
         <div><h3 class="rd-h">Associate Information${mine && !editing ? '<button type="button" class="rd-edit" id="rdEdit" data-tip="Edit my info" aria-label="Edit my info"><i class="bi bi-pencil-fill"></i></button>' : ""}</h3><div class="assoc${bank || editing ? " hasbank" : ""}"><div class="infgrid">
           ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
@@ -2328,7 +2332,7 @@
         const icon = L.divIcon({ className: "loc-pin", html: `<div class="lp"><span class="lf">${faces}</span><b>${mem.length}</b></div>`, iconSize: [0, 0] });
         L.marker([l.lat, l.lng], { icon }).addTo(locMap).bindPopup(`<div class="loc-pop"><div class="t">${esc(k)} <small>${mem.length}</small></div><div class="stack">${mem.map(av).join("")}</div></div>`);
         pts.push([l.lat, l.lng]); });
-      if (pts.length > 1) locMap.fitBounds(pts, { padding: [40, 40], maxZoom: 12 }); locMap.setZoom(Math.max(7, locMap.getZoom() - 2), { animate: false });
+      if (pts.length > 1) locMap.fitBounds(pts, { padding: [40, 40], maxZoom: 12 }); locMap.setZoom(Math.max(8, locMap.getZoom() - 1), { animate: false });
       setTimeout(() => locMap && locMap.invalidateSize(), 80);
     }).catch(() => { const el = $("locMap"); if (el) el.innerHTML = '<div class="empty" style="padding:30px 0">Map unavailable - showing list only</div>'; });
   }
@@ -2339,7 +2343,7 @@
   const TS_SCOPES = ["Sites.ReadWrite.All"];
   const TS_DEMO = new URLSearchParams(location.search).has("tsdemo");
   const TS_ST = [["Office", "bi-check-lg", ""], ["PTO", "", "PTO"], ["SL", "", "SL"], ["WFH", "", "WFH"]];
-  const TS = { month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), cells: new Map(), opt: new Map(), want: new Map(), run: new Set(), loaded: false, err: "", sid: "", lid: "", q: "", timer: null, scrolled: "", demo: new Map(), chipT: null };
+  const TS = { month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), cells: new Map(), opt: new Map(), want: new Map(), run: new Set(), loaded: false, err: "", sid: "", lid: "", q: "", timer: null, team: {}, teamOk: false, scrolled: "", demo: new Map(), chipT: null };
   const p2 = n => String(n).padStart(2, "0"), ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
   const tsKey = (email, d) => String(email).toLowerCase() + "|" + d;
   let sitesTok = { token: null, exp: 0 };
@@ -2385,7 +2389,7 @@
     if (!silent) { TS.loaded = false; TS.err = ""; tsRender(); }
     try { const m = await tsFetchMonth(); if (mk !== ymd(TS.month)) return; TS.cells = m; TS.loaded = true; TS.err = ""; }
     catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = e.status === 403 || e.status === 401 ? "You don't have access to the office_days list. Please ask the admin to add you to the members group." : "Could not load office days: " + e.message; } }
-    tsRender();
+    tsRender(); if (!silent || Date.now() - (TS.teamAt || 0) > 120000 || TS.teamMk !== mk) { TS.teamAt = Date.now(); TS.teamMk = mk; tsLoadTeam(); }
   }
   const sameSt = (a, b) => (!a && !b) || (a && b && a.status === b.status && (a.note || "") === (b.note || ""));
   async function tsPersist(key, cur, want) {
@@ -2417,14 +2421,27 @@
     return mp;
   }
   // The signed-in user's own approved / pending leave (the flow only returns the caller's requests) -> Map(date -> {status, type, pending})
-  function tsLeaveMap(hol) {
+  function tsLeaveMap(hol, list) {
     const mp = new Map();
-    (REQUESTS || []).forEach(r => { const cat = statusCat(String(r.status || "")); if (cat !== "approved" && cat !== "pending") return;
+    (list || REQUESTS || []).forEach(r => { const cat = statusCat(String(r.status || "")); if (cat !== "approved" && cat !== "pending") return;
       const a = parseDate(r.start), b = parseDate(r.end || r.start) || a; if (!a) return;
       const d = new Date(a.getFullYear(), a.getMonth(), a.getDate()), e = new Date(b.getFullYear(), b.getMonth(), b.getDate()); let g = 0;
       const st = r.type === "SL" ? "SL" : r.type === "WFH" ? "WFH" : "PTO";
       while (d <= e && g++ < 120) { const w = d.getDay(), k = ymd(d); if (w !== 0 && w !== 6 && !hol.has(k)) mp.set(k, { status: st, type: typeOf(r.type).n, pending: cat === "pending" }); d.setDate(d.getDate() + 1); } });
     return mp;
+  }
+  // Team leave (all associates) for the visible month, from TEAMLEAVE_URL
+  async function tsLoadTeam() {
+    if (!TEAMLEAVE_URL) return;
+    const mk = ymd(TS.month), a = new Date(TS.month.getFullYear(), TS.month.getMonth(), 1), b = new Date(TS.month.getFullYear(), TS.month.getMonth() + 1, 0);
+    try {
+      const accessToken = await getToken();
+      const j = await postJSON(TEAMLEAVE_URL, { accessToken, clientVersion: APP_VERSION, startDate: ymd(a), endDate: ymd(b) });
+      if (mk !== ymd(TS.month)) return;
+      const arr = Array.isArray(j && j.leaves) ? j.leaves : Array.isArray(j) ? j : [], by = {};
+      arr.forEach(x => { if (!x) return; const em = String(x.email ?? x.Email ?? x.Title ?? "").trim().toLowerCase(); if (em) (by[em] = by[em] || []).push({ type: x.type ?? x.Type ?? "PTO", start: x.start ?? x.Start, end: x.end ?? x.End, status: x.status ?? x.Status ?? "Approved" }); });
+      TS.team = by; TS.teamOk = true; tsRender();
+    } catch (e) { console.warn("team leave load", e); }
   }
   function tsRows() {
     const cur = RESOURCES.filter(r => /current/i.test(String(r.status || ""))), q = TS.q.trim().toLowerCase();
@@ -2443,16 +2460,16 @@
     if (!TS.loaded) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
     const rows = tsRows(), nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = ymd(new Date()), days = [];
     for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i); days.push({ d: ymd(d), n: i, w: "SMTWTFS"[d.getDay()], wk: d.getDay() === 0 || d.getDay() === 6, t: ymd(d) === today }); }
-    const hol = tsHolMap(), lv = tsLeaveMap(hol);
-    const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` title="${esc(hol.get(x.d))}"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
+    const hol = tsHolMap(), lv = tsLeaveMap(hol), tlv = {}; Object.keys(TS.team || {}).forEach(e => { tlv[e] = tsLeaveMap(hol, TS.team[e]); });
+    const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` data-tip="${esc(hol.get(x.d))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
     const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
-    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2">${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" title="${esc(o.r.name)}"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" title="${esc(o.r.role || "")}">${esc(roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
-      const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = !sv && o.me ? lv.get(x.d) : null, v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
+    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2">${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(roleLabel(o.r) || "")}" data-sm="1">${esc(isManaged(o.r) ? shortTitle(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
+      const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
       const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-gift-fill"></i>' : "");
       const tt = v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || "";
-      return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` title="${esc(tt)}"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
+      return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` data-tip="${esc(tt)}" data-sm="1"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
     const keepL = box.scrollLeft, keepT = box.scrollTop;
     box.innerHTML = `<table class="ts-tbl"><thead><tr><th class="nm">Associate (${rows.length})</th><th class="rl">Role</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 2}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th><th class="rl"></th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
     const sk = ymd(m);
