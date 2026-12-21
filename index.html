@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v89)</title>
+<title>Leave Request Portal (v92)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -753,7 +753,12 @@
   .hcal .hc.hol.loc-US { background: color-mix(in srgb, var(--text) 46%, transparent); color: var(--pop); }
   .hcal .hc.hl-ext { background: color-mix(in srgb, var(--text) 26%, transparent); color: var(--text); font-weight:700; }
   .hcal .hc.hl-ext.loc-US { background: color-mix(in srgb, var(--text) 14%, transparent); }
-  .hcal .hc.evt { background: color-mix(in srgb, var(--teal) 85%, transparent); }
+  .hcal .hc.hol, .hol-m .hcal .hc.hol { background: var(--teal); color:#fff; }
+  .hcal .hc.hol.loc-US, .hol-m .hcal .hc.hol.loc-US { background: #3b82f6; color:#fff; }
+  .hcal .hc.hl-ext { background: color-mix(in srgb, var(--teal) 38%, transparent); }
+  .hcal .hc.hl-ext.loc-US { background: color-mix(in srgb, #3b82f6 34%, transparent); }
+  .hcal .hc.evt, .hol-m .hcal .hc.evt { background: color-mix(in srgb, var(--text) 88%, transparent); color: var(--pop); }
+  .hcal .hc.evt.sg, .hol-m .hcal .hc.evt.sg { background: #d9ccfa; color: #3b2a73; }
   .hol-yr .tot, .hol-m h4 .mn.curm { background: color-mix(in srgb, var(--text) 86%, transparent); color: var(--pop); }
   .hol-m h4 .cnt { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); }
   .hl li b { color: var(--text); }
@@ -816,8 +821,9 @@
   .ts-tbl th.today b { color: var(--accent); } .ts-tbl th.today { background-color: color-mix(in srgb, var(--accent) 16%, var(--pop)); } .ts-tbl td.today { background-color: color-mix(in srgb, var(--accent) 12%, transparent); }
   .ts-tbl .nm { position:sticky; left:0; z-index:2; background: var(--pop); text-align:left; min-width:150px; max-width:190px; padding:0 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ts-tbl thead .nm { z-index:4; }
   .ts-tbl tbody tr:hover td, .ts-tbl tbody tr:hover .nm { background-color: color-mix(in srgb, var(--accent) 7%, transparent); } .ts-tbl tbody tr:hover .nm { background: color-mix(in srgb, var(--accent) 7%, var(--pop)); }
+  .ts-tbl tr.gh th, .ts-tbl tr.gh td { background: color-mix(in srgb, var(--tc, var(--accent)) 30%, var(--pop)) !important; }
   .ts-tbl tr.me .nm { font-weight:800; }
-  .ts-tbl tr.me th, .ts-tbl tr.me td, .ts-tbl tr.me .rl { background-color: color-mix(in srgb, var(--tc, var(--accent)) 20%, var(--pop)); } .ts-tbl tr.me td.c.wk { background-color: color-mix(in srgb, var(--tc, var(--accent)) 13%, var(--pop)); } .ts-tbl tr.me td.today { background-color: color-mix(in srgb, var(--tc, var(--accent)) 34%, var(--pop)); }
+  .ts-tbl tr.me th, .ts-tbl tr.me td, .ts-tbl tr.me .rl { background-color: color-mix(in srgb, var(--accent) 14%, var(--pop)); } .ts-tbl tr.me td.c.wk { background-color: color-mix(in srgb, var(--accent) 9%, var(--pop)); } .ts-tbl tr.me td.today { background-color: color-mix(in srgb, var(--accent) 24%, var(--pop)); }
   .ts-nmi { display:flex; align-items:center; gap:8px; height:34px; } .ts-nmi span.t { overflow:hidden; text-overflow:ellipsis; }
   .ts-tbl td.c { height:34px; min-width:32px; cursor:pointer; border-bottom:1px solid color-mix(in srgb, var(--border) 50%, transparent); position:relative; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .ts-tbl td.c .m { display:grid; place-items:center; width:24px; height:24px; margin:auto; border-radius:8px; font-size:9.5px; font-weight:800; color:#fff; }
@@ -1143,8 +1149,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v89";
-  const APP_BUILD = "2026-12-21t";
+  const APP_VERSION = "v92";
+  const APP_BUILD = "2026-12-21w";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1508,11 +1514,11 @@
     const maxY = Math.max(cy + 1, ...all.map(x => x.d.getFullYear()));
     // marks: holiday (+ days-off span, + weekends touching it) share the photo; an event only marks its own cell(s)
     const mark = {}, byMonth = {}, put = (d, v) => { const k = isoKey(d); if (!mark[k]) mark[k] = v; }, workOff = { VN: new Set(), US: new Set() };
-    list.forEach(x => { const ev = isEventT(x.h.type), u = imgSrc(x.h.photo), name = holName(x.h.holiday), n = holSpan(x.h.holiday), loc = flagKey(x.h.location);
+    list.forEach(x => { const ev = isEventT(x.h.type), u = imgSrc(x.h.photo), name = holName(x.h.holiday), n = holSpan(x.h.holiday), loc = flagKey(x.h.location), sg = ev && /saigon/i.test(name), tn = name + (x.h.location && !/^global$/i.test(String(x.h.location).trim()) ? " (" + x.h.location + ")" : "");
       // n = number of WORKING days off; weekends inside the run are highlighted but not counted
       const d = new Date(x.d); let cnt = 0, guard = 0;
-      if (!ev && wkndOnly(x)) { put(d, { kind: "hol", loc, u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); return; }
-      while (cnt < n && guard++ < 60) { put(d, { kind: ev ? "ev" : "hol", loc, u, n: name + (x.h.location ? " (" + x.h.location + ")" : "") }); const w = d.getDay(); if (w !== 0 && w !== 6) { cnt++; if (!ev) workOff[loc].add(isoKey(d)); } d.setDate(d.getDate() + 1); } });
+      if (!ev && wkndOnly(x)) { put(d, { kind: "hol", loc, u, n: tn, sg }); return; }
+      while (cnt < n && guard++ < 60) { put(d, { kind: ev ? "ev" : "hol", loc, u, n: tn, sg }); const w = d.getDay(); if (w !== 0 && w !== 6) { cnt++; if (!ev) workOff[loc].add(isoKey(d)); } d.setDate(d.getDate() + 1); } });
     list.forEach(x => { if (isEventT(x.h.type) || wkndOnly(x)) return; const u = imgSrc(x.h.photo), n = holSpan(x.h.holiday), name = holName(x.h.holiday);
       const a = new Date(x.d), b = new Date(x.d); { let cnt = 0, g = 0; const e = new Date(x.d); while (cnt < n && g++ < 60) { b.setTime(e.getTime()); const w = e.getDay(); if (w !== 0 && w !== 6) cnt++; e.setDate(e.getDate() + 1); } }
       [[b, 1], [a, -1]].forEach(([from, st]) => { const d = new Date(from); for (;;) { d.setDate(d.getDate() + st); const w = d.getDay(); if (w !== 0 && w !== 6) break; put(d, { kind: "ext", loc: flagKey(x.h.location), u, n: name }); } }); });
@@ -1533,7 +1539,7 @@
           if (!wk.some(d => d && mark[isoKey(new Date(y, m, d))])) continue;   // only weeks that carry a holiday / event / adjoining weekend
           any = true;
           g += wk.map(d => { if (!d) return "<div></div>"; const dt = new Date(y, m, d), w = dt.getDay(), mk = mark[isoKey(dt)];
-            const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (mk ? " hl-" + mk.kind + (mk.kind === "hol" ? " hol" : mk.kind === "ev" ? " evt" : "") + " loc-" + (mk.loc || "VN") + (dt < t0 ? " past" : "") : "");
+            const cls = "hc" + (w === 0 || w === 6 ? " we" : "") + (dt.getTime() === t0.getTime() ? " today" : "") + (mk ? " hl-" + mk.kind + (mk.kind === "hol" ? " hol" : mk.kind === "ev" ? " evt" + (mk.sg ? " sg" : "") : "") + " loc-" + (mk.loc || "VN") + (dt < t0 ? " past" : "") : "");
             return `<div class="${cls}" ${mk ? `data-tip="${esc(mk.n)}"` : ""}>${d}</div>`; }).join("");
         }
         if (!any && !isCur) continue;
@@ -2265,7 +2271,7 @@
     let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
     const senTxt = sen === null ? "" : (sen < 1 ? (Math.max(0, Math.round(sen * 12)) + (Math.round(sen * 12) === 1 ? " month" : " months")) : (Math.round(sen * 10) / 10) + (Math.round(sen * 10) / 10 === 1 ? " year" : " years"));
     const cesV = r.cesLast !== undefined && r.cesLast !== null ? r.cesLast : cesOf(r), senDiff = false;
-    const senTip = sen === null ? "" : "CES service (since latest onboard): " + (cesV === null || cesV === undefined ? "-" : fmtYrs(cesV)) + "\nOverall: " + fmtYrs(sen);
+    const senTip = sen === null ? "" : "CES service: " + (cesV === null || cesV === undefined ? "-" : fmtYrs(cesV)) + "\nInclude FPT's service: " + fmtYrs(sen);
     const left = isLeftNow(r);
     if (resEdit && resEditKey !== r.key) resEdit = false;
     const admin = isAdminUser(), mine = isMeRes(r), canEdit = mine || admin, editing = canEdit && resEdit;
@@ -2576,7 +2582,7 @@
     const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` data-tip="${esc(hol.get(x.d))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
     const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
-    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh"><th colspan="2"><i class="tdot" style="background:${teamHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"${o.me ? ` style="--tc:${teamHex(o.g)}"` : ""}><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
+    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh" style="--tc:${teamHex(o.g)}"><th colspan="2"><i class="tdot" style="background:${teamHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th><th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>${days.map((x, i) => {
       const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
       const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-stars cele"></i>' : "");
