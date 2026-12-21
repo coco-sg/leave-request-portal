@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v79)</title>
+<title>Leave Request Portal (v81)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -548,7 +548,7 @@
   .ins-who { font-size:12px; color: var(--muted); max-width:100%; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent); line-height:1.5; }
   .ben-ic { width:22px; height:22px; object-fit:contain; flex:none; }
   .ben-nav { display:none; } .ben-nav[hidden] { display:none !important; }
-  @media (max-width: 1000px) { .ben-nav { display:flex; gap:6px; position:sticky; top:72px; z-index:40; margin:0 0 14px; padding:6px; border-radius:16px; background: var(--pop); border:1px solid var(--border); box-shadow: var(--shadow); overflow-x:auto; scrollbar-width:none; }
+  @media (max-width: 1000px) { .ben-nav { display:flex; gap:6px; position:sticky; top:60px; z-index:40; margin:0 0 14px; padding:6px; border-radius:16px; background: var(--pop); border:1px solid var(--border); box-shadow: var(--shadow); overflow-x:auto; scrollbar-width:none; }
     .ben-nav::-webkit-scrollbar { display:none; } .ben-nav button { flex:1 1 0; min-width:54px; height:54px; border:0; border-radius:12px; background:transparent; color: var(--muted); font:inherit; font-weight:700; font-size:10.5px; line-height:1.1; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:0 6px; transition: background .15s, color .15s; } .ben-nav button i { font-size:19px; line-height:1; } .ben-nav button.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); } .ben-nav button span { display:block; white-space:nowrap; } }
   .ben-grid { display:grid; grid-template-columns: minmax(300px, 1fr) 2fr; gap:16px; align-items:start; }
   .ben-right { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:16px; align-items:stretch; min-width:0; } .ben-right > .ben-card { align-self:stretch; }
@@ -1143,8 +1143,8 @@
 
 <script>
   // ===== CONFIG =====
-  const APP_VERSION = "v79";
-  const APP_BUILD = "2026-12-21j";
+  const APP_VERSION = "v81";
+  const APP_BUILD = "2026-12-21l";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -2087,6 +2087,7 @@
     });
   }
   const isContractor = r => /contractor|freelanc|^contract$/i.test(String(r.contract || "").trim());
+  const isCurrent = r => String(r.status || "").trim().toLowerCase() === "current";   // Status must be exactly "Current" (not "Not current", "Ex-current"...)
   const leftByStatus = r => /terminat|resign|inactive|offboard|\bleft\b/i.test(String(r.status || ""));
   const isLeftNow = r => (r.off && r.off <= new Date()) || leftByStatus(r);
   const refDate = y => y >= new Date().getFullYear() ? new Date() : new Date(y, 11, 31, 23, 59, 59);
@@ -2218,7 +2219,7 @@
     }
     const q = resQuery.trim().toLowerCase();
     const mail = String(me.email || "").toLowerCase();
-    const list = RESOURCES.filter(r => /current/i.test(String(r.status || "")) && (!q || [r.name, r.account, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q))))
+    const list = RESOURCES.filter(r => isCurrent(r) && (!q || [r.name, r.account, r.email, r.title, r.role].some(v => String(v || "").toLowerCase().includes(q))))
       .sort((a, b) => ((String(b.email || "").toLowerCase() === mail) - (String(a.email || "").toLowerCase() === mail)) || String(a.email || a.name).toLowerCase().localeCompare(String(b.email || b.name).toLowerCase()));
     box.innerHTML = list.length ? list.map(r => `<button type="button" class="res-item ${r.key === resSel ? "sel" : ""} ${isLeftNow(r) ? "left" : ""}" data-key="${esc(r.key)}">
       ${rav(r, 44).replace(' data-tip="' + esc(r.name) + '"', "")}<span class="tx"><span class="nm">${esc(r.account || r.name)}</span><span class="ti">${esc(r.title || r.role || "")}</span><span class="em">${esc(r.email || "")}</span></span></button>`).join("")
@@ -2296,7 +2297,7 @@
     orgInner(box, resTab);
   }
   function orgInner(box, resTab) {
-    const cur = RESOURCES.filter(r => /current/i.test(String(r.status || "")));
+    const cur = RESOURCES.filter(r => isCurrent(r));
     if (resTab === "group") {
       const groups = {}; cur.forEach(r => { const k = String(r[RES_GROUP_FIELD] || "").trim() || "No group"; (groups[k] = groups[k] || []).push(r); });
       const rank = k => { const i = ORG_COLORS.findIndex(re => re.test(k)); return i >= 0 ? i : /\b(ba|pm|sm)\b/i.test(k) ? 5 : /(^|[^a-z])is([^a-z]|$)/i.test(k) ? 6 : 7; };
@@ -2501,7 +2502,7 @@
     } catch (e) { console.warn("team leave load", e); }
   }
   function tsRows(all) {
-    const cur = RESOURCES.filter(r => /current/i.test(String(r.status || ""))), q = TS.q.trim().toLowerCase();
+    const cur = RESOURCES.filter(r => isCurrent(r)), q = TS.q.trim().toLowerCase();
     const myE = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
     const isMe = r => myE && String(r.email || "").toLowerCase() === myE;
     const gk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group";
@@ -2841,7 +2842,7 @@
   function benNavTop() { const hd = document.querySelector(".top-header"), r = hd ? hd.getBoundingClientRect() : null; return (r ? r.bottom : 70) + 6; }
   function benNavSpy() {
     const nv = $("benNav"); if (!nv || nv.hidden) return;
-    nv.style.top = Math.max(8, (document.querySelector(".top-header") ? document.querySelector(".top-header").offsetHeight + 8 : 70)) + "px";
+    { const hd = document.querySelector(".top-header"); nv.style.top = Math.max(0, (hd ? hd.getBoundingClientRect().height : 70) - 10) + "px"; }   // tuck 10px under the sticky header so no gap shows content between them
     const btns = [...nv.querySelectorAll("button")], cards = btns.map(b => $(b.dataset.go));
     const line = nv.getBoundingClientRect().bottom + 24; let on = 0; cards.forEach((c, i) => { if (c && c.getBoundingClientRect().top <= line) on = i; });
     btns.forEach((b, i) => b.classList.toggle("on", i === on));
@@ -2944,7 +2945,7 @@
         }
         if (!RESOURCES.some(r => r.key === resSel)) {
           const mine = RESOURCES.find(r => me && me.email && r.email && String(r.email).toLowerCase() === me.email.toLowerCase());
-          resSel = (mine || RESOURCES.find(r => /current/i.test(String(r.status || ""))) || RESOURCES[0] || {}).key || "";
+          resSel = (mine || RESOURCES.find(r => isCurrent(r)) || RESOURCES[0] || {}).key || "";
         }
       } catch (e) { resErr = (e && e.message) || String(e); toast("Resources load failed: " + resErr, false); }
       finally { view.classList.remove("res-loading"); view.classList.remove("res-boot"); resReq = null; renderResources(); try { renderBenefits(); } catch (_) {} if (resSel) selectRes(resSel, true); }
