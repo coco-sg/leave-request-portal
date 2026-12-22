@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v115)</title>
+<title>Leave Request Portal (v116)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1159,8 +1159,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v115";
-  const APP_BUILD = "2026-12-22t";
+  const APP_VERSION = "v116";
+  const APP_BUILD = "2026-12-22u";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -3017,7 +3017,7 @@
   (function () {
     const ft = $("appFoot"); if (ft) ft.textContent = "Leave Request Portal " + APP_VERSION + " (build " + APP_BUILD + ")";
     function navTo(t) { const b = document.querySelector('.nav-btn[data-nav="' + t + '"]'); if (b) b.click(); }
-    function goEl(t, id) { navTo(t); setTimeout(() => { const el = $(id); if (!el) return; const hd = document.querySelector(".top-header"); const y = el.getBoundingClientRect().top + window.scrollY - (hd ? hd.getBoundingClientRect().height : 60) - 40; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 120); }
+    function goEl(t, id) { navTo(t); let n = 0; const go = () => { const el = $(id); if (!el) { if (++n < 20) setTimeout(go, 150); return; } const hd = document.querySelector(".top-header"); const y = el.getBoundingClientRect().top + window.scrollY - (hd ? hd.getBoundingClientRect().height : 60) - 40; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }; setTimeout(go, 120); }
     const IDX = [
       ["Pages", "Leave Request", "bi-calendar2-check", () => navTo("leave"), "leave request pto"],
       ["Pages", "Timesheet", "bi-clock-history", () => navTo("timesheet"), "timesheet office wfh attendance"],
@@ -3042,8 +3042,22 @@
       ["Settings", "Dark / Light theme", "bi-circle-half", () => { const b = $("themeBtn"); if (b) b.click(); }, "theme dark light mode"]
     ];
     const box = $("srchBox"), inp = $("srchIn"), res = $("srchRes"); let items = [], sel = 0;
-    const norm = t => String(t || "").toLowerCase();
-    function openS() { box.hidden = false; inp.value = ""; render(""); setTimeout(() => inp.focus(), 30); }
+    const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0111/g, "d");
+    const cut = (v, n) => { v = String(v || "").replace(/\s+/g, " ").trim(); return v.length > n ? v.slice(0, n - 1) + "..." : v; };
+    const hayOf = o => Object.values(o).filter(v => typeof v === "string" || typeof v === "number").join(" ");
+    function contentItems() {
+      const o = [];
+      try { POLICY_ROWS.forEach(r => o.push({ g: "Policies", t: cut(r.nameVi || r.nameEn, 70), i: "bi-file-earmark-text", s: cut(r.allowed, 24), h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } })); } catch (e) {}
+      try { POLICY_NOTES.forEach(r => { const t = r.titleVi || r.titleEn || r.textVi || r.textEn || r.col1Vi || r.col1En; if (t) o.push({ g: "Policies", t: cut(t, 70), i: "bi-info-circle", s: "", h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } }); }); } catch (e) {}
+      try { HOLIDAYS.forEach(r => o.push({ g: "Holidays", t: cut(r.holiday, 70), i: "bi-calendar-event", s: cut(r.day, 24), h: hayOf(r), f: () => openHolidays(false) })); } catch (e) {}
+      try { CONTACTS.forEach(r => o.push({ g: "Contacts", t: cut([r.org, r.role].filter(Boolean).join(" - "), 70), i: "bi-telephone-fill", s: cut(r.phone || r.email, 24), h: hayOf(r), f: () => goEl("benefits", "ctCard") })); } catch (e) {}
+      try { PERKS.forEach(r => o.push({ g: "Perks", t: cut(r.perk, 70), i: "bi-gift-fill", s: cut(r.amount, 24), h: hayOf(r), f: () => goEl("benefits", "perkCard") })); } catch (e) {}
+      try { INS.forEach(r => o.push({ g: "Insurance", t: cut(r.item || r.cat, 70), i: "bi-shield-check", s: cut(r.cat, 24), h: hayOf(r), f: () => goEl("benefits", "insCard") })); } catch (e) {}
+      try { TRAVEL.forEach(r => o.push({ g: "Business Travel", t: cut(r.trip, 70), i: "bi-airplane-fill", s: "", h: hayOf(r), f: () => goEl("benefits", "tvCard") })); } catch (e) {}
+      return o;
+    }
+    function preload() { [() => loadPolicies(false), () => loadHolidays(false), () => ensureBenefits(false, true)].forEach(fn => { try { Promise.resolve(fn()).then(() => { if (!box.hidden) render(inp.value); }).catch(() => {}); } catch (e) {} }); }
+    function openS() { box.hidden = false; inp.value = ""; render(""); preload(); setTimeout(() => inp.focus(), 30); }
     function closeS() { box.hidden = true; res.innerHTML = ""; }
     function render(q) {
       q = norm(q).trim(); items = [];
@@ -3054,6 +3068,7 @@
         let n = 0;
         try { (RESOURCES || []).forEach(r => { if (n >= 8) return; const nm = r.name || r.fullName || r.fullname || r.Name || r.displayName || ""; if (hit(norm(nm + " " + (r.email || "")))) { n++; items.push({ g: "People", t: nm || r.email, i: "bi-person-circle", s: (typeof roleAbbr === "function" ? "" : "") + (r.email || ""), f: () => { navTo("cesbook"); resLayout = "card"; setResTab("dir"); applyResLayout(); selectRes(r.key, true); } }); } }); } catch (e) {}
       }
+      if (toks.length) { const cnt = {}; contentItems().forEach(x => { if (hit(norm(x.t + " " + x.h)) && (cnt[x.g] = (cnt[x.g] || 0) + 1) <= 5) items.push(x); }); }
       sel = 0; let h = "", lg = "";
       items.forEach((x, k) => { if (x.g !== lg) { h += '<div class="sr-g">' + x.g + '</div>'; lg = x.g; } h += '<button type="button" data-k="' + k + '" class="' + (k === sel ? "on" : "") + '"><i class="bi ' + x.i + '"></i><span>' + esc(x.t) + '</span>' + (x.s ? '<small>' + esc(x.s) + '</small>' : "") + '</button>'; });
       res.innerHTML = items.length ? h : '<div class="sr-none">No results</div>';
