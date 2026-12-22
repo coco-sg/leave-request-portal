@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v123)</title>
+<title>Leave Request Portal (v124)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
     --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -918,6 +918,18 @@
   @media (min-width: 1101px) { .ben-nav button i, .res-tab i { font-size:21px !important; } }
   .og-note { display:flex; gap:8px; margin-top:14px; padding:10px 12px; border-radius:12px; background:color-mix(in srgb, var(--accent) 12%, transparent); font-size:12px; line-height:1.4; }
   .og-note small { display:block; opacity:.6; margin-top:2px; word-break:break-all; } .og-note button { margin-top:8px; height:30px; padding:0 14px; font-weight:700; cursor:pointer; }
+  .card-head { position:relative; } .dsp-btn { margin-left:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--muted); font:inherit; font-size:12px; font-weight:700; cursor:pointer; flex:none; } .dsp-btn:hover { color:var(--text); background:var(--glass-strong); } .dsp-btn i { font-size:13px; }
+  @media (max-width:430px) { .dsp-btn span { display:none; } .dsp-btn { width:30px; padding:0; justify-content:center; } }
+  .dsp-f { text-align:left; margin-top:12px; } .dsp-f label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px; } .dsp-f .ctl { width:100%; box-sizing:border-box; } .dsp-f textarea { height:96px; resize:vertical; padding:10px 12px; font:inherit; } .dsp-box .cn-act { margin-top:16px; } .dsp-box .cn-note { margin:6px 0 0; } #dspModal { align-items:center; justify-content:center; } #dspModal.show .cn-box { animation: cnIn .2s ease both; }
+  .upc { margin-top:14px; padding:12px; border-radius:14px; background:var(--input); display:flex; flex-direction:column; gap:8px; cursor:pointer; } .upc[hidden] { display:none; }
+  .upc-h { display:flex; align-items:center; gap:7px; font-size:12.5px; } .upc-h i { color:var(--accent); } .upc-h span { margin-left:auto; color:var(--muted); font-size:11.5px; font-weight:600; }
+  .upc-r { display:flex; align-items:center; gap:10px; } .upc-d { width:38px; flex:none; text-align:center; line-height:1.05; font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; } .upc-d b { display:block; font-size:17px; color:var(--text); }
+  .upc-n { flex:1; min-width:0; font-size:13px; font-weight:700; line-height:1.25; } .upc-n small { display:block; color:var(--muted); font-size:11px; font-weight:500; }
+  .upc-t { flex:none; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); } .upc-t.ev { color:#3b82f6; background:color-mix(in srgb, #3b82f6 14%, transparent); }
+  .upc-m { align-self:flex-start; border:0; background:transparent; color:var(--accent); font:inherit; font-size:12px; font-weight:800; cursor:pointer; padding:2px 0; }
+  .nav-btn span { position:relative; top:1.5px; }
+  .hello, .hello b, .hello .hi, .hello .hey { font-family:'Sora', var(--font) !important; font-weight:700; letter-spacing:-.01em; }
+  .ben-nav button, .res-tab { gap:5px !important; } @media (max-width:1000px) { .ben-nav button, .res-tab { height:38px !important; } } @media (min-width:1101px) { .ben-nav button, .res-tab { gap:8px !important; } }
 </style>
 </head>
 <body class="loading boot">
@@ -957,6 +969,7 @@
               <p class="note">Last year PTO expires end of June (max 5 days rollover)</p>
             </div>
           </div>
+          <button type="button" class="dsp-btn" id="dspOpen" data-tip="Report a balance issue"><i class="bi bi-flag"></i><span>Dispute</span></button>
         </div>
         <div class="bal">
           <div class="donut">
@@ -983,6 +996,7 @@
             </div>
           </div>
         </div>
+        <div class="upc" id="upc" hidden></div>
         <div class="bal-footer">
           <button type="button" class="policy-btn" id="openPolicies"><i class="bi bi-file-earmark-text"></i><span>Policies</span></button>
           <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span>Holidays &amp; Events</span><span class="nbadge" id="holBadge" hidden></span></button>
@@ -1131,6 +1145,16 @@
     <div class="cn-act"><button type="button" class="btn" id="cnKeep">Keep it</button><button type="button" class="btn danger" id="cnYes"><i class="bi bi-x-circle"></i>Yes, cancel request</button></div>
   </div>
 </div>
+<div class="modal-backdrop" id="dspModal" role="dialog" aria-modal="true" aria-labelledby="dspTitle">
+  <div class="modal-box cn-box dsp-box">
+    <div class="cn-ic"><i class="bi bi-flag-fill"></i></div>
+    <h3 id="dspTitle">Dispute my PTO balance</h3>
+    <p class="cn-note" style="margin-top:6px">Tell HR what looks wrong and we will review it.</p>
+    <div class="dsp-f"><label for="dspReason">What looks incorrect?</label><select class="ctl" id="dspReason"><option>Used / taken days</option><option>Available days</option><option>Rollover from last year</option><option>Expired days</option><option>Other</option></select></div>
+    <div class="dsp-f"><label for="dspMsg">Details</label><textarea class="ctl" id="dspMsg" maxlength="1000" placeholder="e.g. I took 2 days in March but the balance shows 3"></textarea></div>
+    <div class="cn-act"><button type="button" class="btn" id="dspCancel">Cancel</button><button type="button" class="btn primary" id="dspSend"><i class="bi bi-send"></i>Send</button></div>
+  </div>
+</div>
 <div class="modal-backdrop" id="benModal" role="dialog" aria-modal="true" aria-labelledby="benTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
@@ -1195,8 +1219,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v123";
-  const APP_BUILD = "2026-12-22zb";
+  const APP_VERSION = "v124";
+  const APP_BUILD = "2026-12-22zc";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1479,7 +1503,19 @@
   const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
   const isoKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   const holItems = () => { const cy = new Date().getFullYear(); return HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && x.d.getFullYear() >= cy).sort((a, b) => a.d - b.d); };
+  function renderUpcoming() {
+    const box = $("upc"); if (!box) return; if (!holidaysLoaded) { box.hidden = true; return; }
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0); const m0 = t0.getFullYear() * 12 + t0.getMonth();
+    const items = holItems().filter(x => { const m = x.d.getFullYear() * 12 + x.d.getMonth(); return m >= m0 && m <= m0 + 1 && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")); });
+    const gs = groupEvents(items).filter(g => g.end >= t0);
+    if (!gs.length) { box.hidden = true; return; }
+    const mn = d => d.toLocaleDateString("en-US", { month: "short" }), nx = new Date(t0.getFullYear(), t0.getMonth() + 1, 1), show = gs.slice(0, 4);
+    box.innerHTML = `<div class="upc-h"><i class="bi bi-calendar2-event"></i><b>Coming up</b><span>${mn(t0)} - ${mn(nx)}</span></div>` + show.map(g => { const x = g.x, ev = isEventT(x.h.type), rng = g.end > x.d, n = holSpan(x.h.holiday);
+      return `<div class="upc-r"><span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${esc(holName(x.h.holiday))}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span><span class="upc-t ${ev ? "ev" : ""}">${ev ? "Event" : "Holiday"}</span></div>`; }).join("") + (gs.length > show.length ? `<button type="button" class="upc-m" id="upcMore">+${gs.length - show.length} more</button>` : "");
+    box.hidden = false;
+  }
   function updateHolBadge() {
+    renderUpcoming();
     const b = $("holBadge"), now = new Date();
     let n = 0;
     if (holidaysLoaded) holItems().filter(x => /holiday/i.test(x.h.type) && !isEventT(x.h.type) && flagKey(x.h.location) === "VN").forEach(x => { if (wkndOnly(x)) return; const d = new Date(x.d); let c = 0, g = 0, k = holSpan(x.h.holiday);
@@ -1586,6 +1622,17 @@
   $("holYr").onchange = e => { if (e.target.id === "holYsel") setHolYear(+e.target.value); };
   $("holType").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return; holType = b.dataset.t; $("holType").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolidayCal(); $("holidayBody").scrollTop = 0; if (holView === "card") scrollToCurrentMonth(); };
   $("openHolidays").onclick = () => openHolidays(false);
+  $("upc").onclick = e => { if (e.target.closest("#upcMore, .upc-r")) openHolidays(false); };
+  const dspClose = () => $("dspModal").classList.remove("show");
+  $("dspOpen").onclick = () => { $("dspMsg").value = ""; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); };
+  $("dspCancel").onclick = dspClose; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
+  $("dspSend").onclick = async () => {
+    const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
+    const b = $("dspSend"); b.disabled = true; b.classList.add("busy");
+    const g = id => ($(id) ? $(id).textContent.trim() : "");
+    try { const accessToken = await getToken(); await postJSON("DISPUTE_URL", { accessToken, clientVersion: APP_VERSION, reason: $("dspReason").value, message: msg, balance: { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), rollover: g("bLast"), expiresSoon: g("bSoon") } }); dspClose(); toast("Thanks, your feedback was sent to HR", true); }
+    catch (e) { b.disabled = false; b.classList.remove("busy"); toast("", false, () => $("dspSend").click()); }
+  };
   $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
   $("holidayModal").onclick = e => { if (e.target === $("holidayModal")) $("holidayModal").classList.remove("show"); };
   $("holidayBody").onclick = e => { if (e.target.closest("#holRetry")) openHolidays(true); };
@@ -2894,7 +2941,7 @@
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
-      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
+      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
     h += `<div class="ben-right"><div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
     h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
@@ -2950,7 +2997,7 @@
   $("benGrid").addEventListener("click", e => {
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
-    if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
+    if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Premium Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
   $("closeBen").onclick = () => $("benModal").classList.remove("show");
