@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v107)</title>
+<title>Leave Request Portal (v108)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -880,7 +880,7 @@
   .fpair { align-items:start; } .fpair .field { align-content:start; }
   #type > .ctl, #rangeBtn { min-height:46px; box-sizing:border-box; display:flex; align-items:center; }
   #durChip.durnote { min-height:18px; line-height:18px; } #durChip.durnote[hidden] { display:block !important; visibility:hidden; }
-  /* v107: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
+  /* v108: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
   .seg { display:inline-flex; gap:2px; padding:3px; border-radius:11px; background: var(--input); } .seg button { border:0; background:none; color: var(--muted); font:inherit; font-size:12px; font-weight:700; height:26px; padding:0 11px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; } .seg button.on { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
   .ts-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
   .res-lay button { padding:0 10px; font-size:14px; }
@@ -912,6 +912,39 @@
   .res-tbl tr.gh th { position:static !important; } .res-tbl .ghl { position:sticky; left:10px; display:inline-flex; align-items:center; gap:0; }
   .res-tbl .ten { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; } .res-tbl .ten .tag { margin:0; } .res-tbl td.an { min-width:110px !important; max-width:170px !important; }
   .res-tbl { width:max-content !important; min-width:0 !important; } .res-tbl th.an-h, .res-tbl td.an { width:150px; max-width:150px !important; min-width:110px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap !important; }
+
+  /* v108 header: greeting left, nav right, search */
+  .hello, .hello b, .hello .hi, .hello .hey { font: inherit; font-size:13.5px; font-weight:700; color: var(--text); }
+  .nav-group { margin-left:auto; }
+  .top-header { position:sticky; }
+  .srch-box { position:absolute; inset:0; z-index:5; display:flex; align-items:center; gap:10px; padding:0 14px; border-radius:inherit; background: var(--pop); }
+  .srch-box[hidden] { display:none !important; }
+  .srch-box > i { color: var(--muted); font-size:16px; }
+  .srch-box input { flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent; color: var(--text); font:inherit; font-size:14px; font-weight:600; }
+  .srch-res { position:absolute; left:0; right:0; top:calc(100% + 6px); max-height:min(62vh,480px); overflow:auto; padding:6px; border-radius:16px; background: var(--pop); border:1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .srch-res:empty { display:none; }
+  .srch-res .sr-g { font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color: var(--muted); padding:8px 10px 4px; }
+  .srch-res button { display:flex; align-items:center; gap:10px; width:100%; border:0; background:transparent; color: var(--text); font:inherit; font-size:13.5px; font-weight:600; text-align:left; padding:8px 10px; border-radius:10px; cursor:pointer; }
+  .srch-res button i { width:20px; text-align:center; color: var(--accent); font-size:15px; }
+  .srch-res button small { margin-left:auto; color: var(--muted); font-weight:600; font-size:11.5px; white-space:nowrap; }
+  .srch-res button.on, .srch-res button:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .srch-res .sr-none { padding:14px; color: var(--muted); font-size:13px; }
+  .app-foot { text-align:center; color: var(--muted); font-size:11.5px; font-weight:600; padding:18px 12px 26px; }
+  /* Associate Care / Leave sub menu: lower, borderless */
+  @media (max-width: 1000px) { .ben-nav { border:0 !important; padding:3px !important; gap:3px !important; border-radius:12px !important; } .ben-nav button { height:34px !important; min-width:48px !important; gap:1px !important; font-size:9.5px !important; } .ben-nav button i { font-size:15px !important; } }
+  #lvNav { display:none; } @media (max-width: 1000px) { #lvNav { display:flex; } #view-leave:not(.active) #lvNav { display:none; } }
+  /* summary header centered */
+  .sm-tbl thead th, .sm-tbl tfoot th { text-align:center !important; vertical-align:middle !important; }
+  .sm-tbl thead th.sg, .sm-tbl th.sg { text-align:center !important; }
+  @media (max-width: 760px) {
+    .top-header { padding-left:10px !important; padding-right:8px !important; }
+    .hello { gap:0; } .hello b { max-width:56px; }
+    .nav-group { margin-left:auto; }
+    .nav-btn { flex-direction:row !important; gap:4px !important; padding:0 8px !important; }
+    .nav-btn.active span { font-size:11px !important; font-weight:800 !important; line-height:1 !important; }
+    .iconbtn { font-size:17px; padding:3px; }
+  }
+  .hello { gap:0 !important; } .hello .ico { margin-right:8px; } .hello .hi:not(.ex), .hello .hey:not(.ex) { margin-right:.3em; }
 </style>
 </head>
 <body class="loading boot">
@@ -920,37 +953,33 @@
 
   <!-- Header chung -->
   <header class="top-header glass">
+    <div class="hello">
+      <img class="ico" src="https://cdn-icons-png.flaticon.com/512/9267/9267412.png" alt="" onerror="this.style.display='none'">
+      <span class="hi">Hello, </span><span class="hey">Hey, </span><b id="helloName">User</b><span class="hi ex">!</span><span class="hey ex">!</span>
+    </div>
+    <span id="avatar" hidden></span>
+    <div class="spacer"></div>
     <nav class="nav-group" aria-label="Portal sections">
       <button type="button" class="nav-btn active" data-nav="leave"><i class="bi bi-calendar2-check"></i><span>Leave Request</span></button>
       <button type="button" class="nav-btn" data-nav="timesheet"><i class="bi bi-clock-history"></i><span>Timesheet</span></button>
       <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-people-fill"></i><span>Team Space</span></button>
       <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Associate Care</span></button>
     </nav>
-    <div class="spacer"></div>
-    <div class="hello">
-      <img class="ico" src="https://cdn-icons-png.flaticon.com/512/9267/9267412.png" alt="" onerror="this.style.display='none'">
-      <span class="hi">Hello, </span><span class="hey">Hey</span><b id="helloName">User</b>
-    </div>
+    <button class="iconbtn" id="srchBtn" type="button" title="Search" aria-label="Search"><i class="bi bi-search"></i></button>
     <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
-    <div class="avwrap">
-      <button class="avatar" id="avatar" type="button" title="About" aria-haspopup="dialog"><i class="bi bi-person"></i></button>
-      <div class="about" id="about" role="dialog" aria-label="About this app">
-        <div class="ab-t">Leave Request Portal</div>
-        <dl>
-          <dt>Version</dt><dd id="abVer">-</dd>
-          <dt>Build</dt><dd id="abBuild">-</dd>
-          <dt>Signed in</dt><dd id="abUser">Not signed in</dd>
-          <dt>Environment</dt><dd id="abEnv">-</dd>
-        </dl>
-      </div>
+    <div class="srch-box" id="srchBox" hidden>
+      <i class="bi bi-search"></i><input id="srchIn" type="text" autocomplete="off" placeholder="Search pages, cards, people..." aria-label="Search">
+      <button type="button" class="iconbtn" id="srchX" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <div class="srch-res" id="srchRes"></div>
     </div>
   </header>
 
   <!-- VIEW 1: Leave Request -->
   <main id="view-leave" class="view-section active">
+    <div class="ben-nav" id="lvNav"><button type="button" data-go="secBal"><i class="bi bi-wallet2"></i><span>Balance</span></button><button type="button" data-go="secCreate"><i class="bi bi-plus-circle-fill"></i><span>Create</span></button><button type="button" data-go="secHist"><i class="bi bi-calendar-week"></i><span>History</span></button><button type="button" data-go="secReq"><i class="bi bi-list-check"></i><span>Requests</span></button></div>
     <div class="grid">
       <!-- Balance -->
-      <section class="glass panel p-bal">
+      <section class="glass panel p-bal" id="secBal">
         <div class="card-head">
           <div class="title-block">
             <img class="ico" src="https://cdn-icons-png.flaticon.com/512/8968/8968525.png" alt="" onerror="this.style.visibility='hidden'">
@@ -992,7 +1021,7 @@
       </section>
 
       <!-- Create -->
-      <section class="glass panel p-create">
+      <section class="glass panel p-create" id="secCreate">
         <div class="card-head">
           <div class="title-block">
             <img class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">
@@ -1027,7 +1056,7 @@
       </section>
 
       <!-- History -->
-      <section class="glass panel p-hist">
+      <section class="glass panel p-hist" id="secHist">
         <div class="card-head card-head-inline">
           <div class="title-block">
             <img class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">
@@ -1057,7 +1086,7 @@
       </section>
 
       <!-- Table -->
-      <section class="glass panel span-all">
+      <section class="glass panel span-all" id="secReq">
         <div class="phead">
           <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
           <div class="filters"><div class="dd compact" id="fType"></div><div class="dd compact" id="fStatus"></div></div>
@@ -1186,6 +1215,7 @@
   </div>
 </div>
 
+<footer class="app-foot" id="appFoot"></footer>
 <div id="tip"></div>
 <div id="toast"><i class="bi"></i><span></span></div>
 
@@ -1200,8 +1230,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v107";
-  const APP_BUILD = "2026-12-22l";
+  const APP_VERSION = "v108";
+  const APP_BUILD = "2026-12-22m";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -1769,16 +1799,6 @@
   $("auto").onchange = () => { $("note").value = $("auto").checked ? sampleMsg() : ""; };
   $("type").onchange = syncAuto;
 
-  // ===== about popover =====
-  $("avatar").onclick = e => {
-    e.stopPropagation();
-    $("abVer").textContent = APP_VERSION; $("abBuild").textContent = APP_BUILD;
-    $("abUser").textContent = (typeof me !== "undefined" && me.email) || (loginHint) || "Not signed in";
-    $("abEnv").textContent = inTeams ? "Microsoft Teams" : "Web browser";
-    $("about").classList.toggle("show");
-  };
-  document.addEventListener("click", e => { if (!e.composedPath().includes($("about"))) $("about").classList.remove("show"); });
-
   // ===== approver photo loader (Graph API) =====
   const approverPhotoCache = new Map();
   function extractApproverEmail(r) {
@@ -2027,7 +2047,7 @@
     const n = name || (email ? email.split("@")[0].replace(/\./g, " ") : "");
     if (!n) return;
     $("helloName").textContent = n.replace(/\b\w/g, c => c.toUpperCase());
-    if (!$("avatar").classList.contains("photo")) $("avatar").textContent = firstTwoChars(n);
+    
   }
   async function getMsal() {
     await loadMsal();
@@ -3158,6 +3178,72 @@
     teamsReady.then(() => { if (inTeams) return refresh(true); setLoading(false); })   // on the web the user clicks Refresh (avoids a blocked login popup)
       .catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); });
   }
+
+  // ===== v108: footer + global search + leave sub menu =====
+  (function () {
+    const ft = $("appFoot"); if (ft) ft.textContent = "Leave Request Portal " + APP_VERSION + " (build " + APP_BUILD + ")";
+    function navTo(t) { const b = document.querySelector('.nav-btn[data-nav="' + t + '"]'); if (b) b.click(); }
+    function goEl(t, id) { navTo(t); setTimeout(() => { const el = $(id); if (!el) return; const hd = document.querySelector(".top-header"); const y = el.getBoundingClientRect().top + window.scrollY - (hd ? hd.getBoundingClientRect().height : 60) - 40; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }, 120); }
+    const IDX = [
+      ["Pages", "Leave Request", "bi-calendar2-check", () => navTo("leave"), "leave request pto"],
+      ["Pages", "Timesheet", "bi-clock-history", () => navTo("timesheet"), "timesheet office wfh attendance"],
+      ["Pages", "Team Space", "bi-people-fill", () => navTo("cesbook"), "team space directory"],
+      ["Pages", "Associate Care", "bi-gift", () => navTo("benefits"), "associate care benefits"],
+      ["Leave Request", "Current PTO Balance", "bi-wallet2", () => goEl("leave", "secBal"), "balance pto sick leave remaining"],
+      ["Leave Request", "Create New Request", "bi-plus-circle-fill", () => goEl("leave", "secCreate"), "create new request submit leave"],
+      ["Leave Request", "History (current and upcoming)", "bi-calendar-week", () => goEl("leave", "secHist"), "history upcoming approved pending"],
+      ["Leave Request", "History Requests", "bi-list-check", () => goEl("leave", "secReq"), "history requests table cancel"],
+      ["Leave Request", "Policies", "bi-file-earmark-text", () => { navTo("leave"); const b = $("openPolicies"); if (b) b.click(); }, "policy policies rules"],
+      ["Leave Request", "Holidays & Events", "bi-calendar-event", () => { navTo("leave"); const b = $("openHolidays"); if (b) b.click(); }, "holiday holidays events calendar"],
+      ["Timesheet", "Summary - people in office by team", "bi-table", () => goEl("timesheet", "tsSum"), "summary people in office team"],
+      ["Team Space", "Directory", "bi-person-lines-fill", () => { navTo("cesbook"); setResTab("dir"); }, "directory people associates"],
+      ["Team Space", "By Group", "bi-diagram-3", () => { navTo("cesbook"); setResTab("group"); }, "group team org"],
+      ["Team Space", "By Role", "bi-person-badge", () => { navTo("cesbook"); setResTab("role"); }, "role dev qa uat ba"],
+      ["Team Space", "By Location", "bi-geo-alt-fill", () => { navTo("cesbook"); setResTab("loc"); }, "location map office"],
+      ["Associate Care", "Travel", "bi-airplane-fill", () => goEl("benefits", "tvCard"), "travel trip"],
+      ["Associate Care", "Perks & Benefits", "bi-gift-fill", () => goEl("benefits", "perkCard"), "perks benefits gym fitness award football voucher"],
+      ["Associate Care", "Contact Person", "bi-telephone-fill", () => goEl("benefits", "ctCard"), "contact hr accounting"],
+      ["Associate Care", "Insurance", "bi-shield-check", () => goEl("benefits", "insCard"), "insurance"],
+      ["Associate Care", "Office", "bi-building", () => goEl("benefits", "rentCard"), "office rent"],
+      ["Settings", "Dark / Light theme", "bi-circle-half", () => { const b = $("themeBtn"); if (b) b.click(); }, "theme dark light mode"]
+    ];
+    const box = $("srchBox"), inp = $("srchIn"), res = $("srchRes"); let items = [], sel = 0;
+    const norm = t => String(t || "").toLowerCase();
+    function openS() { box.hidden = false; inp.value = ""; render(""); setTimeout(() => inp.focus(), 30); }
+    function closeS() { box.hidden = true; res.innerHTML = ""; }
+    function render(q) {
+      q = norm(q).trim(); items = [];
+      const toks = q.split(/\s+/).filter(Boolean);
+      const hit = t => toks.every(k => t.includes(k));
+      IDX.forEach(x => { if (!toks.length ? x[0] === "Pages" : hit(norm(x[1] + " " + x[0] + " " + x[4]))) items.push({ g: x[0], t: x[1], i: x[2], f: x[3] }); });
+      if (toks.length) {
+        let n = 0;
+        try { (RESOURCES || []).forEach(r => { if (n >= 8) return; const nm = r.name || r.fullName || r.fullname || r.Name || r.displayName || ""; if (hit(norm(nm + " " + (r.email || "")))) { n++; items.push({ g: "People", t: nm || r.email, i: "bi-person-circle", s: (typeof roleAbbr === "function" ? "" : "") + (r.email || ""), f: () => { navTo("cesbook"); resLayout = "card"; setResTab("dir"); applyResLayout(); selectRes(r.key, true); } }); } }); } catch (e) {}
+      }
+      sel = 0; let h = "", lg = "";
+      items.forEach((x, k) => { if (x.g !== lg) { h += '<div class="sr-g">' + x.g + '</div>'; lg = x.g; } h += '<button type="button" data-k="' + k + '" class="' + (k === sel ? "on" : "") + '"><i class="bi ' + x.i + '"></i><span>' + esc(x.t) + '</span>' + (x.s ? '<small>' + esc(x.s) + '</small>' : "") + '</button>'; });
+      res.innerHTML = items.length ? h : '<div class="sr-none">No results</div>';
+    }
+    function pick(k) { const x = items[k]; if (!x) return; closeS(); x.f(); }
+    function mark() { res.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === sel)); const b = res.querySelector("button.on"); if (b) b.scrollIntoView({ block: "nearest" }); }
+    $("srchBtn").onclick = e => { e.stopPropagation(); openS(); };
+    $("srchX").onclick = closeS;
+    inp.addEventListener("input", () => render(inp.value));
+    inp.addEventListener("keydown", e => { if (e.key === "Escape") closeS(); else if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); } else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); } else if (e.key === "Enter") { e.preventDefault(); pick(sel); } });
+    res.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) pick(+b.dataset.k); });
+    document.addEventListener("click", e => { if (!box.hidden && !e.composedPath().includes(box)) closeS(); });
+    // leave sub menu scroll spy
+    const lv = $("lvNav");
+    function lvSpy() {
+      if (!lv || !$("view-leave").classList.contains("active") || getComputedStyle(lv).display === "none") return;
+      const hd = document.querySelector(".top-header"); lv.style.top = Math.max(0, (hd ? hd.getBoundingClientRect().height : 70) - 10) + "px";
+      const btns = [...lv.querySelectorAll("button")]; let on = 0; const line = lv.getBoundingClientRect().bottom + 24;
+      btns.forEach((b, i) => { const c = $(b.dataset.go); const vis = c && getComputedStyle(c).display !== "none"; b.hidden = !vis; if (vis && c.getBoundingClientRect().top <= line) on = i; });
+      btns.forEach((b, i) => b.classList.toggle("on", i === on));
+    }
+    lv.addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if (!b) return; const c = $(b.dataset.go); if (!c) return; const y = c.getBoundingClientRect().top + window.scrollY - lv.getBoundingClientRect().bottom - 12; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); });
+    window.addEventListener("scroll", lvSpy, { passive: true }); window.addEventListener("resize", lvSpy); lvSpy();
+  })();
 </script>
 </body>
 </html>
