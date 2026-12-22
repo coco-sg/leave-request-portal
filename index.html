@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v128)</title>
+<title>Leave Request Portal (v131)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -918,18 +918,16 @@
   @media (min-width: 1101px) { .ben-nav button i, .res-tab i { font-size:21px !important; } }
   .og-note { display:flex; gap:8px; margin-top:14px; padding:10px 12px; border-radius:12px; background:color-mix(in srgb, var(--accent) 12%, transparent); font-size:12px; line-height:1.4; }
   .og-note small { display:block; opacity:.6; margin-top:2px; word-break:break-all; } .og-note button { margin-top:8px; height:30px; padding:0 14px; font-weight:700; cursor:pointer; }
-  .card-head { position:relative; } .dsp-btn { margin-left:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--muted); font:inherit; font-size:12px; font-weight:700; cursor:pointer; flex:none; } .dsp-btn:hover { color:var(--text); background:var(--glass-strong); } .dsp-btn i { font-size:13px; }
-  @media (max-width:430px) { .dsp-btn span { display:none; } .dsp-btn { width:30px; padding:0; justify-content:center; } }
   .dsp-f { text-align:left; margin-top:12px; } .dsp-f label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px; } .dsp-f .ctl { width:100%; box-sizing:border-box; } .dsp-f textarea { height:96px; resize:vertical; padding:10px 12px; font:inherit; } .dsp-box .cn-act { margin-top:16px; } .dsp-box { overflow:visible !important; max-width:420px !important; } .dsp-box .dd { text-align:left; } .dsp-box .ddm { z-index:80; } .dsp-box .ddbtn { height:44px; padding-top:0; padding-bottom:0; } .dsp-box .cn-note { margin:6px 0 0; } #dspModal { align-items:center; justify-content:center; } #dspModal.show .cn-box { animation: cnIn .2s ease both; }
-  .grid > .p-up { grid-column:1 / -1; grid-row:2; padding:12px 16px; display:flex; align-items:center; gap:16px; min-width:0; } .p-up[hidden] { display:none; }
-  .upc-h { display:flex; flex-direction:column; gap:2px; flex:none; font-size:13px; cursor:pointer; } .upc-h i { color:var(--accent); font-size:16px; } .upc-h span { color:var(--muted); font-size:11px; font-weight:600; }
-  .upc-l { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; flex:1; min-width:0; } .upc-l::-webkit-scrollbar { display:none; }
-  .upc-r { display:flex; align-items:center; gap:10px; flex:none; padding:8px 12px; border-radius:12px; background:var(--input); cursor:pointer; max-width:300px; }
+  .grid > .p-up { grid-column:1 / -1; grid-row:1; padding:10px 14px; min-width:0; } .p-up[hidden] { display:none; }
+  .grid > .panel.p-bal, .grid > .p-create, .grid > .p-hist { grid-row:2; }
+  .upc-l { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; } .upc-l::-webkit-scrollbar { display:none; }
+  .upc-r { display:flex; align-items:center; gap:10px; flex:none; padding:8px 14px 8px 10px; border-radius:12px; background:var(--input); cursor:pointer; max-width:300px; }
+  .upc-r { position:relative; overflow:hidden; } .upc-r > *:not(.ubg) { position:relative; z-index:1; } .upc-r .ubg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; pointer-events:none; z-index:0; } .upc-r .ubg.ld { opacity:.3; } [data-theme="light"] .upc-r .ubg.ld { opacity:.22; }
   .upc-d { width:34px; flex:none; text-align:center; line-height:1.05; font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; } .upc-d b { display:block; font-size:17px; color:var(--text); }
   .upc-n { min-width:0; font-size:13px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .upc-n small { display:block; color:var(--muted); font-size:11px; font-weight:500; }
-  .upc-t { flex:none; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); } .upc-t.ev { color:#3b82f6; background:color-mix(in srgb, #3b82f6 14%, transparent); }
-  @media (max-width:700px) { .grid > .p-up { flex-direction:column; align-items:stretch; gap:8px; } .upc-h { flex-direction:row; align-items:center; gap:7px; } .upc-h span { margin-left:auto; } }
-  #secBal .card-head { display:flex !important; align-items:flex-start; gap:10px; flex-wrap:nowrap; } #secBal .card-head .title-block { flex:1 1 0; min-width:0; } .dsp-btn { margin-left:0 !important; }
+  .upc-n .fl { width:13px; height:13px; border-radius:50%; vertical-align:-2px; margin-right:6px; object-fit:cover; }
+  .bal-footer { gap:6px !important; flex-wrap:nowrap !important; } .bal-footer .policy-btn { padding-left:11px !important; padding-right:11px !important; gap:6px !important; font-size:12.5px !important; white-space:nowrap; flex:0 1 auto; min-width:0; }
   .nav-btn span { position:relative; top:1.5px; }
   .hello, .hello b, .hello .hi, .hello .hey { font-family:'Sora', var(--font) !important; font-weight:700; letter-spacing:-.01em; }
   .ben-nav button, .res-tab { gap:5px !important; } @media (max-width:1000px) { .ben-nav button, .res-tab { height:38px !important; } } @media (min-width:1101px) { .ben-nav button, .res-tab { gap:8px !important; } }
@@ -963,6 +961,7 @@
     <main id="view-leave" class="view-section active">
     <div class="ben-nav" id="lvNav"><button type="button" data-go="secBal"><i class="bi bi-wallet2"></i><span>Balance</span></button><button type="button" data-go="secCreate"><i class="bi bi-plus-circle-fill"></i><span>Create</span></button><button type="button" data-go="secHist"><i class="bi bi-calendar-week"></i><span>History</span></button><button type="button" data-go="secReq"><i class="bi bi-list-check"></i><span>Requests</span></button></div>
     <div class="grid">
+            <section class="glass panel p-up" id="upc" hidden></section>
             <section class="glass panel p-bal" id="secBal">
         <div class="card-head">
           <div class="title-block">
@@ -972,7 +971,6 @@
               <p class="note">Last year PTO expires end of June (max 5 days rollover)</p>
             </div>
           </div>
-          <button type="button" class="dsp-btn" id="dspOpen" data-tip="Report a balance issue"><i class="bi bi-flag"></i><span>Dispute</span></button>
         </div>
         <div class="bal">
           <div class="donut">
@@ -1002,6 +1000,7 @@
         <div class="bal-footer">
           <button type="button" class="policy-btn" id="openPolicies"><i class="bi bi-file-earmark-text"></i><span>Policies</span></button>
           <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span>Holidays &amp; Events</span><span class="nbadge" id="holBadge" hidden></span></button>
+          <button type="button" class="policy-btn" id="dspOpen" data-tip="Report a balance issue"><i class="bi bi-flag"></i><span>Dispute</span></button>
         </div>
       </section>
 
@@ -1039,7 +1038,6 @@
         </div>
       </section>
 
-            <section class="glass panel p-up" id="upc" hidden></section>
             <section class="glass panel p-hist" id="secHist">
         <div class="card-head card-head-inline">
           <div class="title-block">
@@ -1222,8 +1220,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v128";
-  const APP_BUILD = "2026-12-22zg";
+  const APP_VERSION = "v131";
+  const APP_BUILD = "2026-12-22zj";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1514,9 +1512,10 @@
     const items = holItems().filter(x => { const m = x.d.getFullYear() * 12 + x.d.getMonth(); return m >= m0 && m <= m0 + 1 && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")); });
     const gs = groupEvents(items).filter(g => g.end >= t0);
     if (!gs.length) { box.hidden = true; return; }
-    const mn = d => d.toLocaleDateString("en-US", { month: "short" }), nx = new Date(t0.getFullYear(), t0.getMonth() + 1, 1);
-    box.innerHTML = `<div class="upc-h"><i class="bi bi-calendar2-event"></i><b>Coming up</b><span>${mn(t0)} - ${mn(nx)}</span></div><div class="upc-l">` + gs.map(g => { const x = g.x, ev = isEventT(x.h.type), rng = g.end > x.d, n = holSpan(x.h.holiday);
-      return `<div class="upc-r"><span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${esc(holName(x.h.holiday))}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span><span class="upc-t ${ev ? "ev" : ""}">${ev ? "Event" : "Holiday"}</span></div>`; }).join("") + "</div>";
+    const mn = d => d.toLocaleDateString("en-US", { month: "short" });
+    box.innerHTML = `<div class="upc-l">` + gs.map(g => { const x = g.x, ev = isEventT(x.h.type), rng = g.end > x.d, n = holSpan(x.h.holiday);
+      const u = imgSrc(x.h.photo);
+      return `<div class="upc-r">${u ? `<img class="ubg" alt="" loading="lazy" decoding="async" src="${esc(u)}" onload="this.classList.add('ld')" onerror="this.remove()">` : ""}<span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${x.h.location ? `<img class="fl" alt="" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}${esc(holName(x.h.holiday))}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span></div>`; }).join("") + "</div>";
     box.hidden = false;
   }
   function updateHolBadge() {
@@ -1627,7 +1626,7 @@
   $("holYr").onchange = e => { if (e.target.id === "holYsel") setHolYear(+e.target.value); };
   $("holType").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return; holType = b.dataset.t; $("holType").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolidayCal(); $("holidayBody").scrollTop = 0; if (holView === "card") scrollToCurrentMonth(); };
   $("openHolidays").onclick = () => openHolidays(false);
-  $("upc").onclick = e => { if (e.target.closest(".upc-r, .upc-h")) openHolidays(false); };
+  $("upc").onclick = e => { if (e.target.closest(".upc-r")) openHolidays(false); };
   const dspClose = () => $("dspModal").classList.remove("show");
   $("dspOpen").onclick = () => { $("dspMsg").value = ""; $("dspReason").value = ITEMS_DSP[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); };
   $("dspCancel").onclick = dspClose; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
