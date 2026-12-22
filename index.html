@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v117)</title>
+<title>Leave Request Portal (v118)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -905,6 +905,15 @@
   @media (min-width: 1101px) { .res-tab { flex:0 0 auto; flex-direction:row; gap:7px !important; padding:0 16px !important; font-size:13px !important; } .res-tabs { width:fit-content; max-width:100%; } .res-tabs .res-lay { margin-left:12px !important; } }
   #orgBody { gap:0 !important; } #orgBody .og-lb { margin:10px 0 6px; } #orgBody .og-lb:first-child { margin-top:0; }
   .og-n { border-color: color-mix(in srgb, var(--text) 20%, transparent); } .og-ln { height:12px; background: color-mix(in srgb, var(--text) 30%, transparent); }
+
+  .rd-id { min-width:0; flex:1 1 0; } .rd-top { flex-wrap:nowrap !important; gap:12px !important; }
+  .tags { display:flex; align-items:center; flex-wrap:nowrap; gap:6px; margin-top:6px; overflow-x:auto; scrollbar-width:none; } .tags::-webkit-scrollbar { display:none; }
+  .tags .tag { display:inline-flex; align-items:center; gap:5px; height:22px; line-height:1; margin:0; padding:0 9px; font-size:11px; white-space:nowrap; flex:none; border:0; font-family:inherit; }
+  .tags .tagbtn { cursor:pointer; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); } .tags .tagbtn:hover { background: color-mix(in srgb, var(--accent) 26%, transparent); } .tagbtn .lb-s { display:none; }
+  @media (max-width: 430px) { .tags { gap:4px; } .tags .tag { height:20px; padding:0 7px; font-size:10px; gap:4px; } .tagbtn .lb-f { display:none; } .tagbtn .lb-s { display:inline; } .rd-top .nm { font-size:17px; } .rd-top .sub { font-size:12px; } .rd-top { display:grid !important; grid-template-columns:auto minmax(0,1fr); column-gap:12px !important; align-items:center; } .rd-top .rav { grid-row:1 / span 2; } .rd-id { display:contents; } .rd-top .nm { grid-column:2; align-self:end; } .rd-top .sub { grid-column:2; align-self:start; overflow:hidden; text-overflow:ellipsis; } .tags { grid-column:1 / -1; margin-top:10px; } }
+  @media (max-width: 360px) { .tags .tag { padding:0 6px; font-size:9.5px; } }
+  .res-tabs { padding:3px !important; gap:3px !important; border-radius:12px !important; } .res-tab { height:34px !important; gap:1px !important; font-size:9.5px !important; } .res-tab i { font-size:15px !important; }
+  @media (min-width: 1101px) { .res-tab { height:34px !important; font-size:13px !important; } .res-tab i { font-size:15px !important; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1182,8 +1191,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v117";
-  const APP_BUILD = "2026-12-22v";
+  const APP_VERSION = "v118";
+  const APP_BUILD = "2026-12-22w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2301,8 +2310,8 @@
     const reports = mgrName ? RESOURCES.filter(x => x !== r && mgrKey(x) === mgrKey(r) && !isLeftNow(x)) : [];
     box.innerHTML = `
       <div class="rd-top">${rav(r, 64).replace(' data-tip="' + esc(r.name) + '"', "")}
-        <div><div class="nm">${esc(r.name)}</div><div class="sub">${r.email ? esc(r.email) : ""}</div>
-        <div style="margin-top:6px"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${roleLabel(r) ? `<span class="tag">${esc(roleLabel(r))}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
+        <div class="rd-id"><div class="nm">${esc(r.name)}</div><div class="sub">${r.email ? esc(r.email) : ""}</div>
+        <div class="tags"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${roleLabel(r) ? `<span class="tag">${esc(roleLabel(r))}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}<button type="button" class="tag tagbtn" id="rdOrg"><i class="bi bi-diagram-3"></i><span class="lb-f">View org chart</span><span class="lb-s">Org chart</span></button></div></div></div>
       <div class="rd-cols">
         <div><h3 class="rd-h">Associate Information${canEdit && !editing ? `<button type="button" class="rd-edit" id="rdEdit" data-tip="${mine ? "Edit my info" : "Edit this associate"}" aria-label="Edit info"><i class="bi bi-pencil-fill"></i></button>` : ""}</h3><div class="assoc${bank || (editing && admin) ? " hasbank" : ""}"><div class="infgrid">
           ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
@@ -2313,7 +2322,6 @@
         <div><h3>Organization</h3><div class="infgrid">
           ${inf("bi-people", "Group / Allocation", grp)}
           <div class="inf"><i class="bi bi-person-badge"></i><div><small>Manager / Coach</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
-          <div class="inf span2"><i class="bi bi-diagram-3"></i><div><button type="button" class="btn" id="rdOrg" style="height:34px;padding:0 14px">View org chart</button></div></div>
         </div>
         ${peers.length ? `<div class="orgblock"><div class="t">Other people also in ${esc(grp)} (${peers.length})</div>${avatarRow(peers, 14)}</div>` : ""}
         ${reports.length ? `<div class="orgblock"><div class="t">Other people also reporting to ${esc(mgrName)} (${reports.length})</div>${avatarRow(reports, 14)}</div>` : ""}
