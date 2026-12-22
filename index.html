@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v131)</title>
+<title>Leave Request Portal (v132)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
     --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -928,8 +928,9 @@
   .upc-n { min-width:0; font-size:13px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .upc-n small { display:block; color:var(--muted); font-size:11px; font-weight:500; }
   .upc-n .fl { width:13px; height:13px; border-radius:50%; vertical-align:-2px; margin-right:6px; object-fit:cover; }
   .bal-footer { gap:6px !important; flex-wrap:nowrap !important; } .bal-footer .policy-btn { padding-left:11px !important; padding-right:11px !important; gap:6px !important; font-size:12.5px !important; white-space:nowrap; flex:0 1 auto; min-width:0; }
+  @media (max-width:430px) { #dspOpen span { display:none; } #dspOpen { padding-left:10px !important; padding-right:10px !important; } }
   .nav-btn span { position:relative; top:1.5px; }
-  .hello, .hello b, .hello .hi, .hello .hey { font-family:'Sora', var(--font) !important; font-weight:700; letter-spacing:-.01em; }
+  .hello, .hello b, .hello .hi, .hello .hey { font-family:'Dancing Script', cursive !important; font-weight:700; font-size:19px !important; letter-spacing:0; line-height:1; }
   .ben-nav button, .res-tab { gap:5px !important; } @media (max-width:1000px) { .ben-nav button, .res-tab { height:38px !important; } } @media (min-width:1101px) { .ben-nav button, .res-tab { gap:8px !important; } }
 </style>
 </head>
@@ -999,7 +1000,7 @@
         </div>
         <div class="bal-footer">
           <button type="button" class="policy-btn" id="openPolicies"><i class="bi bi-file-earmark-text"></i><span>Policies</span></button>
-          <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span>Holidays &amp; Events</span><span class="nbadge" id="holBadge" hidden></span></button>
+          <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span>Holidays</span><span class="nbadge" id="holBadge" hidden></span></button>
           <button type="button" class="policy-btn" id="dspOpen" data-tip="Report a balance issue"><i class="bi bi-flag"></i><span>Dispute</span></button>
         </div>
       </section>
@@ -1220,8 +1221,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v131";
-  const APP_BUILD = "2026-12-22zj";
+  const APP_VERSION = "v132";
+  const APP_BUILD = "2026-12-22zk";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
