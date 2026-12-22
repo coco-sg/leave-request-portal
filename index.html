@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v118)</title>
+<title>Leave Request Portal (v119)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1191,8 +1191,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v118";
-  const APP_BUILD = "2026-12-22w";
+  const APP_VERSION = "v119";
+  const APP_BUILD = "2026-12-22x";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2033,7 +2033,7 @@
   };
   const RES_GROUP_FIELD = "allocation", RES_MANAGER_FIELD = "vegaCoach";
   const mgrRaw = r => String(r[RES_MANAGER_FIELD] || "").trim();
-  const mgrOf = r => { const v = mgrRaw(r).toLowerCase(); if (!v) return null; const m = x => String(x.email || "").toLowerCase() === v || x.key === v || String(x.name || "").toLowerCase() === v; return RESOURCES.find(x => isCurrent(x) && m(x)) || RESOURCES.find(m) || null; };
+  const mgrOf = r => { const v = mgrRaw(r).toLowerCase().split("@")[0].trim(); if (!v) return null; const m = x => String(x.email || "").toLowerCase().split("@")[0] === v || String(x.account || "").toLowerCase() === v || String(x.key || "").split("@")[0] === v || String(x.name || "").toLowerCase() === v; return RESOURCES.find(x => isCurrent(x) && m(x)) || RESOURCES.find(m) || null; };
   const mgrKey = r => { const m = mgrOf(r); return m ? String(m.email || m.key).toLowerCase() : mgrRaw(r).toLowerCase(); };
   let RESOURCES = [], resLoaded = false, resReq = null, resErr = "", resSel = "", resQuery = "", resYear = new Date().getFullYear(), resYearInit = false, resYearMin = 0, resYearMax = 9999;
   const numOf = v => { const n = parseFloat(String(v ?? "").replace(/[^\d.\-]/g, "")); return isFinite(n) ? n : null; };
