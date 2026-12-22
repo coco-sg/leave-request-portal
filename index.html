@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v108)</title>
+<title>Leave Request Portal (v109)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -880,7 +880,7 @@
   .fpair { align-items:start; } .fpair .field { align-content:start; }
   #type > .ctl, #rangeBtn { min-height:46px; box-sizing:border-box; display:flex; align-items:center; }
   #durChip.durnote { min-height:18px; line-height:18px; } #durChip.durnote[hidden] { display:block !important; visibility:hidden; }
-  /* v108: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
+  /* v109: segmented toggles, directory table layout, narrower Timesheet role column, shorter Associate Care menu */
   .seg { display:inline-flex; gap:2px; padding:3px; border-radius:11px; background: var(--input); } .seg button { border:0; background:none; color: var(--muted); font:inherit; font-size:12px; font-weight:700; height:26px; padding:0 11px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; } .seg button.on { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
   .ts-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
   .res-lay button { padding:0 10px; font-size:14px; }
@@ -913,7 +913,7 @@
   .res-tbl .ten { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; } .res-tbl .ten .tag { margin:0; } .res-tbl td.an { min-width:110px !important; max-width:170px !important; }
   .res-tbl { width:max-content !important; min-width:0 !important; } .res-tbl th.an-h, .res-tbl td.an { width:150px; max-width:150px !important; min-width:110px !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap !important; }
 
-  /* v108 header: greeting left, nav right, search */
+  /* v109 header: greeting left, nav right, search */
   .hello, .hello b, .hello .hi, .hello .hey { font: inherit; font-size:13.5px; font-weight:700; color: var(--text); }
   .nav-group { margin-left:auto; }
   .top-header { position:sticky; }
@@ -945,6 +945,15 @@
     .iconbtn { font-size:17px; padding:3px; }
   }
   .hello { gap:0 !important; } .hello .ico { margin-right:8px; } .hello .hi:not(.ex), .hello .hey:not(.ex) { margin-right:.3em; }
+
+  /* v109: text-only highlight (white/bold vs gray), no pill backgrounds */
+  .nav-btn.active, .nav-btn.active:hover { background:transparent !important; color: var(--text) !important; font-size:14.5px; font-weight:800; }
+  .nav-btn:hover { background:transparent; color: var(--text); }
+  .ben-nav button.on, .ben-nav button.on:hover { background:transparent !important; color: var(--text) !important; font-weight:800 !important; }
+  .ben-nav button:hover { background:transparent !important; }
+  .hello b { max-width:none !important; overflow:visible !important; text-overflow:clip !important; flex:0 0 auto; }
+  .hello { flex:0 0 auto; }
+  @media (max-width: 760px) { .nav-btn.active, .nav-btn.active:hover { font-size:12.5px !important; } .nav-btn.active span { font-size:12.5px !important; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1230,8 +1239,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v108";
-  const APP_BUILD = "2026-12-22m";
+  const APP_VERSION = "v109";
+  const APP_BUILD = "2026-12-22n";
   const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
   const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
   const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
@@ -3033,7 +3042,7 @@
   function benNavTop() { const hd = document.querySelector(".top-header"), r = hd ? hd.getBoundingClientRect() : null; return (r ? r.bottom : 70) + 6; }
   function benNavSpy() {
     const nv = $("benNav"); if (!nv || nv.hidden) return;
-    { const hd = document.querySelector(".top-header"); nv.style.top = Math.max(0, (hd ? hd.getBoundingClientRect().height : 70) - 10) + "px"; }   // tuck 10px under the sticky header so no gap shows content between them
+    { const hd = document.querySelector(".top-header"); nv.style.top = Math.max(0, (hd ? hd.getBoundingClientRect().height : 70) - 1) + "px"; }   // tuck 10px under the sticky header so no gap shows content between them
     const btns = [...nv.querySelectorAll("button")], cards = btns.map(b => $(b.dataset.go));
     const line = nv.getBoundingClientRect().bottom + 24; let on = 0; cards.forEach((c, i) => { if (c && c.getBoundingClientRect().top <= line) on = i; });
     btns.forEach((b, i) => b.classList.toggle("on", i === on));
@@ -3179,7 +3188,7 @@
       .catch(e => { setLoading(false); toast("Load failed: " + (e && e.message || e), false); });
   }
 
-  // ===== v108: footer + global search + leave sub menu =====
+  // ===== v109: footer + global search + leave sub menu =====
   (function () {
     const ft = $("appFoot"); if (ft) ft.textContent = "Leave Request Portal " + APP_VERSION + " (build " + APP_BUILD + ")";
     function navTo(t) { const b = document.querySelector('.nav-btn[data-nav="' + t + '"]'); if (b) b.click(); }
@@ -3236,7 +3245,7 @@
     const lv = $("lvNav");
     function lvSpy() {
       if (!lv || !$("view-leave").classList.contains("active") || getComputedStyle(lv).display === "none") return;
-      const hd = document.querySelector(".top-header"); lv.style.top = Math.max(0, (hd ? hd.getBoundingClientRect().height : 70) - 10) + "px";
+      const hd = document.querySelector(".top-header"); lv.style.top = Math.max(0, (hd ? hd.getBoundingClientRect().height : 70) - 1) + "px";
       const btns = [...lv.querySelectorAll("button")]; let on = 0; const line = lv.getBoundingClientRect().bottom + 24;
       btns.forEach((b, i) => { const c = $(b.dataset.go); const vis = c && getComputedStyle(c).display !== "none"; b.hidden = !vis; if (vis && c.getBoundingClientRect().top <= line) on = i; });
       btns.forEach((b, i) => b.classList.toggle("on", i === on));
