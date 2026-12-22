@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v121)</title>
+<title>Leave Request Portal (v122)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1193,8 +1193,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v121";
-  const APP_BUILD = "2026-12-22z";
+  const APP_VERSION = "v122";
+  const APP_BUILD = "2026-12-22za";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -3008,8 +3008,7 @@
     const av = n => n.r ? rav(n.r, 32).replace(' data-tip="' + esc(n.r.name) + '"', "") : `<span class="og-av">${esc(firstTwoChars(n.name))}</span>`;
     const node = (n, cls) => `<button type="button" class="og-n ${cls || ""}" data-og="${esc(n.key)}">${av(n)}<span style="min-width:0"><b>${esc(n.name)}</b><small>${esc(n.title || "")}</small></span></button>`;
     body.innerHTML = (up.length ? '<div class="og-lb">Above</div>' + up.map(n => node(n) + '<div class="og-ln"></div>').join("") : "") + node(me, "sel") +
-      (reps.length ? '<div class="og-ln"></div><div class="og-lb">Direct reports (' + reps.length + ')</div><div class="og-rs">' + reps.map(n => node(n)).join("") + "</div>" : '<div class="og-lb" style="margin-top:6px">No direct reports</div>') +
-      '<div class="og-lb" style="margin-top:10px">' + (ogGraphUsed ? "Source: Directory and Microsoft 365" : "Source: Directory") + "</div>";
+      (reps.length ? '<div class="og-ln"></div><div class="og-lb">Direct reports (' + reps.length + ')</div><div class="og-rs">' + reps.map(n => node(n)).join("") + "</div>" : '<div class="og-lb" style="margin-top:6px">No direct reports</div>') ;
   }
   function openOrg(focus) { $("orgModal").classList.add("show"); renderOrgChart(focus); }
   $("closeOrg").onclick = () => $("orgModal").classList.remove("show");
