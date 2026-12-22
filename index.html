@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v137)</title>
+<title>Leave Request Portal (v138)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -926,7 +926,9 @@
   .upc-n { min-width:0; font-size:12.5px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .upc-n small { display:block; color:var(--muted); font-size:10.5px; font-weight:500; }
   .upc-n .fl { width:13px; height:13px; border-radius:50%; vertical-align:-2px; margin-left:6px; object-fit:cover; }
   .bal-footer { gap:6px !important; flex-wrap:nowrap !important; } .bal-footer .policy-btn { padding-left:11px !important; padding-right:11px !important; gap:6px !important; font-size:12.5px !important; white-space:nowrap; flex:0 1 auto; min-width:0; }
-  @media (max-width:430px) { #dspOpen span { display:none; } #dspOpen { padding-left:10px !important; padding-right:10px !important; } }
+  .bal-footer { container-type:inline-size; } .bal-footer .hs { display:none; }
+  @container (max-width:330px) { .bal-footer .hf { display:none; } .bal-footer .hs { display:inline; } }
+  @container (max-width:270px) { #dspOpen span { display:none; } #dspOpen { padding-left:10px !important; padding-right:10px !important; } }
   .balcols { gap:0 !important; } .balrow .hd { min-height:0; } .balrow .big { font-size:30px; }
   .balrow ul { margin-top:6px !important; gap:2px !important; } .balrow li { display:flex; align-items:center; min-height:24px; line-height:1.2; } .balrow li b { margin-left:.3em; } .bal { margin-top:-2px !important; }
   .balrow + .balrow { margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
@@ -1001,7 +1003,7 @@
         </div>
         <div class="bal-footer">
           <button type="button" class="policy-btn" id="openPolicies"><i class="bi bi-file-earmark-text"></i><span>Policies</span></button>
-          <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span>Holidays</span><span class="nbadge" id="holBadge" hidden></span></button>
+          <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span class="hf">Holidays &amp; Events</span><span class="hs">Holidays</span><span class="nbadge" id="holBadge" hidden></span></button>
           <button type="button" class="policy-btn" id="dspOpen" data-tip="Report a balance issue"><i class="bi bi-flag"></i><span>Dispute</span></button>
         </div>
       </section>
@@ -1222,8 +1224,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v137";
-  const APP_BUILD = "2026-12-22zp";
+  const APP_VERSION = "v138";
+  const APP_BUILD = "2026-12-22zq";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
