@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v110)</title>
+<title>Leave Request Portal (v113)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1154,17 +1154,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v110";
-  const APP_BUILD = "2026-12-22o";
-  const FLOW_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/173acd80a06b4c5aa0987812796a4e02/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4mwChDhd40oAPr2BDZh6Ik7axjKKgZTA7cAz3oC2Spw";
-  const READ_URL     = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/e05efd36af134df09d51dab63054ed1f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rwiz2tkBZvmuCGhnSvJg2GBAjgpT3ET7Ouhy6uKqq7A";
-  const POLICIES_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/09/workflows/e9b8995a06c446c6982d4d3b71305253/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Gl_3ox9Syk6xaCPsqkg7AD0Oumg7cl52-LHEfd1vsQk";
-  const HOLIDAYS_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/ea0640d6fd564352a18b7f1575062204/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=MOiBAh8ln15sIrzgzHZgutelhKPWTetjyxHcF-P78XQ";
-  const TRAVEL_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/30/workflows/0a80bf5a31f34f488171f0dd37d91775/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TiH-9DAZGz7aI6zz2fHq308UKT3jH5Y3cwwO1F1qZK0";
-  const RESOURCE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/10/workflows/0ed189b11bec494f977aab40910d45a1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=7irP1HpMB_rJKRWT4rI17f6u0lbPeE3bZVbuC7knr4Y";
-  const TEAMLEAVE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/07/workflows/da6c5f382f1a44f082ec70a598eeec7a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=WR-lSzqR2vxJzzPlsqxTJPl2ZicuAk4T9WtnIiMdEwA";
-  const CANCEL_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/e25d44e14a85419f810dd23649dca9e4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=B1K3GbtHruPSgO8bAsCPp3CmvayFl8YwjCD0ueldBOs";
-  const RESOURCE_UPDATE_URL = "https://defaultc9c37d5c892840488f05a310ab8cc4.41.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/17/workflows/991121adb6b448da8421d28240cd49a2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=TG8pC9d4VPeI0Mp4YMc1ElYubt0LlIthh2jY9wF80m8";
+  const APP_VERSION = "v113";
+  const APP_BUILD = "2026-12-22r";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1323,9 +1314,8 @@
   }
   function loadPolicies(force) {
     if (policiesLoaded && !force) return Promise.resolve();
-    if (!POLICIES_URL) return Promise.reject(new Error("POLICIES_URL is not configured"));
     if (!polReq) polReq = (async () => {
-      try { const accessToken = await getToken(); normalizePolicies(await postJSON(POLICIES_URL, { accessToken, clientVersion: APP_VERSION })); polErr = ""; }
+      try { const accessToken = await getToken(); normalizePolicies(await postJSON("POLICIES_URL", { accessToken, clientVersion: APP_VERSION })); polErr = ""; }
       catch (e) { polErr = (e && e.message) || String(e); throw e; }
       finally { polReq = null; }
     })();
@@ -1333,9 +1323,8 @@
   }
   function loadHolidays(force) {
     if (holidaysLoaded && !force) return Promise.resolve();
-    if (!HOLIDAYS_URL) return Promise.reject(new Error("HOLIDAYS_URL is not configured"));
     if (!holReq) holReq = (async () => {
-      try { const accessToken = await getToken(); normalizeHolidays(await postJSON(HOLIDAYS_URL, { accessToken, clientVersion: APP_VERSION })); holErr = ""; }
+      try { const accessToken = await getToken(); normalizeHolidays(await postJSON("HOLIDAYS_URL", { accessToken, clientVersion: APP_VERSION })); holErr = ""; }
       catch (e) { holErr = (e && e.message) || String(e); throw e; }
       finally { holReq = null; }
     })();
@@ -1837,10 +1826,9 @@
   $("cnYes").onclick = async () => {
     const r = cnReq; if (!r) return; const b = $("cnYes"); b.disabled = true; b.classList.add("busy");
     try {
-      if (!CANCEL_URL) throw new Error("the cancel flow is not configured yet");
       if (!reqIdOf(r)) throw new Error("this request has no RequestID in the data returned by the flow");
       const accessToken = await getToken();
-      await postJSON(CANCEL_URL, { accessToken, clientVersion: APP_VERSION, requestId: reqIdOf(r), type: r.type, startDate: r.start, endDate: r.end || r.start, created: r.created, message: r.message || "" });
+      await postJSON("CANCEL_URL", { accessToken, clientVersion: APP_VERSION, requestId: reqIdOf(r), type: r.type, startDate: r.start, endDate: r.end || r.start, created: r.created, message: r.message || "" });
       r.status = "Cancelled"; closeCancel(); renderAll(); toast("Request cancelled", true);
     } catch (e) { b.disabled = false; b.classList.remove("busy"); toast("", false, () => b.click()); }
   };
@@ -1952,7 +1940,15 @@
       setUser(me.name, me.email);
     } catch (_) {}
   }
-  async function postJSON(url, body) {
+  let cfgP = null;
+  function cfg(key) {
+    if (!cfgP) cfgP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + ":/lists/" + encodeURIComponent(CFG_LIST) + "/items?$expand=fields($select=Title,Value)&$top=100")
+      .then(j => { const m = {}; (j.value || []).forEach(it => { const f = it.fields || {}; if (f.Title && f.Value) m[String(f.Title).trim()] = String(f.Value).trim(); }); return m; })
+      .catch(e => { cfgP = null; throw e; });
+    return cfgP.then(m => { if (!m[key]) throw new Error(key + " missing"); return m[key]; });
+  }
+  async function postJSON(key, body) {
+    const url = await cfg(key);
     const r = await fetch(url, { method:"POST", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(body) });
     const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
     if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
@@ -1972,9 +1968,8 @@
     }, 0);
   }
   async function refresh0(silent) {
-    if (!READ_URL) { if (!silent) toast("", false); return; }
     const token = await getToken();
-    const j = await postJSON(READ_URL, { accessToken: token, clientVersion: APP_VERSION });
+    const j = await postJSON("READ_URL", { accessToken: token, clientVersion: APP_VERSION });
     if (j.name || j.email) setUser(j.name, j.email);
     applyData(j);
     bgPrefetch();
@@ -1985,16 +1980,15 @@
     const rs = createPick.S.rs, re = createPick.S.re;
     if (!rs) return toast("Please select your leave dates", false, null, 1);
     if (!$("note").value.trim()) { $("note").classList.add("invalid"); $("note").focus(); return toast("Message is required", false, null, 1); }
-    if (FLOW_URL.startsWith("PASTE_")) return toast("", false);
     const startDate = rs, endDate = re || rs;
     btn.disabled = true;
     try {
       const accessToken = await getToken();
-      const j = await postJSON(FLOW_URL, { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
+      const j = await postJSON("FLOW_URL", { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
       if (j.name || j.email) setUser(j.name, j.email);
       toast("Request submitted" + ((j.email || me.email) ? " (" + (j.email || me.email) + ")" : ""), true);
       createPick.reset(); $("note").value = ""; $("auto").checked = false;
-      if (READ_URL) refresh(true).catch(() => {});
+      refresh(true).catch(() => {});
     } catch (e) { console.error(e); toast("", false, () => $("submit").click()); }
     finally { btn.disabled = false; }
   };
@@ -2216,14 +2210,14 @@
     const btn = $("resTblSave"); if (btn) { btn.disabled = true; btn.classList.add("busy"); }
     const rows = {}; document.querySelectorAll("#resTblBody input[data-f]").forEach(i => { (rows[i.dataset.key] = rows[i.dataset.key] || {})[i.dataset.f] = i.value.trim(); });
     let ok = 0, fail = 0;
-    try { if (!RESOURCE_UPDATE_URL) throw new Error("the update flow is not configured yet"); const accessToken = await getToken();
+    try { const accessToken = await getToken();
       for (const key of Object.keys(rows)) {
         const r = RESOURCES.find(x => x.key === key); if (!r || !canEditRow(r)) continue; const v = rows[key];
         const chg = f => v[f] !== undefined && v[f] !== String(r[f] || "").trim();
         if (!["phone", "address", "education", "bankName", "bankAccount"].some(chg)) continue;
         const payload = { phone: v.phone !== undefined ? v.phone : String(r.phone || ""), address: v.address !== undefined ? v.address : String(r.address || ""), education: v.education !== undefined ? v.education : String(r.education || "") };
         if (isAdminUser() && (chg("bankName") || chg("bankAccount"))) { payload.bankName = v.bankName !== undefined ? v.bankName : String(r.bankName || ""); payload.bankAccount = v.bankAccount !== undefined ? v.bankAccount : String(r.bankAccount || ""); }
-        try { await postJSON(RESOURCE_UPDATE_URL, Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload)); Object.assign(r, payload); ok++; }
+        try { await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload)); Object.assign(r, payload); ok++; }
         catch (err) { fail++; console.error("Update failed", err); } }
     } catch (err) { fail++; }
     if (fail) { toast("", false, () => resTblSave()); if (btn) { btn.disabled = false; btn.classList.remove("busy"); } if (ok) renderResTableBody(); return; }
@@ -2409,7 +2403,7 @@
     }).catch(() => { const el = $("locMap"); if (el) el.innerHTML = '<div class="empty" style="padding:30px 0">Map unavailable - showing list only</div>'; });
   }
   const TS_HOST = "cesltd2.sharepoint.com", TS_SITE = "/sites/CESVNSharing2", TS_LIST = "office_days";
-  const TS_SCOPES = ["Sites.ReadWrite.All"];
+  const TS_SCOPES = ["Sites.ReadWrite.All"], CFG_LIST = "portal_config";
   const TS_DEMO = new URLSearchParams(location.search).has("tsdemo");
   const TS_ST = [["Office", "bi-check-lg", ""], ["PTO", "", "PTO"], ["SL", "", "SL"], ["WFH", "", "WFH"]];
   const TS = { view: "group", month: new Date(new Date().getFullYear(), new Date().getMonth(), 1), cells: new Map(), opt: new Map(), want: new Map(), run: new Set(), loaded: false, err: "", sid: "", lid: "", q: "", timer: null, team: {}, teamOk: false, scrolled: "", demo: new Map(), chipT: null };
@@ -2498,14 +2492,13 @@
     return mp;
   }
   async function tsLoadTeam() {
-    if (!TEAMLEAVE_URL) return;
     const mk = ymd(TS.month), a = new Date(TS.month.getFullYear(), TS.month.getMonth(), 1), b = new Date(TS.month.getFullYear(), TS.month.getMonth() + 1, 0);
     try {
       const accessToken = await getToken();
       const bd = { accessToken, clientVersion: APP_VERSION, startDate: ymd(a), endDate: ymd(b) };
-      let j; try { j = await postJSON(TEAMLEAVE_URL, bd); }
+      let j; try { j = await postJSON("TEAMLEAVE_URL", bd); }
       catch (e) { if (!/HTTP (405|404)/.test(String(e && e.message))) throw e;
-        const q = Object.keys(bd).map(k => k + "=" + encodeURIComponent(bd[k])).join("&"), r = await fetch(TEAMLEAVE_URL + "&" + q), t = await r.text(); if (!r.ok) throw new Error("HTTP " + r.status + " " + t.slice(0, 200)); j = JSON.parse(t); }
+        const q = Object.keys(bd).map(k => k + "=" + encodeURIComponent(bd[k])).join("&"), r = await fetch((await cfg("TEAMLEAVE_URL")) + "&" + q), t = await r.text(); if (!r.ok) throw new Error("HTTP " + r.status + " " + t.slice(0, 200)); j = JSON.parse(t); }
       if (mk !== ymd(TS.month)) return;
       const arr = Array.isArray(j && j.leaves) ? j.leaves : Array.isArray(j) ? j : [], by = {};
       arr.forEach(x => { if (!x) return; const em = String(x.email ?? x.Email ?? x.Title ?? "").trim().toLowerCase(); if (em) (by[em] = by[em] || []).push({ type: x.type ?? x.Type ?? "PTO", start: x.start ?? x.Start, end: x.end ?? x.End, status: x.status ?? x.Status ?? "Approved" }); });
@@ -2682,14 +2675,13 @@
     });
   }
   function ensureTravel(force, silent) {
-    if (!TRAVEL_URL) return Promise.resolve();
     if (typeof ensureResources === "function") ensureResources(false);
     if (trvLoaded && !force) { renderBenefits(); return Promise.resolve(); }
     if (trvReq) return trvReq;
     trvReq = (async () => {
       try {
         const accessToken = await getToken();
-        const j = await postJSON(TRAVEL_URL, { accessToken, clientVersion: APP_VERSION });
+        const j = await postJSON("TRAVEL_URL", { accessToken, clientVersion: APP_VERSION });
         const arr = Array.isArray(j.trips) ? j.trips : Array.isArray(j.travel) ? j.travel : Array.isArray(j.data) ? j.data : Array.isArray(j.items) ? j.items : [];
         TRAVEL = normTravel(arr); trvLoaded = true; trvErr = "";
         if (Array.isArray(j.perks)) { PERKS = normPerks(j.perks); perkLoaded = true; }
@@ -2794,7 +2786,6 @@
   const normPerks = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { perk: pick(m, "perk", "perkbenefit"), icon: pick(m, "icon", "perkicon"), amount: pick(m, "amount", "amountvalue", "value"), notes: pick(m, "notes", "notesdetails", "details"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink") }; });
   const normContacts = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { org: pick(m, "org", "organization"), role: pick(m, "role", "rolecontactperson", "contactperson"), phone: pick(m, "phone"), email: pick(m, "email"), notes: pick(m, "notes", "notesbutton"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink"), logo: pick(m, "logo", "orglogo") || pick(m, ...Object.keys(m).filter(k => /logo/.test(k))), icon: pick(m, "icon", "contacticon") || pick(m, ...Object.keys(m).filter(k => /icon/.test(k))) }; });
   const benLink = (u, t) => u ? `<a class="ben-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>` : "";
-  const loadList = async (url, key, norm) => { const accessToken = await getToken(); const j = await postJSON(url, { accessToken, clientVersion: APP_VERSION }); return norm(Array.isArray(j[key]) ? j[key] : Array.isArray(j.data) ? j.data : Array.isArray(j.items) ? j.items : []); };
   function ensureBenefits(force, silent) {
     ensureTravel(force, silent);
   }
@@ -2941,8 +2932,7 @@
     if (bkChanged) { vals.bankName = $("rdBank").value.trim(); vals.bankAccount = $("rdAcct").value.trim(); payload.bankName = vals.bankName; payload.bankAccount = vals.bankAccount; }
     sv.disabled = true; sv.classList.add("busy");
     try {
-      if (!RESOURCE_UPDATE_URL) throw new Error("the update flow is not configured yet");
-      const accessToken = await getToken(); await postJSON(RESOURCE_UPDATE_URL, Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload));
+      const accessToken = await getToken(); await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload));
       Object.assign(r, vals); resEdit = false; toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true);
     } catch (err) { console.error("Update failed", err); toast("", false, () => sv.click()); sv.disabled = false; sv.classList.remove("busy"); return; }
     renderResDetail(); renderResList();
@@ -2953,13 +2943,12 @@
   }
   async function ensureResources(force) {
     if (resLoaded && !force) return;
-    if (!RESOURCE_URL) { resErr = "RESOURCE_URL is not configured"; renderResources(); return; }
     if (resReq) return resReq;
     const view = $("view-cesbook"); view.classList.add("res-loading");
     resReq = (async () => {
       try {
         const accessToken = await getToken();
-        const j = await postJSON(RESOURCE_URL, { accessToken, clientVersion: APP_VERSION });
+        const j = await postJSON("RESOURCE_URL", { accessToken, clientVersion: APP_VERSION });
         RESOURCES = prepResources(Array.isArray(j.resources) ? j.resources : []);
         resLoaded = true; resErr = "";
         const years = RESOURCES.map(r => r.on && r.on.getFullYear()).filter(Boolean), cur = new Date().getFullYear();
@@ -2999,7 +2988,7 @@
   };
   renderKpis(); renderResList();
   renderLegend(); renderTable(); renderHistory();
-  if (READ_URL) {
+  {
     setLoading(true);
     teamsReady.then(() => { if (inTeams) return refresh(true); setLoading(false); })
       .catch(e => { setLoading(false); toast("", false, () => refresh(true)); });
