@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v120)</title>
+<title>Leave Request Portal (v121)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -914,6 +914,8 @@
   @media (max-width: 360px) { .tags .tag { padding:0 6px; font-size:9.5px; } }
   .res-tabs { padding:3px !important; gap:3px !important; border-radius:12px !important; } .res-tab { height:34px !important; gap:1px !important; font-size:9.5px !important; } .res-tab i { font-size:15px !important; }
   @media (min-width: 1101px) { .res-tab { height:34px !important; font-size:13px !important; } .res-tab i { font-size:15px !important; } }
+  .ben-nav button i, .res-tab i { font-size:19px !important; }
+  @media (min-width: 1101px) { .ben-nav button i, .res-tab i { font-size:21px !important; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1191,8 +1193,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v120";
-  const APP_BUILD = "2026-12-22y";
+  const APP_VERSION = "v121";
+  const APP_BUILD = "2026-12-22z";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2974,27 +2976,29 @@
     if (orgG.c.has(email)) return orgG.c.get(email);
     const t = await orgToken(); if (!t) return null;
     const q = p => fetch("https://graph.microsoft.com/v1.0/users/" + encodeURIComponent(email) + p, { headers: { Authorization: "Bearer " + t } }).then(r => { if (r.status === 401 || r.status === 403) { orgG.off = true; return null; } return r.ok ? r.json() : {}; }).catch(() => null);
-    const [m, d] = await Promise.all([q("/manager?$select=displayName,mail,jobTitle"), q("/directReports?$select=displayName,mail,jobTitle&$top=100")]);
+    const [m, d, me] = await Promise.all([q("/manager?$select=displayName,mail,jobTitle"), q("/directReports?$select=displayName,mail,jobTitle&$top=100"), q("?$select=displayName,mail,jobTitle")]);
     if (m === null && d === null) return null;
     const nd = x => ({ key: String(x.mail).toLowerCase(), name: x.displayName || x.mail, title: x.jobTitle || "", g: 1 });
-    const o = { mgr: m && m.mail ? nd(m) : null, reps: ((d && d.value) || []).filter(x => x.mail).map(nd) };
+    const o = { self: me && me.displayName ? { name: me.displayName, title: me.jobTitle || "" } : null, mgr: m && m.mail ? nd(m) : null, reps: ((d && d.value) || []).filter(x => x.mail).map(nd) };
     orgG.c.set(email, o); return o;
   }
   const resByMail = e => RESOURCES.find(x => isCurrent(x) && String(x.email || "").toLowerCase() === e) || RESOURCES.find(x => String(x.email || "").toLowerCase() === e) || STUBS[e] || null;
   const ogNode = (key, name, title, r) => ({ key, name: r ? r.name : name, title: r ? shortTitle(r.title) : title, r });
   const ogOf = r => ogNode(String(r.email || r.key).toLowerCase(), r.name, "", r);
   let ogReq = 0, ogGraphUsed = false;
+  async function enrich(st) { if (!st || !st.stub || st.done) return; const g = await orgGraph(st.email); if (g && g.self) { st.name = g.self.name; st.title = g.self.title; st.done = 1; ogGraphUsed = true; } }
   async function renderOrgChart(focus) {
     const id = ++ogReq, body = $("orgBody"); body.innerHTML = skel("rows", 6);
     const fr = resByMail(focus) || RESOURCES.find(x => x.key === focus) || null;
-    const me = fr ? ogOf(fr) : ogNode(focus, focus, "", null);
     ogGraphUsed = false;
+    await enrich(fr); if (id !== ogReq) return;
+    const me = fr ? ogOf(fr) : ogNode(focus, focus, "", null);
     const up = [], seen = new Set([me.key]); let cur = me;
     for (let i = 0; i < 5; i++) {
       let nx = null;
       const dm = cur.r ? mgrOf(cur.r) : null;
-      if (dm) nx = ogOf(dm);
-      else { const g = await orgGraph(cur.key); if (id !== ogReq) return; if (g && g.mgr) { ogGraphUsed = true; const rr = resByMail(g.mgr.key); nx = rr ? ogOf(rr) : ogNode(g.mgr.key, g.mgr.name, g.mgr.title, null); } }
+      if (dm) { await enrich(dm); if (id !== ogReq) return; nx = ogOf(dm); }
+      else { const g = await orgGraph(cur.key); if (id !== ogReq) return; if (g && g.mgr) { ogGraphUsed = true; const rr = resByMail(g.mgr.key); if (rr && rr.stub) await enrich(rr); nx = rr ? ogOf(rr) : ogNode(g.mgr.key, g.mgr.name, g.mgr.title, null); } }
       if (!nx || seen.has(nx.key)) break; seen.add(nx.key); up.unshift(nx); cur = nx;
     }
     const reps = RESOURCES.filter(x => isCurrent(x) && !isLeftNow(x) && x !== fr && mgrKey(x) === me.key).map(ogOf);
