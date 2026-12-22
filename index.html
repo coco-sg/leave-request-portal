@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v134)</title>
+<title>Leave Request Portal (v135)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -929,6 +929,10 @@
   .upc-n .fl { width:13px; height:13px; border-radius:50%; vertical-align:-2px; margin-left:6px; object-fit:cover; }
   .bal-footer { gap:6px !important; flex-wrap:nowrap !important; } .bal-footer .policy-btn { padding-left:11px !important; padding-right:11px !important; gap:6px !important; font-size:12.5px !important; white-space:nowrap; flex:0 1 auto; min-width:0; }
   @media (max-width:430px) { #dspOpen span { display:none; } #dspOpen { padding-left:10px !important; padding-right:10px !important; } }
+  .balcols { gap:0 !important; } .balrow .hd { min-height:0; } .balrow .big { font-size:30px; }
+  .balrow ul { margin-top:6px !important; gap:2px !important; } .balrow li { display:flex; align-items:center; min-height:26px; line-height:1.2; }
+  .balrow + .balrow { margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
+  .bal-footer { padding-top:20px !important; }
   .nav-btn span { position:relative; top:1.5px; }
   .hello, .hello b, .hello .hi, .hello .hey { font-family:'Source Serif 4', Georgia, serif !important; font-weight:600; font-size:16.5px !important; letter-spacing:0; }
   .ben-nav button, .res-tab { gap:5px !important; } @media (max-width:1000px) { .ben-nav button, .res-tab { height:38px !important; } } @media (min-width:1101px) { .ben-nav button, .res-tab { gap:8px !important; } }
@@ -1221,8 +1225,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v134";
-  const APP_BUILD = "2026-12-22zm";
+  const APP_VERSION = "v135";
+  const APP_BUILD = "2026-12-22zn";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
