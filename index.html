@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v127)</title>
+<title>Leave Request Portal (v128)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -920,7 +920,7 @@
   .og-note small { display:block; opacity:.6; margin-top:2px; word-break:break-all; } .og-note button { margin-top:8px; height:30px; padding:0 14px; font-weight:700; cursor:pointer; }
   .card-head { position:relative; } .dsp-btn { margin-left:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--muted); font:inherit; font-size:12px; font-weight:700; cursor:pointer; flex:none; } .dsp-btn:hover { color:var(--text); background:var(--glass-strong); } .dsp-btn i { font-size:13px; }
   @media (max-width:430px) { .dsp-btn span { display:none; } .dsp-btn { width:30px; padding:0; justify-content:center; } }
-  .dsp-f { text-align:left; margin-top:12px; } .dsp-f label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px; } .dsp-f .ctl { width:100%; box-sizing:border-box; } .dsp-f textarea { height:96px; resize:vertical; padding:10px 12px; font:inherit; } .dsp-box .cn-act { margin-top:16px; } .dsp-box .cn-note { margin:6px 0 0; } #dspModal { align-items:center; justify-content:center; } #dspModal.show .cn-box { animation: cnIn .2s ease both; }
+  .dsp-f { text-align:left; margin-top:12px; } .dsp-f label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px; } .dsp-f .ctl { width:100%; box-sizing:border-box; } .dsp-f textarea { height:96px; resize:vertical; padding:10px 12px; font:inherit; } .dsp-box .cn-act { margin-top:16px; } .dsp-box { overflow:visible !important; max-width:420px !important; } .dsp-box .dd { text-align:left; } .dsp-box .ddm { z-index:80; } .dsp-box .ddbtn { height:44px; padding-top:0; padding-bottom:0; } .dsp-box .cn-note { margin:6px 0 0; } #dspModal { align-items:center; justify-content:center; } #dspModal.show .cn-box { animation: cnIn .2s ease both; }
   .grid > .p-up { grid-column:1 / -1; grid-row:2; padding:12px 16px; display:flex; align-items:center; gap:16px; min-width:0; } .p-up[hidden] { display:none; }
   .upc-h { display:flex; flex-direction:column; gap:2px; flex:none; font-size:13px; cursor:pointer; } .upc-h i { color:var(--accent); font-size:16px; } .upc-h span { color:var(--muted); font-size:11px; font-weight:600; }
   .upc-l { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; flex:1; min-width:0; } .upc-l::-webkit-scrollbar { display:none; }
@@ -1153,7 +1153,7 @@
     <div class="cn-ic"><i class="bi bi-flag-fill"></i></div>
     <h3 id="dspTitle">Dispute my PTO balance</h3>
     <p class="cn-note" style="margin-top:6px">Tell HR what looks wrong and we will review it.</p>
-    <div class="dsp-f"><label for="dspReason">What looks incorrect?</label><select class="ctl" id="dspReason"><option>Used / taken days</option><option>Available days</option><option>Rollover from last year</option><option>Expired days</option><option>Other</option></select></div>
+    <div class="dsp-f"><label for="dspReason">What looks incorrect?</label><div class="dd" id="dspReason"></div></div>
     <div class="dsp-f"><label for="dspMsg">Details</label><textarea class="ctl" id="dspMsg" maxlength="1000" placeholder="e.g. I took 2 days in March but the balance shows 3"></textarea></div>
     <div class="cn-act"><button type="button" class="btn" id="dspCancel">Cancel</button><button type="button" class="btn primary" id="dspSend"><i class="bi bi-send"></i>Send</button></div>
   </div>
@@ -1222,8 +1222,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v127";
-  const APP_BUILD = "2026-12-22zf";
+  const APP_VERSION = "v128";
+  const APP_BUILD = "2026-12-22zg";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1356,6 +1356,8 @@
     paint();
   }
   makeDD("type", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
+  const ITEMS_DSP = [["Used / taken days", "bi-calendar2-x"], ["Available days", "bi-wallet2"], ["Rollover from last year", "bi-arrow-repeat"], ["Expired days", "bi-hourglass-split"], ["Other", "bi-three-dots"]].map(x => ({ v: x[0], n: x[0], i: x[1] }));
+  makeDD("dspReason", ITEMS_DSP, ITEMS_DSP[0].v);
   let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [], polShowAll = false;
   let policiesLoaded = false, holidaysLoaded = false, polReq = null, holReq = null, polErr = "", holErr = "";
   const truthy = v => v === true || /^(1|true|yes|y)$/i.test(String(v ?? "").trim());
@@ -1627,7 +1629,7 @@
   $("openHolidays").onclick = () => openHolidays(false);
   $("upc").onclick = e => { if (e.target.closest(".upc-r, .upc-h")) openHolidays(false); };
   const dspClose = () => $("dspModal").classList.remove("show");
-  $("dspOpen").onclick = () => { $("dspMsg").value = ""; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); };
+  $("dspOpen").onclick = () => { $("dspMsg").value = ""; $("dspReason").value = ITEMS_DSP[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); };
   $("dspCancel").onclick = dspClose; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
   $("dspSend").onclick = async () => {
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
