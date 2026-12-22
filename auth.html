@@ -66,7 +66,8 @@
       }
       const hint = new URLSearchParams(location.search).get("loginHint") || undefined;
       const qs = new URLSearchParams(location.search).get("scopes");
-      await app.loginRedirect({ scopes: qs ? qs.split(",") : SCOPES, loginHint: hint });
+      const ok = ["User.Read", "Sites.ReadWrite.All"], sc = qs ? qs.split(",").filter(t => ok.includes(t)) : [];
+      await app.loginRedirect({ scopes: sc.length ? sc : SCOPES, loginHint: hint });
     } catch (e) { fail(e); }
   })();
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v113)</title>
+<title>Leave Request Portal (v114)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1154,8 +1154,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v113";
-  const APP_BUILD = "2026-12-22r";
+  const APP_VERSION = "v114";
+  const APP_BUILD = "2026-12-22s";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1949,6 +1949,8 @@
   }
   async function postJSON(key, body) {
     const url = await cfg(key);
+    let host = ""; try { const u = new URL(url); if (u.protocol === "https:") host = u.hostname.toLowerCase(); } catch (_) {}
+    if (!/\.(api\.powerplatform\.com|logic\.azure\.com)$/.test(host)) throw new Error("blocked");
     const r = await fetch(url, { method:"POST", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(body) });
     const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
     if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
@@ -2751,7 +2753,7 @@
     if (ben.length) {
       const labels = [...new Set(ben.map(r => r.year))].sort((x, y) => perOf(y).b - perOf(x).b), curL = pickPeriod(labels, cy), prevL = labels[labels.indexOf(curL) + 1] || "";
       const items = [...new Set(ben.filter(r => r.year === curL || r.year === prevL).map(r => r.item))], get = (it, l) => (ben.find(r => r.item === it && r.year === l) || {});
-      const cl = INS.filter(r => r.contract), cper = pickPeriod(cl.map(r => r.year), cy), url = [(cl.find(r => r.year === cper) || {}).contract].filter(Boolean);
+      const cl = INS.filter(r => r.contract), cper = pickPeriod(cl.map(r => r.year), cy), url = [(cl.find(r => r.year === cper) || {}).contract].map(safeUrl).filter(Boolean);
       h += `<div class="ins-sec"><h5>${esc(ben[0].cat.toUpperCase())}${url.length ? ` <a class="ct-btn" style="margin-left:6px" href="${esc(url[0])}" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text"></i> View Contract</a>` : ""}</h5><table class="ins-tbl"><thead><tr><th>Benefits</th><th>${esc(curL)}</th>${prevL ? `<th>${esc(prevL)}</th>` : ""}</tr></thead><tbody>${items.map(it => { const c = get(it, curL), pv = get(it, prevL); return `<tr><td>${person(c.item ? c : pv)}</td><td>${symHtml(c.value || "")}</td>${prevL ? `<td>${symHtml(pv.value || "")}</td>` : ""}</tr>`; }).join("")}</tbody></table></div>`; }
     const priceRows = pr.concat(tots), per = pickPeriod(priceRows.map(r => r.year), cy), curP = pr.filter(r => r.year === per), curT = tots.find(r => r.year === per);
     if (curP.length || curT) h += `<div class="ins-sec"><h5>DETAILS OF PRICE${per ? " (" + esc(per) + ")" : ""}</h5><table class="ins-tbl"><thead><tr><th><span class="ins-p"><i class="bi bi-person-circle" style="font-size:24px;color:var(--muted)"></i>Insured Person</span></th><th>People</th><th>Unit Price</th></tr></thead><tbody>${curP.map(r => `<tr><td>${person(r)}</td><td>${symHtml(r.people)}</td><td>${esc(r.unit)}</td></tr>`).join("")}${curT ? `<tr class="ins-tot"><td colspan="2">TOTAL PRICE</td><td>${esc(moneyTxt(insNum(curT.value)))} ${symHtml(curT.value.replace(/^\s*[\d,\.]+/, "").trim() || curT.notes || "")}</td></tr>` : ""}</tbody></table></div>`;
@@ -2785,7 +2787,7 @@
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
   const normPerks = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { perk: pick(m, "perk", "perkbenefit"), icon: pick(m, "icon", "perkicon"), amount: pick(m, "amount", "amountvalue", "value"), notes: pick(m, "notes", "notesdetails", "details"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink") }; });
   const normContacts = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { org: pick(m, "org", "organization"), role: pick(m, "role", "rolecontactperson", "contactperson"), phone: pick(m, "phone"), email: pick(m, "email"), notes: pick(m, "notes", "notesbutton"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink"), logo: pick(m, "logo", "orglogo") || pick(m, ...Object.keys(m).filter(k => /logo/.test(k))), icon: pick(m, "icon", "contacticon") || pick(m, ...Object.keys(m).filter(k => /icon/.test(k))) }; });
-  const benLink = (u, t) => u ? `<a class="ben-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>` : "";
+  const benLink = (u, t) => safeUrl(u) ? `<a class="ben-a" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>` : "";
   function ensureBenefits(force, silent) {
     ensureTravel(force, silent);
   }
@@ -2823,8 +2825,8 @@
     const lbl = c => { let l = c.linkText || c.notes || "Open"; const t = c.linkText.replace(/(\.\.\.|…)$/, ""); if (/(\.\.\.|…)$/.test(c.linkText) && c.notes.startsWith(t)) l = c.notes; return l; };
     return contactGroups().map(([org, list]) => {
       const logo = (list.find(c => c.logo) || {}).logo, people = list.filter(c => c.role), seen = new Set();
-      const btns = list.filter(c => c.url).map(c => ({ c, label: lbl(c) })).filter(b => { const k = b.c.url + "|" + b.label; if (seen.has(k)) return false; seen.add(k); return true; })
-        .map(b => `<a class="ct-btn" href="${esc(b.c.url)}" target="_blank" rel="noopener noreferrer" title="${esc(b.label)}">${esc(b.label)}</a>`).join("");
+      const btns = list.filter(c => safeUrl(c.url)).map(c => ({ c, label: lbl(c) })).filter(b => { const k = b.c.url + "|" + b.label; if (seen.has(k)) return false; seen.add(k); return true; })
+        .map(b => `<a class="ct-btn" href="${esc(safeUrl(b.c.url))}" target="_blank" rel="noopener noreferrer" title="${esc(b.label)}">${esc(b.label)}</a>`).join("");
       return `<div class="ct-org"><div class="ct-hd">${logo ? mediaHtml(logo, "ct-logo", org) : `<b>${esc(org)}</b>`}<span class="ct-btns">${btns}</span></div>${people.map(c => {
         const showNote = c.notes && !(c.url && c.notes === lbl(c));
         return `<div class="ct-row"><span class="ct-ic">${c.icon ? mediaHtml(c.icon, "ct-i") : ""}</span><div><div class="ct-r">${esc(c.role)}</div><div class="ct-l">${c.phone ? `<span><i class="bi bi-telephone"></i> ${esc(c.phone)}${cpIc(c.phone)}</span>` : (c.email ? "<span></span>" : "")}${c.email ? `<span><a href="mailto:${esc(c.email)}"><i class="bi bi-envelope"></i> ${esc(c.email)}</a>${cpIc(c.email)}</span>` : ""}</div>${showNote ? `<div class="pk-note">${fmtMultiline(c.notes)}</div>` : ""}</div></div>`; }).join("")}</div>`;
