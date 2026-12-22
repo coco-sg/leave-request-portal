@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v133)</title>
+<title>Leave Request Portal (v134)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&family=Oswald:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
     --font: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -919,18 +919,18 @@
   .og-note { display:flex; gap:8px; margin-top:14px; padding:10px 12px; border-radius:12px; background:color-mix(in srgb, var(--accent) 12%, transparent); font-size:12px; line-height:1.4; }
   .og-note small { display:block; opacity:.6; margin-top:2px; word-break:break-all; } .og-note button { margin-top:8px; height:30px; padding:0 14px; font-weight:700; cursor:pointer; }
   .dsp-f { text-align:left; margin-top:12px; } .dsp-f label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:5px; } .dsp-f .ctl { width:100%; box-sizing:border-box; } .dsp-f textarea { height:96px; resize:vertical; padding:10px 12px; font:inherit; } .dsp-box .cn-act { margin-top:16px; } .dsp-box { overflow:visible !important; max-width:420px !important; } .dsp-box .dd { text-align:left; } .dsp-box .ddm { z-index:80; } .dsp-box .ddbtn { height:44px; padding-top:0; padding-bottom:0; } .dsp-box .cn-note { margin:6px 0 0; } #dspModal { align-items:center; justify-content:center; } #dspModal.show .cn-box { animation: cnIn .2s ease both; }
-  .grid > .p-up { grid-column:1 / -1; padding:10px 14px; min-width:0; } .p-up[hidden] { display:none; }
+  .grid > .p-up { grid-column:1 / -1; padding:6px 10px !important; min-width:0; border-radius:16px; } .p-up[hidden] { display:none; }
   @media (min-width:1101px) { .grid > .p-up { grid-row:1; } .grid > .panel.p-bal, .grid > .p-create, .grid > .p-hist { grid-row:2; } }
   .upc-l { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; } .upc-l::-webkit-scrollbar { display:none; }
-  .upc-r { display:flex; align-items:center; gap:10px; flex:none; padding:8px 14px 8px 10px; border-radius:12px; background:var(--input); cursor:pointer; max-width:300px; }
+  .upc-r { display:flex; align-items:center; gap:10px; flex:none; padding:4px 12px 4px 8px; border-radius:10px; background:var(--input); cursor:pointer; max-width:300px; }
   .upc-r { position:relative; overflow:hidden; } .upc-r > *:not(.ubg) { position:relative; z-index:1; } .upc-r .ubg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; pointer-events:none; z-index:0; } .upc-r .ubg.ld { opacity:.3; } [data-theme="light"] .upc-r .ubg.ld { opacity:.22; }
-  .upc-d { width:34px; flex:none; text-align:center; line-height:1.05; font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; } .upc-d b { display:block; font-size:17px; color:var(--text); }
-  .upc-n { min-width:0; font-size:13px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .upc-n small { display:block; color:var(--muted); font-size:11px; font-weight:500; }
-  .upc-n .fl { width:13px; height:13px; border-radius:50%; vertical-align:-2px; margin-right:6px; object-fit:cover; }
+  .upc-d { width:30px; flex:none; text-align:center; line-height:1.05; font-size:9px; font-weight:700; color:var(--muted); text-transform:uppercase; } .upc-d b { display:block; font-size:15px; color:var(--text); }
+  .upc-n { min-width:0; font-size:12.5px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .upc-n small { display:block; color:var(--muted); font-size:10.5px; font-weight:500; }
+  .upc-n .fl { width:13px; height:13px; border-radius:50%; vertical-align:-2px; margin-left:6px; object-fit:cover; }
   .bal-footer { gap:6px !important; flex-wrap:nowrap !important; } .bal-footer .policy-btn { padding-left:11px !important; padding-right:11px !important; gap:6px !important; font-size:12.5px !important; white-space:nowrap; flex:0 1 auto; min-width:0; }
   @media (max-width:430px) { #dspOpen span { display:none; } #dspOpen { padding-left:10px !important; padding-right:10px !important; } }
   .nav-btn span { position:relative; top:1.5px; }
-  .hello, .hello b, .hello .hi, .hello .hey { font-family:'Dancing Script', cursive !important; font-weight:700; font-size:19px !important; letter-spacing:0; line-height:1; }
+  .hello, .hello b, .hello .hi, .hello .hey { font-family:'Source Serif 4', Georgia, serif !important; font-weight:600; font-size:16.5px !important; letter-spacing:0; }
   .ben-nav button, .res-tab { gap:5px !important; } @media (max-width:1000px) { .ben-nav button, .res-tab { height:38px !important; } } @media (min-width:1101px) { .ben-nav button, .res-tab { gap:8px !important; } }
 </style>
 </head>
@@ -1221,8 +1221,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v133";
-  const APP_BUILD = "2026-12-22zl";
+  const APP_VERSION = "v134";
+  const APP_BUILD = "2026-12-22zm";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1516,7 +1516,7 @@
     const mn = d => d.toLocaleDateString("en-US", { month: "short" });
     box.innerHTML = `<div class="upc-l">` + gs.map(g => { const x = g.x, ev = isEventT(x.h.type), rng = g.end > x.d, n = holSpan(x.h.holiday);
       const u = imgSrc(x.h.photo);
-      return `<div class="upc-r">${u ? `<img class="ubg" alt="" loading="lazy" decoding="async" src="${esc(u)}" onload="this.classList.add('ld')" onerror="this.remove()">` : ""}<span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${x.h.location ? `<img class="fl" alt="" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}${esc(holName(x.h.holiday))}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span></div>`; }).join("") + "</div>";
+      return `<div class="upc-r">${u ? `<img class="ubg" alt="" loading="lazy" decoding="async" src="${esc(u)}" onload="this.classList.add('ld')" onerror="this.remove()">` : ""}<span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${esc(holName(x.h.holiday))}${x.h.location ? `<img class="fl" alt="" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span></div>`; }).join("") + "</div>";
     box.hidden = false;
   }
   function updateHolBadge() {
