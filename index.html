@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v151)</title>
+<title>Leave Request Portal (v152)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,9 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v151 */
+  /* v152 */
+  .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
+  .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
   .res-tbl .rt-ic { margin-right:7px; color:var(--muted); font-size:13px; vertical-align:-1px; } .res-tbl .rt-ic.bd { color:#ec4899; }
   .res-tbl td .rt-in { width:auto; display:inline-block; vertical-align:middle; } .res-tbl tr.ed td.an { overflow:visible; max-width:none !important; }
@@ -957,6 +959,17 @@
   .p-bal.fx .pct b, .p-bal.fx .balrow .big, .p-bal.fx .balrow li b { color:transparent !important; border-radius:6px; background:linear-gradient(100deg, color-mix(in srgb, var(--text) 7%, transparent) 30%, color-mix(in srgb, var(--text) 18%, transparent) 50%, color-mix(in srgb, var(--text) 7%, transparent) 70%); background-size:200% 100%; animation:shimmer 1.3s linear infinite; }
   #tsExport { display:inline-flex; align-items:center; gap:6px; } @media (max-width: 760px) { #tsExport { display:none !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
+
+  /* v152 */
+  #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
+  .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
+  .rt-bar { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); z-index:30; background:var(--pop); padding:8px 6px; margin:-8px -6px 0; border-radius:12px; }
+  .rt-wrap { max-height:calc(100vh - var(--hdr-h, 60px) - 210px); min-height:300px; }
+  .res-table.saving .rt-wrap, .res-detail.saving, #resDetail.saving { opacity:.55; pointer-events:none; transition:opacity .2s; }
+  .res-table.saving::after { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, transparent, var(--accent), transparent); background-size:50% 100%; background-repeat:no-repeat; animation:rtbar 1s linear infinite; z-index:50; }
+  @keyframes rtbar { from { background-position:-50% 0; } to { background-position:150% 0; } }
+  .res-table { position:relative; }
+  .chips { height:auto; min-height:0; } .bars { padding-top:6px; } .bal-footer { padding-top:16px !important; }
 </style>
 </head>
 <body class="loading boot">
@@ -1252,8 +1265,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v151";
-  const APP_BUILD = "2026-12-23m";
+  const APP_VERSION = "v152";
+  const APP_BUILD = "2026-12-23n";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1839,6 +1852,13 @@
   }
   let HISTORY = [], REQUESTS = [], selectedHistoryType = "PTO";
   const ARC_C = 2 * Math.PI * 48;
+  function confetti() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = document.createElement("canvas"); c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999"; const W = c.width = innerWidth, H = c.height = innerHeight; document.body.appendChild(c);
+    const x = c.getContext("2d"), cols = ["#f59e0b", "#3ecf8e", "#3b82f6", "#ec4899", "#a78bfa", "#facc15"];
+    const P = Array.from({ length: 130 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .4, vx: (Math.random() - .5) * 15, vy: -Math.random() * 13 - 4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[Math.random() * cols.length | 0] })); let t = 0;
+    (function f() { x.clearRect(0, 0, W, H); P.forEach(p => { p.vy += .36; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }); if (++t < 120) requestAnimationFrame(f); else c.remove(); })();
+  }
   function balLoadFx() {
     const bal = document.querySelector(".p-bal"), au = $("arcUsed"), aa = $("arcAvail"); if (!bal || !au || !aa) return;
     bal.classList.add("fx"); au.style.transition = aa.style.transition = "none"; au.setAttribute("stroke-dasharray", "0 " + ARC_C); aa.setAttribute("stroke-dasharray", "0 " + ARC_C); void au.getBoundingClientRect(); au.style.transition = aa.style.transition = "";
@@ -1986,14 +2006,14 @@
         let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
         dur = `<span class="durchip ${wd <= 1 ? "d1" : wd <= 3 ? "d3" : "dl"}">${wd} ${wd === 1 ? "day" : "days"}</span>`;
       }
-      const cr = fmtCreated(r.created);
+      const cr = fmtCreated(r.created), wd = v => { const d = parseDate(v); return d ? d.toLocaleDateString("en-US", { weekday: "short" }) + ", " : ""; };
       return gh + `<tr>
         <td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td>
-        <td class="nw"><span class="date-full">${fmtDate(r.start)}</span><span class="date-short">${fmtDateShort(r.start)}</span></td>
-        <td class="nw"><span class="date-full">${fmtDate(r.end || r.start)}</span><span class="date-short">${fmtDateShort(r.end || r.start)}</span></td>
+        <td class="nw"><span class="date-full">${wd(r.start)}${fmtDate(r.start)}</span><span class="date-short">${fmtDateShort(r.start)}</span></td>
+        <td class="nw"><span class="date-full">${wd(r.end || r.start)}${fmtDate(r.end || r.start)}</span><span class="date-short">${fmtDateShort(r.end || r.start)}</span></td>
         <td class="nw">${dur}</td>
         <td class="nw"><span class="st ic ${cls}"><i class="bi ${gi[1]}" style="color:${gi[2]}"></i>${esc(st)}</span>${canCancel(r) ? `<button type="button" class="rq-cancel" data-i="${REQUESTS.indexOf(r)}" data-tip="Cancel this request" aria-label="Cancel this request"><i class="bi bi-x-lg"></i></button>` : ""}</td>
-        <td class="nw"><span class="date-full">${cr.full}</span><span class="date-short">${cr.short}</span></td>
+        <td class="nw"><span class="date-full">${wd(r.created)}${cr.full}</span><span class="date-short">${cr.short}</span></td>
         <td>${renderMsgCell(r)}</td>
       </tr>`;
     }).join("") : '<tr><td colspan="7" class="empty">No requests yet</td></tr>';
@@ -2320,7 +2340,7 @@
     const pn = $("resTable"); if (!pn) return;
     if (!resLoaded) { pn.innerHTML = skel("rows", 10); return; }
     if (!pn.querySelector("#resTblBody")) {
-      pn.innerHTML = `<div class="rt-bar"><div class="seg rt-by" id="resTblBy"><button type="button" data-by="group">Group</button><button type="button" data-by="role">Role</button></div><div class="seg rt-rf" id="resTblRole"><button type="button" data-rf="">All</button>${ROLE_FILTERS.map(x => `<button type="button" data-rf="${x}">${x}</button>`).join("")}</div><div class="res-search rt-q"><i class="bi bi-search"></i><input class="ctl" id="resTblQ" type="search" placeholder="Filter by name, group, phone..." autocomplete="off"></div><div class="rt-act" id="resTblAct"></div></div><div class="rt-wrap" id="resTblBody"></div>`;
+      pn.innerHTML = `<div class="rt-bar"><div class="seg rt-by" id="resTblBy"><button type="button" data-by="group">Group</button><button type="button" data-by="role">Role</button><button type="button" data-by="onboard">Onboard</button></div><div class="seg rt-rf" id="resTblRole"><button type="button" data-rf="">All</button>${ROLE_FILTERS.map(x => `<button type="button" data-rf="${x}">${x}</button>`).join("")}</div><div class="res-search rt-q"><i class="bi bi-search"></i><input class="ctl" id="resTblQ" type="search" placeholder="Filter by name, group, phone..." autocomplete="off"></div><div class="rt-act" id="resTblAct"></div></div><div class="rt-wrap" id="resTblBody"></div>`;
       $("resTblQ").oninput = e => { resTblQ = e.target.value; renderResTableBody(); };
     }
     pn.classList.toggle("editing", resTblEdit);
@@ -2332,17 +2352,17 @@
   }
   function renderResTableBody() {
     const box = $("resTblBody"); if (!box) return;
-    const q = resTblQ.trim().toLowerCase(), mail = String(me.email || "").toLowerCase(), byRole = resTblBy === "role", byGroup = !byRole, admin = isAdminUser(), now = new Date();
-    const tk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group", gk = byRole ? tsRoleKey : tk;
+    const q = resTblQ.trim().toLowerCase(), mail = String(me.email || "").toLowerCase(), byRole = resTblBy === "role", byOn = resTblBy === "onboard", byGroup = resTblBy === "group", admin = isAdminUser(), now = new Date();
+    const tk = r => String(r[RES_GROUP_FIELD] || "").trim() || "No group", gk = byRole ? tsRoleKey : byOn ? (r => r.on ? String(r.on.getFullYear()) : "No date") : tk;
     const list = RESOURCES.filter(r => isCurrent(r) && (!resTblRole || roleFilterKey(r) === resTblRole) && (!q || [r.name, r.account, r.email, r.title, r.role, tk(r), r[RES_MANAGER_FIELD], r.phone].some(v => String(v || "").toLowerCase().includes(q))));
     if (!list.length) { box.innerHTML = '<div class="empty">No matches</div>'; return; }
-    const myR = list.find(r => String(r.email || "").toLowerCase() === mail), myG = !byRole && myR ? gk(myR) : "";
+    const myR = list.find(r => String(r.email || "").toLowerCase() === mail), myG = byGroup && myR ? gk(myR) : "";
     const ro = r => { const i = GR_ORDER.indexOf(grpRole(r)); return i < 0 ? 9 : i; };
-    const sorted = list.slice().sort(byRole
+    const sorted = list.slice().sort(byOn ? (a, b) => (gk(a) === "No date") - (gk(b) === "No date") || gk(a).localeCompare(gk(b)) || ((a.on ? +a.on : 9e15) - (b.on ? +b.on : 9e15)) || a.name.localeCompare(b.name) : byRole
       ? (a, b) => (roleOrd(gk(a)) - roleOrd(gk(b))) || gk(a).localeCompare(gk(b)) || (grpRank(tk(a)) - grpRank(tk(b))) || a.name.localeCompare(b.name)
       : (a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (ro(a) - ro(b)) || a.name.localeCompare(b.name));
     const cnt = {}; sorted.forEach(r => { cnt[gk(r)] = (cnt[gk(r)] || 0) + 1; }); let last = null;
-    const hex = g => byRole ? roleHex(g) : teamHex(g), showGrp = !byGroup, NC = 8 + (showGrp ? 1 : 0) + (admin ? 1 : 0) + 1;
+    const hex = g => byRole ? roleHex(g) : byOn ? "#a8a29e" : teamHex(g), showGrp = !byGroup, NC = 8 + (showGrp ? 1 : 0) + (admin ? 1 : 0) + 1;
     const inp = (r, f, v, w) => `<input class="rd-in rt-in" data-f="${f}" data-key="${esc(r.key)}" type="text" maxlength="200" value="${esc(v || "")}" style="width:${w || 150}px;min-width:${w || 150}px">`, ic = (n, c) => `<i class="bi ${n} rt-ic ${c || ""}"></i>`, anK = anKeyOf;
     box.innerHTML = `<table class="res-tbl"><thead><tr><th class="c1">Associate</th><th class="fn">Full name</th>${showGrp ? "<th>Group</th>" : ""}<th>Onboard</th><th class="an-h">Analysis</th><th>Report to</th><th>Phone</th><th>Address</th><th>Birthday</th>${admin ? "<th>Bank account</th>" : ""}<th>Education</th></tr></thead><tbody>${sorted.map(r => {
       const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><span class="ghl"><i class="tdot" style="background:${hex(g)}"></i>${esc(gn(g))}<small>${cnt[g]}</small></span></th></tr>`) : "";
@@ -2350,7 +2370,7 @@
       const team = tk(r), th = teamHex(team), ed = resTblEdit && canEditRow(r), A = ed && admin;
       const mgr = mgrOf(r), mgrName = mgr ? dn(mgr) : mgrRaw(r).split("@")[0];
       const bday = r.birth && r.birth.getMonth() === now.getMonth(), cp = v => v ? `<i class="bi bi-copy cp2" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
-      const bank = admin ? `<td>${ed ? inp(r, "bankName", r.bankName, 120) + inp(r, "bankAccount", r.bankAccount, 130) : (r.bankName || r.bankAccount ? `<span class="bk">${esc(r.bankName || "")}${r.bankName && r.bankAccount ? " · " : ""}${esc(r.bankAccount || "")}${cp(String(r.bankAccount || "").trim())}</span>` : "")}</td>` : "";
+      const bank = admin ? `<td>${ed ? inp(r, "bankName", r.bankName, 120) + inp(r, "bankAccount", r.bankAccount, 130) : (r.bankName || r.bankAccount ? `<span class="bk">${(r.bankLogo ? `<img class="bk-logo" alt="" src="${esc(imgSrc(r.bankLogo))}" onerror="this.remove()">` : '<i class="bi bi-bank rt-ic"></i>')}${esc(r.bankName || "")}${r.bankName && r.bankAccount ? " · " : ""}${esc(r.bankAccount || "")}${cp(String(r.bankAccount || "").trim())}</span>` : "")}</td>` : "";
       const an = String(r.analysis !== undefined ? r.analysis : (Object.keys(r).filter(k => /^analy[sz]/i.test(k)).map(k => r[k])[0] || "")).trim();
       const hasC = ces !== null && ces !== undefined, shown = sen !== null ? sen : (hasC ? ces : null), diff = sen !== null && hasC && Math.abs(sen - ces) >= 0.1;
       const tip = diff ? "CES service: " + fmtYrs(ces) + "\n" + (r.stints > 1 ? "Overall: " : "Include FPT's service: ") + fmtYrs(sen) : "";
@@ -2358,22 +2378,23 @@
       return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}${A ? inp(r, "account", r.account, 110) : `<b>${esc(r.account || r.name)}</b>`}</span></td><td class="fn">${A ? inp(r, "fullName", curVal(r, "fullName"), 170) : esc(r.name)}</td>${showGrp ? `<td>${A ? inp(r, RES_GROUP_FIELD, r[RES_GROUP_FIELD], 110) : `<span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(gn(team))}</span>`}</td>` : ""}<td>${A ? inp(r, "onboard", dateIn(r.onboard), 100) : ten}</td><td class="an" ${A ? "" : an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${A ? inp(r, anK(r), an, 160) : esc(an)}</td><td>${A ? inp(r, RES_MANAGER_FIELD, mgrRaw(r), 110) : mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : (r.phone ? ic("bi-phone") : "") + esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : (r.address ? ic("bi-geo-alt") : "") + esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${A ? inp(r, "birthday", dateIn(r.birthday), 110) : (r.birth ? ic("bi-cake2", bday ? "bd" : "") + esc(fmtDate(r.birthday)) : "")}</td>${bank}<td>${ed ? inp(r, "education", r.education, 150) : (r.education ? ic("bi-mortarboard") : "") + esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
   }
   async function resTblSave() {
-    const btn = $("resTblSave"); if (btn) { btn.disabled = true; btn.classList.add("busy"); }
+    const btn = $("resTblSave"); if (btn) { btn.disabled = true; btn.classList.add("busy"); } if ($("resTable")) $("resTable").classList.add("saving");
     const rows = {}; document.querySelectorAll("#resTblBody input[data-f]").forEach(i => { (rows[i.dataset.key] = rows[i.dataset.key] || {})[i.dataset.f] = i.value.trim(); });
     let ok = 0, fail = 0;
     try { const accessToken = await getToken();
       for (const key of Object.keys(rows)) {
         const r = RESOURCES.find(x => x.key === key); if (!r || !canEditRow(r)) continue; const v = rows[key];
+        if (!String(r.email || "").trim()) { const w = ["phone", "address", "education", "bankName", "bankAccount", "account", "fullName", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", anKeyOf(r)].some(f => v[f] !== undefined && v[f].trim() !== curVal(r, f).trim()); if (w) { fail++; console.error("No email on row", key); } continue; }
         const adm = isAdminUser(), chg = f => v[f] !== undefined && (f === "onboard" || f === "birthday" ? dateIn(v[f]) !== dateIn(r[f]) : v[f].trim() !== curVal(r, f).trim());
         const adminF = adm ? ["account", "fullName", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", anKeyOf(r)] : [];
         if (!["phone", "address", "education", "bankName", "bankAccount", ...adminF].some(chg)) continue;
         const payload = { phone: v.phone !== undefined ? v.phone : String(r.phone || ""), address: v.address !== undefined ? v.address : String(r.address || ""), education: v.education !== undefined ? v.education : String(r.education || "") };
         if (adm) { const ak = anKeyOf(r); ["account", "fullName", "title", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", "bankName", "bankAccount"].forEach(f => { payload[f] = v[f] !== undefined ? v[f] : curVal(r, f); }); payload.analysis = v[ak] !== undefined ? v[ak] : curVal(r, ak); payload.onboard = dateOut(v.onboard !== undefined ? v.onboard : dateIn(r.onboard), r.onboard); payload.birthday = dateOut(v.birthday !== undefined ? v.birthday : dateIn(r.birthday), r.birthday); }
-        try { await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload)); applyEdit(r, payload); ok++; }
+        try { await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, { targetEmail: String(r.email || "").trim().toLowerCase() }, payload)); applyEdit(r, payload); ok++; }
         catch (err) { fail++; console.error("Update failed", err); } }
     } catch (err) { fail++; }
-    if (fail) { toast("", false, () => resTblSave()); if (btn) { btn.disabled = false; btn.classList.remove("busy"); } if (ok) renderResTableBody(); return; }
-    resTblEdit = false; toast(ok ? "Saved " + ok + " row" + (ok > 1 ? "s" : "") : "No changes", true); renderResTable();
+    if ($("resTable")) $("resTable").classList.remove("saving"); if (fail) { toast("", false, () => resTblSave()); if (btn) { btn.disabled = false; btn.classList.remove("busy"); } if (ok) renderResTableBody(); return; }
+    resTblEdit = false; toast(ok ? "Saved " + ok + " row" + (ok > 1 ? "s" : "") : "No changes", true); if (ok) confetti(); renderResTable();
   }
   function renderResList() {
     const box = $("resItems"); if (resLayout === "table") { renderResTable(); return; }
@@ -2438,7 +2459,7 @@
         </div>${editing && admin ? `<div class="infgrid assoc-adm">${einp("bi-person", "Full name", "rdFull", curVal(r, "fullName"))}${einp("bi-at", "Account", "rdAcc", r.account)}${einp("bi-briefcase", "Title", "rdTitle", r.title)}${einp("bi-circle-fill", "Group / Allocation", "rdGrp", r[RES_GROUP_FIELD])}${einp("bi-person-badge", "Report to", "rdMgr", mgrRaw(r))}${einp("bi-person-plus", "Onboard (yyyy-mm-dd)", "rdOn", dateIn(r.onboard))}${einp("bi-cake2", "Birthday (yyyy-mm-dd)", "rdBirth", dateIn(r.birthday))}</div>` : ""}${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
           <div class="inf"><i class="bi bi-people"></i><div><small>Group / Allocation</small><div class="v">${grp ? `<span class="gdot" style="background:${teamHex(grp)}"></span>${esc(gn(grp))}` : "-"}</div></div></div>
-          <div class="inf"><i class="bi bi-person-badge"></i><div><small>Report to</small><div class="v rt-v">${mgrName ? (mgr ? rav(mgr, 22).replace(/ data-tip="[^"]*"/, "") : '<i class="bi bi-person-circle rt-pc"></i>') + esc(mgrName) : "-"}</div></div></div>
+          <div class="inf"><span class="rt-ico">${mgr ? rav(mgr, 30).replace(/ data-tip="[^"]*"/, "") : '<i class="bi bi-person-badge"></i>'}</span><div><small>Report to</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
         </div>
         ${peers.length ? `<div class="orgblock"><div class="t">Other people also in ${esc(gn(grp))} (${peers.length})</div>${avatarRow(peers, 14)}</div>` : ""}
         ${reports.length ? `<div class="orgblock"><div class="t">Other people also reporting to ${esc(mgrName)} (${reports.length})</div>${avatarRow(reports, 14)}</div>` : ""}
@@ -3211,11 +3232,12 @@
     const payload = { phone: vals.phone, address: vals.address, education: vals.education };
     if (isAdminUser() && $("rdFull")) { Object.assign(payload, { fullName: $("rdFull").value.trim(), account: $("rdAcc").value.trim(), title: $("rdTitle").value.trim(), [RES_GROUP_FIELD]: $("rdGrp").value.trim(), [RES_MANAGER_FIELD]: $("rdMgr").value.trim(), onboard: dateOut($("rdOn").value, r.onboard), birthday: dateOut($("rdBirth").value, r.birthday), bankName: $("rdBank").value.trim(), bankAccount: $("rdAcct").value.trim(), analysis: curVal(r, anKeyOf(r)) }); Object.assign(vals, payload); }
     if (bkChanged) { vals.bankName = $("rdBank").value.trim(); vals.bankAccount = $("rdAcct").value.trim(); payload.bankName = vals.bankName; payload.bankAccount = vals.bankAccount; }
-    sv.disabled = true; sv.classList.add("busy");
+    if (!String(r.email || "").trim()) { toast("This associate has no email, cannot save", false, null, 1); return; }
+    sv.disabled = true; sv.classList.add("busy"); $("resDetail").classList.add("saving");
     try {
-      const accessToken = await getToken(); await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload));
-      applyEdit(r, vals); resEdit = false; toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true);
-    } catch (err) { console.error("Update failed", err); toast("", false, () => sv.click()); sv.disabled = false; sv.classList.remove("busy"); return; }
+      const accessToken = await getToken(); await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, { targetEmail: String(r.email || "").trim().toLowerCase() }, payload));
+      applyEdit(r, vals); resEdit = false; toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true); confetti();
+    } catch (err) { console.error("Update failed", err); toast("", false, () => sv.click()); sv.disabled = false; sv.classList.remove("busy"); $("resDetail").classList.remove("saving"); return; }
     renderResDetail(); renderResList();
   });
   function renderResources() {
