@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v145)</title>
+<title>Leave Request Portal (v146)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -944,6 +944,7 @@
   .oc-row { display:flex; align-items:flex-start; gap:70px; } .oc-main { flex:none; } .oc-is { position:relative; display:flex; gap:90px; flex:none; padding-left:30px; border-left:1px dashed var(--border); } .oc-isc { display:flex; flex-direction:column; gap:6px; } .oc-is .oc-n { position:relative; z-index:1; } .oc-sv { position:absolute; left:0; top:0; z-index:0; pointer-events:none; overflow:visible; } .oc-sv path { fill:none; stroke:var(--lc); stroke-width:1.4; }
   .oc-or { margin-top:30px; padding-top:14px; border-top:1px dashed var(--border); } .oc-orw { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
+  .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 </style>
 </head>
 <body class="loading boot">
@@ -1228,8 +1229,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v145";
-  const APP_BUILD = "2026-12-23g";
+  const APP_VERSION = "v146";
+  const APP_BUILD = "2026-12-23h";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -3044,7 +3045,7 @@
     nodes.forEach(n => n.kids.sort(srt));
     const all = [...nodes.values()].sort(srt);
     const isl = all.filter(n => grpRank(grp(n)) === 6 && !n.kids.length && !n.r.stub), isSet = new Set(isl);
-    const bpl = all.filter(n => grpRank(grp(n)) === 5 && !n.kids.length && !n.r.stub && n.p && !isSet.has(n)), bSet = new Set(bpl);
+    const bpl = [], bSet = new Set(bpl);
     [...isl, ...bpl].forEach(n => { if (n.p) n.p.kids = n.p.kids.filter(k => k !== n); });
     const refd = new Set([...isl, ...bpl].map(n => n.p && n.p.key));
     const blocks = [{ k: "IS", c: "#4b5563", list: isl }, { k: bpl.length ? grp(bpl[0]) : "BA/PM/SM", c: bpl.length ? teamHex(grp(bpl[0])) : "#3b82f6", list: bpl }].filter(b => b.list.length);
@@ -3053,7 +3054,7 @@
   function renderChart(box) {
     const { roots, orphans, isl, blocks, grp } = ocBuild();
     const card = (n, at) => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" ${at || ""} style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(dn(r))}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
-    const leafCol = ls => '<div class="oc-col">' + ls.map(n => card(n)).join("") + "</div>";
+    const leafCol = ls => { const gs = {}; ls.forEach(n => (gs[grp(n) || "-"] = gs[grp(n) || "-"] || []).push(n)); return '<div class="oc-cols">' + Object.keys(gs).sort((a, b) => grpRank(a) - grpRank(b) || a.localeCompare(b)).map(g => `<div class="oc-col"><div class="oc-gh" style="--tc:${teamHex(g)}">${esc(g)}<small>${gs[g].length}</small></div>${gs[g].map(n => card(n)).join("")}</div>`).join("") + "</div>"; };
     const blk = b => { const mgrs = [], mi = new Set(); b.list.forEach(n => { if (n.p && !mi.has(n.p.key)) { mi.add(n.p.key); mgrs.push(n.p); } });
       return `<div class="oc-is"><svg class="oc-sv"></svg><div class="oc-isc"><div class="oc-gh" style="--tc:${b.c}">${esc(b.k)}<small>${b.list.length}</small></div>${b.list.map(n => card(n, `data-ie="1" data-mg="${esc(n.p ? n.p.key : "")}"`)).join("")}</div><div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mgrs.length}</small></div>${mgrs.map(n => card(n, `data-im="${esc(n.key)}"`)).join("")}</div></div>`; };
     const isHtml = blocks.length ? '<div class="oc-blks">' + blocks.map(blk).join("") + "</div>" : "";
