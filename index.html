@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v149)</title>
+<title>Leave Request Portal (v150)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v149 */
+  /* v150 */
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
   .res-tbl .rt-ic { margin-right:7px; color:var(--muted); font-size:13px; vertical-align:-1px; } .res-tbl .rt-ic.bd { color:#ec4899; }
   .res-tbl td .rt-in { width:auto; display:inline-block; vertical-align:middle; } .res-tbl tr.ed td.an { overflow:visible; max-width:none !important; }
@@ -1252,8 +1252,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v149";
-  const APP_BUILD = "2026-12-23k";
+  const APP_VERSION = "v150";
+  const APP_BUILD = "2026-12-23l";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2368,8 +2368,7 @@
         const adminF = adm ? ["account", "fullName", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", anKeyOf(r)] : [];
         if (!["phone", "address", "education", "bankName", "bankAccount", ...adminF].some(chg)) continue;
         const payload = { phone: v.phone !== undefined ? v.phone : String(r.phone || ""), address: v.address !== undefined ? v.address : String(r.address || ""), education: v.education !== undefined ? v.education : String(r.education || "") };
-        if (adm && (chg("bankName") || chg("bankAccount"))) { payload.bankName = v.bankName !== undefined ? v.bankName : String(r.bankName || ""); payload.bankAccount = v.bankAccount !== undefined ? v.bankAccount : String(r.bankAccount || ""); }
-        adminF.forEach(f => { if (chg(f)) payload[f] = v[f]; });
+        if (adm) { const ak = anKeyOf(r); ["account", "fullName", "title", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", "bankName", "bankAccount"].forEach(f => { payload[f] = v[f] !== undefined ? v[f] : curVal(r, f); }); payload.analysis = v[ak] !== undefined ? v[ak] : curVal(r, ak); }
         try { await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload)); applyEdit(r, payload); ok++; }
         catch (err) { fail++; console.error("Update failed", err); } }
     } catch (err) { fail++; }
@@ -3208,7 +3207,7 @@
     const vals = { phone: $("rdPhone").value.trim(), address: $("rdAddr").value.trim(), education: $("rdEdu").value.trim() };
     const bkChanged = isAdminUser() && $("rdBank") && ($("rdBank").value.trim() !== String(r.bankName || "").trim() || $("rdAcct").value.trim() !== String(r.bankAccount || "").trim());
     const payload = { phone: vals.phone, address: vals.address, education: vals.education };
-    if (isAdminUser() && $("rdFull")) { const m = { fullName: $("rdFull").value.trim(), account: $("rdAcc").value.trim(), title: $("rdTitle").value.trim(), [RES_GROUP_FIELD]: $("rdGrp").value.trim(), [RES_MANAGER_FIELD]: $("rdMgr").value.trim(), onboard: $("rdOn").value.trim(), birthday: $("rdBirth").value.trim() }; Object.keys(m).forEach(f => { if (m[f] !== curVal(r, f).trim()) { vals[f] = m[f]; payload[f] = m[f]; } }); }
+    if (isAdminUser() && $("rdFull")) { Object.assign(payload, { fullName: $("rdFull").value.trim(), account: $("rdAcc").value.trim(), title: $("rdTitle").value.trim(), [RES_GROUP_FIELD]: $("rdGrp").value.trim(), [RES_MANAGER_FIELD]: $("rdMgr").value.trim(), onboard: $("rdOn").value.trim(), birthday: $("rdBirth").value.trim(), bankName: $("rdBank").value.trim(), bankAccount: $("rdAcct").value.trim(), analysis: curVal(r, anKeyOf(r)) }); Object.assign(vals, payload); }
     if (bkChanged) { vals.bankName = $("rdBank").value.trim(); vals.bankAccount = $("rdAcct").value.trim(); payload.bankName = vals.bankName; payload.bankAccount = vals.bankAccount; }
     sv.disabled = true; sv.classList.add("busy");
     try {
