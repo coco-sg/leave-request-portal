@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v142)</title>
+<title>Leave Request Portal (v143)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1227,8 +1227,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v142";
-  const APP_BUILD = "2026-12-23d";
+  const APP_VERSION = "v143";
+  const APP_BUILD = "2026-12-23e";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2311,7 +2311,7 @@
       const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><span class="ghl"><i class="tdot" style="background:${hex(g)}"></i>${esc(g)}<small>${cnt[g]}</small></span></th></tr>`) : "";
       const ces = r.cesLast !== undefined && r.cesLast !== null ? r.cesLast : cesOf(r); let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
       const team = tk(r), th = teamHex(team), ed = resTblEdit && canEditRow(r);
-      const mgr = mgrOf(r), mgrName = mgr ? mgr.name : mgrRaw(r);
+      const mgr = mgrOf(r), mgrName = mgr ? (mgr.account || mgr.name) : mgrRaw(r).split("@")[0];
       const bday = r.birth && r.birth.getMonth() === now.getMonth(), cp = v => v ? `<i class="bi bi-copy cp2" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
       const bank = admin ? `<td>${ed ? inp(r, "bankName", r.bankName, 120) + inp(r, "bankAccount", r.bankAccount, 130) : (r.bankName || r.bankAccount ? `<span class="bk">${esc(r.bankName || "")}${r.bankName && r.bankAccount ? " · " : ""}${esc(r.bankAccount || "")}${cp(String(r.bankAccount || "").trim())}</span>` : "")}</td>` : "";
       const an = String(r.analysis !== undefined ? r.analysis : (Object.keys(r).filter(k => /^analy[sz]/i.test(k)).map(k => r[k])[0] || "")).trim();
@@ -2377,7 +2377,7 @@
     const bm = r.birth ? r.birth.getMonth() : -1;
     const bdays = bm < 0 ? [] : RESOURCES.filter(x => x !== r && x.birth && x.birth.getMonth() === bm && !isLeftNow(x));
     const bmName = bm < 0 ? "" : r.birth.toLocaleDateString("en-US", { month: "short" });
-    const grp = String(r[RES_GROUP_FIELD] || "").trim(), mgr = mgrOf(r), mgrName = mgr ? mgr.name : mgrRaw(r);
+    const grp = String(r[RES_GROUP_FIELD] || "").trim(), mgr = mgrOf(r), mgrName = mgr ? (mgr.account || mgr.name) : mgrRaw(r).split("@")[0];
     const peers = grp ? RESOURCES.filter(x => x !== r && String(x[RES_GROUP_FIELD] || "").trim() === grp && !isLeftNow(x)) : [];
     const reports = mgrName ? RESOURCES.filter(x => x !== r && mgrKey(x) === mgrKey(r) && !isLeftNow(x)) : [];
     box.innerHTML = `
@@ -2393,7 +2393,7 @@
         </div>${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
           ${inf("bi-people", "Group / Allocation", grp)}
-          <div class="inf"><i class="bi bi-person-badge"></i><div><small>Manager / Coach</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
+          <div class="inf"><i class="bi bi-person-badge"></i><div><small>Report to</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
         </div>
         ${peers.length ? `<div class="orgblock"><div class="t">Other people also in ${esc(grp)} (${peers.length})</div>${avatarRow(peers, 14)}</div>` : ""}
         ${reports.length ? `<div class="orgblock"><div class="t">Other people also reporting to ${esc(mgrName)} (${reports.length})</div>${avatarRow(reports, 14)}</div>` : ""}
