@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v144)</title>
+<title>Leave Request Portal (v145)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -943,6 +943,7 @@
   .oc-col { display:flex; flex-direction:column; gap:6px; } .oc-gh small { font-weight:700; opacity:.7; } .oc-gh { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; margin:4px 0 0; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; } .oc-gh::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--tc); }
   .oc-row { display:flex; align-items:flex-start; gap:70px; } .oc-main { flex:none; } .oc-is { position:relative; display:flex; gap:90px; flex:none; padding-left:30px; border-left:1px dashed var(--border); } .oc-isc { display:flex; flex-direction:column; gap:6px; } .oc-is .oc-n { position:relative; z-index:1; } .oc-sv { position:absolute; left:0; top:0; z-index:0; pointer-events:none; overflow:visible; } .oc-sv path { fill:none; stroke:var(--lc); stroke-width:1.4; }
   .oc-or { margin-top:30px; padding-top:14px; border-top:1px dashed var(--border); } .oc-orw { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
 </style>
 </head>
 <body class="loading boot">
@@ -1227,8 +1228,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v144";
-  const APP_BUILD = "2026-12-23f";
+  const APP_VERSION = "v145";
+  const APP_BUILD = "2026-12-23g";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -3043,25 +3044,29 @@
     nodes.forEach(n => n.kids.sort(srt));
     const all = [...nodes.values()].sort(srt);
     const isl = all.filter(n => grpRank(grp(n)) === 6 && !n.kids.length && !n.r.stub), isSet = new Set(isl);
-    isl.forEach(n => { if (n.p) n.p.kids = n.p.kids.filter(k => k !== n); });
-    return { roots: all.filter(n => !n.p && n.kids.length), orphans: all.filter(n => !n.p && !n.kids.length && !n.r.stub && !isSet.has(n)), isl, grp };
+    const bpl = all.filter(n => grpRank(grp(n)) === 5 && !n.kids.length && !n.r.stub && n.p && !isSet.has(n)), bSet = new Set(bpl);
+    [...isl, ...bpl].forEach(n => { if (n.p) n.p.kids = n.p.kids.filter(k => k !== n); });
+    const refd = new Set([...isl, ...bpl].map(n => n.p && n.p.key));
+    const blocks = [{ k: "IS", c: "#4b5563", list: isl }, { k: bpl.length ? grp(bpl[0]) : "BA/PM/SM", c: bpl.length ? teamHex(grp(bpl[0])) : "#3b82f6", list: bpl }].filter(b => b.list.length);
+    return { roots: all.filter(n => !n.p && n.kids.length), orphans: all.filter(n => !n.p && !n.kids.length && !n.r.stub && !isSet.has(n) && !bSet.has(n) && !refd.has(n.key)), isl, blocks, grp };
   }
   function renderChart(box) {
-    const { roots, orphans, isl, grp } = ocBuild();
+    const { roots, orphans, isl, blocks, grp } = ocBuild();
     const card = (n, at) => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" ${at || ""} style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(dn(r))}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
     const leafCol = ls => '<div class="oc-col">' + ls.map(n => card(n)).join("") + "</div>";
-    const mgrs = [], mi = new Set(); isl.forEach(n => { if (n.p && !mi.has(n.p.key)) { mi.add(n.p.key); mgrs.push(n.p); } });
-    const isHtml = isl.length ? `<div class="oc-is" id="ocIs"><svg class="oc-sv" id="ocSv"></svg><div class="oc-isc"><div class="oc-gh" style="--tc:#4b5563">IS<small>${isl.length}</small></div>${isl.map(n => card(n, `data-ie="1" data-mg="${esc(n.p ? n.p.key : "")}"`)).join("")}</div><div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mgrs.length}</small></div>${mgrs.map(n => card(n, `data-im="${esc(n.key)}"`)).join("")}</div></div>` : "";
+    const blk = b => { const mgrs = [], mi = new Set(); b.list.forEach(n => { if (n.p && !mi.has(n.p.key)) { mi.add(n.p.key); mgrs.push(n.p); } });
+      return `<div class="oc-is"><svg class="oc-sv"></svg><div class="oc-isc"><div class="oc-gh" style="--tc:${b.c}">${esc(b.k)}<small>${b.list.length}</small></div>${b.list.map(n => card(n, `data-ie="1" data-mg="${esc(n.p ? n.p.key : "")}"`)).join("")}</div><div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mgrs.length}</small></div>${mgrs.map(n => card(n, `data-im="${esc(n.key)}"`)).join("")}</div></div>`; };
+    const isHtml = blocks.length ? '<div class="oc-blks">' + blocks.map(blk).join("") + "</div>" : "";
     const tree = n => { const br = n.kids.filter(k => k.kids.length), lv = n.kids.filter(k => !k.kids.length), shut = OC.closed.has(n.key);
       return card(n) + (n.kids.length ? `<button type="button" class="oc-tg" data-k="${esc(n.key)}" aria-label="Toggle reports">${shut ? "+" : "-"} ${n.kids.length}</button>` : "") +
         (n.kids.length && !shut ? "<ul>" + br.map(k => "<li>" + tree(k) + "</li>").join("") + (lv.length ? '<li class="oc-lv">' + leafCol(lv) + "</li>" : "") + "</ul>" : ""); };
     const legend = [...new Set(RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r)).map(r => String(r[RES_GROUP_FIELD] || "").trim()).filter(Boolean))].sort((a, b) => grpRank(a) - grpRank(b)).map(g => `<span><i class="tdot" style="background:${teamHex(g)}"></i>${esc(g)}</span>`).join("");
     box.innerHTML = `<div class="oc-bar"><div class="oc-lg">${legend}</div><div class="oc-zm"><button type="button" data-z="hand" class="${OC.hand ? "on" : ""}" aria-label="Pan" data-tip="Drag to move"><i class="bi bi-hand-index-thumb"></i></button><button type="button" data-z="-" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button><button type="button" data-z="0" aria-label="Fit"><i class="bi bi-arrows-angle-contract"></i></button><button type="button" data-z="+" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button></div></div>` +
-      `<div class="oc" id="ocIn"><div class="oc-row"><div class="oc-main">${roots.length ? "<ul>" + roots.map(n => "<li>" + tree(n) + "</li>").join("") + "</ul>" : (isl.length ? "" : '<div class="empty">No Report to data yet</div>')}</div>${isHtml}</div>` +
+      `<div class="oc" id="ocIn"><div class="oc-row"><div class="oc-main">${roots.length ? "<ul>" + roots.map(n => "<li>" + tree(n) + "</li>").join("") + "</ul>" : (blocks.length ? "" : '<div class="empty">No Report to data yet</div>')}</div>${isHtml}</div>` +
       (orphans.length ? `<div class="oc-or"><div class="oc-gh" style="--tc:#a8a29e">No Report to (${orphans.length})</div><div class="oc-orw">${orphans.map(n => card(n)).join("")}</div></div>` : "") + "</div>";
     ocLines(); ocZoom(OC.fit !== ymd(new Date()) ? "fit" : null);
   }
-  function ocLines() { const b = $("ocIs"), sv = $("ocSv"); if (!b || !sv) return; sv.setAttribute("width", b.offsetWidth); sv.setAttribute("height", b.offsetHeight); let d = ""; b.querySelectorAll("[data-ie]").forEach(l => { const r = b.querySelector('[data-im="' + CSS.escape(l.dataset.mg) + '"]'); if (!r) return; const x1 = l.offsetLeft + l.offsetWidth, y1 = l.offsetTop + l.offsetHeight / 2, x2 = r.offsetLeft, y2 = r.offsetTop + r.offsetHeight / 2, mx = (x1 + x2) / 2; d += "M" + x1 + " " + y1 + "C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2; }); sv.innerHTML = '<path d="' + d + '"/>'; }
+  function ocLines() { document.querySelectorAll(".oc-is").forEach(b => { const sv = b.querySelector(".oc-sv"); if (!sv) return; sv.setAttribute("width", b.offsetWidth); sv.setAttribute("height", b.offsetHeight); let d = ""; b.querySelectorAll("[data-ie]").forEach(l => { const r = b.querySelector('[data-im="' + CSS.escape(l.dataset.mg) + '"]'); if (!r) return; const x1 = l.offsetLeft + l.offsetWidth, y1 = l.offsetTop + l.offsetHeight / 2, x2 = r.offsetLeft, y2 = r.offsetTop + r.offsetHeight / 2, mx = (x1 + x2) / 2; d += "M" + x1 + " " + y1 + "C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2; }); sv.innerHTML = '<path d="' + d + '"/>'; }); }
   function ocZoom(m) {
     const box = $("resOrg"), el = $("ocIn"); if (!el) return;
     if (m === "fit") { OC.fit = ymd(new Date()); el.style.zoom = 1; const w = el.scrollWidth, cw = box.clientWidth - 8; OC.z = w > cw ? Math.max(.45, Math.floor(cw / w * 100) / 100) : 1; }
