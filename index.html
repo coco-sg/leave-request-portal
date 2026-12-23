@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v159)</title>
+<title>Leave Request Portal (v161)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v159 */
+  /* v161 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -957,10 +957,10 @@
   .actions { justify-content:flex-end; } .rd-act { justify-content:flex-end; }
   .balrow li i.qi { display:inline-block; width:20px; height:20px; line-height:20px; font-size:16px; text-align:center; vertical-align:-5px; margin-right:6px; color:#a78bfa; }
   .p-bal.fx .pct b, .p-bal.fx .balrow .big, .p-bal.fx .balrow li b { color:transparent !important; border-radius:6px; background:linear-gradient(100deg, color-mix(in srgb, var(--text) 7%, transparent) 30%, color-mix(in srgb, var(--text) 18%, transparent) 50%, color-mix(in srgb, var(--text) 7%, transparent) 70%); background-size:200% 100%; animation:shimmer 1.3s linear infinite; }
-  #tsExport { display:inline-flex; align-items:center; gap:6px; } @media (max-width: 760px) { #tsExport { display:none !important; } }
+  #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v159 */
+  /* v161 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v159 spacing */
+  /* v161 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1001,6 +1001,16 @@
   .dsp-st { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:800; white-space:nowrap; } .dsp-st.open { color:#b45309; background:color-mix(in srgb,#f59e0b 20%,transparent); } .dsp-st.review { color:#2563eb; background:color-mix(in srgb,#3b82f6 18%,transparent); } .dsp-st.done { color:#15803d; background:color-mix(in srgb,#22c55e 18%,transparent); } .dsp-st.rej { color:#b91c1c; background:color-mix(in srgb,#ef4444 16%,transparent); }
   .dsp-empty { padding:34px 16px; text-align:center; font-size:13px; } .dsp-empty i { display:block; font-size:26px; margin-bottom:8px; opacity:.7; }
   @media (max-width:700px) { .dsp-tbl thead { display:none; } .dsp-tbl, .dsp-tbl tbody, .dsp-tbl tr, .dsp-tbl td { display:block; } .dsp-tbl tr { padding:8px 4px; border-bottom:1px solid var(--border); } .dsp-tbl td { border:0; padding:3px 10px; } .dsp-tbl td::before { content:attr(data-l); display:block; font-size:10px; font-weight:800; text-transform:uppercase; color:var(--muted); } .dsp-tbl .dsp-d { max-width:none; } }
+  @media (max-width: 700px) {
+    .rt-by button .tx, .ts-right .seg button .tx, .rt-act .btn .tx { display:none; } .rt-by button, .ts-right .seg button { padding:0 12px !important; font-size:14px; } .rt-act .btn { padding:0 12px; min-width:0; } .rt-act .btn i { margin:0; font-size:15px; }
+    .rt-bar { gap:8px; } .rt-bar .rt-by { order:1; } .rt-bar .rt-rf { order:2; flex:1 1 150px; min-width:0; overflow-x:auto; scrollbar-width:none; } .rt-bar .rt-rf::-webkit-scrollbar { display:none; } .rt-bar .rt-rf button { padding:0 9px; flex:none; }
+    .rt-bar .rt-q { order:3; flex:1 1 60%; min-width:0; } .rt-bar .rt-act { order:4; display:flex; gap:6px; }
+    .res-tbl { font-size:12px; } .res-tbl th, .res-tbl td { padding:6px 7px; } .res-tbl td.c1 .who b { max-width:92px; overflow:hidden; text-overflow:ellipsis; display:inline-block; white-space:nowrap; } .res-tbl td.c1 .who { gap:7px; }
+    .res-tbl th.c1, .res-tbl td.c1 { max-width:150px; } .res-table { padding:12px; gap:10px; }
+    .res-detail .infgrid:has(.rd-in) { grid-template-columns:1fr !important; } .res-detail .assoc.hasbank { grid-template-columns:1fr !important; } .res-detail .assoc-bank:has(.rd-in) { grid-template-columns:1fr !important; } .res-detail .rd-in { width:100%; box-sizing:border-box; min-width:0; } .res-detail .inf:has(.rd-in) > div { flex:1; min-width:0; }
+  }
+  .btn.busy { pointer-events:none; } .btn.busy > i { animation:spin .8s linear infinite; }
+  #resDetail.saving, #resTable.saving { position:relative; } #resDetail.saving::after, #resTable.saving::before { content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:3px solid color-mix(in srgb, var(--accent) 25%, transparent); border-top-color:var(--accent); animation:spin .8s linear infinite; z-index:60; }
 </style>
 </head>
 <body class="loading boot">
@@ -1163,7 +1173,7 @@
           <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
         </div>
       </div>
-      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><div class="ts-right"><button type="button" class="ts-btn" id="tsExport" data-tip="Export to Excel" aria-label="Export to Excel"><i class="bi bi-file-earmark-excel"></i><span>Export</span></button><div class="seg" id="tsView" role="tablist" aria-label="Group by"><button type="button" data-v="group" class="on">Group</button><button type="button" data-v="role">Role</button></div><span class="ts-chip" id="tsChip"></span></div></div>
+      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><div class="ts-right"><button type="button" class="ts-btn" id="tsExport" data-tip="Export to Excel" aria-label="Export to Excel"><i class="bi bi-file-earmark-excel"></i><span>Export</span></button><div class="seg" id="tsView" role="tablist" aria-label="Group by"><button type="button" data-v="group" class="on" aria-label="Group" data-tip="Group"><i class="bi bi-people-fill"></i><span class="tx">Group</span></button><button type="button" data-v="role" aria-label="Role" data-tip="Role"><i class="bi bi-person-badge-fill"></i><span class="tx">Role</span></button></div><span class="ts-chip" id="tsChip"></span></div></div>
       <div class="ts-wrap" id="tsWrap"><div class="skel" role="status" aria-label="Loading"><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div></div></div>
       <div class="ts-sum" id="tsSum"></div>
     </div>
@@ -1303,8 +1313,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v159";
-  const APP_BUILD = "2026-12-23u";
+  const APP_VERSION = "v161";
+  const APP_BUILD = "2026-12-23w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1379,6 +1389,20 @@
   let toastT;
   let toastRetry = null;
 
+    /* Timesheet export button on mobile: only show when the toolbar does not wrap */
+  (() => {
+    const fit = () => {
+      const b = $("tsExport"), lg = $("tsLegend"), rt = b && b.parentElement; if (!b || !lg || !rt || !rt.offsetParent) return;
+      const wrapped = () => rt.offsetTop >= lg.offsetTop + lg.offsetHeight - 2;
+      b.classList.remove("nofit"); if (innerWidth > 760) return;
+      b.classList.add("nofit"); const base = wrapped(); b.classList.remove("nofit");
+      if (!base && wrapped()) b.classList.add("nofit");
+    };
+    let lw = 0; const run = () => { const w = innerWidth + "|" + ($("tsLegend") ? $("tsLegend").childElementCount : 0); if (w !== lw) { lw = w; fit(); } };
+    addEventListener("resize", () => { lw = 0; run(); }); addEventListener("orientationchange", () => setTimeout(() => { lw = 0; run(); }, 200));
+    if (window.ResizeObserver) new ResizeObserver(run).observe(document.body);
+    setInterval(run, 1500);
+  })();
   /* Copy: works inside Teams iframe (execCommand first, Clipboard API as fallback) */
   function copyText(t) {
     t = String(t || ""); let ok = false;
@@ -2430,14 +2454,14 @@
     const pn = $("resTable"); if (!pn) return;
     if (!resLoaded) { pn.innerHTML = skel("rows", 10); return; }
     if (!pn.querySelector("#resTblBody")) {
-      pn.innerHTML = `<div class="rt-bar"><div class="seg rt-by" id="resTblBy"><button type="button" data-by="group">Group</button><button type="button" data-by="role">Role</button><button type="button" data-by="onboard">Onboard</button></div><div class="seg rt-rf" id="resTblRole"><button type="button" data-rf="">All</button>${ROLE_FILTERS.map(x => `<button type="button" data-rf="${x}">${x === "BA" ? "BA/PM" : x}</button>`).join("")}</div><div class="res-search rt-q"><i class="bi bi-search"></i><input class="ctl" id="resTblQ" type="search" placeholder="Filter by name, group, phone..." autocomplete="off"></div><div class="rt-act" id="resTblAct"></div></div><div class="rt-wrap" id="resTblBody"></div>`;
+      pn.innerHTML = `<div class="rt-bar"><div class="seg rt-by" id="resTblBy"><button type="button" data-by="group" aria-label="Group" data-tip="Group"><i class="bi bi-people-fill"></i><span class="tx">Group</span></button><button type="button" data-by="role" aria-label="Role" data-tip="Role"><i class="bi bi-person-badge-fill"></i><span class="tx">Role</span></button><button type="button" data-by="onboard" aria-label="Onboard" data-tip="Onboard"><i class="bi bi-calendar-event-fill"></i><span class="tx">Onboard</span></button></div><div class="seg rt-rf" id="resTblRole"><button type="button" data-rf="">All</button>${ROLE_FILTERS.map(x => `<button type="button" data-rf="${x}">${x === "BA" ? "BA/PM" : x}</button>`).join("")}</div><div class="res-search rt-q"><i class="bi bi-search"></i><input class="ctl" id="resTblQ" type="search" placeholder="Filter by name, group, phone..." autocomplete="off"></div><div class="rt-act" id="resTblAct"></div></div><div class="rt-wrap" id="resTblBody"></div>`;
       $("resTblQ").oninput = e => { resTblQ = e.target.value; renderResTableBody(); };
     }
     pn.classList.toggle("editing", resTblEdit);
     pn.querySelectorAll("#resTblBy button").forEach(b => b.classList.toggle("on", b.dataset.by === resTblBy));
     pn.querySelectorAll("#resTblRole button").forEach(b => b.classList.toggle("on", b.dataset.rf === resTblRole));
     const any = RESOURCES.some(r => isCurrent(r) && canEditRow(r));
-    $("resTblAct").innerHTML = !any ? "" : resTblEdit ? '<button type="button" class="btn primary" id="resTblSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="resTblCancel">Cancel</button>' : `<button type="button" class="btn" id="resTblEditBtn"><i class="bi bi-pencil-fill"></i>Edit${isAdminUser() ? "" : " my row"}</button>`;
+    $("resTblAct").innerHTML = !any ? "" : resTblEdit ? '<button type="button" class="btn primary" id="resTblSave" aria-label="Save"><i class="bi bi-check-lg"></i><span class="tx">Save</span></button><button type="button" class="btn" id="resTblCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i><span class="tx">Cancel</span></button>' : `<button type="button" class="btn" id="resTblEditBtn" aria-label="Edit"><i class="bi bi-pencil-fill"></i><span class="tx">Edit${isAdminUser() ? "" : " my row"}</span></button>`;
     renderResTableBody();
   }
   function renderResTableBody() {
@@ -3376,9 +3400,9 @@
     sv.disabled = true; sv.classList.add("busy"); $("resDetail").classList.add("saving");
     try {
       const accessToken = await getToken(); await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, { targetEmail: String(r.email || "").trim().toLowerCase() }, payload));
-      applyEdit(r, vals); resEdit = false; toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true); confetti();
+      applyEdit(r, vals); resEdit = false; $("resDetail").classList.remove("saving"); toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true); confetti();
     } catch (err) { console.error("Update failed", err); toast("", false, () => sv.click()); sv.disabled = false; sv.classList.remove("busy"); $("resDetail").classList.remove("saving"); return; }
-    renderResDetail(); renderResList();
+    renderResDetail(); renderResList(); renderKpis(); try { renderOrg(); } catch (_) {}
   });
   function renderResources() {
     renderKpis(); renderResList(); renderResDetail(); renderOrg(); if (typeof tsRender === "function") tsRender();
