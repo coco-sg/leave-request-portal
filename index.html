@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v139)</title>
+<title>Leave Request Portal (v140)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -940,7 +940,7 @@
   .oc-n { display:flex; align-items:center; gap:8px; width:196px; box-sizing:border-box; padding:7px 9px; border:1px solid var(--border); border-left:4px solid var(--tc, var(--accent)); border-radius:12px; background:var(--input); text-align:left; cursor:default; } .oc-n.org-m { cursor:pointer; } .oc-n.org-m:hover { border-color:var(--tc, var(--accent)); background:var(--glass-strong); }
   .oc-t { min-width:0; } .oc-t b { display:block; font-size:12.5px; font-weight:800; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .oc-t small { display:block; font-size:10.5px; color:var(--muted); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .oc-tg { margin-top:4px; height:20px; min-width:34px; padding:0 8px; border:1px solid var(--border); border-radius:999px; background:var(--pop); color:var(--muted); font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; position:relative; z-index:1; } .oc-tg:hover { color:var(--text); }
-  .oc-col { display:flex; flex-direction:column; gap:6px; } .oc-gh { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; margin:4px 0 0; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; } .oc-gh::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--tc); }
+  .oc-col { display:flex; flex-direction:column; gap:6px; } .oc-gh small { font-weight:700; opacity:.7; } .oc-gh { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; margin:4px 0 0; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; } .oc-gh::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--tc); }
   .oc-or { margin-top:30px; padding-top:14px; border-top:1px dashed var(--border); } .oc-orw { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 </style>
 </head>
@@ -1226,8 +1226,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v139";
-  const APP_BUILD = "2026-12-23a";
+  const APP_VERSION = "v140";
+  const APP_BUILD = "2026-12-23b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2095,7 +2095,15 @@
   const RES_GROUP_FIELD = "allocation", RES_MANAGER_FIELD = "vegaCoach";
   const mgrRaw = r => String(r[RES_MANAGER_FIELD] || "").trim();
   const STUBS = {}, MAIL_DOM = "@ces-ltd.com";
-  const mgrStub = v => { if (!/^[a-z0-9._-]+$/.test(v)) return null; const em = v + MAIL_DOM; let st = STUBS[em]; if (!st) { st = STUBS[em] = { name: v, account: v, email: em, key: em, title: "", stub: true, photoSrc: phGet(em) }; if (!st.photoSrc && !PH.off && !PH.q.includes(em)) { PH.q.push(em); phPump(); } } return st; };
+  const NM = { k: "lrp_names_v1", c: {} }; try { NM.c = JSON.parse(localStorage.getItem(NM.k) || "{}") || {}; } catch (_) { NM.c = {}; }
+  async function stubName(st) {
+    const c = NM.c[st.email]; if (c && Date.now() - c[0] < 7 * 864e5) { if (c[1]) st.name = c[1]; return; }
+    if (PH.off) return; const t = await phToken(); if (!t) return;
+    try { const r = await fetch("https://graph.microsoft.com/v1.0/users/" + encodeURIComponent(st.email) + "?$select=displayName", { headers: { Authorization: "Bearer " + t } }); if (r.status === 404) { NM.c[st.email] = [Date.now(), ""]; return; } if (!r.ok) return; const j = await r.json(); if (!j.displayName) return;
+      st.name = j.displayName; NM.c[st.email] = [Date.now(), j.displayName]; try { localStorage.setItem(NM.k, JSON.stringify(NM.c)); } catch (_) {}
+      if (typeof resTab !== "undefined") { if (resTab === "chart") renderChart($("resOrg")); else if (resTab === "dir") { renderResDetail(); if (resLayout === "table") renderResTable(); } } } catch (_) {}
+  }
+  const mgrStub = v => { if (!/^[a-z0-9._-]+$/.test(v)) return null; const em = v + MAIL_DOM; let st = STUBS[em]; if (!st) { st = STUBS[em] = { name: v, account: v, email: em, key: em, title: "", stub: true, photoSrc: phGet(em) }; if (!st.photoSrc && !PH.off && !PH.q.includes(em)) { PH.q.push(em); phPump(); } const nc = NM.c[em]; if (nc && nc[1]) st.name = nc[1]; setTimeout(() => stubName(st), 0); } return st; };
   const mgrOf = r => { const v = mgrRaw(r).toLowerCase().split("@")[0].trim(); if (!v) return null; const m = x => String(x.email || "").toLowerCase().split("@")[0] === v || String(x.account || "").toLowerCase() === v || String(x.key || "").split("@")[0] === v || String(x.name || "").toLowerCase() === v; return RESOURCES.find(x => isCurrent(x) && m(x)) || RESOURCES.find(m) || mgrStub(v); };
   const mgrKey = r => { const m = mgrOf(r); return m ? String(m.email || m.key).toLowerCase() : mgrRaw(r).toLowerCase(); };
   let RESOURCES = [], resLoaded = false, resReq = null, resErr = "", resSel = "", resQuery = "", resYear = new Date().getFullYear(), resYearInit = false, resYearMin = 0, resYearMax = 9999;
@@ -3025,15 +3033,15 @@
     const nodes = new Map(), get = r => { const k = String(r.email || r.key).toLowerCase(); let n = nodes.get(k); if (!n) { n = { key: k, r, kids: [], p: null }; nodes.set(k, n); } return n; };
     const cur = RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r)); cur.forEach(get);
     cur.forEach(r => { const m = mgrOf(r); if (!m) return; const c = get(r), p = get(m); if (c === p || c.p) return; let x = p, bad = false; for (let i = 0; i < 40 && x; i++) { if (x === c) { bad = true; break; } x = x.p; } if (bad) return; c.p = p; p.kids.push(c); });
-    const grp = n => String(n.r[RES_GROUP_FIELD] || "").trim(), srt = (a, b) => grpRank(grp(a)) - grpRank(grp(b)) || String(a.r.name).localeCompare(String(b.r.name));
+    const grp = n => String(n.r[RES_GROUP_FIELD] || "").trim(), srt = (a, b) => ((a.r.on ? +a.r.on : 9e15) - (b.r.on ? +b.r.on : 9e15)) || String(a.r.account || a.r.name).localeCompare(String(b.r.account || b.r.name));
     nodes.forEach(n => n.kids.sort(srt));
     const all = [...nodes.values()].sort(srt);
     return { roots: all.filter(n => !n.p && n.kids.length), orphans: all.filter(n => !n.p && !n.kids.length && !n.r.stub), grp };
   }
   function renderChart(box) {
     const { roots, orphans, grp } = ocBuild();
-    const card = n => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(r.name)}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
-    const leafCol = ls => { let last = null; return '<div class="oc-col">' + ls.map(n => { const g = grp(n), h = g !== last ? (last = g, `<div class="oc-gh" style="--tc:${teamHex(g)}">${esc(g || "Other")}</div>`) : ""; return h + card(n); }).join("") + "</div>"; };
+    const card = n => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(r.account || r.name)}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
+    const leafCol = ls => '<div class="oc-col">' + ls.map(card).join("") + "</div>";
     const tree = n => { const br = n.kids.filter(k => k.kids.length), lv = n.kids.filter(k => !k.kids.length), shut = OC.closed.has(n.key);
       return card(n) + (n.kids.length ? `<button type="button" class="oc-tg" data-k="${esc(n.key)}" aria-label="Toggle reports">${shut ? "+" : "-"} ${n.kids.length}</button>` : "") +
         (n.kids.length && !shut ? "<ul>" + br.map(k => "<li>" + tree(k) + "</li>").join("") + (lv.length ? '<li class="oc-lv">' + leafCol(lv) + "</li>" : "") + "</ul>" : ""); };
