@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v152)</title>
+<title>Leave Request Portal (v153)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v152 */
+  /* v153 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } @media (max-width: 760px) { #tsExport { display:none !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v152 */
+  /* v153 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .rt-bar { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); z-index:30; background:var(--pop); padding:8px 6px; margin:-8px -6px 0; border-radius:12px; }
@@ -970,6 +970,14 @@
   @keyframes rtbar { from { background-position:-50% 0; } to { background-position:150% 0; } }
   .res-table { position:relative; }
   .chips { height:auto; min-height:0; } .bars { padding-top:6px; } .bal-footer { padding-top:16px !important; }
+
+  /* v153 spacing */
+  #durChip.durnote[hidden] { display:none !important; }
+  .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
+  .p-create #note { flex:1 1 auto; }
+  .p-bal .bal { flex:1 1 auto; align-content:center; }
+  .histbody > div:first-child { flex-grow:1; display:flex; flex-direction:column; }
+  .histbody .bars-wrap { margin-top:auto; } .histbody .bars { margin-bottom:14px; }
 </style>
 </head>
 <body class="loading boot">
@@ -1265,8 +1273,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v152";
-  const APP_BUILD = "2026-12-23n";
+  const APP_VERSION = "v153";
+  const APP_BUILD = "2026-12-23o";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2006,14 +2014,14 @@
         let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
         dur = `<span class="durchip ${wd <= 1 ? "d1" : wd <= 3 ? "d3" : "dl"}">${wd} ${wd === 1 ? "day" : "days"}</span>`;
       }
-      const cr = fmtCreated(r.created), wd = v => { const d = parseDate(v); return d ? d.toLocaleDateString("en-US", { weekday: "short" }) + ", " : ""; };
+      const cr = fmtCreated(r.created), wd = v => { const d = parseDate(v); return d ? " (" + d.toLocaleDateString("en-US", { weekday: "short" }) + ")" : ""; };
       return gh + `<tr>
         <td class="nw"><span class="tp"><i class="bi ${t.i}"></i>${esc(r.type)}</span></td>
-        <td class="nw"><span class="date-full">${wd(r.start)}${fmtDate(r.start)}</span><span class="date-short">${fmtDateShort(r.start)}</span></td>
-        <td class="nw"><span class="date-full">${wd(r.end || r.start)}${fmtDate(r.end || r.start)}</span><span class="date-short">${fmtDateShort(r.end || r.start)}</span></td>
+        <td class="nw"><span class="date-full">${fmtDate(r.start)}${wd(r.start)}</span><span class="date-short">${fmtDateShort(r.start)}</span></td>
+        <td class="nw"><span class="date-full">${fmtDate(r.end || r.start)}${wd(r.end || r.start)}</span><span class="date-short">${fmtDateShort(r.end || r.start)}</span></td>
         <td class="nw">${dur}</td>
         <td class="nw"><span class="st ic ${cls}"><i class="bi ${gi[1]}" style="color:${gi[2]}"></i>${esc(st)}</span>${canCancel(r) ? `<button type="button" class="rq-cancel" data-i="${REQUESTS.indexOf(r)}" data-tip="Cancel this request" aria-label="Cancel this request"><i class="bi bi-x-lg"></i></button>` : ""}</td>
-        <td class="nw"><span class="date-full">${wd(r.created)}${cr.full}</span><span class="date-short">${cr.short}</span></td>
+        <td class="nw"><span class="date-full">${cr.full.replace(/^(.{12})/, "$1" + wd(r.created))}</span><span class="date-short">${cr.short}</span></td>
         <td>${renderMsgCell(r)}</td>
       </tr>`;
     }).join("") : '<tr><td colspan="7" class="empty">No requests yet</td></tr>';
