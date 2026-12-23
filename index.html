@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v154)</title>
+<title>Leave Request Portal (v155)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v154 */
+  /* v155 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } @media (max-width: 760px) { #tsExport { display:none !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v154 */
+  /* v155 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .rt-bar { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); z-index:30; background:var(--pop); padding:8px 6px; margin:-8px -6px 0; border-radius:12px; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v154 spacing */
+  /* v155 spacing */
   #durChip.durnote[hidden] { display:none !important; }
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
@@ -1279,8 +1279,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v154";
-  const APP_BUILD = "2026-12-23p";
+  const APP_VERSION = "v155";
+  const APP_BUILD = "2026-12-23q";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1354,6 +1354,17 @@
   }
   let toastT;
   let toastRetry = null;
+
+  /* Copy: works inside Teams iframe (execCommand first, Clipboard API as fallback) */
+  function copyText(t) {
+    t = String(t || ""); let ok = false;
+    try { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); ok = document.execCommand("copy"); a.remove(); } catch (_) {}
+    if (ok) return Promise.resolve(true);
+    try { return navigator.clipboard.writeText(t).then(() => true, () => false); } catch (_) { return Promise.resolve(false); }
+  }
+  const doCopy = el => { const v = el.dataset.copy; copyText(v).then(ok => { if (ok) { toast("Copied: " + (v.length > 40 ? v.slice(0, 40) + "..." : v), true); el.classList.add("copied"); setTimeout(() => el.classList.remove("copied"), 900); } else toast("Could not copy. Please select and copy manually.", false, null, 1); }); };
+  document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-copy]"); if (!c) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); doCopy(c); }, true);
+  document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-copy]")) { e.preventDefault(); doCopy(e.target); } });
   function toast(msg, ok, retry, raw) {
     const t = $("toast"), rb = $("toastRetry");
     t.className = ok ? "ok" : "err";
@@ -1694,7 +1705,7 @@
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
     const b = $("dspSend"); b.disabled = true; b.classList.add("busy");
     const g = id => ($(id) ? $(id).textContent.trim() : "");
-    try { const accessToken = await getToken(); await postJSON("DISPUTE_URL", { accessToken, clientVersion: APP_VERSION, reason: $("dspReason").value, message: msg, balance: { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") } }); dspClose(); toast("Thanks, your feedback was sent to HR", true); }
+    try { const accessToken = await getToken(); await postJSON("DISPUTE_URL", { accessToken, clientVersion: APP_VERSION, reason: $("dspReason").value, message: msg, balance: { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") } }); dspClose(); toast("Thanks, your feedback was sent to HR", true); confetti(); }
     catch (e) { b.disabled = false; b.classList.remove("busy"); toast("", false, () => $("dspSend").click()); }
   };
   $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
@@ -2153,7 +2164,7 @@
       const accessToken = await getToken();
       const j = await postJSON("FLOW_URL", { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
       if (j.name || j.email) setUser(j.name, j.email);
-      toast("Request submitted" + ((j.email || me.email) ? " (" + (j.email || me.email) + ")" : ""), true);
+      toast("Request submitted" + ((j.email || me.email) ? " (" + (j.email || me.email) + ")" : ""), true); confetti();
       createPick.reset(); $("note").value = ""; $("auto").checked = true; try { syncAuto(); } catch (_) {}
       refresh(true).catch(() => {});
     } catch (e) { console.error(e); toast("", false, () => $("submit").click()); }
@@ -3449,4 +3460,8 @@
   })();
 </script>
 </body>
-</html>
+</html  .pickwrap { position:relative; } .fpair .pickwrap { position:static; }
+  #durChip.durnote { position:absolute !important; top:calc(100% + 6px); right:2px; margin:0 !important; min-height:0 !important; line-height:18px; display:block; z-index:2; }
+  #durChip.durnote[hidden] { display:none !important; }
+  .cp2.copied, .cp.copied, .cpb.copied { color:#22c55e !important; }
+>
