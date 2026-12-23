@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v150)</title>
+<title>Leave Request Portal (v151)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v150 */
+  /* v151 */
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
   .res-tbl .rt-ic { margin-right:7px; color:var(--muted); font-size:13px; vertical-align:-1px; } .res-tbl .rt-ic.bd { color:#ec4899; }
   .res-tbl td .rt-in { width:auto; display:inline-block; vertical-align:middle; } .res-tbl tr.ed td.an { overflow:visible; max-width:none !important; }
@@ -1252,8 +1252,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v150";
-  const APP_BUILD = "2026-12-23l";
+  const APP_VERSION = "v151";
+  const APP_BUILD = "2026-12-23m";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2355,7 +2355,7 @@
       const hasC = ces !== null && ces !== undefined, shown = sen !== null ? sen : (hasC ? ces : null), diff = sen !== null && hasC && Math.abs(sen - ces) >= 0.1;
       const tip = diff ? "CES service: " + fmtYrs(ces) + "\n" + (r.stints > 1 ? "Overall: " : "Include FPT's service: ") + fmtYrs(sen) : "";
       const ten = `<span class="ten">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${shown !== null ? ` <span class="tag"${tip ? ` data-tip="${esc(tip)}" data-sm="1"` : ""}>${esc(fmtYrs(shown))}${diff ? " *" : ""}</span>` : ""}</span>`;
-      return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}${A ? inp(r, "account", r.account, 110) : `<b>${esc(r.account || r.name)}</b>`}</span></td><td class="fn">${A ? inp(r, "fullName", curVal(r, "fullName"), 170) : esc(r.name)}</td>${showGrp ? `<td>${A ? inp(r, RES_GROUP_FIELD, r[RES_GROUP_FIELD], 110) : `<span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(gn(team))}</span>`}</td>` : ""}<td>${A ? inp(r, "onboard", r.onboard, 100) : ten}</td><td class="an" ${A ? "" : an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${A ? inp(r, anK(r), an, 160) : esc(an)}</td><td>${A ? inp(r, RES_MANAGER_FIELD, mgrRaw(r), 110) : mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : (r.phone ? ic("bi-phone") : "") + esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : (r.address ? ic("bi-geo-alt") : "") + esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${A ? inp(r, "birthday", r.birthday, 110) : (r.birth ? ic("bi-cake2", bday ? "bd" : "") + esc(fmtDate(r.birthday)) : "")}</td>${bank}<td>${ed ? inp(r, "education", r.education, 150) : (r.education ? ic("bi-mortarboard") : "") + esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
+      return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}${A ? inp(r, "account", r.account, 110) : `<b>${esc(r.account || r.name)}</b>`}</span></td><td class="fn">${A ? inp(r, "fullName", curVal(r, "fullName"), 170) : esc(r.name)}</td>${showGrp ? `<td>${A ? inp(r, RES_GROUP_FIELD, r[RES_GROUP_FIELD], 110) : `<span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(gn(team))}</span>`}</td>` : ""}<td>${A ? inp(r, "onboard", dateIn(r.onboard), 100) : ten}</td><td class="an" ${A ? "" : an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${A ? inp(r, anK(r), an, 160) : esc(an)}</td><td>${A ? inp(r, RES_MANAGER_FIELD, mgrRaw(r), 110) : mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : (r.phone ? ic("bi-phone") : "") + esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : (r.address ? ic("bi-geo-alt") : "") + esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${A ? inp(r, "birthday", dateIn(r.birthday), 110) : (r.birth ? ic("bi-cake2", bday ? "bd" : "") + esc(fmtDate(r.birthday)) : "")}</td>${bank}<td>${ed ? inp(r, "education", r.education, 150) : (r.education ? ic("bi-mortarboard") : "") + esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
   }
   async function resTblSave() {
     const btn = $("resTblSave"); if (btn) { btn.disabled = true; btn.classList.add("busy"); }
@@ -2364,11 +2364,11 @@
     try { const accessToken = await getToken();
       for (const key of Object.keys(rows)) {
         const r = RESOURCES.find(x => x.key === key); if (!r || !canEditRow(r)) continue; const v = rows[key];
-        const adm = isAdminUser(), chg = f => v[f] !== undefined && v[f].trim() !== curVal(r, f).trim();
+        const adm = isAdminUser(), chg = f => v[f] !== undefined && (f === "onboard" || f === "birthday" ? dateIn(v[f]) !== dateIn(r[f]) : v[f].trim() !== curVal(r, f).trim());
         const adminF = adm ? ["account", "fullName", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", anKeyOf(r)] : [];
         if (!["phone", "address", "education", "bankName", "bankAccount", ...adminF].some(chg)) continue;
         const payload = { phone: v.phone !== undefined ? v.phone : String(r.phone || ""), address: v.address !== undefined ? v.address : String(r.address || ""), education: v.education !== undefined ? v.education : String(r.education || "") };
-        if (adm) { const ak = anKeyOf(r); ["account", "fullName", "title", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", "bankName", "bankAccount"].forEach(f => { payload[f] = v[f] !== undefined ? v[f] : curVal(r, f); }); payload.analysis = v[ak] !== undefined ? v[ak] : curVal(r, ak); }
+        if (adm) { const ak = anKeyOf(r); ["account", "fullName", "title", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", "bankName", "bankAccount"].forEach(f => { payload[f] = v[f] !== undefined ? v[f] : curVal(r, f); }); payload.analysis = v[ak] !== undefined ? v[ak] : curVal(r, ak); payload.onboard = dateOut(v.onboard !== undefined ? v.onboard : dateIn(r.onboard), r.onboard); payload.birthday = dateOut(v.birthday !== undefined ? v.birthday : dateIn(r.birthday), r.birthday); }
         try { await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload)); applyEdit(r, payload); ok++; }
         catch (err) { fail++; console.error("Update failed", err); } }
     } catch (err) { fail++; }
@@ -2396,6 +2396,8 @@
   const isAdminUser = () => admSet().has(String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase());
   const anKeyOf = r => Object.keys(r).find(k => /^analy[sz]/i.test(k)) || "analysis";
   const curVal = (r, f) => f === "fullName" ? String(r.fullName != null ? r.fullName : r.name || "") : f === RES_MANAGER_FIELD ? mgrRaw(r) : String(r[f] != null ? r[f] : "");
+  const dateIn = v => { const d = parseDate(v); return d ? ymd(d) : String(v == null ? "" : v); };
+  const dateOut = (s, raw) => { s = String(s == null ? "" : s).trim(); if (!s) return null; const d = parseDate(s); if (!d) return raw == null || raw === "" ? null : (Number(raw) || null); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + 25569; };
   function applyEdit(r, p) { Object.keys(p).forEach(k => { r[k] = p[k]; }); if (p.fullName !== undefined) r.name = p.fullName || r.name; if (p.onboard !== undefined) r.on = parseDate(p.onboard); if (p.birthday !== undefined) r.birth = parseDate(p.birthday); }
   const isMeRes = r => { const e = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase(); return !!e && String(r.email || "").toLowerCase() === e; };
   function renderResDetail() {
@@ -2433,7 +2435,7 @@
           ${editing ? einp("bi-geo-alt", "Home Address", "rdAddr", r.address) : inf("bi-geo-alt", "Home Address", r.address)}${editing ? einp("bi-mortarboard", "Education", "rdEdu", r.education) : inf("bi-mortarboard", "Education", r.education)}
           ${editing && admin ? "" : `<div class="inf"><i class="bi bi-person-plus"></i><div><small>Onboard</small><div class="v">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${senTxt ? ` <span class="tag" style="margin:0 0 0 4px" ${senTip ? ` data-tip="${esc(senTip)}" data-sm="1"` : ""}>${esc(senTxt)}${senDiff ? " *" : ""}</span>` : ""}</div></div></div>`}
           ${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
-        </div>${editing && admin ? `<div class="infgrid assoc-adm">${einp("bi-person", "Full name", "rdFull", curVal(r, "fullName"))}${einp("bi-at", "Account", "rdAcc", r.account)}${einp("bi-briefcase", "Title", "rdTitle", r.title)}${einp("bi-circle-fill", "Group / Allocation", "rdGrp", r[RES_GROUP_FIELD])}${einp("bi-person-badge", "Report to", "rdMgr", mgrRaw(r))}${einp("bi-person-plus", "Onboard (yyyy-mm-dd)", "rdOn", r.onboard)}${einp("bi-cake2", "Birthday (yyyy-mm-dd)", "rdBirth", r.birthday)}</div>` : ""}${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
+        </div>${editing && admin ? `<div class="infgrid assoc-adm">${einp("bi-person", "Full name", "rdFull", curVal(r, "fullName"))}${einp("bi-at", "Account", "rdAcc", r.account)}${einp("bi-briefcase", "Title", "rdTitle", r.title)}${einp("bi-circle-fill", "Group / Allocation", "rdGrp", r[RES_GROUP_FIELD])}${einp("bi-person-badge", "Report to", "rdMgr", mgrRaw(r))}${einp("bi-person-plus", "Onboard (yyyy-mm-dd)", "rdOn", dateIn(r.onboard))}${einp("bi-cake2", "Birthday (yyyy-mm-dd)", "rdBirth", dateIn(r.birthday))}</div>` : ""}${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
           <div class="inf"><i class="bi bi-people"></i><div><small>Group / Allocation</small><div class="v">${grp ? `<span class="gdot" style="background:${teamHex(grp)}"></span>${esc(gn(grp))}` : "-"}</div></div></div>
           <div class="inf"><i class="bi bi-person-badge"></i><div><small>Report to</small><div class="v rt-v">${mgrName ? (mgr ? rav(mgr, 22).replace(/ data-tip="[^"]*"/, "") : '<i class="bi bi-person-circle rt-pc"></i>') + esc(mgrName) : "-"}</div></div></div>
@@ -3207,7 +3209,7 @@
     const vals = { phone: $("rdPhone").value.trim(), address: $("rdAddr").value.trim(), education: $("rdEdu").value.trim() };
     const bkChanged = isAdminUser() && $("rdBank") && ($("rdBank").value.trim() !== String(r.bankName || "").trim() || $("rdAcct").value.trim() !== String(r.bankAccount || "").trim());
     const payload = { phone: vals.phone, address: vals.address, education: vals.education };
-    if (isAdminUser() && $("rdFull")) { Object.assign(payload, { fullName: $("rdFull").value.trim(), account: $("rdAcc").value.trim(), title: $("rdTitle").value.trim(), [RES_GROUP_FIELD]: $("rdGrp").value.trim(), [RES_MANAGER_FIELD]: $("rdMgr").value.trim(), onboard: $("rdOn").value.trim(), birthday: $("rdBirth").value.trim(), bankName: $("rdBank").value.trim(), bankAccount: $("rdAcct").value.trim(), analysis: curVal(r, anKeyOf(r)) }); Object.assign(vals, payload); }
+    if (isAdminUser() && $("rdFull")) { Object.assign(payload, { fullName: $("rdFull").value.trim(), account: $("rdAcc").value.trim(), title: $("rdTitle").value.trim(), [RES_GROUP_FIELD]: $("rdGrp").value.trim(), [RES_MANAGER_FIELD]: $("rdMgr").value.trim(), onboard: dateOut($("rdOn").value, r.onboard), birthday: dateOut($("rdBirth").value, r.birthday), bankName: $("rdBank").value.trim(), bankAccount: $("rdAcct").value.trim(), analysis: curVal(r, anKeyOf(r)) }); Object.assign(vals, payload); }
     if (bkChanged) { vals.bankName = $("rdBank").value.trim(); vals.bankAccount = $("rdAcct").value.trim(); payload.bankName = vals.bankName; payload.bankAccount = vals.bankAccount; }
     sv.disabled = true; sv.classList.add("busy");
     try {
