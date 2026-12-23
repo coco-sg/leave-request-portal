@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v143)</title>
+<title>Leave Request Portal (v144)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1227,8 +1227,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v143";
-  const APP_BUILD = "2026-12-23e";
+  const APP_VERSION = "v144";
+  const APP_BUILD = "2026-12-23f";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2097,7 +2097,12 @@
   const mgrRaw = r => String(r[RES_MANAGER_FIELD] || "").trim();
   const STUBS = {}, MAIL_DOM = "@ces-ltd.com";
   const NM = { k: "lrp_names_v1", c: {} }; try { NM.c = JSON.parse(localStorage.getItem(NM.k) || "{}") || {}; } catch (_) { NM.c = {}; }
+  const dn = r => r ? (r.stub ? (r.name || r.account) : (r.account || r.name)) : "";
+  const reRender = () => { if (typeof resTab !== "undefined") { if (resTab === "chart") renderChart($("resOrg")); else if (resTab === "dir") { renderResDetail(); if (resLayout === "table") renderResTable(); } } };
+  let NMAP = null;
+  const nameMap = () => NMAP || (NMAP = cfg("NAME_MAP").then(v => { const o = JSON.parse(v), m = {}; Object.keys(o).forEach(k => m[k.toLowerCase().split("@")[0]] = String(o[k])); return m; }).catch(() => ({})));
   async function stubName(st) {
+    try { const m = await nameMap(), v = String(st.email).split("@")[0].toLowerCase(); if (m[v]) { st.name = m[v]; reRender(); return; } } catch (_) {}
     const c = NM.c[st.email]; if (c && Date.now() - c[0] < 7 * 864e5) { if (c[1]) st.name = c[1]; return; }
     if (PH.off) return; const t = await phToken(); if (!t) return;
     try { const r = await fetch("https://graph.microsoft.com/v1.0/users/" + encodeURIComponent(st.email) + "?$select=displayName", { headers: { Authorization: "Bearer " + t } }); if (r.status === 404) { NM.c[st.email] = [Date.now(), ""]; return; } if (!r.ok) return; const j = await r.json(); if (!j.displayName) return;
@@ -2311,7 +2316,7 @@
       const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><span class="ghl"><i class="tdot" style="background:${hex(g)}"></i>${esc(g)}<small>${cnt[g]}</small></span></th></tr>`) : "";
       const ces = r.cesLast !== undefined && r.cesLast !== null ? r.cesLast : cesOf(r); let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
       const team = tk(r), th = teamHex(team), ed = resTblEdit && canEditRow(r);
-      const mgr = mgrOf(r), mgrName = mgr ? (mgr.account || mgr.name) : mgrRaw(r).split("@")[0];
+      const mgr = mgrOf(r), mgrName = mgr ? dn(mgr) : mgrRaw(r).split("@")[0];
       const bday = r.birth && r.birth.getMonth() === now.getMonth(), cp = v => v ? `<i class="bi bi-copy cp2" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
       const bank = admin ? `<td>${ed ? inp(r, "bankName", r.bankName, 120) + inp(r, "bankAccount", r.bankAccount, 130) : (r.bankName || r.bankAccount ? `<span class="bk">${esc(r.bankName || "")}${r.bankName && r.bankAccount ? " · " : ""}${esc(r.bankAccount || "")}${cp(String(r.bankAccount || "").trim())}</span>` : "")}</td>` : "";
       const an = String(r.analysis !== undefined ? r.analysis : (Object.keys(r).filter(k => /^analy[sz]/i.test(k)).map(k => r[k])[0] || "")).trim();
@@ -2377,7 +2382,7 @@
     const bm = r.birth ? r.birth.getMonth() : -1;
     const bdays = bm < 0 ? [] : RESOURCES.filter(x => x !== r && x.birth && x.birth.getMonth() === bm && !isLeftNow(x));
     const bmName = bm < 0 ? "" : r.birth.toLocaleDateString("en-US", { month: "short" });
-    const grp = String(r[RES_GROUP_FIELD] || "").trim(), mgr = mgrOf(r), mgrName = mgr ? (mgr.account || mgr.name) : mgrRaw(r).split("@")[0];
+    const grp = String(r[RES_GROUP_FIELD] || "").trim(), mgr = mgrOf(r), mgrName = mgr ? dn(mgr) : mgrRaw(r).split("@")[0];
     const peers = grp ? RESOURCES.filter(x => x !== r && String(x[RES_GROUP_FIELD] || "").trim() === grp && !isLeftNow(x)) : [];
     const reports = mgrName ? RESOURCES.filter(x => x !== r && mgrKey(x) === mgrKey(r) && !isLeftNow(x)) : [];
     box.innerHTML = `
@@ -3043,7 +3048,7 @@
   }
   function renderChart(box) {
     const { roots, orphans, isl, grp } = ocBuild();
-    const card = (n, at) => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" ${at || ""} style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(r.account || r.name)}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
+    const card = (n, at) => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" ${at || ""} style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(dn(r))}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
     const leafCol = ls => '<div class="oc-col">' + ls.map(n => card(n)).join("") + "</div>";
     const mgrs = [], mi = new Set(); isl.forEach(n => { if (n.p && !mi.has(n.p.key)) { mi.add(n.p.key); mgrs.push(n.p); } });
     const isHtml = isl.length ? `<div class="oc-is" id="ocIs"><svg class="oc-sv" id="ocSv"></svg><div class="oc-isc"><div class="oc-gh" style="--tc:#4b5563">IS<small>${isl.length}</small></div>${isl.map(n => card(n, `data-ie="1" data-mg="${esc(n.p ? n.p.key : "")}"`)).join("")}</div><div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mgrs.length}</small></div>${mgrs.map(n => card(n, `data-im="${esc(n.key)}"`)).join("")}</div></div>` : "";
