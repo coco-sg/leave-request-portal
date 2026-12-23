@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v148)</title>
+<title>Leave Request Portal (v149)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -945,6 +945,18 @@
   .oc-or { margin-top:30px; padding-top:14px; border-top:1px dashed var(--border); } .oc-orw { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
+
+  /* v149 */
+  .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
+  .res-tbl .rt-ic { margin-right:7px; color:var(--muted); font-size:13px; vertical-align:-1px; } .res-tbl .rt-ic.bd { color:#ec4899; }
+  .res-tbl td .rt-in { width:auto; display:inline-block; vertical-align:middle; } .res-tbl tr.ed td.an { overflow:visible; max-width:none !important; }
+  .assoc-adm { margin-top:14px; }
+  .gdot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; } .rt-v { display:flex; align-items:center; gap:8px; }
+  .actions { justify-content:flex-end; } .rd-act { justify-content:flex-end; }
+  .balrow li i.qi { display:inline-block; width:20px; height:20px; line-height:20px; font-size:16px; text-align:center; vertical-align:-5px; margin-right:6px; color:#a78bfa; }
+  .p-bal.fx .pct b, .p-bal.fx .balrow .big, .p-bal.fx .balrow li b { color:transparent !important; border-radius:6px; background:linear-gradient(100deg, color-mix(in srgb, var(--text) 7%, transparent) 30%, color-mix(in srgb, var(--text) 18%, transparent) 50%, color-mix(in srgb, var(--text) 7%, transparent) 70%); background-size:200% 100%; animation:shimmer 1.3s linear infinite; }
+  #tsExport { display:inline-flex; align-items:center; gap:6px; } @media (max-width: 760px) { #tsExport { display:none !important; } }
+  .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1005,6 +1017,7 @@
             <div class="balrow avail">
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
+                <li data-tip="Annual leave quota (12 days/year) counting up to now"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
                 <li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
                 <li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
               </ul>
@@ -1045,7 +1058,7 @@
         </div>
         </div>
         <div class="field top"><label for="note">Message *</label><textarea class="ctl" id="note" rows="5" placeholder="Reason / notes (required)" required></textarea></div>
-        <label class="checkrow"><input type="checkbox" id="auto"> Auto-filled</label>
+        <label class="checkrow"><input type="checkbox" id="auto" checked> Auto-filled</label>
         <div class="actions">
           <button class="btn primary" id="submit"><i class="bi bi-send"></i>Submit</button>
           <button class="btn" id="refresh"><i class="bi bi-arrow-clockwise"></i>Refresh</button>
@@ -1106,7 +1119,7 @@
           <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
         </div>
       </div>
-      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><div class="ts-right"><div class="seg" id="tsView" role="tablist" aria-label="Group by"><button type="button" data-v="group" class="on">Group</button><button type="button" data-v="role">Role</button></div><span class="ts-chip" id="tsChip"></span></div></div>
+      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><div class="ts-right"><button type="button" class="ts-btn" id="tsExport" data-tip="Export to Excel" aria-label="Export to Excel"><i class="bi bi-file-earmark-excel"></i><span>Export</span></button><div class="seg" id="tsView" role="tablist" aria-label="Group by"><button type="button" data-v="group" class="on">Group</button><button type="button" data-v="role">Role</button></div><span class="ts-chip" id="tsChip"></span></div></div>
       <div class="ts-wrap" id="tsWrap"><div class="skel" role="status" aria-label="Loading"><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div></div></div>
       <div class="ts-sum" id="tsSum"></div>
     </div>
@@ -1132,8 +1145,8 @@
     </div>
     <div class="res-tabs" id="resTabs">
       <button type="button" class="res-tab on" data-rt="dir"><i class="bi bi-person-lines-fill"></i>Directory</button>
-      <button type="button" class="res-tab rt-w" data-rt="both"><i class="bi bi-diagram-3"></i>By Group / Role</button>
-      <button type="button" class="res-tab rt-n" data-rt="group"><i class="bi bi-diagram-3"></i>By Group</button>
+      <button type="button" class="res-tab rt-w" data-rt="both"><i class="bi bi-circle-fill"></i>By Group / Role</button>
+      <button type="button" class="res-tab rt-n" data-rt="group"><i class="bi bi-circle-fill"></i>By Group</button>
       <button type="button" class="res-tab rt-n" data-rt="role"><i class="bi bi-person-badge"></i>By Role</button>
       <button type="button" class="res-tab" data-rt="chart"><i class="bi bi-diagram-2"></i>Org Chart</button>
       <button type="button" class="res-tab" data-rt="loc"><i class="bi bi-geo-alt-fill"></i>By Location</button>
@@ -1169,6 +1182,16 @@
     <div class="dsp-f"><label for="dspReason">What looks incorrect?</label><div class="dd" id="dspReason"></div></div>
     <div class="dsp-f"><label for="dspMsg">Details</label><textarea class="ctl" id="dspMsg" maxlength="1000" placeholder="e.g. I took 2 days in March but the balance shows 3"></textarea></div>
     <div class="cn-act"><button type="button" class="btn" id="dspCancel">Cancel</button><button type="button" class="btn primary" id="dspSend"><i class="bi bi-send"></i>Send</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="tsExpModal" role="dialog" aria-modal="true" aria-labelledby="tsExpTitle">
+  <div class="modal-box cn-box dsp-box">
+    <div class="cn-ic"><i class="bi bi-file-earmark-excel-fill"></i></div>
+    <h3 id="tsExpTitle">Export timesheet to Excel</h3>
+    <p class="cn-note" style="margin-top:6px">Pick a month range (max 12 months). Each month is one sheet.</p>
+    <div class="dsp-f"><label>From month</label><div class="dd" id="tsExFrom"></div></div>
+    <div class="dsp-f"><label>To month</label><div class="dd" id="tsExTo"></div></div>
+    <div class="cn-act"><button type="button" class="btn" id="tsExCancel">Cancel</button><button type="button" class="btn primary" id="tsExGo"><i class="bi bi-download"></i>Export</button></div>
   </div>
 </div>
 <div class="modal-backdrop" id="benModal" role="dialog" aria-modal="true" aria-labelledby="benTitle">
@@ -1229,8 +1252,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v148";
-  const APP_BUILD = "2026-12-23j";
+  const APP_VERSION = "v149";
+  const APP_BUILD = "2026-12-23k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1324,6 +1347,7 @@
       if (target === "cesbook" && typeof ensureResources === "function") ensureResources(false);
       if (target === "benefits" && typeof ensureBenefits === "function") ensureBenefits(false);
       if (target === "timesheet" && typeof tsEnter === "function") tsEnter();
+      if (target === "leave") balLoadFx();
     });
   });
   const QP_THEME = new URLSearchParams(location.search).get("theme");
@@ -1643,7 +1667,7 @@
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
     const b = $("dspSend"); b.disabled = true; b.classList.add("busy");
     const g = id => ($(id) ? $(id).textContent.trim() : "");
-    try { const accessToken = await getToken(); await postJSON("DISPUTE_URL", { accessToken, clientVersion: APP_VERSION, reason: $("dspReason").value, message: msg, balance: { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), rollover: g("bLast"), expiresSoon: g("bSoon") } }); dspClose(); toast("Thanks, your feedback was sent to HR", true); }
+    try { const accessToken = await getToken(); await postJSON("DISPUTE_URL", { accessToken, clientVersion: APP_VERSION, reason: $("dspReason").value, message: msg, balance: { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") } }); dspClose(); toast("Thanks, your feedback was sent to HR", true); }
     catch (e) { b.disabled = false; b.classList.remove("busy"); toast("", false, () => $("dspSend").click()); }
   };
   $("closeHolidays").onclick = () => $("holidayModal").classList.remove("show");
@@ -1778,6 +1802,7 @@
   function syncAuto() { if ($("auto").checked) $("note").value = sampleMsg(); }
   $("auto").onchange = () => { $("note").value = $("auto").checked ? sampleMsg() : ""; };
   $("type").onchange = syncAuto;
+  try { syncAuto(); } catch (_) {}
   const approverPhotoCache = new Map();
   function extractApproverEmail(r) {
     const raw = r.approver || r.approverEmail || r.Approver || r.ApproverEmail || "";
@@ -1814,6 +1839,11 @@
   }
   let HISTORY = [], REQUESTS = [], selectedHistoryType = "PTO";
   const ARC_C = 2 * Math.PI * 48;
+  function balLoadFx() {
+    const bal = document.querySelector(".p-bal"), au = $("arcUsed"), aa = $("arcAvail"); if (!bal || !au || !aa) return;
+    bal.classList.add("fx"); au.style.transition = aa.style.transition = "none"; au.setAttribute("stroke-dasharray", "0 " + ARC_C); aa.setAttribute("stroke-dasharray", "0 " + ARC_C); void au.getBoundingClientRect(); au.style.transition = aa.style.transition = "";
+    clearTimeout(balLoadFx.t); balLoadFx.t = setTimeout(() => { bal.classList.remove("fx"); if (window.__bal) renderBalance(window.__bal); }, 700);
+  }
   function renderBalance(b) {
     if (!b) return;
     const used = Number(b.used) || 0, avail = Number(b.available) || 0, total = used + avail, f = total ? used / total : 0, pct = Math.round(f * 100);
@@ -1825,7 +1855,7 @@
     aa.dataset.tip = "Available: " + avail + (avail === 1 ? " day" : " days") + " (" + (100 - pct) + "%)";
     $("pctNum").textContent = pct + "%";
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
-    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-";
+    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b;
   }
   let showAllRows = false;
   function renderLegend() {
@@ -2090,7 +2120,7 @@
       const j = await postJSON("FLOW_URL", { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
       if (j.name || j.email) setUser(j.name, j.email);
       toast("Request submitted" + ((j.email || me.email) ? " (" + (j.email || me.email) + ")" : ""), true);
-      createPick.reset(); $("note").value = ""; $("auto").checked = false;
+      createPick.reset(); $("note").value = ""; $("auto").checked = true; try { syncAuto(); } catch (_) {}
       refresh(true).catch(() => {});
     } catch (e) { console.error(e); toast("", false, () => $("submit").click()); }
     finally { btn.disabled = false; }
@@ -2313,11 +2343,11 @@
       : (a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (ro(a) - ro(b)) || a.name.localeCompare(b.name));
     const cnt = {}; sorted.forEach(r => { cnt[gk(r)] = (cnt[gk(r)] || 0) + 1; }); let last = null;
     const hex = g => byRole ? roleHex(g) : teamHex(g), showGrp = !byGroup, NC = 8 + (showGrp ? 1 : 0) + (admin ? 1 : 0) + 1;
-    const inp = (r, f, v, w) => `<input class="rd-in rt-in" data-f="${f}" data-key="${esc(r.key)}" type="text" maxlength="200" value="${esc(v || "")}" style="min-width:${w || 150}px">`;
+    const inp = (r, f, v, w) => `<input class="rd-in rt-in" data-f="${f}" data-key="${esc(r.key)}" type="text" maxlength="200" value="${esc(v || "")}" style="width:${w || 150}px;min-width:${w || 150}px">`, ic = (n, c) => `<i class="bi ${n} rt-ic ${c || ""}"></i>`, anK = anKeyOf;
     box.innerHTML = `<table class="res-tbl"><thead><tr><th class="c1">Associate</th><th class="fn">Full name</th>${showGrp ? "<th>Group</th>" : ""}<th>Onboard</th><th class="an-h">Analysis</th><th>Report to</th><th>Phone</th><th>Address</th><th>Birthday</th>${admin ? "<th>Bank account</th>" : ""}<th>Education</th></tr></thead><tbody>${sorted.map(r => {
-      const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><span class="ghl"><i class="tdot" style="background:${hex(g)}"></i>${esc(g)}<small>${cnt[g]}</small></span></th></tr>`) : "";
+      const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><span class="ghl"><i class="tdot" style="background:${hex(g)}"></i>${esc(gn(g))}<small>${cnt[g]}</small></span></th></tr>`) : "";
       const ces = r.cesLast !== undefined && r.cesLast !== null ? r.cesLast : cesOf(r); let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
-      const team = tk(r), th = teamHex(team), ed = resTblEdit && canEditRow(r);
+      const team = tk(r), th = teamHex(team), ed = resTblEdit && canEditRow(r), A = ed && admin;
       const mgr = mgrOf(r), mgrName = mgr ? dn(mgr) : mgrRaw(r).split("@")[0];
       const bday = r.birth && r.birth.getMonth() === now.getMonth(), cp = v => v ? `<i class="bi bi-copy cp2" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>` : "";
       const bank = admin ? `<td>${ed ? inp(r, "bankName", r.bankName, 120) + inp(r, "bankAccount", r.bankAccount, 130) : (r.bankName || r.bankAccount ? `<span class="bk">${esc(r.bankName || "")}${r.bankName && r.bankAccount ? " · " : ""}${esc(r.bankAccount || "")}${cp(String(r.bankAccount || "").trim())}</span>` : "")}</td>` : "";
@@ -2325,7 +2355,7 @@
       const hasC = ces !== null && ces !== undefined, shown = sen !== null ? sen : (hasC ? ces : null), diff = sen !== null && hasC && Math.abs(sen - ces) >= 0.1;
       const tip = diff ? "CES service: " + fmtYrs(ces) + "\n" + (r.stints > 1 ? "Overall: " : "Include FPT's service: ") + fmtYrs(sen) : "";
       const ten = `<span class="ten">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${shown !== null ? ` <span class="tag"${tip ? ` data-tip="${esc(tip)}" data-sm="1"` : ""}>${esc(fmtYrs(shown))}${diff ? " *" : ""}</span>` : ""}</span>`;
-      return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}<b>${esc(r.account || r.name)}</b></span></td><td class="fn">${esc(r.name)}</td>${showGrp ? `<td><span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(team)}</span></td>` : ""}<td>${ten}</td><td class="an" ${an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${esc(an)}</td><td>${mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${r.birth ? esc(fmtDate(r.birthday)) : ""}${bday ? ' <i class="bi bi-gift-fill bd-gift" data-tip="Birthday this month"></i>' : ""}</td>${bank}<td>${ed ? inp(r, "education", r.education, 150) : esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
+      return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}${A ? inp(r, "account", r.account, 110) : `<b>${esc(r.account || r.name)}</b>`}</span></td><td class="fn">${A ? inp(r, "fullName", curVal(r, "fullName"), 170) : esc(r.name)}</td>${showGrp ? `<td>${A ? inp(r, RES_GROUP_FIELD, r[RES_GROUP_FIELD], 110) : `<span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(gn(team))}</span>`}</td>` : ""}<td>${A ? inp(r, "onboard", r.onboard, 100) : ten}</td><td class="an" ${A ? "" : an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${A ? inp(r, anK(r), an, 160) : esc(an)}</td><td>${A ? inp(r, RES_MANAGER_FIELD, mgrRaw(r), 110) : mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : (r.phone ? ic("bi-phone") : "") + esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : (r.address ? ic("bi-geo-alt") : "") + esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${A ? inp(r, "birthday", r.birthday, 110) : (r.birth ? ic("bi-cake2", bday ? "bd" : "") + esc(fmtDate(r.birthday)) : "")}</td>${bank}<td>${ed ? inp(r, "education", r.education, 150) : (r.education ? ic("bi-mortarboard") : "") + esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
   }
   async function resTblSave() {
     const btn = $("resTblSave"); if (btn) { btn.disabled = true; btn.classList.add("busy"); }
@@ -2334,11 +2364,13 @@
     try { const accessToken = await getToken();
       for (const key of Object.keys(rows)) {
         const r = RESOURCES.find(x => x.key === key); if (!r || !canEditRow(r)) continue; const v = rows[key];
-        const chg = f => v[f] !== undefined && v[f] !== String(r[f] || "").trim();
-        if (!["phone", "address", "education", "bankName", "bankAccount"].some(chg)) continue;
+        const adm = isAdminUser(), chg = f => v[f] !== undefined && v[f].trim() !== curVal(r, f).trim();
+        const adminF = adm ? ["account", "fullName", RES_GROUP_FIELD, RES_MANAGER_FIELD, "onboard", "birthday", anKeyOf(r)] : [];
+        if (!["phone", "address", "education", "bankName", "bankAccount", ...adminF].some(chg)) continue;
         const payload = { phone: v.phone !== undefined ? v.phone : String(r.phone || ""), address: v.address !== undefined ? v.address : String(r.address || ""), education: v.education !== undefined ? v.education : String(r.education || "") };
-        if (isAdminUser() && (chg("bankName") || chg("bankAccount"))) { payload.bankName = v.bankName !== undefined ? v.bankName : String(r.bankName || ""); payload.bankAccount = v.bankAccount !== undefined ? v.bankAccount : String(r.bankAccount || ""); }
-        try { await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload)); Object.assign(r, payload); ok++; }
+        if (adm && (chg("bankName") || chg("bankAccount"))) { payload.bankName = v.bankName !== undefined ? v.bankName : String(r.bankName || ""); payload.bankAccount = v.bankAccount !== undefined ? v.bankAccount : String(r.bankAccount || ""); }
+        adminF.forEach(f => { if (chg(f)) payload[f] = v[f]; });
+        try { await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: payload.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload)); applyEdit(r, payload); ok++; }
         catch (err) { fail++; console.error("Update failed", err); } }
     } catch (err) { fail++; }
     if (fail) { toast("", false, () => resTblSave()); if (btn) { btn.disabled = false; btn.classList.remove("busy"); } if (ok) renderResTableBody(); return; }
@@ -2360,7 +2392,12 @@
   }
   let resEdit = false, resEditKey = "";
   const ADMIN_EMAIL = "tin.nguyen@ces-ltd.com";
-  const isAdminUser = () => String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase() === ADMIN_EMAIL;
+  let ADM = null;
+  function admSet() { if (!ADM) { ADM = new Set([ADMIN_EMAIL]); cfg("ADMINS").then(v => { String(v).toLowerCase().split(/[;,\s]+/).filter(Boolean).forEach(e => ADM.add(e)); reRender(); }).catch(() => {}); } return ADM; }
+  const isAdminUser = () => admSet().has(String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase());
+  const anKeyOf = r => Object.keys(r).find(k => /^analy[sz]/i.test(k)) || "analysis";
+  const curVal = (r, f) => f === "fullName" ? String(r.fullName != null ? r.fullName : r.name || "") : f === RES_MANAGER_FIELD ? mgrRaw(r) : String(r[f] != null ? r[f] : "");
+  function applyEdit(r, p) { Object.keys(p).forEach(k => { r[k] = p[k]; }); if (p.fullName !== undefined) r.name = p.fullName || r.name; if (p.onboard !== undefined) r.on = parseDate(p.onboard); if (p.birthday !== undefined) r.birth = parseDate(p.birthday); }
   const isMeRes = r => { const e = String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase(); return !!e && String(r.email || "").toLowerCase() === e; };
   function renderResDetail() {
     const box = $("resDetail"), r = RESOURCES.find(x => x.key === resSel);
@@ -2393,16 +2430,16 @@
         <div class="tags"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${roleLabel(r) ? `<span class="tag">${esc(roleLabel(r))}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
       <div class="rd-cols">
         <div><h3 class="rd-h">Associate Information${canEdit && !editing ? `<button type="button" class="rd-edit" id="rdEdit" data-tip="${mine ? "Edit my info" : "Edit this associate"}" aria-label="Edit info"><i class="bi bi-pencil-fill"></i></button>` : ""}</h3><div class="assoc${bank || (editing && admin) ? " hasbank" : ""}"><div class="infgrid">
-          ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
+          ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${editing && admin ? "" : inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
           ${editing ? einp("bi-geo-alt", "Home Address", "rdAddr", r.address) : inf("bi-geo-alt", "Home Address", r.address)}${editing ? einp("bi-mortarboard", "Education", "rdEdu", r.education) : inf("bi-mortarboard", "Education", r.education)}
-          <div class="inf"><i class="bi bi-person-plus"></i><div><small>Onboard</small><div class="v">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${senTxt ? ` <span class="tag" style="margin:0 0 0 4px" ${senTip ? ` data-tip="${esc(senTip)}" data-sm="1"` : ""}>${esc(senTxt)}${senDiff ? " *" : ""}</span>` : ""}</div></div></div>
+          ${editing && admin ? "" : `<div class="inf"><i class="bi bi-person-plus"></i><div><small>Onboard</small><div class="v">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${senTxt ? ` <span class="tag" style="margin:0 0 0 4px" ${senTip ? ` data-tip="${esc(senTip)}" data-sm="1"` : ""}>${esc(senTxt)}${senDiff ? " *" : ""}</span>` : ""}</div></div></div>`}
           ${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
-        </div>${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
+        </div>${editing && admin ? `<div class="infgrid assoc-adm">${einp("bi-person", "Full name", "rdFull", curVal(r, "fullName"))}${einp("bi-at", "Account", "rdAcc", r.account)}${einp("bi-briefcase", "Title", "rdTitle", r.title)}${einp("bi-circle-fill", "Group / Allocation", "rdGrp", r[RES_GROUP_FIELD])}${einp("bi-person-badge", "Report to", "rdMgr", mgrRaw(r))}${einp("bi-person-plus", "Onboard (yyyy-mm-dd)", "rdOn", r.onboard)}${einp("bi-cake2", "Birthday (yyyy-mm-dd)", "rdBirth", r.birthday)}</div>` : ""}${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
-          ${inf("bi-people", "Group / Allocation", grp)}
-          <div class="inf"><i class="bi bi-person-badge"></i><div><small>Report to</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
+          <div class="inf"><i class="bi bi-people"></i><div><small>Group / Allocation</small><div class="v">${grp ? `<span class="gdot" style="background:${teamHex(grp)}"></span>${esc(gn(grp))}` : "-"}</div></div></div>
+          <div class="inf"><i class="bi bi-person-badge"></i><div><small>Report to</small><div class="v rt-v">${mgrName ? (mgr ? rav(mgr, 22).replace(/ data-tip="[^"]*"/, "") : '<i class="bi bi-person-circle rt-pc"></i>') + esc(mgrName) : "-"}</div></div></div>
         </div>
-        ${peers.length ? `<div class="orgblock"><div class="t">Other people also in ${esc(grp)} (${peers.length})</div>${avatarRow(peers, 14)}</div>` : ""}
+        ${peers.length ? `<div class="orgblock"><div class="t">Other people also in ${esc(gn(grp))} (${peers.length})</div>${avatarRow(peers, 14)}</div>` : ""}
         ${reports.length ? `<div class="orgblock"><div class="t">Other people also reporting to ${esc(mgrName)} (${reports.length})</div>${avatarRow(reports, 14)}</div>` : ""}
         ${bdays.length ? `<div class="orgblock"><div class="t">Other people also have birthdays in ${bmName} (${bdays.length})</div>${avatarRow(bdays, 14)}</div>` : ""}
         </div>
@@ -2418,7 +2455,7 @@
   const ROLE_COLS = [["DEV"], ["QA"], ["UAT/Ops"], ["BA/PM/SM"], ["IS"]];
   const byOnboard = (a, b) => (a.on ? a.on.getTime() : 9e15) - (b.on ? b.on.getTime() : 9e15);
   const memTip = r => (r.account || r.name);
-  const TEAM_COL = ["#facc15", "#fb923c", "#4ade80", "#a78bfa", "#9ca3af"], GR_ORDER = ["DEV", "QA", "UAT/Ops"];
+  const TEAM_COL = ["#facc15", "#fb923c", "#4ade80", "#a78bfa", "#9ca3af"], GR_ORDER = ["DEV", "QA", "UAT/Ops", "IS"];
   const grpRole = r => { const k = roleAbbr(r.role); return k === "UAT" || k === "Ops" ? "UAT/Ops" : k; };
   const grpRank = k => { const i = ORG_COLORS.findIndex(re => re.test(k)); return i >= 0 ? i : /\b(ba|pm|sm)\b/i.test(k) ? 5 : /(^|[^a-z])is([^a-z]|$)/i.test(k) ? 6 : 7; };
   const teamCol = k => { const rk = grpRank(String(k || "")); return rk < 5 ? TEAM_COL[rk] : rk === 5 ? "#3b82f6" : rk === 6 ? "var(--text)" : "var(--muted)"; };
@@ -2626,9 +2663,9 @@
       TS.team = by; TS.teamOk = true; tsRender();
     } catch (e) { console.warn("team leave load", e); }
   }
-  const tsRoleKey = r => grpRole(r) || (isManaged(r) ? titleAbbr(r.title) : "") || "Other";
+  const tsRoleKey = r => (grpRank(String(r[RES_GROUP_FIELD] || "")) === 6 ? "IS" : "") || grpRole(r) || (isManaged(r) ? titleAbbr(r.title) : "") || "Other";
   const roleOrd = k => { const i = GR_ORDER.indexOf(k); return i >= 0 ? i : k === "Other" ? 99 : 9; };
-  const ROLE_HEX = { DEV: "#60a5fa", QA: "#f472b6", "UAT/Ops": "#34d399", Other: "#a8a29e" };
+  const ROLE_HEX = { DEV: "#60a5fa", QA: "#f472b6", "UAT/Ops": "#34d399", IS: "#4b5563", Other: "#a8a29e" };
   const roleHex = k => ROLE_HEX[k] || "#a78bfa";
   const tsHex = g => TS.view === "role" ? roleHex(g) : teamHex(g);
   function tsRows(all) {
@@ -2647,6 +2684,7 @@
   const teamHex = k => { const rk = grpRank(String(k || "")); return rk < 5 ? TEAM_COL[rk] : rk === 5 ? "#3b82f6" : rk === 6 ? "#4b5563" : "#a8a29e"; };
   const inkOn = hex => { const n = parseInt(hex.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)); return l > 150 ? "#111827" : "#fff"; };
   const teamLbl = g => String(g).replace(/\s*team$/i, "").toUpperCase();
+  const gn = g => String(g == null ? "" : g).replace(/\s*team\s*$/i, "");
   function tsSummary() {
     const el = $("tsSum"); if (!el) return;
     if (!TS.loaded || !resLoaded) { el.innerHTML = ""; return; }
@@ -2667,6 +2705,75 @@
     const bars = WL.map((l, i) => `<div class="r"><b>${l}</b><div class="segs" style="flex:${Math.max(0.06, wdTot[i] / bmax)} 1 0">${teams.filter(t => t.wd[i] > 0).map(t => `<span style="flex:${t.wd[i]};background:${t.hex};color:${inkOn(t.hex)}" data-tip="${esc(teamLbl(t.g))}: ${t.wd[i]}" data-sm="1">${t.wd[i] / (wdTot[i] || 1) > 0.07 ? t.wd[i] : ""}</span>`).join("")}</div><i class="fill" style="flex:${1 - Math.max(0.06, wdTot[i] / bmax)} 1 0"></i><em>${wdTot[i] || ""}</em></div>`).join("");
     el.innerHTML = `<details ${TS.sumOpen === false ? "" : "open"}><summary>Summary - people in office by team</summary><div class="sm-flex"><div class="sm-scroll"><table class="sm-tbl"><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div><div class="sm-bar">${bars}</div></div></details>`;
   }
+
+  // ---- Timesheet export (xlsx, no library) ----
+  const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zipStore(files) {
+    const enc = new TextEncoder(), u16 = v => [v & 255, (v >> 8) & 255], u32 = v => [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255], parts = [], cen = []; let off = 0;
+    files.forEach(f => { const nm = enc.encode(f.n), d = enc.encode(f.t), crc = crc32(d), sz = d.length;
+      const lh = new Uint8Array([0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...nm]);
+      cen.push(new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off), ...nm]));
+      parts.push(lh, d); off += lh.length + sz; });
+    const cs = cen.reduce((a, c) => a + c.length, 0), end = new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), 0, 0]);
+    return new Blob([...parts, ...cen, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  const xe = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+  const colL = i => { let t = ""; i++; while (i > 0) { const m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = Math.floor((i - 1) / 26); } return t; };
+  function xlsxBuild(sheets) {
+    const sheetXml = sh => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>' +
+      sh.w.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("") + "</cols><sheetData>" +
+      sh.rows.map((row, ri) => `<row r="${ri + 1}">` + row.map((c, ci) => { const ref = colL(ci) + (ri + 1), st = c.s ? ` s="${c.s}"` : ""; return c.v === "" || c.v == null ? `<c r="${ref}"${st}/>` : typeof c.v === "number" ? `<c r="${ref}"${st}><v>${c.v}</v></c>` : `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(c.v)}</t></is></c>`; }).join("") + "</row>").join("") + "</sheetData></worksheet>";
+    const fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+    const xf = (fo, fi, bo, al) => `<xf numFmtId="0" fontId="${fo}" fillId="${fi}" borderId="${bo}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${al}" vertical="center"/></xf>`;
+    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="10"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+      ["D95700", "3ECF8E", "F59E0B", "EF4444", "3B82F6", "E5E7EB", "FDA4AF", "DBE4FF"].map(fill).join("") + '</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD1D5DB"/></left><right style="thin"><color rgb="FFD1D5DB"/></right><top style="thin"><color rgb="FFD1D5DB"/></top><bottom style="thin"><color rgb="FFD1D5DB"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11">' +
+      [xf(0, 0, 0, "left"), xf(1, 2, 1, "center"), xf(0, 3, 1, "center"), xf(0, 4, 1, "center"), xf(1, 5, 1, "center"), xf(1, 6, 1, "center"), xf(0, 7, 1, "center"), xf(0, 8, 1, "center"), xf(0, 0, 1, "left"), xf(2, 0, 1, "center"), xf(2, 9, 1, "left")].join("") + '</cellXfs></styleSheet>';
+    const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("") + "</Types>";
+    const wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + sheets.map((sh, i) => `<sheet name="${xe(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("") + "</sheets></workbook>";
+    const wr = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("") + `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+    const rr = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    return zipStore([{ n: "[Content_Types].xml", t: ct }, { n: "_rels/.rels", t: rr }, { n: "xl/workbook.xml", t: wb }, { n: "xl/_rels/workbook.xml.rels", t: wr }, { n: "xl/styles.xml", t: styles }, ...sheets.map((sh, i) => ({ n: `xl/worksheets/sheet${i + 1}.xml`, t: sheetXml(sh) }))]);
+  }
+  async function tsExportRun(fromK, toK) {
+    const [fy, fm] = fromK.split("-").map(Number), [ty, tm] = toK.split("-").map(Number), a = new Date(fy, fm - 1, 1), b = new Date(ty, tm, 0), cells = new Map();
+    if (TS_DEMO) TS.demo.forEach((v, k) => { const d = k.split("|")[1]; if (d >= ymd(a) && d <= ymd(b)) cells.set(k, v); });
+    else { await tsIds(); let url = "/sites/" + TS.sid + "/lists/" + TS.lid + "/items?$expand=fields($select=Title,Status,Note,Key,Date)&$filter=" + encodeURIComponent("fields/Date ge '" + ymd(a) + "T00:00:00Z' and fields/Date le '" + ymd(b) + "T00:00:00Z'") + "&$top=999";
+      for (let n = 0; url && n < 60; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => { const [k, v] = tsFromItem(it); cells.set(k, v); }); url = j["@odata.nextLink"] || ""; } }
+    const tlv = {};
+    try { const accessToken = await getToken(), j = await postJSON("TEAMLEAVE_URL", { accessToken, clientVersion: APP_VERSION, startDate: ymd(a), endDate: ymd(b) }), arr = Array.isArray(j && j.leaves) ? j.leaves : Array.isArray(j) ? j : [], by = {};
+      arr.forEach(x => { if (!x) return; const em = String(x.email ?? x.Email ?? x.Title ?? "").trim().toLowerCase(); if (em) (by[em] = by[em] || []).push({ type: x.type ?? x.Type ?? "PTO", start: x.start ?? x.Start, end: x.end ?? x.End, status: x.status ?? x.Status ?? "Approved" }); });
+      const hol0 = tsHolMap(); Object.keys(by).forEach(e => { tlv[e] = tsLeaveMap(hol0, by[e]); }); } catch (e) { console.warn("export team leave", e); }
+    const rows = tsRows(true), hol = tsHolMap(), lv = tsLeaveMap(hol), sheets = [], ST = { Office: [2, "\u2713"], PTO: [3, "PTO"], SL: [4, "SL"], WFH: [5, "WFH"] };
+    for (let m = new Date(a); m <= b; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+      const nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), days = []; for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i); days.push({ d: ymd(d), n: i, w: "SMTWTFS"[d.getDay()], wk: d.getDay() === 0 || d.getDay() === 6 }); }
+      const h1 = [{ v: "Group", s: 1 }, { v: "Associate", s: 1 }, { v: "Email", s: 1 }, ...days.map(x => ({ v: x.n, s: 1 })), ...["Office", "PTO", "SL", "WFH"].map(t => ({ v: t, s: 1 }))], h2 = [{ v: "", s: 1 }, { v: "", s: 1 }, { v: "", s: 1 }, ...days.map(x => ({ v: x.w, s: 1 })), ...[0, 1, 2, 3].map(() => ({ v: "", s: 1 }))], out = [h1, h2]; let lastG = null;
+      rows.forEach(o => { if (o.g !== lastG) { lastG = o.g; out.push([{ v: gn(o.g), s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, ...days.map(() => ({ v: "", s: 10 })), ...[0, 1, 2, 3].map(() => ({ v: "", s: 10 }))]); }
+        const cnt = { Office: 0, PTO: 0, SL: 0, WFH: 0 };
+        const cs = days.map(x => { const sv = cells.get(tsKey(o.email, x.d)), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv ? sv.status : L ? L.status : null;
+          if (v && ST[v]) { cnt[v]++; return { v: ST[v][1] + (L && L.pending ? "*" : ""), s: ST[v][0] }; }
+          if (hol.has(x.d)) return { v: "H", s: 7 }; return { v: "", s: x.wk ? 6 : 8 }; });
+        out.push([{ v: o.r.account || o.r.name, s: 8 }, { v: o.r.name, s: 8 }, { v: o.r.email || "", s: 8 }, ...cs, ...["Office", "PTO", "SL", "WFH"].map(t => ({ v: cnt[t], s: 9 }))]); });
+      sheets.push({ name: m.toLocaleDateString("en-US", { month: "short", year: "numeric" }), rows: out, w: [16, 26, 30, ...days.map(() => 4.2), 8, 8, 8, 8] });
+    }
+    const blob = xlsxBuild(sheets), name = "Timesheet_" + fromK + (fromK === toK ? "" : "_to_" + toK) + ".xlsx", u = URL.createObjectURL(blob), lk = document.createElement("a");
+    lk.href = u; lk.download = name; document.body.appendChild(lk); lk.click(); lk.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  }
+  let tsExInit = false;
+  $("tsExport").onclick = () => {
+    const cur = ymd(TS.month).slice(0, 7), n = new Date(), it = []; for (let i = 0; i < 26; i++) { const d = new Date(n.getFullYear(), n.getMonth() - i, 1); it.push({ v: d.getFullYear() + "-" + p2(d.getMonth() + 1), n: d.toLocaleDateString("en-US", { month: "long", year: "numeric" }), i: "bi-calendar3" }); }
+    if (!tsExInit) { tsExInit = true; makeDD("tsExFrom", it, cur); makeDD("tsExTo", it, cur); $("tsExFrom").addEventListener("change", () => { if ($("tsExTo").value < $("tsExFrom").value) $("tsExTo").value = $("tsExFrom").value; }); $("tsExTo").addEventListener("change", () => { if ($("tsExTo").value < $("tsExFrom").value) $("tsExFrom").value = $("tsExTo").value; }); }
+    else { $("tsExFrom").value = cur; $("tsExTo").value = cur; }
+    $("tsExGo").disabled = false; $("tsExGo").classList.remove("busy"); $("tsExpModal").classList.add("show");
+  };
+  const tsExClose = () => $("tsExpModal").classList.remove("show");
+  $("tsExCancel").onclick = tsExClose; $("tsExpModal").addEventListener("click", e => { if (e.target === $("tsExpModal")) tsExClose(); });
+  $("tsExGo").onclick = async () => {
+    const f = $("tsExFrom").value, t = $("tsExTo").value, n = (+t.slice(0, 4) - +f.slice(0, 4)) * 12 + (+t.slice(5) - +f.slice(5)) + 1;
+    if (n < 1 || n > 12) return toast("Pick a range of 1 to 12 months", false, null, 1);
+    const b = $("tsExGo"); b.disabled = true; b.classList.add("busy");
+    try { await tsExportRun(f, t); tsExClose(); toast("Excel file exported", true); } catch (e) { console.error("export", e); b.disabled = false; b.classList.remove("busy"); toast("", false, () => $("tsExGo").click()); }
+  };
   function tsRender() {
     const box = $("tsWrap"); if (!box) return;
     try { tsSummary(); } catch (e) { console.warn("ts summary", e); }
@@ -2681,14 +2788,14 @@
     const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` data-tip="${esc(hol.get(x.d))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
     const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
-    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh" style="--tc:${tsHex(o.g)}"><th colspan="2"><i class="tdot" style="background:${tsHex(o.g)}"></i>${esc(o.g)}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th>${TS.view === "role" ? `<th class="rl" data-tip="${esc(o.team)}" data-sm="1"><i class="tdot" style="background:${teamHex(o.team)};margin:0"></i></th>` : `<th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>`}${days.map((x, i) => {
+    const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh" style="--tc:${tsHex(o.g)}"><th colspan="2"><i class="tdot" style="background:${tsHex(o.g)}"></i>${esc(gn(o.g))}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th>${TS.view === "role" ? `<th class="rl" data-tip="${esc(gn(o.team))}" data-sm="1"><i class="tdot" style="background:${teamHex(o.team)};margin:0"></i></th>` : `<th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>`}${days.map((x, i) => {
       const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
       const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-stars cele"></i>' : "");
       const tt = v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || "";
       return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` data-tip="${esc(tt)}" data-sm="1"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
     const keepL = box.scrollLeft, keepT = box.scrollTop;
-    box.innerHTML = `<table class="ts-tbl${TS.view === "role" ? " rolev" : ""}"><thead><tr><th class="nm">Associate (${rows.length})</th><th class="rl">${TS.view === "role" ? "Team" : "Role"}</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 2}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th><th class="rl"></th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
+    box.innerHTML = `<table class="ts-tbl${TS.view === "role" ? " rolev" : ""}"><thead><tr><th class="nm">Associate (${rows.length})</th><th class="rl">${TS.view === "role" ? "" : "Role"}</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 2}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th><th class="rl"></th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
     const sk = ymd(m);
     if (TS.scrolled !== sk) { TS.scrolled = sk; const th = box.querySelector("th.today"); box.scrollLeft = th ? Math.max(0, th.offsetLeft - 190) : 0; } else { box.scrollLeft = keepL; box.scrollTop = keepT; }
     if (TS.meSc !== sk && window.matchMedia("(max-width: 1100px)").matches) { const tr = box.querySelector("tr.me"); if (tr) { TS.meSc = sk; box.scrollTop = Math.max(0, tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + tr.offsetHeight / 2); } }
@@ -3057,15 +3164,15 @@
   }
   function renderChart(box) {
     const { roots, orphans, isl, blocks, grp } = ocBuild();
-    const card = (n, at) => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" ${at || ""} style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(dn(r))}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
+    const card = (n, at) => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" ${at || ""} style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(dn(r))}</b><small>${esc(shortTitle(r.title) || gn(g))}</small></span></div>`; };
     const leafCol = ls => { const ba = ls.filter(n => grpRank(grp(n)) === 5), ot = ls.filter(n => grpRank(grp(n)) !== 5), col = l => '<div class="oc-col">' + l.map(n => card(n)).join("") + "</div>"; return '<div class="oc-cols">' + (ba.length ? col(ba) : "") + (ot.length ? col(ot) : "") + "</div>"; };
     const blk = b => { const mgrs = [], mi = new Set(); b.list.forEach(n => { if (n.p && !mi.has(n.p.key)) { mi.add(n.p.key); mgrs.push(n.p); } });
-      return `<div class="oc-is"><svg class="oc-sv"></svg><div class="oc-isc"><div class="oc-gh" style="--tc:${b.c}">${esc(b.k)}<small>${b.list.length}</small></div>${b.list.map(n => card(n, `data-ie="1" data-mg="${esc(n.p ? n.p.key : "")}"`)).join("")}</div><div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mgrs.length}</small></div>${mgrs.map(n => card(n, `data-im="${esc(n.key)}"`)).join("")}</div></div>`; };
+      return `<div class="oc-is"><svg class="oc-sv"></svg><div class="oc-isc"><div class="oc-gh" style="--tc:${b.c}">${esc(gn(b.k))}<small>${b.list.length}</small></div>${b.list.map(n => card(n, `data-ie="1" data-mg="${esc(n.p ? n.p.key : "")}"`)).join("")}</div><div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mgrs.length}</small></div>${mgrs.map(n => card(n, `data-im="${esc(n.key)}"`)).join("")}</div></div>`; };
     const isHtml = blocks.length ? '<div class="oc-blks">' + blocks.map(blk).join("") + "</div>" : "";
     const tree = n => { const br = n.kids.filter(k => k.kids.length), lv = n.kids.filter(k => !k.kids.length), shut = OC.closed.has(n.key);
       return card(n) + (n.kids.length ? `<button type="button" class="oc-tg" data-k="${esc(n.key)}" aria-label="Toggle reports">${shut ? "+" : "-"} ${n.kids.length}</button>` : "") +
         (n.kids.length && !shut ? "<ul>" + br.map(k => "<li>" + tree(k) + "</li>").join("") + (lv.length ? '<li class="oc-lv">' + leafCol(lv) + "</li>" : "") + "</ul>" : ""); };
-    const legend = [...new Set(RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r)).map(r => String(r[RES_GROUP_FIELD] || "").trim()).filter(Boolean))].sort((a, b) => grpRank(a) - grpRank(b)).map(g => `<span><i class="tdot" style="background:${teamHex(g)}"></i>${esc(g)}</span>`).join("");
+    const legend = [...new Set(RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r)).map(r => String(r[RES_GROUP_FIELD] || "").trim()).filter(Boolean))].sort((a, b) => grpRank(a) - grpRank(b)).map(g => `<span><i class="tdot" style="background:${teamHex(g)}"></i>${esc(gn(g))}</span>`).join("");
     box.innerHTML = `<div class="oc-bar"><div class="oc-lg">${legend}</div><div class="oc-zm"><button type="button" data-z="hand" class="${OC.hand ? "on" : ""}" aria-label="Pan" data-tip="Drag to move"><i class="bi bi-hand-index-thumb"></i></button><button type="button" data-z="-" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button><button type="button" data-z="0" aria-label="Fit"><i class="bi bi-arrows-angle-contract"></i></button><button type="button" data-z="+" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button></div></div>` +
       `<div class="oc" id="ocIn"><div class="oc-row"><div class="oc-main">${roots.length ? "<ul>" + roots.map(n => "<li>" + tree(n) + "</li>").join("") + "</ul>" : (blocks.length ? "" : '<div class="empty">No Report to data yet</div>')}</div>${isHtml}</div>` +
       (orphans.length ? `<div class="oc-or"><div class="oc-gh" style="--tc:#a8a29e">No Report to (${orphans.length})</div><div class="oc-orw">${orphans.map(n => card(n)).join("")}</div></div>` : "") + "</div>";
@@ -3101,11 +3208,12 @@
     const vals = { phone: $("rdPhone").value.trim(), address: $("rdAddr").value.trim(), education: $("rdEdu").value.trim() };
     const bkChanged = isAdminUser() && $("rdBank") && ($("rdBank").value.trim() !== String(r.bankName || "").trim() || $("rdAcct").value.trim() !== String(r.bankAccount || "").trim());
     const payload = { phone: vals.phone, address: vals.address, education: vals.education };
+    if (isAdminUser() && $("rdFull")) { const m = { fullName: $("rdFull").value.trim(), account: $("rdAcc").value.trim(), title: $("rdTitle").value.trim(), [RES_GROUP_FIELD]: $("rdGrp").value.trim(), [RES_MANAGER_FIELD]: $("rdMgr").value.trim(), onboard: $("rdOn").value.trim(), birthday: $("rdBirth").value.trim() }; Object.keys(m).forEach(f => { if (m[f] !== curVal(r, f).trim()) { vals[f] = m[f]; payload[f] = m[f]; } }); }
     if (bkChanged) { vals.bankName = $("rdBank").value.trim(); vals.bankAccount = $("rdAcct").value.trim(); payload.bankName = vals.bankName; payload.bankAccount = vals.bankAccount; }
     sv.disabled = true; sv.classList.add("busy");
     try {
       const accessToken = await getToken(); await postJSON("RESOURCE_UPDATE_URL", Object.assign({ accessToken, clientVersion: APP_VERSION, edu: vals.education }, isMeRes(r) ? {} : { targetEmail: String(r.email || "").toLowerCase() }, payload));
-      Object.assign(r, vals); resEdit = false; toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true);
+      applyEdit(r, vals); resEdit = false; toast(isMeRes(r) ? "Your information was updated" : "Updated " + (r.name || "associate"), true);
     } catch (err) { console.error("Update failed", err); toast("", false, () => sv.click()); sv.disabled = false; sv.classList.remove("busy"); return; }
     renderResDetail(); renderResList();
   });
