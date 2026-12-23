@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v158)</title>
+<title>Leave Request Portal (v159)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v158 */
+  /* v159 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } @media (max-width: 760px) { #tsExport { display:none !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v158 */
+  /* v159 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v158 spacing */
+  /* v159 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1303,8 +1303,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v158";
-  const APP_BUILD = "2026-12-23t";
+  const APP_VERSION = "v159";
+  const APP_BUILD = "2026-12-23u";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1473,7 +1473,8 @@
     HOLIDAYS = arr.filter(x => x && typeof x === "object").map(x => ({
       holiday: x.holiday ?? x.Holiday ?? "", day: x.day ?? x.Date ?? "", type: x.type ?? x.Type ?? "", location: x.location ?? x.Location ?? "", photo: x.photo ?? x.Photo ?? ""
     }));
-    holidaysLoaded = true;
+    holidaysLoaded = true; holMapC = { n: -1, m: null };
+    try { if (createPick.S.rs) createPick.set(createPick.S.rs, createPick.S.re); } catch (_) {}
   }
   function loadPolicies(force) {
     if (policiesLoaded && !force) return Promise.resolve();
@@ -1771,7 +1772,10 @@
     $("holLoc").querySelectorAll(".flagbtn").forEach(x => x.classList.toggle("on", x.dataset.loc === holLoc)); renderHolidayCal(); };
   document.addEventListener("keydown", e => { if (e.key === "Escape") { $("policyModal").classList.remove("show"); $("holidayModal").classList.remove("show"); } });
   const today = new Date();
-  const workdays = (a, b) => { let n = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) n++; } return n; };
+  let holMapC = { n: -1, m: null };
+  const holSet = () => { if (!holidaysLoaded) return new Map(); if (holMapC.n !== HOLIDAYS.length || !holMapC.m) holMapC = { n: HOLIDAYS.length, m: tsHolMap() }; return holMapC.m; };
+  const workdays = (a, b, hs) => { hs = hs || holSet(); let n = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6 && !hs.has(ymd(d))) n++; } return n; };
+  const holIn = (a, b) => { const hs = holSet(); let n = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { if (hs.has(ymd(d))) n++; } return n; };
   function createRangePicker(c) {
     const S = { rs: null, re: null, y: today.getFullYear(), m: today.getMonth(), picking: false, hover: null };
     const pop = $(c.pop), btn = $(c.btn);
@@ -1825,7 +1829,7 @@
       const chip = $("durChip");
       if (!S.rs) { chip.hidden = true; return; }
       const a = parseISO(S.rs), b = parseISO(S.re || S.rs), days = Math.round((b - a) / 864e5) + 1, wd = workdays(a, b);
-      chip.hidden = false; chip.textContent = days + (days > 1 ? " days" : " day") + " · " + wd + (wd === 1 ? " working day" : " working days");
+      const hn = holIn(a, b); chip.hidden = false; chip.textContent = days + (days > 1 ? " days" : " day") + " · " + wd + (wd === 1 ? " working day" : " working days") + (hn ? " (excl. " + hn + " public holiday" + (hn > 1 ? "s" : "") + ")" : "");
     }
   });
   function createMonthRangePicker(c) {
