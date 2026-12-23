@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v153)</title>
+<title>Leave Request Portal (v154)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v153 */
+  /* v154 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } @media (max-width: 760px) { #tsExport { display:none !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v153 */
+  /* v154 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .rt-bar { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); z-index:30; background:var(--pop); padding:8px 6px; margin:-8px -6px 0; border-radius:12px; }
@@ -971,7 +971,13 @@
   .res-table { position:relative; }
   .chips { height:auto; min-height:0; } .bars { padding-top:6px; } .bal-footer { padding-top:16px !important; }
 
-  /* v153 spacing */
+  .oc-is.oc-inl { gap:56px; border-left:0; padding-left:0; }
+
+  input[data-cb] { padding-right:24px !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b93a1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 8px center; }
+  .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
+  .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
+  .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
+  /* v154 spacing */
   #durChip.durnote[hidden] { display:none !important; }
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
@@ -1273,8 +1279,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v153";
-  const APP_BUILD = "2026-12-23o";
+  const APP_VERSION = "v154";
+  const APP_BUILD = "2026-12-23p";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2371,7 +2377,7 @@
       : (a, b) => ((myG && gk(a) === myG ? 0 : 1) - (myG && gk(b) === myG ? 0 : 1)) || (grpRank(gk(a)) - grpRank(gk(b))) || gk(a).localeCompare(gk(b)) || (ro(a) - ro(b)) || a.name.localeCompare(b.name));
     const cnt = {}; sorted.forEach(r => { cnt[gk(r)] = (cnt[gk(r)] || 0) + 1; }); let last = null;
     const hex = g => byRole ? roleHex(g) : byOn ? "#a8a29e" : teamHex(g), showGrp = !byGroup, NC = 8 + (showGrp ? 1 : 0) + (admin ? 1 : 0) + 1;
-    const inp = (r, f, v, w) => `<input class="rd-in rt-in" data-f="${f}" data-key="${esc(r.key)}" type="text" maxlength="200" value="${esc(v || "")}" style="width:${w || 150}px;min-width:${w || 150}px">`, ic = (n, c) => `<i class="bi ${n} rt-ic ${c || ""}"></i>`, anK = anKeyOf;
+    const inp = (r, f, v, w, cb) => `<input class="rd-in rt-in"${cb ? ` data-cb="${cb}"` : ""} autocomplete="off" data-f="${f}" data-key="${esc(r.key)}" type="text" maxlength="200" value="${esc(v || "")}" style="width:${w || 150}px;min-width:${w || 150}px">`, ic = (n, c) => `<i class="bi ${n} rt-ic ${c || ""}"></i>`, anK = anKeyOf;
     box.innerHTML = `<table class="res-tbl"><thead><tr><th class="c1">Associate</th><th class="fn">Full name</th>${showGrp ? "<th>Group</th>" : ""}<th>Onboard</th><th class="an-h">Analysis</th><th>Report to</th><th>Phone</th><th>Address</th><th>Birthday</th>${admin ? "<th>Bank account</th>" : ""}<th>Education</th></tr></thead><tbody>${sorted.map(r => {
       const g = gk(r), hd = g !== last ? (last = g, `<tr class="gh" style="--tc:${hex(g)}"><th colspan="${NC}"><span class="ghl"><i class="tdot" style="background:${hex(g)}"></i>${esc(gn(g))}<small>${cnt[g]}</small></span></th></tr>`) : "";
       const ces = r.cesLast !== undefined && r.cesLast !== null ? r.cesLast : cesOf(r); let sen = numOf(r.seniority); if (sen === null) { const ws = parseDate(r.workingStart); if (ws) sen = (Date.now() - ws) / (365.25 * 864e5); }
@@ -2383,8 +2389,40 @@
       const hasC = ces !== null && ces !== undefined, shown = sen !== null ? sen : (hasC ? ces : null), diff = sen !== null && hasC && Math.abs(sen - ces) >= 0.1;
       const tip = diff ? "CES service: " + fmtYrs(ces) + "\n" + (r.stints > 1 ? "Overall: " : "Include FPT's service: ") + fmtYrs(sen) : "";
       const ten = `<span class="ten">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${shown !== null ? ` <span class="tag"${tip ? ` data-tip="${esc(tip)}" data-sm="1"` : ""}>${esc(fmtYrs(shown))}${diff ? " *" : ""}</span>` : ""}</span>`;
-      return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}${A ? inp(r, "account", r.account, 110) : `<b>${esc(r.account || r.name)}</b>`}</span></td><td class="fn">${A ? inp(r, "fullName", curVal(r, "fullName"), 170) : esc(r.name)}</td>${showGrp ? `<td>${A ? inp(r, RES_GROUP_FIELD, r[RES_GROUP_FIELD], 110) : `<span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(gn(team))}</span>`}</td>` : ""}<td>${A ? inp(r, "onboard", dateIn(r.onboard), 100) : ten}</td><td class="an" ${A ? "" : an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${A ? inp(r, anK(r), an, 160) : esc(an)}</td><td>${A ? inp(r, RES_MANAGER_FIELD, mgrRaw(r), 110) : mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : (r.phone ? ic("bi-phone") : "") + esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : (r.address ? ic("bi-geo-alt") : "") + esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${A ? inp(r, "birthday", dateIn(r.birthday), 110) : (r.birth ? ic("bi-cake2", bday ? "bd" : "") + esc(fmtDate(r.birthday)) : "")}</td>${bank}<td>${ed ? inp(r, "education", r.education, 150) : (r.education ? ic("bi-mortarboard") : "") + esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
+      return hd + `<tr class="res-row ${ed ? "ed" : ""}" data-key="${esc(r.key)}"><td class="c1"><span class="who">${rav(r, 26).replace(' data-tip="' + esc(r.name) + '"', "")}${A ? inp(r, "account", r.account, 110) : `<b>${esc(r.account || r.name)}</b>`}</span></td><td class="fn">${A ? inp(r, "fullName", curVal(r, "fullName"), 170) : esc(r.name)}</td>${showGrp ? `<td>${A ? inp(r, RES_GROUP_FIELD, r[RES_GROUP_FIELD], 130, "grp") : `<span class="gchip" style="--c:${th}"><i style="background:${th}"></i>${esc(gn(team))}</span>`}</td>` : ""}<td>${A ? inp(r, "onboard", dateIn(r.onboard), 100) : ten}</td><td class="an" ${A ? "" : an ? `data-tip="${esc(an)}" data-sm="1"` : ""}>${A ? inp(r, anK(r), an, 160, "an") : esc(an)}</td><td>${A ? inp(r, RES_MANAGER_FIELD, mgrRaw(r), 130, "mgr") : mgrName ? `<span class="who">${mgr ? rav(mgr, 20).replace(' data-tip="' + esc(mgr.name) + '"', "") : '<i class="bi bi-person-circle rt-pc"></i>'}${esc(mgrName)}</span>` : ""}</td><td>${ed ? inp(r, "phone", r.phone, 120) : (r.phone ? ic("bi-phone") : "") + esc(r.phone || "") + cp(r.phone)}</td><td>${ed ? inp(r, "address", r.address, 220) : (r.address ? ic("bi-geo-alt") : "") + esc(r.address || "")}</td><td class="${bday ? "bd" : "mu"}">${A ? inp(r, "birthday", dateIn(r.birthday), 110) : (r.birth ? ic("bi-cake2", bday ? "bd" : "") + esc(fmtDate(r.birthday)) : "")}</td>${bank}<td>${ed ? inp(r, "education", r.education, 170, "edu") : (r.education ? ic("bi-mortarboard") : "") + esc(r.education || "")}</td></tr>`; }).join("")}</tbody></table>`;
   }
+
+  /* Combobox: choose from existing values or type a new one (Directory edit) */
+  (() => {
+    let menu = null, cur = null, items = [], act = -1;
+    const uniq = (arr) => { const m = new Map(); arr.forEach(v => { v = String(v || "").trim(); if (v) m.set(v.toLowerCase(), m.get(v.toLowerCase()) || v); }); return [...m.values()]; };
+    const optsFor = kind => {
+      if (kind === "grp") return uniq(RESOURCES.map(r => r[RES_GROUP_FIELD])).sort((a, b) => grpRank(a) - grpRank(b) || a.localeCompare(b)).map(v => ({ v, l: v }));
+      if (kind === "an") return uniq(RESOURCES.map(r => { const k = anKeyOf(r); return r[k]; })).sort((a, b) => a.localeCompare(b)).map(v => ({ v, l: v }));
+      if (kind === "edu") return uniq(RESOURCES.map(r => r.education)).sort((a, b) => a.localeCompare(b)).map(v => ({ v, l: v }));
+      if (kind === "mgr") return uniq(RESOURCES.map(r => mgrRaw(r))).map(v => { const m = mgrOf({ [RES_MANAGER_FIELD]: v }), n = m ? dn(m) : v.split("@")[0]; return { v, l: n, s: n.toLowerCase() === v.toLowerCase() ? "" : v, m }; }).sort((a, b) => a.l.localeCompare(b.l));
+      return [];
+    };
+    const close = () => { if (menu) { menu.remove(); menu = null; } cur = null; act = -1; };
+    const place = () => { if (!menu || !cur) return; const b = cur.getBoundingClientRect(), mh = Math.min(menu.scrollHeight, 240), below = innerHeight - b.bottom, up = below < mh + 12 && b.top > below; menu.style.minWidth = Math.max(b.width, 180) + "px"; menu.style.left = Math.min(b.left, innerWidth - menu.offsetWidth - 8) + "px"; menu.style.top = (up ? b.top - mh - 4 : b.bottom + 4) + "px"; menu.style.maxHeight = "240px"; };
+    const pick = i => { const it = items[i]; if (!it || !cur) return; cur.value = it.v; cur.dispatchEvent(new Event("input", { bubbles: true })); cur.dispatchEvent(new Event("change", { bubbles: true })); const t = cur; close(); t.focus(); };
+    const draw = () => {
+      if (!cur) return; const q = cur.value.trim().toLowerCase(), all = optsFor(cur.dataset.cb);
+      items = all.filter(o => !q || o.l.toLowerCase().includes(q) || o.v.toLowerCase().includes(q));
+      const exact = all.some(o => o.v.toLowerCase() === q || o.l.toLowerCase() === q);
+      if (q && !exact) items.unshift({ v: cur.value.trim(), l: "Use \"" + cur.value.trim() + "\"", add: true });
+      if (!menu) { menu = document.createElement("div"); menu.className = "cb-menu"; menu.addEventListener("mousedown", e => { e.preventDefault(); const it = e.target.closest("[data-i]"); if (it) pick(+it.dataset.i); }); document.body.appendChild(menu); }
+      act = Math.min(Math.max(act, 0), items.length - 1);
+      menu.innerHTML = items.length ? items.map((o, i) => `<div class="cb-it${i === act ? " on" : ""}${o.add ? " add" : ""}" data-i="${i}">${o.add ? '<i class="bi bi-plus-lg"></i>' : o.m ? rav(o.m, 20).replace(/ data-tip="[^"]*"/, "") : ""}<span>${esc(o.l)}</span>${o.s ? `<small>${esc(o.s)}</small>` : ""}</div>`).join("") : '<div class="cb-it none">No match - keep typing to add new</div>';
+      place(); const on = menu.querySelector(".on"); if (on) on.scrollIntoView({ block: "nearest" });
+    };
+    document.addEventListener("focusin", e => { const i = e.target.closest && e.target.closest("input[data-cb]"); if (!i) { if (menu && !e.target.closest(".cb-menu")) close(); return; } if (cur !== i) { cur = i; act = -1; } draw(); });
+    document.addEventListener("input", e => { if (e.target.matches && e.target.matches("input[data-cb]")) { cur = e.target; act = 0; draw(); } });
+    document.addEventListener("click", e => { const i = e.target.closest && e.target.closest("input[data-cb]"); if (i && !menu) { cur = i; draw(); } });
+    document.addEventListener("focusout", e => { if (e.target.matches && e.target.matches("input[data-cb]")) setTimeout(() => { if (document.activeElement !== cur) close(); }, 120); });
+    document.addEventListener("keydown", e => { if (!menu || !cur) return; if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + items.length) % Math.max(items.length, 1); draw(); } else if (e.key === "Enter" && act >= 0 && items[act]) { e.preventDefault(); pick(act); } else if (e.key === "Escape") { e.stopPropagation(); close(); } }, true);
+    addEventListener("resize", close); document.addEventListener("scroll", e => { if (menu && !(e.target.closest && e.target.closest(".cb-menu"))) place(); }, true);
+  })();
   async function resTblSave() {
     const btn = $("resTblSave"); if (btn) { btn.disabled = true; btn.classList.add("busy"); } if ($("resTable")) $("resTable").classList.add("saving");
     const rows = {}; document.querySelectorAll("#resTblBody input[data-f]").forEach(i => { (rows[i.dataset.key] = rows[i.dataset.key] || {})[i.dataset.f] = i.value.trim(); });
@@ -2444,7 +2482,7 @@
     const left = isLeftNow(r);
     if (resEdit && resEditKey !== r.key) resEdit = false;
     const admin = isAdminUser(), mine = isMeRes(r), canEdit = mine || admin, editing = canEdit && resEdit;
-    const einp = (icon, label, id, val) => `<div class="inf"><i class="bi ${icon}"></i><div><small>${label}</small><input class="rd-in" id="${id}" type="text" maxlength="200" value="${esc(val || "")}" autocomplete="off"></div></div>`;
+    const einp = (icon, label, id, val, cb) => `<div class="inf"><i class="bi ${icon}"></i><div><small>${label}</small><input class="rd-in"${cb ? ` data-cb="${cb}"` : ""} id="${id}" type="text" maxlength="200" value="${esc(val || "")}" autocomplete="off"></div></div>`;
     const bankLogo = imgSrc(r.bankLogo), qr = imgSrc(r.bankQR), acct = String(r.bankAccount || "").trim();
     const bank = admin && (r.bankName || acct) ? `<div class="inf span2">${bankLogo ? `<img class="bank-logo" alt="" src="${esc(bankLogo)}" onerror="this.remove()">` : '<i class="bi bi-bank"></i>'}
         <div><small>Bank Account Number</small><div class="v inline"><span>${esc(r.bankName || "")}</span>${r.bankName && acct ? '<span class="sep">·</span>' : ""}${acct ? `<span>${esc(acct)}</span>${cpi(acct)}` : ""}</div>${qr ? `<img class="qr" alt="Bank QR" src="${esc(qr)}" onerror="this.remove()">` : ""}</div></div>` : "";
@@ -2461,10 +2499,10 @@
       <div class="rd-cols">
         <div><h3 class="rd-h">Associate Information${canEdit && !editing ? `<button type="button" class="rd-edit" id="rdEdit" data-tip="${mine ? "Edit my info" : "Edit this associate"}" aria-label="Edit info"><i class="bi bi-pencil-fill"></i></button>` : ""}</h3><div class="assoc${bank || (editing && admin) ? " hasbank" : ""}"><div class="infgrid">
           ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${editing && admin ? "" : inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
-          ${editing ? einp("bi-geo-alt", "Home Address", "rdAddr", r.address) : inf("bi-geo-alt", "Home Address", r.address)}${editing ? einp("bi-mortarboard", "Education", "rdEdu", r.education) : inf("bi-mortarboard", "Education", r.education)}
+          ${editing ? einp("bi-geo-alt", "Home Address", "rdAddr", r.address) : inf("bi-geo-alt", "Home Address", r.address)}${editing ? einp("bi-mortarboard", "Education", "rdEdu", r.education, "edu") : inf("bi-mortarboard", "Education", r.education)}
           ${editing && admin ? "" : `<div class="inf"><i class="bi bi-person-plus"></i><div><small>Onboard</small><div class="v">${fmtMY(r.on) ? esc(fmtMY(r.on)) : "-"}${senTxt ? ` <span class="tag" style="margin:0 0 0 4px" ${senTip ? ` data-tip="${esc(senTip)}" data-sm="1"` : ""}>${esc(senTxt)}${senDiff ? " *" : ""}</span>` : ""}</div></div></div>`}
           ${r.endDate ? inf("bi-door-open", "End Date", fmtDate(r.endDate)) : ""}
-        </div>${editing && admin ? `<div class="infgrid assoc-adm">${einp("bi-person", "Full name", "rdFull", curVal(r, "fullName"))}${einp("bi-at", "Account", "rdAcc", r.account)}${einp("bi-briefcase", "Title", "rdTitle", r.title)}${einp("bi-circle-fill", "Group / Allocation", "rdGrp", r[RES_GROUP_FIELD])}${einp("bi-person-badge", "Report to", "rdMgr", mgrRaw(r))}${einp("bi-person-plus", "Onboard (yyyy-mm-dd)", "rdOn", dateIn(r.onboard))}${einp("bi-cake2", "Birthday (yyyy-mm-dd)", "rdBirth", dateIn(r.birthday))}</div>` : ""}${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
+        </div>${editing && admin ? `<div class="infgrid assoc-adm">${einp("bi-person", "Full name", "rdFull", curVal(r, "fullName"))}${einp("bi-at", "Account", "rdAcc", r.account)}${einp("bi-briefcase", "Title", "rdTitle", r.title)}${einp("bi-circle-fill", "Group / Allocation", "rdGrp", r[RES_GROUP_FIELD], "grp")}${einp("bi-person-badge", "Report to", "rdMgr", mgrRaw(r), "mgr")}${einp("bi-person-plus", "Onboard (yyyy-mm-dd)", "rdOn", dateIn(r.onboard))}${einp("bi-cake2", "Birthday (yyyy-mm-dd)", "rdBirth", dateIn(r.birthday))}</div>` : ""}${editing && admin ? `<div class="infgrid assoc-bank">${einp("bi-bank", "Bank Name", "rdBank", r.bankName)}${einp("bi-credit-card-2-front", "Bank Account Number", "rdAcct", r.bankAccount)}</div>` : bank ? `<div class="infgrid assoc-bank">${bank}</div>` : ""}${editing ? '<div class="rd-act"><button type="button" class="btn primary" id="rdSave"><i class="bi bi-check-lg"></i>Save</button><button type="button" class="btn" id="rdCancel">Cancel</button></div>' : ""}</div></div>
         <div><h3>Organization</h3><div class="infgrid">
           <div class="inf"><i class="bi bi-people"></i><div><small>Group / Allocation</small><div class="v">${grp ? `<span class="gdot" style="background:${teamHex(grp)}"></span>${esc(gn(grp))}` : "-"}</div></div></div>
           <div class="inf"><span class="rt-ico">${mgr ? rav(mgr, 30).replace(/ data-tip="[^"]*"/, "") : '<i class="bi bi-person-badge"></i>'}</span><div><small>Report to</small><div class="v">${mgrName ? esc(mgrName) : "-"}</div></div></div>
@@ -3185,23 +3223,33 @@
     const ba = all.filter(n => grpRank(grp(n)) === 5 && !n.kids.length && !n.r.stub && n.p && !isSet.has(n)), cnt = {};
     ba.forEach(n => { cnt[n.p.key] = (cnt[n.p.key] || 0) + 1; });
     const topK = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0], tp = topK ? ba.find(n => n.p.key === topK).p : null;
-    if (tp) { ba.forEach(n => { if (n.p !== tp) { n.p.kids = n.p.kids.filter(k => k !== n); n.p = tp; tp.kids.push(n); } }); tp.kids.sort(srt); }
+    ba.forEach(n => { n.om = n.p; }); isl.forEach(n => { n.om = n.p; });
+    if (tp) { [...ba, ...isl].forEach(n => { if (n.p !== tp) { if (n.p) n.p.kids = n.p.kids.filter(k => k !== n); n.p = tp; tp.kids.push(n); } }); tp.kids.sort(srt); }
     const bpl = [], bSet = new Set(bpl);
-    [...isl, ...bpl].forEach(n => { if (n.p) n.p.kids = n.p.kids.filter(k => k !== n); });
-    const refd = new Set([...isl, ...bpl].map(n => n.p && n.p.key));
-    const blocks = [{ k: "IS", c: "#4b5563", list: isl }, { k: bpl.length ? grp(bpl[0]) : "BA/PM/SM", c: bpl.length ? teamHex(grp(bpl[0])) : "#3b82f6", list: bpl }].filter(b => b.list.length);
-    return { roots: all.filter(n => !n.p && n.kids.length), orphans: all.filter(n => !n.p && !n.kids.length && !n.r.stub && !isSet.has(n) && !bSet.has(n) && !refd.has(n.key)), isl, blocks, grp };
+    if (!tp) isl.forEach(n => { if (n.p) n.p.kids = n.p.kids.filter(k => k !== n); });
+    const refd = new Set([...ba, ...isl].map(n => n.om && n.om.key));
+    const blocks = [{ k: "IS", c: "#4b5563", list: tp ? [] : isl }, { k: bpl.length ? grp(bpl[0]) : "BA/PM/SM", c: bpl.length ? teamHex(grp(bpl[0])) : "#3b82f6", list: bpl }].filter(b => b.list.length);
+    return { tp, roots: all.filter(n => !n.p && n.kids.length), orphans: all.filter(n => !n.p && !n.kids.length && !n.r.stub && !isSet.has(n) && !bSet.has(n) && !refd.has(n.key)), isl, blocks, grp };
   }
   function renderChart(box) {
-    const { roots, orphans, isl, blocks, grp } = ocBuild();
+    const { tp, roots, orphans, isl, blocks, grp } = ocBuild();
     const card = (n, at) => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" ${at || ""} style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(dn(r))}</b><small>${esc(shortTitle(r.title) || gn(g))}</small></span></div>`; };
-    const leafCol = ls => { const ba = ls.filter(n => grpRank(grp(n)) === 5), ot = ls.filter(n => grpRank(grp(n)) !== 5), col = l => '<div class="oc-col">' + l.map(n => card(n)).join("") + "</div>"; return '<div class="oc-cols">' + (ba.length ? col(ba) : "") + (ot.length ? col(ot) : "") + "</div>"; };
+    const leafCol = (ls, own) => {
+      if (own && own === tp) {
+        const baL = ls.filter(n => grpRank(grp(n)) === 5), isL = ls.filter(n => grpRank(grp(n)) === 6), ot = ls.filter(n => { const k = grpRank(grp(n)); return k !== 5 && k !== 6; }), mg = [], mi = new Set();
+        [...baL, ...isL].forEach(n => { if (n.om && n.om !== tp && !mi.has(n.om.key)) { mi.add(n.om.key); mg.push(n.om); } });
+        const mk = n => card(n, n.om && n.om !== tp ? `data-ie="1" data-mg="${esc(n.om.key)}"` : "");
+        const left = baL.map(mk).join("") + (isL.length ? `<div class="oc-gh" style="--tc:#4b5563">IS<small>${isL.length}</small></div>` + isL.map(mk).join("") : "");
+        const inl = baL.length || isL.length ? `<div class="oc-is oc-inl"><svg class="oc-sv"></svg><div class="oc-isc">${left}</div>` + (mg.length ? `<div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mg.length}</small></div>${mg.map(m => card(m, `data-im="${esc(m.key)}"`)).join("")}</div>` : "") + "</div>" : "";
+        return '<div class="oc-cols">' + inl + (ot.length ? '<div class="oc-col">' + ot.map(n => card(n)).join("") + "</div>" : "") + "</div>";
+      }
+      const ba = ls.filter(n => grpRank(grp(n)) === 5), ot = ls.filter(n => grpRank(grp(n)) !== 5), col = l => '<div class="oc-col">' + l.map(n => card(n)).join("") + "</div>"; return '<div class="oc-cols">' + (ba.length ? col(ba) : "") + (ot.length ? col(ot) : "") + "</div>"; };
     const blk = b => { const mgrs = [], mi = new Set(); b.list.forEach(n => { if (n.p && !mi.has(n.p.key)) { mi.add(n.p.key); mgrs.push(n.p); } });
       return `<div class="oc-is"><svg class="oc-sv"></svg><div class="oc-isc"><div class="oc-gh" style="--tc:${b.c}">${esc(gn(b.k))}<small>${b.list.length}</small></div>${b.list.map(n => card(n, `data-ie="1" data-mg="${esc(n.p ? n.p.key : "")}"`)).join("")}</div><div class="oc-isc"><div class="oc-gh" style="--tc:#a8a29e">Report to<small>${mgrs.length}</small></div>${mgrs.map(n => card(n, `data-im="${esc(n.key)}"`)).join("")}</div></div>`; };
     const isHtml = blocks.length ? '<div class="oc-blks">' + blocks.map(blk).join("") + "</div>" : "";
     const tree = n => { const br = n.kids.filter(k => k.kids.length), lv = n.kids.filter(k => !k.kids.length), shut = OC.closed.has(n.key);
       return card(n) + (n.kids.length ? `<button type="button" class="oc-tg" data-k="${esc(n.key)}" aria-label="Toggle reports">${shut ? "+" : "-"} ${n.kids.length}</button>` : "") +
-        (n.kids.length && !shut ? "<ul>" + br.map(k => "<li>" + tree(k) + "</li>").join("") + (lv.length ? '<li class="oc-lv">' + leafCol(lv) + "</li>" : "") + "</ul>" : ""); };
+        (n.kids.length && !shut ? "<ul>" + br.map(k => "<li>" + tree(k) + "</li>").join("") + (lv.length ? '<li class="oc-lv">' + leafCol(lv, n) + "</li>" : "") + "</ul>" : ""); };
     const legend = [...new Set(RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r)).map(r => String(r[RES_GROUP_FIELD] || "").trim()).filter(Boolean))].sort((a, b) => grpRank(a) - grpRank(b)).map(g => `<span><i class="tdot" style="background:${teamHex(g)}"></i>${esc(gn(g))}</span>`).join("");
     box.innerHTML = `<div class="oc-bar"><div class="oc-lg">${legend}</div><div class="oc-zm"><button type="button" data-z="hand" class="${OC.hand ? "on" : ""}" aria-label="Pan" data-tip="Drag to move"><i class="bi bi-hand-index-thumb"></i></button><button type="button" data-z="-" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button><button type="button" data-z="0" aria-label="Fit"><i class="bi bi-arrows-angle-contract"></i></button><button type="button" data-z="+" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button></div></div>` +
       `<div class="oc" id="ocIn"><div class="oc-row"><div class="oc-main">${roots.length ? "<ul>" + roots.map(n => "<li>" + tree(n) + "</li>").join("") + "</ul>" : (blocks.length ? "" : '<div class="empty">No Report to data yet</div>')}</div>${isHtml}</div>` +
