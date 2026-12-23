@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v138)</title>
+<title>Leave Request Portal (v139)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -888,13 +888,6 @@
     .top-header.clip .hello { flex:1 1 0 !important; min-width:0; overflow:hidden; } .top-header.clip .hello b { flex:0 1 auto !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap; min-width:0; }
     .top-header.tight .hello .hey, .top-header.tight .hello .ex { display:none !important; }
   }
-
-  .og-n { display:flex; align-items:center; gap:10px; width:100%; border:1px solid var(--border); border-radius:14px; padding:8px 10px; background: var(--input); color: var(--text); font:inherit; text-align:left; cursor:pointer; }
-  .og-n b { display:block; font-size:13.5px; font-weight:800; line-height:1.2; } .og-n small { display:block; font-size:12px; color: var(--muted); line-height:1.2; }
-  .og-n.sel { border:2px solid var(--accent); } .og-n:hover { border-color: var(--accent); }
-  .og-ln { width:1px; height:14px; background: var(--border); margin:0 auto; flex:none; }
-  .og-rs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .og-lb { font-size:12px; color: var(--muted); font-weight:700; }
-  .og-av { width:32px; height:32px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); font-size:12px; font-weight:800; flex:none; }
   .ben-nav button, .res-tab { color: color-mix(in srgb, var(--text) 45%, transparent) !important; }
   .ben-nav button.on, .res-tab.on { color: var(--text) !important; font-weight:800 !important; }
   .res-tabs { display:flex !important; flex-wrap:nowrap !important; gap:4px !important; position:sticky; top:calc(var(--hdr-h, 60px) - 1px); z-index:40; margin:0 0 14px !important; padding:4px; border-radius:14px; background: var(--pop); border:0; box-shadow: var(--shadow); overflow-x:auto; scrollbar-width:none; }
@@ -903,14 +896,11 @@
   .res-tab i { font-size:16px; }
   .res-tabs .res-lay { flex:none; margin-left:4px !important; align-self:center; }
   @media (min-width: 1101px) { .res-tab { flex:0 0 auto; flex-direction:row; gap:7px !important; padding:0 16px !important; font-size:13px !important; } .res-tabs { width:fit-content; max-width:100%; } .res-tabs .res-lay { margin-left:12px !important; } }
-  #orgBody { gap:0 !important; } #orgBody .og-lb { margin:10px 0 6px; } #orgBody .og-lb:first-child { margin-top:0; }
-  .og-n { border-color: color-mix(in srgb, var(--text) 20%, transparent); } .og-ln { height:12px; background: color-mix(in srgb, var(--text) 30%, transparent); }
 
   .rd-id { min-width:0; flex:1 1 0; } .rd-top { flex-wrap:nowrap !important; gap:12px !important; }
   .tags { display:flex; align-items:center; flex-wrap:nowrap; gap:6px; margin-top:6px; overflow-x:auto; scrollbar-width:none; } .tags::-webkit-scrollbar { display:none; }
   .tags .tag { display:inline-flex; align-items:center; gap:5px; height:22px; line-height:1; margin:0; padding:0 9px; font-size:11px; white-space:nowrap; flex:none; border:0; font-family:inherit; }
-  .tags .tagbtn { cursor:pointer; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); } .tags .tagbtn:hover { background: color-mix(in srgb, var(--accent) 26%, transparent); } .tagbtn .lb-s { display:none; }
-  @media (max-width: 430px) { .tags { gap:4px; } .tags .tag { height:20px; padding:0 7px; font-size:10px; gap:4px; } .tagbtn .lb-f { display:none; } .tagbtn .lb-s { display:inline; } .rd-top .nm { font-size:17px; } .rd-top .sub { font-size:12px; } .rd-top { display:grid !important; grid-template-columns:auto minmax(0,1fr); column-gap:12px !important; align-items:center; } .rd-top .rav { grid-row:1 / span 2; } .rd-id { display:contents; } .rd-top .nm { grid-column:2; align-self:end; } .rd-top .sub { grid-column:2; align-self:start; overflow:hidden; text-overflow:ellipsis; } .tags { grid-column:1 / -1; margin-top:10px; } }
+  @media (max-width: 430px) { .tags { gap:4px; } .tags .tag { height:20px; padding:0 7px; font-size:10px; gap:4px; } .rd-top .nm { font-size:17px; } .rd-top .sub { font-size:12px; } .rd-top { display:grid !important; grid-template-columns:auto minmax(0,1fr); column-gap:12px !important; align-items:center; } .rd-top .rav { grid-row:1 / span 2; } .rd-id { display:contents; } .rd-top .nm { grid-column:2; align-self:end; } .rd-top .sub { grid-column:2; align-self:start; overflow:hidden; text-overflow:ellipsis; } .tags { grid-column:1 / -1; margin-top:10px; } }
   @media (max-width: 360px) { .tags .tag { padding:0 6px; font-size:9.5px; } }
   .res-tabs { padding:3px !important; gap:3px !important; border-radius:12px !important; } .res-tab { height:34px !important; gap:1px !important; font-size:9.5px !important; } .res-tab i { font-size:15px !important; }
   @media (min-width: 1101px) { .res-tab { height:34px !important; font-size:13px !important; } .res-tab i { font-size:15px !important; } }
@@ -935,6 +925,23 @@
   .bal-footer { padding-top:26px !important; }
   .nav-btn span { position:relative; top:1.5px; }
   .ben-nav button, .res-tab { gap:5px !important; } @media (max-width:1000px) { .ben-nav button, .res-tab { height:38px !important; } } @media (min-width:1101px) { .ben-nav button, .res-tab { gap:8px !important; } }
+  .res-org.chart { height:min(720px, 80vh); padding:0; overflow:auto; }
+  .oc-bar { position:sticky; top:0; left:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:var(--pop); border-bottom:1px solid var(--border); } .oc-lg { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:11.5px; color:var(--muted); min-width:0; } .oc-lg .tdot { margin-right:5px; }
+  .oc-zm { display:flex; gap:4px; flex:none; } .oc-zm button { width:32px; height:32px; border:0; border-radius:10px; background:var(--input); color:var(--text); cursor:pointer; font-size:14px; } .oc-zm button:hover { background:var(--glass-strong); }
+  .oc { --lc:color-mix(in srgb, var(--text) 28%, transparent); padding:18px 20px 28px; width:max-content; min-width:100%; box-sizing:border-box; }
+  .oc ul { display:flex; justify-content:center; align-items:flex-start; position:relative; margin:0; padding:20px 0 0; list-style:none; }
+  .oc li { display:flex; flex-direction:column; align-items:center; position:relative; padding:20px 7px 0; }
+  .oc li::before, .oc li::after { content:""; position:absolute; top:0; right:50%; width:50%; height:20px; border-top:1px solid var(--lc); }
+  .oc li::after { right:auto; left:50%; border-left:1px solid var(--lc); }
+  .oc li:only-child::before, .oc li:only-child::after { display:none; } .oc li:only-child { padding-top:0; }
+  .oc li:first-child::before, .oc li:last-child::after { border:0; } .oc li:last-child::before { border-right:1px solid var(--lc); border-radius:0 6px 0 0; } .oc li:first-child::after { border-radius:6px 0 0 0; }
+  .oc ul ul::before { content:""; position:absolute; top:0; left:50%; height:20px; border-left:1px solid var(--lc); }
+  .oc > ul { padding-top:0; } .oc > ul > li { padding-top:0; } .oc > ul > li::before, .oc > ul > li::after { display:none; }
+  .oc-n { display:flex; align-items:center; gap:8px; width:196px; box-sizing:border-box; padding:7px 9px; border:1px solid var(--border); border-left:4px solid var(--tc, var(--accent)); border-radius:12px; background:var(--input); text-align:left; cursor:default; } .oc-n.org-m { cursor:pointer; } .oc-n.org-m:hover { border-color:var(--tc, var(--accent)); background:var(--glass-strong); }
+  .oc-t { min-width:0; } .oc-t b { display:block; font-size:12.5px; font-weight:800; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .oc-t small { display:block; font-size:10.5px; color:var(--muted); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .oc-tg { margin-top:4px; height:20px; min-width:34px; padding:0 8px; border:1px solid var(--border); border-radius:999px; background:var(--pop); color:var(--muted); font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; position:relative; z-index:1; } .oc-tg:hover { color:var(--text); }
+  .oc-col { display:flex; flex-direction:column; gap:6px; } .oc-gh { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; margin:4px 0 0; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; } .oc-gh::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--tc); }
+  .oc-or { margin-top:30px; padding-top:14px; border-top:1px dashed var(--border); } .oc-orw { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 </style>
 </head>
 <body class="loading boot">
@@ -1126,6 +1133,7 @@
       <button type="button" class="res-tab rt-n" data-rt="group"><i class="bi bi-diagram-3"></i>By Group</button>
       <button type="button" class="res-tab rt-n" data-rt="role"><i class="bi bi-person-badge"></i>By Role</button>
       <button type="button" class="res-tab" data-rt="loc"><i class="bi bi-geo-alt-fill"></i>By Location</button>
+      <button type="button" class="res-tab" data-rt="chart"><i class="bi bi-diagram-3-fill"></i>Org Chart</button>
     <div class="seg res-lay" id="resLay" role="tablist" aria-label="Directory layout"><button type="button" data-l="card" class="on" data-tip="Card view" aria-label="Card view"><i class="bi bi-layout-sidebar-inset"></i></button><button type="button" data-l="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button></div>
     </div>
     <section class="glass panel res-org" id="resOrg" hidden></section>
@@ -1183,12 +1191,6 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="orgModal" role="dialog" aria-modal="true" aria-labelledby="orgTitle">
-  <div class="modal-box">
-    <div class="modal-hd"><h3 id="orgTitle"><i class="bi bi-diagram-3" style="color:var(--accent)"></i><span>Org chart</span></h3><button type="button" class="modal-close" id="closeOrg" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
-    <div class="modal-body" id="orgBody"></div>
-  </div>
-</div>
 <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="polTitle">
   <div class="modal-box">
     <div class="modal-hd">
@@ -1224,8 +1226,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v138";
-  const APP_BUILD = "2026-12-22zq";
+  const APP_VERSION = "v139";
+  const APP_BUILD = "2026-12-23a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1646,7 +1648,7 @@
   $("holidayBody").onclick = e => { if (e.target.closest("#holRetry")) openHolidays(true); };
   $("holLoc").onclick = e => { const b = e.target.closest(".flagbtn"); if (!b) return; holLoc = holLoc === b.dataset.loc ? "" : b.dataset.loc;
     $("holLoc").querySelectorAll(".flagbtn").forEach(x => x.classList.toggle("on", x.dataset.loc === holLoc)); renderHolidayCal(); };
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("policyModal").classList.remove("show"); $("holidayModal").classList.remove("show"); $("orgModal").classList.remove("show"); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("policyModal").classList.remove("show"); $("holidayModal").classList.remove("show"); } });
   const today = new Date();
   const workdays = (a, b) => { let n = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) n++; } return n; };
   function createRangePicker(c) {
@@ -2372,7 +2374,7 @@
     box.innerHTML = `
       <div class="rd-top">${rav(r, 64).replace(' data-tip="' + esc(r.name) + '"', "")}
         <div class="rd-id"><div class="nm">${esc(r.name)}</div><div class="sub">${r.email ? esc(r.email) : ""}</div>
-        <div class="tags"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${roleLabel(r) ? `<span class="tag">${esc(roleLabel(r))}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}<button type="button" class="tag tagbtn" id="rdOrg"><i class="bi bi-diagram-3"></i><span class="lb-f">View org chart</span><span class="lb-s">Org chart</span></button></div></div></div>
+        <div class="tags"><span class="tag ${left ? "bad" : "ok"}">${left ? "Left" : "Active"}</span>${r.contract ? `<span class="tag">${esc(r.contract)}</span>` : ""}${roleLabel(r) ? `<span class="tag">${esc(roleLabel(r))}</span>` : ""}${r.seniority && isNaN(Number(r.seniority)) ? `<span class="tag">${esc(r.seniority)}</span>` : ""}</div></div></div>
       <div class="rd-cols">
         <div><h3 class="rd-h">Associate Information${canEdit && !editing ? `<button type="button" class="rd-edit" id="rdEdit" data-tip="${mine ? "Edit my info" : "Edit this associate"}" aria-label="Edit info"><i class="bi bi-pencil-fill"></i></button>` : ""}</h3><div class="assoc${bank || (editing && admin) ? " hasbank" : ""}"><div class="infgrid">
           ${editing ? einp("bi-phone", "Mobile", "rdPhone", r.phone) : infCp("bi-phone", "Mobile", r.phone)}${inf("bi-cake2", "Birthday", r.birth ? fmtDate(r.birthday) : "")}
@@ -2407,8 +2409,9 @@
   const shortTitle = t => String(t || "").split("/")[0].trim();
   function renderOrg() {
     const box = $("resOrg"); if (resTab === "dir") return;
-    box.classList.toggle("loc", resTab === "loc");
+    box.classList.toggle("loc", resTab === "loc"); box.classList.toggle("chart", resTab === "chart");
     if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
+    if (resTab === "chart") { renderChart(box); return; }
     if (resTab === "both") { const a = document.createElement("div"), b = document.createElement("div"); orgInner(a, "group"); orgInner(b, "role"); box.innerHTML = a.innerHTML + '<div style="height:18px"></div>' + b.innerHTML; return; }
     orgInner(box, resTab);
   }
@@ -3017,60 +3020,36 @@
   const fixResTab = () => { if (wideMQ.matches && (resTab === "group" || resTab === "role")) setResTab("both"); else if (!wideMQ.matches && resTab === "both") setResTab("group"); };
   (wideMQ.addEventListener ? wideMQ.addEventListener("change", fixResTab) : wideMQ.addListener(fixResTab));
 
-  const orgG = { off: false, tok: null, exp: 0, c: new Map(), err: "" };
-  async function orgToken() {
-    if (orgG.off) return null;
-    if (orgG.tok && orgG.exp - Date.now() > 3e5) return orgG.tok;
-    try {
-      await teamsReady; const app = await getMsal(), sc = ["User.Read.All"], acc = app.getAllAccounts()[0]; let t = null;
-      if (acc) { try { t = (await app.acquireTokenSilent({ scopes: sc, account: acc })).accessToken; } catch (_) {} }
-      if (!t) { try { t = (await app.ssoSilent({ scopes: sc, loginHint })).accessToken; } catch (_) {} }
-      if (!t) { orgG.off = true; orgG.err = orgG.err || "consent"; return null; }
-      orgG.tok = t; orgG.exp = jwtExp(t); return t;
-    } catch (_) { orgG.off = true; return null; }
+  const OC = { z: 1, closed: new Set(), fit: "" };
+  function ocBuild() {
+    const nodes = new Map(), get = r => { const k = String(r.email || r.key).toLowerCase(); let n = nodes.get(k); if (!n) { n = { key: k, r, kids: [], p: null }; nodes.set(k, n); } return n; };
+    const cur = RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r)); cur.forEach(get);
+    cur.forEach(r => { const m = mgrOf(r); if (!m) return; const c = get(r), p = get(m); if (c === p || c.p) return; let x = p, bad = false; for (let i = 0; i < 40 && x; i++) { if (x === c) { bad = true; break; } x = x.p; } if (bad) return; c.p = p; p.kids.push(c); });
+    const grp = n => String(n.r[RES_GROUP_FIELD] || "").trim(), srt = (a, b) => grpRank(grp(a)) - grpRank(grp(b)) || String(a.r.name).localeCompare(String(b.r.name));
+    nodes.forEach(n => n.kids.sort(srt));
+    const all = [...nodes.values()].sort(srt);
+    return { roots: all.filter(n => !n.p && n.kids.length), orphans: all.filter(n => !n.p && !n.kids.length && !n.r.stub), grp };
   }
-  async function orgGraph(email) {
-    if (orgG.c.has(email)) return orgG.c.get(email);
-    const t = await orgToken(); if (!t) return null;
-    const q = p => fetch("https://graph.microsoft.com/v1.0/users/" + encodeURIComponent(email) + p, { headers: { Authorization: "Bearer " + t } }).then(r => { if (r.status === 401 || r.status === 403) { orgG.off = true; orgG.err = "HTTP " + r.status; orgG.tok = null; return null; } return r.ok ? r.json() : {}; }).catch(() => null);
-    const [m, d, me] = await Promise.all([q("/manager?$select=displayName,mail,jobTitle"), q("/directReports?$select=displayName,mail,jobTitle&$top=100"), q("?$select=displayName,mail,jobTitle")]);
-    if (m === null && d === null) return null;
-    const nd = x => ({ key: String(x.mail).toLowerCase(), name: x.displayName || x.mail, title: x.jobTitle || "", g: 1 });
-    const o = { self: me && me.displayName ? { name: me.displayName, title: me.jobTitle || "" } : null, mgr: m && m.mail ? nd(m) : null, reps: ((d && d.value) || []).filter(x => x.mail).map(nd) };
-    orgG.c.set(email, o); return o;
+  function renderChart(box) {
+    const { roots, orphans, grp } = ocBuild();
+    const card = n => { const r = n.r, g = grp(n), clk = r.stub ? "" : ` org-m" data-key="${esc(r.key)}`; return `<div class="oc-n${clk}" style="--tc:${teamHex(g)}">${rav(r, 28).replace(/ data-tip="[^"]*"/, "")}<span class="oc-t"><b>${esc(r.name)}</b><small>${esc(shortTitle(r.title) || g)}</small></span></div>`; };
+    const leafCol = ls => { let last = null; return '<div class="oc-col">' + ls.map(n => { const g = grp(n), h = g !== last ? (last = g, `<div class="oc-gh" style="--tc:${teamHex(g)}">${esc(g || "Other")}</div>`) : ""; return h + card(n); }).join("") + "</div>"; };
+    const tree = n => { const br = n.kids.filter(k => k.kids.length), lv = n.kids.filter(k => !k.kids.length), shut = OC.closed.has(n.key);
+      return card(n) + (n.kids.length ? `<button type="button" class="oc-tg" data-k="${esc(n.key)}" aria-label="Toggle reports">${shut ? "+" : "-"} ${n.kids.length}</button>` : "") +
+        (n.kids.length && !shut ? "<ul>" + br.map(k => "<li>" + tree(k) + "</li>").join("") + (lv.length ? '<li class="oc-lv">' + leafCol(lv) + "</li>" : "") + "</ul>" : ""); };
+    const legend = [...new Set(RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r)).map(r => String(r[RES_GROUP_FIELD] || "").trim()).filter(Boolean))].sort((a, b) => grpRank(a) - grpRank(b)).map(g => `<span><i class="tdot" style="background:${teamHex(g)}"></i>${esc(g)}</span>`).join("");
+    box.innerHTML = `<div class="oc-bar"><div class="oc-lg">${legend}</div><div class="oc-zm"><button type="button" data-z="-" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button><button type="button" data-z="0" aria-label="Fit"><i class="bi bi-arrows-angle-contract"></i></button><button type="button" data-z="+" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button></div></div>` +
+      `<div class="oc" id="ocIn">${roots.length ? "<ul>" + roots.map(n => "<li>" + tree(n) + "</li>").join("") + "</ul>" : '<div class="empty">No Report to data yet</div>'}` +
+      (orphans.length ? `<div class="oc-or"><div class="oc-gh" style="--tc:#a8a29e">No Report to (${orphans.length})</div><div class="oc-orw">${orphans.map(card).join("")}</div></div>` : "") + "</div>";
+    ocZoom(OC.fit !== ymd(new Date()) ? "fit" : null);
   }
-  const resByMail = e => RESOURCES.find(x => isCurrent(x) && String(x.email || "").toLowerCase() === e) || RESOURCES.find(x => String(x.email || "").toLowerCase() === e) || STUBS[e] || null;
-  const ogNode = (key, name, title, r) => ({ key, name: r ? r.name : name, title: r ? shortTitle(r.title) : title, r });
-  const ogOf = r => ogNode(String(r.email || r.key).toLowerCase(), r.name, "", r);
-  let ogReq = 0, ogGraphUsed = false, ogCur = "";
-  async function enrich(st) { if (!st || !st.stub || st.done) return; const g = await orgGraph(st.email); if (g && g.self) { st.name = g.self.name; st.title = g.self.title; st.done = 1; ogGraphUsed = true; } }
-  async function renderOrgChart(focus) {
-    const id = ++ogReq, body = $("orgBody"); ogCur = focus; body.innerHTML = skel("rows", 6);
-    const fr = resByMail(focus) || RESOURCES.find(x => x.key === focus) || null;
-    ogGraphUsed = false;
-    await enrich(fr); if (id !== ogReq) return;
-    const me = fr ? ogOf(fr) : ogNode(focus, focus, "", null);
-    const up = [], seen = new Set([me.key]); let cur = me;
-    for (let i = 0; i < 5; i++) {
-      let nx = null;
-      const dm = cur.r ? mgrOf(cur.r) : null;
-      if (dm) { await enrich(dm); if (id !== ogReq) return; nx = ogOf(dm); }
-      else { const g = await orgGraph(cur.key); if (id !== ogReq) return; if (g && g.mgr) { ogGraphUsed = true; const rr = resByMail(g.mgr.key); if (rr && rr.stub) await enrich(rr); nx = rr ? ogOf(rr) : ogNode(g.mgr.key, g.mgr.name, g.mgr.title, null); } }
-      if (!nx || seen.has(nx.key)) break; seen.add(nx.key); up.unshift(nx); cur = nx;
-    }
-    const reps = RESOURCES.filter(x => isCurrent(x) && !isLeftNow(x) && x !== fr && mgrKey(x) === me.key).map(ogOf);
-    const g = await orgGraph(me.key); if (id !== ogReq) return;
-    if (g) g.reps.forEach(x => { if (!reps.some(y => y.key === x.key) && x.key !== me.key) { const rr = resByMail(x.key); if (!rr || isCurrent(rr)) { ogGraphUsed = true; reps.push(rr ? ogOf(rr) : ogNode(x.key, x.name, x.title, null)); } } });
-    reps.sort((a, b) => a.name.localeCompare(b.name));
-    const av = n => n.r ? rav(n.r, 32).replace(' data-tip="' + esc(n.r.name) + '"', "") : `<span class="og-av">${esc(firstTwoChars(n.name))}</span>`;
-    const node = (n, cls) => `<button type="button" class="og-n ${cls || ""}" data-og="${esc(n.key)}">${av(n)}<span style="min-width:0"><b>${esc(n.name)}</b><small>${esc(n.title || "")}</small></span></button>`;
-    body.innerHTML = (up.length ? '<div class="og-lb">Above</div>' + up.map(n => node(n) + '<div class="og-ln"></div>').join("") : "") + node(me, "sel") +
-      (reps.length ? '<div class="og-ln"></div><div class="og-lb">Direct reports (' + reps.length + ')</div><div class="og-rs">' + reps.map(n => node(n)).join("") + "</div>" : '<div class="og-lb" style="margin-top:6px">No direct reports</div>');
+  function ocZoom(m) {
+    const box = $("resOrg"), el = $("ocIn"); if (!el) return;
+    if (m === "fit") { OC.fit = ymd(new Date()); el.style.zoom = 1; const w = el.scrollWidth, cw = box.clientWidth - 8; OC.z = w > cw ? Math.max(.45, Math.floor(cw / w * 100) / 100) : 1; }
+    else if (m === "+") OC.z = Math.min(1.6, Math.round((OC.z + .1) * 100) / 100); else if (m === "-") OC.z = Math.max(.3, Math.round((OC.z - .1) * 100) / 100); else if (m === "0") { el.style.zoom = 1; const w = el.scrollWidth, cw = box.clientWidth - 8; OC.z = w > cw ? Math.max(.3, Math.floor(cw / w * 100) / 100) : 1; }
+    el.style.zoom = OC.z;
   }
-  function openOrg(focus) { $("orgModal").classList.add("show"); renderOrgChart(focus); }
-  $("closeOrg").onclick = () => $("orgModal").classList.remove("show");
-  $("orgModal").onclick = e => { if (e.target === $("orgModal")) $("orgModal").classList.remove("show"); const b = e.target.closest("[data-og]"); if (b) renderOrgChart(b.dataset.og); };
-  document.addEventListener("click", e => { if (!e.target.closest("#rdOrg")) return; const r = RESOURCES.find(x => x.key === resSel); if (r) openOrg(String(r.email || r.key).toLowerCase()); });
+  $("resOrg").addEventListener("click", e => { const z = e.target.closest(".oc-zm button"); if (z) { ocZoom(z.dataset.z); return; } const t = e.target.closest(".oc-tg"); if (t) { const k = t.dataset.k; OC.closed.has(k) ? OC.closed.delete(k) : OC.closed.add(k); const sl = $("resOrg").scrollLeft, st = $("resOrg").scrollTop; renderChart($("resOrg")); $("resOrg").scrollLeft = sl; $("resOrg").scrollTop = st; } });
   function setResTab(t) {
     if (wideMQ.matches && (t === "group" || t === "role")) t = "both"; else if (!wideMQ.matches && t === "both") t = "group";
     resTab = t; document.querySelectorAll(".res-tab").forEach(b => b.classList.toggle("on", b.dataset.rt === t));
