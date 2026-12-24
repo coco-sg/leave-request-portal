@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v164)</title>
+<title>Leave Request Portal (v165)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v164 */
+  /* v165 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v164 */
+  /* v165 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v164 spacing */
+  /* v165 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1077,7 +1077,7 @@
             <div class="balrow avail">
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
-                <li data-tip="Annual leave quota (12 days/year) counting up to now"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
+                <li data-tip="Annual leave quota for this year (base 12 days + seniority bonus)"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
                 <li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
                 <li data-tip="Carried-over days that expire at the end of June if unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
               </ul>
@@ -1319,8 +1319,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v164";
-  const APP_BUILD = "2026-12-24a";
+  const APP_VERSION = "v165";
+  const APP_BUILD = "2026-12-24b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2106,7 +2106,7 @@
     try {
       if (!reqIdOf(r)) throw new Error("this request has no RequestID in the data returned by the flow");
       const accessToken = await getToken();
-      await postJSON("CANCEL_URL", { accessToken, clientVersion: APP_VERSION, requestId: reqIdOf(r), type: r.type, startDate: r.start, endDate: r.end || r.start, created: r.created, message: r.message || "" });
+      if (await ptoMode() && !r._legacy) await ptoCancel(r); else await postJSON("CANCEL_URL", { accessToken, clientVersion: APP_VERSION, requestId: reqIdOf(r), type: r.type, startDate: r.start, endDate: r.end || r.start, created: r.created, message: r.message || "" });
       r.status = "Cancelled"; closeCancel(); renderAll(); toast("Request cancelled", true);
     } catch (e) { b.disabled = false; b.classList.remove("busy"); toast("", false, () => b.click()); }
   };
@@ -2130,7 +2130,7 @@
       const a = parseDate(r.start), b = parseDate(r.end) || a;
       let dur = "-";
       if (a && b) {
-        let wd = 0; for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
+        let wd = 0; if (r.days !== undefined && r.days !== null && r.days !== "" && isFinite(+r.days)) wd = +r.days; else for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w !== 0 && w !== 6) wd++; }
         dur = `<span class="durchip ${wd <= 1 ? "d1" : wd <= 3 ? "d3" : "dl"}">${wd} ${wd === 1 ? "day" : "days"}</span>`;
       }
       const cr = fmtCreated(r.created), wd = v => { const d = parseDate(v); return d ? " (" + d.toLocaleDateString("en-US", { weekday: "short" }) + ")" : ""; };
@@ -2167,7 +2167,7 @@
     document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el && el !== cur && !el.closest(".ts-tbl")) show(el, e); else if (!el) hide(); });
     window.addEventListener("scroll", hide, true);
   })();
-  function applyData(data, defer) { renderBalance(data.balance); HISTORY = data.history || []; REQUESTS = data.requests || data.history || []; if (defer) renderHistory(); else renderAll(); try { if (typeof tsRender === "function" && TS.loaded) tsRender(); } catch (e) {} }
+  function applyData(data, defer) { renderBalance(data.balance); HISTORY = (data.history || []).concat(data._list ? PTO.old : []); REQUESTS = (data.requests || data.history || []).concat(data._list ? PTO.old : []); if (defer) renderHistory(); else renderAll(); try { if (typeof tsRender === "function" && TS.loaded) tsRender(); } catch (e) {} }
   let inTeams = false, loginHint = "", msalApp = null, cached = { token:null, exp:0 };
   const baseUrl = () => location.origin + location.pathname.replace(/[^/]*$/, "");
   async function initTeams() {
@@ -2248,15 +2248,80 @@
       try { ensureBenefits(false, true); } catch (_) {}
     }, 0);
   }
+  /* v165: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
+  const PTO = { req: "pto_requests", bal: "pto_balance", sid: "", rid: "", bid: "", choices: null, old: [], oldP: null }, PTO_FROM = new Date(2027, 0, 1);
+  let PTO_LIST = null;
+  async function ptoMode() {
+    if (PTO_LIST !== null) return PTO_LIST;
+    if (/[?&]pto=list\b/.test(location.search)) return (PTO_LIST = true);
+    try { PTO_LIST = String(await cfg("PTO_MODE")).trim().toLowerCase() === "list"; } catch (_) { PTO_LIST = false; }
+    return PTO_LIST;
+  }
+  function ptoIds() {
+    if (PTO.rid && PTO.bid) return Promise.resolve();
+    return PTO.idP || (PTO.idP = (async () => {
+      const st = await tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id");
+      const [a, b] = await Promise.all([tsG("GET", "/sites/" + st.id + "/lists/" + encodeURIComponent(PTO.req) + "?$select=id"), tsG("GET", "/sites/" + st.id + "/lists/" + encodeURIComponent(PTO.bal) + "?$select=id")]);
+      PTO.sid = st.id; PTO.rid = a.id; PTO.bid = b.id;
+    })().catch(e => { PTO.idP = null; throw e; }));
+  }
+  async function ptoEmail() { if (!me.email) { const t = await getToken(); await fetchMe(t); } return String(me.email || "").toLowerCase(); }
+  const ptoCode = v => { v = String(v || "").trim(); const t = TYPES.find(x => x.c.toLowerCase() === v.toLowerCase() || x.n.toLowerCase() === v.toLowerCase()); return t ? t.c : v; };
+  const ptoD = v => String(v || "").slice(0, 10);
+  const ptoQ = v => String(v).replace(/'/g, "''");
+  const ptoReq = it => { const f = it.fields || {}; return { id: it.id, requestId: it.id, type: ptoCode(f.LeaveType), start: ptoD(f.StartDate), end: ptoD(f.EndDate) || ptoD(f.StartDate), status: f.Status || "Pending", message: f.Reason || "", created: it.createdDateTime, approver: f.Approver || "", comment: f.ApproverComment || "", days: f.WorkDays }; };
+  async function ptoLoadReq(email) {
+    await ptoIds(); const out = [];
+    let url = "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields($select=Title,LeaveType,StartDate,EndDate,WorkDays,Reason,Status,Approver,ApproverComment,DecidedOn)&$top=500&$filter=" + encodeURIComponent("fields/Title eq '" + ptoQ(email) + "'");
+    for (let n = 0; url && n < 10; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(ptoReq(it))); url = j["@odata.nextLink"] || ""; }
+    return out;
+  }
+  async function ptoLoadBal(email, year) {
+    await ptoIds();
+    const j = await tsG("GET", "/sites/" + PTO.sid + "/lists/" + PTO.bid + "/items?$expand=fields($select=Title,Quota,CarryOver,Expired,SumPtoTaken,PtoFirstHalf)&$top=1&$filter=" + encodeURIComponent("fields/Title eq '" + ptoQ(email + "|" + year) + "'"));
+    return j.value && j.value[0] ? j.value[0].fields || {} : null;
+  }
+  const r1 = x => Math.round(x * 10) / 10;
+  function ptoBalObj(f) {
+    const q = +f.Quota || 0, co = +f.CarryOver || 0, ex = +f.Expired || 0, tk = +f.SumPtoTaken || 0, p1 = +f.PtoFirstHalf || 0, av = q + co - tk - ex;
+    const soon = new Date().getMonth() < 6 ? Math.max(0, co - p1) : Math.max(0, av - 5);
+    return { used: r1(tk + ex), taken: r1(tk), expired: r1(ex), available: r1(av), quota: r1(q), lastYear: r1(co), expiresSoon: r1(soon) };
+  }
+  async function ptoRead() {
+    const email = await ptoEmail();
+    const [reqs, bal] = await Promise.all([ptoLoadReq(email), ptoLoadBal(email, new Date().getFullYear())]);
+    return { name: me.name, email: me.email, balance: bal ? ptoBalObj(bal) : {}, history: reqs, requests: reqs, _list: true };
+  }
+  /* history before 2027 stays in the old Excel flow; loaded in the background, read-only */
+  function ptoLegacy(token) {
+    if (PTO.oldP) return; PTO.oldP = new Promise(r => setTimeout(r, 2500)).then(() => postJSON("READ_URL", { accessToken: token, clientVersion: APP_VERSION })).then(j => {
+      PTO.old = (j.history || []).filter(h => { const d = parseDate(h.start); return d && d < PTO_FROM; }).map(h => Object.assign({}, h, { _legacy: true }));
+      if (PTO.old.length) { HISTORY = HISTORY.concat(PTO.old); REQUESTS = REQUESTS.concat(PTO.old); renderAll(); }
+    }).catch(e => { console.warn("legacy history", e); });
+  }
+  async function ptoChoice(code) {
+    if (!PTO.choices) { PTO.choices = []; try { await ptoIds(); const j = await tsG("GET", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/columns?$select=name,choice"); const c = (j.value || []).find(x => x.name === "LeaveType"); PTO.choices = (c && c.choice && c.choice.choices) || []; } catch (_) {} }
+    const t = typeOf(code), l = x => String(x).toLowerCase();
+    return PTO.choices.find(c => l(c) === l(code)) || PTO.choices.find(c => l(c) === l(t.n)) || PTO.choices.find(c => l(c).startsWith(l(code) + " ")) || code;
+  }
+  async function ptoCreate(type, rs, re, msg) {
+    await ptoIds(); if (!holidaysLoaded) { try { await loadHolidays(); } catch (_) {} }
+    const a = parseDate(rs), b = parseDate(re || rs), email = await ptoEmail();
+    const fields = { Title: email, EmployeeName: me.name || "", LeaveType: await ptoChoice(type), StartDate: rs + "T00:00:00Z", EndDate: (re || rs) + "T00:00:00Z", CalDays: Math.round((b - a) / 864e5) + 1, WorkDays: workdays(a, b), Reason: msg, Status: "Pending", Year: a.getFullYear(), CountsToBalance: type === "PTO", Source: "Portal" };
+    const it = await tsG("POST", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items", { fields });
+    return { name: me.name, email: me.email, id: it.id };
+  }
+  async function ptoCancel(r) { await ptoIds(); await tsG("PATCH", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items/" + r.id + "/fields", { Status: "Cancelled" }); }
   async function refresh0(silent) {
     const token = await getToken();
     const hp = holidaysLoaded ? Promise.resolve() : loadHolidays().then(updateHolBadge).catch(() => {});
-    const j = await postJSON("READ_URL", { accessToken: token, clientVersion: APP_VERSION });
+    const lm = await ptoMode(), j = lm ? await ptoRead() : await postJSON("READ_URL", { accessToken: token, clientVersion: APP_VERSION });
     if (j.name || j.email) setUser(j.name, j.email);
     const rq = $("secReq"); rq.classList.add("req-wait");
     applyData(j, true); setLoading(false);
     await Promise.race([hp, new Promise(r => setTimeout(r, 1500))]);
     renderTable(); rq.classList.remove("req-wait");
+    if (lm) ptoLegacy(token);
     bgPrefetch();
   }
   $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; b.classList.add("busy"); try { await refresh(false); } catch (e) { toast("", false, () => $("refresh").click()); } finally { b.disabled = false; b.classList.remove("busy"); } };
@@ -2269,7 +2334,7 @@
     btn.disabled = true;
     try {
       const accessToken = await getToken();
-      const j = await postJSON("FLOW_URL", { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
+      const j = await ptoMode() ? await ptoCreate($("type").value, startDate, endDate, $("note").value) : await postJSON("FLOW_URL", { accessToken, leaveType: $("type").value, startDate, endDate, message: $("note").value, clientVersion: APP_VERSION });
       if (j.name || j.email) setUser(j.name, j.email);
       toast("Request submitted" + ((j.email || me.email) ? " (" + (j.email || me.email) + ")" : ""), true); confetti();
       createPick.reset(); $("note").value = ""; $("auto").checked = true; try { syncAuto(); } catch (_) {}
