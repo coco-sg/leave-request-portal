@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v187)</title>
+<title>Leave Request Portal (v188)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v187 */
+  /* v188 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v187 */
+  /* v188 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v187 spacing */
+  /* v188 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1017,6 +1017,7 @@
   .btn.busy { pointer-events:none; } .btn.busy > i { animation:spin .8s linear infinite; }
   #resDetail.saving, #resTable.saving { position:relative; } #resDetail.saving::after, #resTable.saving::before { content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:3px solid color-mix(in srgb, var(--accent) 25%, transparent); border-top-color:var(--accent); animation:spin .8s linear infinite; z-index:60; }
   @media (max-width:340px){ .res-detail .assoc.hasbank:not(:has(.rd-in)){grid-template-columns:1fr!important} }
+  .errd { display:block; margin-top:4px; font-size:11px; line-height:1.35; opacity:.8; word-break:break-word; font-weight:400; text-align:left; white-space:pre-wrap; }
 </style>
 </head>
 <body class="loading boot">
@@ -1319,8 +1320,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v187";
-  const APP_BUILD = "2026-12-25c";
+  const APP_VERSION = "v188";
+  const APP_BUILD = "2026-12-25d";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1431,18 +1432,23 @@
   const doCopy = el => { const v = el.dataset.copy; copyText(v).then(ok => { if (ok) { toast("Copied: " + (v.length > 40 ? v.slice(0, 40) + "..." : v), true); el.classList.add("copied"); setTimeout(() => el.classList.remove("copied"), 900); } else toast("Could not copy. Please select and copy manually.", false, null, 1); }); };
   document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-copy]"); if (!c) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); doCopy(c); }, true);
   document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-copy]")) { e.preventDefault(); doCopy(e.target); } });
-  function toast(msg, ok, retry, raw) {
+  /* v188: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
+  let LASTERR = "";
+  const errNote = (what, e) => { LASTERR = what + " -> " + (e && e.status ? e.status + " " : "") + (e && e.code ? e.code + ": " : "") + ((e && e.message) || String(e)); try { console.warn("[err]", LASTERR); } catch (_) {} };
+  const errSub = () => LASTERR ? `<div class="errd">${esc(LASTERR)}</div>` : "";
+  function toast(msg, ok, retry, raw, detail) {
     const t = $("toast"), rb = $("toastRetry");
     t.className = ok ? "ok" : "err";
     t.querySelector("i").className = "bi " + (ok ? "bi-check-circle" : "bi-exclamation-octagon");
-    t.querySelector("span").textContent = ok || raw ? msg : "Something went wrong. Please try again.";
+    const dt = ok || raw ? "" : (detail || LASTERR || "");
+    t.querySelector("span").innerHTML = esc(ok || raw ? msg : "Something went wrong. Please try again.") + (dt ? `<small class="errd">${esc(String(dt).slice(0, 400))}</small>` : "");
     toastRetry = !ok && retry ? retry : null; rb.hidden = !toastRetry;
     requestAnimationFrame(() => t.classList.add("show"));
-    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ok ? 4000 : 9000);
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ok ? 4000 : (dt ? 20000 : 9000));
   }
   $("toastRetry").onclick = () => { $("toast").classList.remove("show"); const f = toastRetry; toastRetry = null; if (f) f(); };
-  window.addEventListener("error", e => toast("", false));
-  window.addEventListener("unhandledrejection", e => toast("", false));
+  window.addEventListener("error", e => toast("", false, null, null, (e.message || "script error") + (e.filename ? " @" + String(e.filename).split("/").pop() + ":" + e.lineno : "")));
+  window.addEventListener("unhandledrejection", e => { const r = e.reason; toast("", false, null, null, (r && r.status ? r.status + " " : "") + (r && r.code ? r.code + ": " : "") + ((r && r.message) || String(r))); });
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.nav;
@@ -1520,7 +1526,7 @@
     try { if (createPick.S.rs) createPick.set(createPick.S.rs, createPick.S.re); } catch (_) {}
   }
 
-  /* v187: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
+  /* v188: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
      effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
   let HOLFX = { raf: 0, cv: null };
   function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 60, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
@@ -1606,7 +1612,7 @@
     const box = $("policyBody");
     if (!policiesLoaded) {
       box.innerHTML = polErr
-        ? `<div class="empty">Something went wrong.<br><button type="button" class="btn" id="polRetry" style="margin-top:10px">Retry</button></div>`
+        ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="polRetry" style="margin-top:10px">Retry</button></div>`
         : skel("cards", 4);
       return;
     }
@@ -1731,7 +1737,7 @@
   const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\([^)]*\)/g, "").replace(/\b(Vietnamese|American|America)\s+/ig, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
   const wkndOnly = x => holSpan(x.h.holiday) === 1 && [0, 6].includes(x.d.getDay());
   const isEventT = t => /event|visitor/i.test(String(t || ""));
-  /* v187: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
+  /* v188: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
   function evRange(x) {
     const m = String(x.h.holiday || "").match(/\(\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*[-\u2013]\s*(?:(\d{1,2})\s*\/\s*)?(\d{1,2})\s*\)/); if (!m || !isEventT(x.h.type)) return null;
     const em = m[3] ? +m[3] : +m[1], ed = +m[4], e = new Date(x.d.getFullYear(), em - 1, ed); if (e < x.d) e.setFullYear(e.getFullYear() + 1);
@@ -1818,7 +1824,7 @@
     if (!holidaysLoaded) {
       lb.innerHTML = "";
       box.innerHTML = holErr
-        ? `<div class="empty">Something went wrong.<br><button type="button" class="btn" id="holRetry" style="margin-top:10px">Retry</button></div>`
+        ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="holRetry" style="margin-top:10px">Retry</button></div>`
         : skel("cards", 4);
       return;
     }
@@ -1848,7 +1854,7 @@
     const el = $("dspList"); if (!el) return;
     if (DSP.busy && !DSP.loaded) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-arrow-repeat spin"></i>Loading...</div>'; return; }
     if (DSP.err === "missing") { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-tools"></i>Tracking is not set up yet. Please ask the admin to create the SharePoint list <b>pto_disputes</b>.</div>'; return; }
-    if (DSP.err) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-exclamation-circle"></i>Something went wrong. Please press Refresh.</div>'; return; }
+    if (DSP.err) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-exclamation-circle"></i>Something went wrong. Please press Refresh.' + errSub() + '</div>'; return; }
     if (!DSP.items.length) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-inbox"></i>No disputes yet.</div>'; return; }
     const chip = st => { const m = DSP_ST[st] || DSP_ST.Open; return `<span class="dsp-st ${m[1]}"><i class="bi ${m[0]}"></i>${esc(st || "Open")}</span>`; };
     el.innerHTML = '<table class="dsp-tbl"><thead><tr><th>Submitted</th><th>Reason</th><th>Details</th><th>Status</th><th>HR response</th><th>Updated</th></tr></thead><tbody>' + DSP.items.map(x => `<tr><td class="nw" data-l="Submitted">${wdFmt(x.created)}</td><td data-l="Reason">${esc(x.reason)}</td><td class="dsp-d" data-l="Details" title="${esc(x.details)}">${esc(x.details)}</td><td data-l="Status">${chip(x.status)}</td><td class="dsp-d" data-l="HR response" title="${esc(x.response)}">${x.response ? esc(x.response) : '<span class="mut">Waiting for HR</span>'}</td><td class="nw" data-l="Updated">${x.status === "Open" ? '<span class="mut">-</span>' : wdFmt(x.resolvedOn || x.modified)}</td></tr>`).join("") + "</tbody></table>";
@@ -2309,9 +2315,9 @@
     if (!cfgP) cfgP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + ":/lists/" + encodeURIComponent(CFG_LIST) + "/items?$expand=fields($select=Title,Value)&$top=100")
       .then(j => { const m = {}; (j.value || []).forEach(it => { const f = it.fields || {}; if (f.Title && f.Value) m[String(f.Title).trim()] = String(f.Value).trim(); }); return m; })
       .catch(e => { cfgP = null; throw e; });
-    return cfgP.then(m => { if (!m[key]) throw new Error(key + " missing"); return m[key]; });
+    return cfgP.then(m => { if (!m[key]) { const e = new Error("portal_config key missing: " + key); errNote("config", e); throw e; } return m[key]; });
   }
-  /* v187: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
+  /* v188: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
   let spSiteP = null; const spListC = {};
   function spSite() { return spSiteP || (spSiteP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id").then(r => r.id).catch(e => { spSiteP = null; throw e; })); }
   async function spList(key) {
@@ -2324,7 +2330,7 @@
     if (!/\.(api\.powerplatform\.com|logic\.azure\.com)$/.test(host)) throw new Error("blocked");
     const r = await fetch(url, { method:"POST", headers:{ "Content-Type":"text/plain" }, body: JSON.stringify(body) });
     const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
-    if (!r.ok || j.ok === false) throw new Error("HTTP " + r.status + " " + txt.slice(0, 200));
+    if (!r.ok || j.ok === false) { const e = new Error("HTTP " + r.status + " " + txt.slice(0, 200)); errNote("flow " + key, e); throw e; }
     return j;
   }
   const setLoading = on => { document.body.classList.toggle("loading", on); if (!on) document.body.classList.remove("boot"); };
@@ -2341,7 +2347,7 @@
       try { ensureBenefits(false, true); } catch (_) {}
     }, 0);
   }
-  /* v187: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
+  /* v188: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
   const PTO = { sid: "", rid: "", bid: "", choices: null, old: [], oldP: null }, PTO_FROM = new Date(2027, 0, 1);
     /* portal_config PTO_MODE: list = everyone, pilot:a@x.com,b@x.com = only these users, missing = list, excel = old Excel flows */
   async function ptoMode() { return true; }
@@ -2620,7 +2626,7 @@
   }
   function renderKpis() {
     const box = $("kpis");
-    if (!resLoaded) { box.innerHTML = resErr ? '<div class="empty">Something went wrong.<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>' : skel("rows", 8); return; }
+    if (!resLoaded) { box.innerHTML = resErr ? '<div class="empty">Something went wrong.'+errSub()+'<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>' : skel("rows", 8); return; }
     const cur = new Date().getFullYear(); if (resYearInit) { $("yrPrev").disabled = resYear <= resYearMin; $("yrNext").disabled = resYear >= resYearMax; }
     const onYears = RESOURCES.map(r => r.on && r.on.getFullYear()).filter(Boolean);
     const first = Math.max(Math.min(...onYears, cur), cur - 7), years = []; for (let y = first; y <= cur; y++) years.push(y);
@@ -2763,7 +2769,7 @@
   function renderResList() {
     const box = $("resItems"); if (resLayout === "table") { renderResTable(); return; }
     if (!resLoaded) {
-      box.innerHTML = resErr ? `<div class="empty">Something went wrong.<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>` : skel("rows", 8);
+      box.innerHTML = resErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="resRetry" style="margin-top:10px">Retry</button></div>` : skel("rows", 8);
       return;
     }
     const q = resQuery.trim().toLowerCase();
@@ -2971,10 +2977,11 @@
   }
   async function tsG(method, path, body) {
     const t = await getSitesToken();
-    const r = await fetch(path.startsWith("http") ? path : "https://graph.microsoft.com/v1.0" + path, { method, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json", Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly" }, body: body ? JSON.stringify(body) : undefined });
+    const what = method + " " + decodeURIComponent(String(path).replace(/^https:\/\/graph\.microsoft\.com\/v1\.0/, "")).replace(/\$expand=fields[^&]*/, "").slice(0, 170);
+    let r; try { r = await fetch(path.startsWith("http") ? path : "https://graph.microsoft.com/v1.0" + path, { method, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json", Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly" }, body: body ? JSON.stringify(body) : undefined }); } catch (e) { errNote(what, e); throw e; }
     if (r.status === 204) return {};
     const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
-    if (!r.ok) { const e = new Error((j.error && j.error.message) || ("HTTP " + r.status)); e.status = r.status; e.code = j.error && j.error.code; throw e; }
+    if (!r.ok) { const e = new Error((j.error && j.error.message) || ("HTTP " + r.status)); e.status = r.status; e.code = j.error && j.error.code; errNote(what, e); throw e; }
     return j;
   }
   async function tsIds() {
@@ -2994,7 +3001,7 @@
     const mk = ymd(TS.month);
     if (!silent) { TS.loaded = false; TS.err = ""; tsRender(); }
     try { const m = await tsFetchMonth(); if (mk !== ymd(TS.month)) return; TS.cells = m; TS.loaded = true; TS.err = ""; }
-    catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = "Something went wrong."; } }
+    catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = "Something went wrong." + (LASTERR ? "\n" + LASTERR : ""); } }
     tsRender(); if (!silent || Date.now() - (TS.teamAt || 0) > 120000 || TS.teamMk !== mk) { TS.teamAt = Date.now(); TS.teamMk = mk; tsLoadTeam(); }
   }
   const sameSt = (a, b) => (!a && !b) || (a && b && a.status === b.status && (a.note || "") === (b.note || ""));
@@ -3034,7 +3041,7 @@
       while (d <= e && g++ < 120) { const w = d.getDay(), k = ymd(d); if (w !== 0 && w !== 6 && !hol.has(k)) mp.set(k, { status: st, type: typeOf(r.type).n, pending: cat === "pending" }); d.setDate(d.getDate() + 1); } });
     return mp;
   }
-  /* v187: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
+  /* v188: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
   async function tsTeamLeaves(a, b) {
     await ptoIds(); const m = await ptoMap("req"), out = [], c = k => (m && m[k]) || k;
     const flt = "fields/" + c("StartDate") + " le '" + ymd(b) + "T00:00:00Z' and fields/" + c("EndDate") + " ge '" + ymd(a) + "T00:00:00Z'";
@@ -3167,7 +3174,7 @@
     try { tsSummary(); } catch (e) { console.warn("ts summary", e); }
     const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
     $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? "In office" : ""}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-stars" style="font-size:10px;line-height:1"></i></i><b class="lg-t">Holiday</b></span>';
-    if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty">${esc(TS.err)}<div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
+    if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty"><span style="white-space:pre-wrap;word-break:break-word">${esc(TS.err)}</span><div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
     if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
     if (!TS.loaded) { box.innerHTML = skel("rows", 10); return; }
     const rows = tsRows(), nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = ymd(new Date()), days = [];
@@ -3453,7 +3460,7 @@
   function renderBenefits() {
     const box = $("benGrid"); if (!box) return;
     let h = "";
-    if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4>${trvErr ? `<div class="empty">Something went wrong.<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 3)}</div>`;
+    if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4>${trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 3)}</div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
       const doneRows = TRAVEL.filter(o => o.done), doneTrips = new Set(doneRows.map(o => o.trip)).size, doneEmp = new Set(doneRows.map(o => o.email || o.name)).size;
@@ -3493,7 +3500,7 @@
   let trvSel = null, trvPg = null;
   function renderTravel() {
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
-    if (!trvLoaded) { body.innerHTML = trvErr ? `<div class="empty">Something went wrong.<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 4); return; }
+    if (!trvLoaded) { body.innerHTML = trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 4); return; }
     const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
     const rows = TRAVEL.filter(hit);
     const years = [...new Set(TRAVEL.map(o => o.y).filter(Boolean).concat(cy))].sort((a, b) => b - a);
