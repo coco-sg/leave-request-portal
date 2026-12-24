@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v170)</title>
+<title>Leave Request Portal (v171)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v170 */
+  /* v171 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v170 */
+  /* v171 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v170 spacing */
+  /* v171 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1319,8 +1319,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v170";
-  const APP_BUILD = "2026-12-24g";
+  const APP_VERSION = "v171";
+  const APP_BUILD = "2026-12-24h";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2248,7 +2248,7 @@
       try { ensureBenefits(false, true); } catch (_) {}
     }, 0);
   }
-  /* v170: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
+  /* v171: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
   const PTO = { req: "pto_requests", bal: "pto_balance", sid: "", rid: "", bid: "", choices: null, old: [], oldP: null }, PTO_FROM = new Date(2027, 0, 1);
   let PTO_LIST = null;
   /* portal_config PTO_MODE: list = everyone, pilot:a@x.com,b@x.com = only these users, anything else/missing = old Excel flows */
@@ -2279,20 +2279,33 @@
   const ptoCode = v => { v = String(v || "").trim(); const t = TYPES.find(x => x.c.toLowerCase() === v.toLowerCase() || x.n.toLowerCase() === v.toLowerCase()); return t ? t.c : v; };
   const ptoD = v => String(v || "").slice(0, 10);
   const ptoQ = v => String(v).replace(/'/g, "''");
-  const ptoReq = it => { const f = it.fields || {}; return { id: it.id, requestId: it.id, type: ptoCode(f.LeaveType), start: ptoD(f.StartDate), end: ptoD(f.EndDate) || ptoD(f.StartDate), status: f.Status || "Pending", message: f.Reason || "", created: it.createdDateTime, approver: f.Approver || "", comment: f.ApproverComment || "", days: f.WorkDays, counts: f.CountsToBalance }; };
+  /* internal column names may differ from the design (created from display names), so they are discovered from the list columns */
+  const ptoNorm = k => String(k).replace(/_x0020_/gi, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+  const PTO_SPEC = {
+    req: { Title: /^title$/, EmployeeName: /^employee/, LeaveType: /^(leave)?type$/, StartDate: /^start/, EndDate: /^end/, CalDays: /^cal/, WorkDays: /^work/, Reason: /^(reason|message)/, Status: /^status$/, Approver: /^approver$/, DecidedOn: /^decided/, ApproverComment: /^approver.*comment|^comment/, Year: /^year$/, CountsToBalance: /^counts/, Source: /^source/ },
+    bal: { Title: /^title$/, Quota: /^quota$/, CarryOver: /^carry/, Expired: /^expired$/, SumPtoTaken: /^sum.*taken/, PtoFirstHalf: /^pto.*first/ }
+  };
+  async function ptoMap(kind) {
+    if (PTO["m" + kind]) return PTO["m" + kind];
+    await ptoIds(); let cols = [];
+    try { const j = await tsG("GET", "/sites/" + PTO.sid + "/lists/" + (kind === "req" ? PTO.rid : PTO.bid) + "/columns?$select=name,displayName&$top=200"); cols = j.value || []; } catch (_) {}
+    const m = {};
+    Object.keys(PTO_SPEC[kind]).forEach(k => { const re = PTO_SPEC[kind][k], c = cols.find(x => x.name === k) || cols.find(x => re.test(ptoNorm(x.name))) || cols.find(x => re.test(ptoNorm(x.displayName || ""))); if (c) m[k] = c.name; });
+    return (PTO["m" + kind] = m);
+  }
+  const ptoReq = (it, m) => { const g = k => { const f = it.fields || {}; return f[(m && m[k]) || k]; }; const f = {
+    LeaveType: g("LeaveType"), StartDate: g("StartDate"), EndDate: g("EndDate"), Status: g("Status"), Reason: g("Reason"), Approver: g("Approver"), ApproverComment: g("ApproverComment"), WorkDays: g("WorkDays"), CountsToBalance: g("CountsToBalance") }; return { id: it.id, requestId: it.id, type: ptoCode(f.LeaveType), start: ptoD(f.StartDate), end: ptoD(f.EndDate) || ptoD(f.StartDate), status: f.Status || "Pending", message: f.Reason || "", created: it.createdDateTime, approver: f.Approver || "", comment: f.ApproverComment || "", days: f.WorkDays, counts: f.CountsToBalance }; };
   async function ptoLoadReq(email) {
-    await ptoIds(); const out = [];
-    let url = "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields($select=Title,LeaveType,StartDate,EndDate,WorkDays,Reason,Status,Approver,ApproverComment,DecidedOn,CountsToBalance)&$top=500&$filter=" + encodeURIComponent("fields/Title eq '" + ptoQ(email) + "'");
-    for (let n = 0; url && n < 10; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(ptoReq(it))); url = j["@odata.nextLink"] || ""; }
+    await ptoIds(); const m = await ptoMap("req"), out = [];
+    let url = "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields&$top=500&$filter=" + encodeURIComponent("fields/Title eq '" + ptoQ(email) + "'");
+    for (let n = 0; url && n < 10; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(ptoReq(it, m))); url = j["@odata.nextLink"] || ""; }
     return out;
   }
-  const ptoNorm = k => String(k).replace(/_x0020_/gi, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
-  const ptoPick = (f, n) => { if (f[n] !== undefined) return f[n]; const t = ptoNorm(n), k = Object.keys(f).find(x => ptoNorm(x) === t); return k ? f[k] : undefined; };
   async function ptoLoadBal(email, year) {
-    await ptoIds();
+    await ptoIds(); const m = await ptoMap("bal");
     const j = await tsG("GET", "/sites/" + PTO.sid + "/lists/" + PTO.bid + "/items?$expand=fields&$top=1&$filter=" + encodeURIComponent("fields/Title eq '" + ptoQ(email + "|" + year) + "'"));
     const raw = j.value && j.value[0] ? j.value[0].fields || {} : null; if (!raw) return null;
-    const o = {}; ["Quota", "CarryOver", "Expired", "SumPtoTaken", "PtoFirstHalf"].forEach(n => { o[n] = ptoPick(raw, n); }); o._raw = raw; return o;
+    const o = {}; ["Quota", "CarryOver", "Expired", "SumPtoTaken", "PtoFirstHalf"].forEach(n => { o[n] = raw[m[n] || n]; }); o._raw = raw; o._map = m; return o;
   }
   const r1 = x => Math.round(x * 10) / 10;
   /* from 2027 the used days come live from the approved requests in the list (no flow needed); before that the stored 2026 numbers are used */
@@ -2320,18 +2333,19 @@
     }).catch(e => { console.warn("legacy history", e); });
   }
   async function ptoChoice(code) {
-    if (!PTO.choices) { PTO.choices = []; try { await ptoIds(); const j = await tsG("GET", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/columns?$select=name,choice"); const c = (j.value || []).find(x => x.name === "LeaveType"); PTO.choices = (c && c.choice && c.choice.choices) || []; } catch (_) {} }
+    if (!PTO.choices) { PTO.choices = []; try { await ptoIds(); const j = await tsG("GET", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/columns?$select=name,choice"); const c = (j.value || []).find(x => x.name === ((PTO.mreq || {}).LeaveType || "LeaveType")); PTO.choices = (c && c.choice && c.choice.choices) || []; } catch (_) {} }
     const t = typeOf(code), l = x => String(x).toLowerCase();
     return PTO.choices.find(c => l(c) === l(code)) || PTO.choices.find(c => l(c) === l(t.n)) || PTO.choices.find(c => l(c).startsWith(l(code) + " ")) || code;
   }
   async function ptoCreate(type, rs, re, msg) {
-    await ptoIds(); if (!holidaysLoaded) { try { await loadHolidays(); } catch (_) {} }
+    await ptoIds(); await ptoMap("req"); if (!holidaysLoaded) { try { await loadHolidays(); } catch (_) {} }
     const a = parseDate(rs), b = parseDate(re || rs), email = await ptoEmail();
-    const fields = { Title: email, EmployeeName: me.name || "", LeaveType: await ptoChoice(type), StartDate: rs + "T00:00:00Z", EndDate: (re || rs) + "T00:00:00Z", CalDays: Math.round((b - a) / 864e5) + 1, WorkDays: workdays(a, b), Reason: msg, Status: "Pending", Year: a.getFullYear(), CountsToBalance: type === "PTO", Source: "Portal" };
+    const vals = { Title: email, EmployeeName: me.name || "", LeaveType: await ptoChoice(type), StartDate: rs + "T00:00:00Z", EndDate: (re || rs) + "T00:00:00Z", CalDays: Math.round((b - a) / 864e5) + 1, WorkDays: workdays(a, b), Reason: msg, Status: "Pending", Year: a.getFullYear(), CountsToBalance: type === "PTO", Source: "Portal" }, m = PTO.mreq || {}, fields = {};
+    Object.keys(vals).forEach(k => { if (m[k]) fields[m[k]] = vals[k]; else if (k === "Title") fields.Title = vals[k]; else console.warn("pto_requests: column not found for", k); });
     const it = await tsG("POST", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items", { fields });
     return { name: me.name, email: me.email, id: it.id };
   }
-  async function ptoCancel(r) { await ptoIds(); await tsG("PATCH", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items/" + r.id + "/fields", { Status: "Cancelled" }); }
+  async function ptoCancel(r) { await ptoIds(); await ptoMap("req"); await tsG("PATCH", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items/" + r.id + "/fields", { [(PTO.mreq || {}).Status || "Status"]: "Cancelled" }); }
   async function refresh0(silent) {
     const t0 = performance.now(), token = await getToken(), tTok = performance.now() - t0;
     const hp = holidaysLoaded ? Promise.resolve() : loadHolidays().then(updateHolBadge).catch(() => {});
@@ -2339,7 +2353,7 @@
     if (j.name || j.email) setUser(j.name, j.email);
     const rq = $("secReq"); rq.classList.add("req-wait");
     applyData(j, true); setLoading(false);
-    if (await ptoPerf()) { const ms = Math.round(performance.now() - t0), msg = "Balance + history loaded in " + ms + " ms (" + (lm ? "list" : "flow") + ", token " + Math.round(tTok) + " ms)"; console.log(msg); toast(msg, true); if (lm && j._bal) { const b = j._bal; console.log("pto_balance row", b._raw); toast("pto_balance row: Quota=" + b.Quota + ", CarryOver=" + b.CarryOver + ", SumPtoTaken=" + b.SumPtoTaken + ", PtoFirstHalf=" + b.PtoFirstHalf + ", Expired=" + b.Expired + " | columns: " + Object.keys(b._raw).filter(k => !/^(@|_|Attachments|Edit|Link|ItemChild|Folder|App|Compliance|ContentType|Modified|Created|AuthorLookupId|EditorLookupId|id$)/i.test(k)).join(","), true); } }
+    if (await ptoPerf()) { const ms = Math.round(performance.now() - t0), msg = "Balance + history loaded in " + ms + " ms (" + (lm ? "list" : "flow") + ", token " + Math.round(tTok) + " ms)"; console.log(msg); toast(msg, true); if (lm && j._bal) { const b = j._bal; console.log("pto_balance row", b._raw); toast("pto_balance row (mapped): Quota=" + b.Quota + ", CarryOver=" + b.CarryOver + ", SumPtoTaken=" + b.SumPtoTaken + ", PtoFirstHalf=" + b.PtoFirstHalf + ", Expired=" + b.Expired + " | columns: " + Object.keys(b._raw).filter(k => !/^(@|_|Attachments|Edit|Link|ItemChild|Folder|App|Compliance|ContentType|Modified|Created|AuthorLookupId|EditorLookupId|id$)/i.test(k)).join(","), true); } }
     await Promise.race([hp, new Promise(r => setTimeout(r, 1500))]);
     renderTable(); rq.classList.remove("req-wait");
     if (lm) ptoLegacy(token);
