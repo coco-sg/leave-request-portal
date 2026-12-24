@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v185)</title>
+<title>Leave Request Portal (v186)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v185 */
+  /* v186 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v185 */
+  /* v186 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v185 spacing */
+  /* v186 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1319,8 +1319,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v185";
-  const APP_BUILD = "2026-12-25a";
+  const APP_VERSION = "v186";
+  const APP_BUILD = "2026-12-25b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1513,10 +1513,58 @@
   function normalizeHolidays(raw) {
     const arr = Array.isArray(raw?.holidays) ? raw.holidays : (Array.isArray(raw) ? raw : []);
     HOLIDAYS = arr.filter(x => x && typeof x === "object").map(x => ({
-      holiday: x.holiday ?? x.Holiday ?? "", day: x.day ?? x.Date ?? "", type: x.type ?? x.Type ?? "", location: x.location ?? x.Location ?? "", photo: x.photo ?? x.Photo ?? ""
+      holiday: x.holiday ?? x.Holiday ?? "", day: x.day ?? x.Date ?? "", type: x.type ?? x.Type ?? "", location: x.location ?? x.Location ?? "", photo: x.photo ?? x.Photo ?? "", fx: x.fx ?? x.Effect ?? ""
     }));
+    try { setTimeout(holFxStart, 0); } catch (_) {}
     holidaysLoaded = true; holMapC = { n: -1, m: null };
     try { if (createPick.S.rs) createPick.set(createPick.S.rs, createPick.S.re); } catch (_) {}
+  }
+
+  /* v186: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
+     effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
+  let HOLFX = { raf: 0, cv: null };
+  function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 60, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
+  function holFxPick() {
+    const q = location.search.match(/[?&]fx=([^&]+)/); if (q) return q[1] === "off" ? null : holFxParse(q[1]);
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    for (const h of HOLIDAYS) { if (!h.fx || /^(none|off)$/i.test(h.fx)) continue; if (h.location && flagKey(h.location) !== "VN") continue;
+      const d = parseDate(h.day); if (!d) continue; const o = holFxParse(h.fx), a = new Date(d), b = new Date(d);
+      a.setDate(a.getDate() - (o.before || 0)); b.setDate(b.getDate() + holSpan(h.holiday) - 1 + (o.after || 0));
+      if (t0 >= a && t0 <= b) return o; }
+    return null;
+  }
+  function holFxStop() { cancelAnimationFrame(HOLFX.raf); HOLFX.raf = 0; if (HOLFX.cv) { HOLFX.cv.remove(); HOLFX.cv = null; } }
+  function holFxStart() {
+    holFxStop(); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const o = holFxPick(); if (!o || !o.name) return;
+    const cv = document.createElement("canvas"); cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99990"; document.body.appendChild(cv); HOLFX.cv = cv;
+    const x = cv.getContext("2d"); let W = 0, H = 0; const fit = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); }; fit(); addEventListener("resize", fit);
+    const R = (a, b) => a + Math.random() * (b - a), C = o.color, sp = o.speed || 1, N = Math.max(1, Math.round(o.density || 60) * (W < 600 ? .6 : 1));
+    const PAL = { blossom: ["#fbbf24", "#f9a8d4", "#fde68a"], confetti: ["#f59e0b", "#3ecf8e", "#3b82f6", "#ec4899", "#a78bfa"], hearts: ["#f43f5e", "#fb7185", "#ec4899"], leaves: ["#f59e0b", "#ea580c", "#b45309", "#a16207"], lanterns: ["#ef4444", "#f59e0b"], stars: ["#fde047", "#fef9c3", "#fff"] };
+    const col = () => C || (PAL[o.name] ? PAL[o.name][Math.floor(Math.random() * PAL[o.name].length)] : "#fff");
+    const mk = (init) => ({ x: R(0, W), y: init ? R(0, H) : (o.name === "lanterns" || o.name === "bats" ? H + 20 : -20), r: R(2, 5), vy: R(.6, 1.8) * sp, vx: R(-.4, .4), a: R(0, 6.28), va: R(-.03, .03), c: col(), ph: R(0, 6.28) });
+    let ps = [], fw = [];
+    if (o.name !== "fireworks") for (let i = 0; i < N; i++) ps.push(mk(true));
+    const draw = p => { x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.globalAlpha = .85;
+      switch (o.name) {
+        case "snow": x.globalAlpha = .9; x.beginPath(); x.arc(0, 0, p.r * .8, 0, 6.28); x.fill(); break;
+        case "blossom": x.beginPath(); for (let i = 0; i < 5; i++) { x.rotate(1.2566); x.ellipse(p.r * .9, 0, p.r * .9, p.r * .5, 0, 0, 6.28); } x.fill(); break;
+        case "hearts": { const r = p.r * 1.4; x.beginPath(); x.moveTo(0, r * .4); x.bezierCurveTo(-r, -r * .4, -r * .4, -r, 0, -r * .35); x.bezierCurveTo(r * .4, -r, r, -r * .4, 0, r * .4); x.fill(); break; }
+        case "leaves": x.beginPath(); x.ellipse(0, 0, p.r * 1.8, p.r * .9, 0, 0, 6.28); x.fill(); break;
+        case "confetti": x.fillRect(-p.r, -p.r * .5, p.r * 2, p.r); break;
+        case "stars": x.globalAlpha = .5 + .5 * Math.sin(p.ph); x.beginPath(); for (let i = 0; i < 5; i++) { x.lineTo(Math.cos(i * 1.2566 - 1.57) * p.r * 1.6, Math.sin(i * 1.2566 - 1.57) * p.r * 1.6); x.lineTo(Math.cos(i * 1.2566 - .94) * p.r * .7, Math.sin(i * 1.2566 - .94) * p.r * .7); } x.fill(); break;
+        case "lanterns": x.globalAlpha = .8; x.beginPath(); x.ellipse(0, 0, p.r * 2, p.r * 2.6, 0, 0, 6.28); x.fill(); x.fillStyle = "rgba(255,255,255,.5)"; x.fillRect(-p.r * .4, -p.r * 2.6, p.r * .8, p.r * 5.2); break;
+        case "bats": x.fillStyle = C || "#1f2937"; x.globalAlpha = .8; { const f = Math.sin(p.ph) * p.r * 1.2; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(-p.r * 2, -p.r * 2 - f, -p.r * 3.5, 0); x.quadraticCurveTo(-p.r * 2, -p.r * .2, 0, p.r); x.quadraticCurveTo(p.r * 2, -p.r * .2, p.r * 3.5, 0); x.quadraticCurveTo(p.r * 2, -p.r * 2 - f, 0, 0); x.fill(); } break;
+        default: x.beginPath(); x.arc(0, 0, p.r, 0, 6.28); x.fill();
+      } x.restore(); };
+    let last = 0, tick = 0;
+    const loop = t => { HOLFX.raf = requestAnimationFrame(loop); if (document.hidden || t - last < 30) return; last = t; tick++; x.clearRect(0, 0, W, H);
+      if (o.name === "fireworks") { if (tick % 40 === 1 && fw.length < 6) { const cx = R(W * .15, W * .85), cy = R(H * .1, H * .5), c = C || ["#f59e0b", "#ef4444", "#3b82f6", "#a78bfa", "#3ecf8e"][Math.floor(R(0, 5))]; for (let i = 0; i < 36; i++) { const an = i / 36 * 6.28, v = R(1.5, 4) * sp; fw.push({ x: cx, y: cy, vx: Math.cos(an) * v, vy: Math.sin(an) * v, life: 1, c }); } }
+        fw = fw.filter(q => q.life > 0); fw.forEach(q => { q.x += q.vx; q.y += q.vy; q.vy += .05; q.vx *= .98; q.life -= .018; x.globalAlpha = Math.max(q.life, 0); x.fillStyle = q.c; x.beginPath(); x.arc(q.x, q.y, 2, 0, 6.28); x.fill(); }); return; }
+      ps.forEach((p, i) => { const up = o.name === "lanterns" || o.name === "bats" || o.name === "stars";
+        p.ph += .08; p.a += p.va; p.x += p.vx + (o.name === "bats" ? Math.sin(p.ph * .5) * 2.2 : Math.sin(p.ph) * .5); p.y += o.name === "stars" ? 0 : (up ? -p.vy * .6 : p.vy);
+        if (o.name === "stars") { p.y += Math.sin(p.ph * .3) * .1; } else if (up ? p.y < -30 : p.y > H + 20) ps[i] = mk(false); if (p.x < -30) p.x = W + 20; if (p.x > W + 30) p.x = -20; draw(p); }); };
+    HOLFX.raf = requestAnimationFrame(loop);
   }
   function loadPolicies(force) {
     if (policiesLoaded && !force) return Promise.resolve();
@@ -1533,11 +1581,11 @@
     let cols = []; try { cols = (await tsG("GET", "/sites/" + st.id + "/lists/" + li.id + "/columns?$select=name,displayName&$top=200")).value || []; } catch (_) {}
     const nz = k => String(k || "").replace(/_x0020_/gi, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
     const pick = (res, dflt) => { for (const re of res) { const c = cols.find(x => re.test(nz(x.name))) || cols.find(x => re.test(nz(x.displayName))); if (c) return c.name; } return dflt; };
-    const M = { holiday: pick([/^holiday(name)?$/, /^name$/, /^title$/], "Title"), day: pick([/^(holiday)?date$/, /^day$/, /date/], "Date"), type: pick([/^type/, /^category/], "Type"), location: pick([/^location/, /^country/, /^region/], "Location"), photo: pick([/^(photo|image|picture)/], "Photo") };
+    const M = { holiday: pick([/^holiday(name)?$/, /^name$/, /^title$/], "Title"), day: pick([/^(holiday)?date$/, /^day$/, /date/], "Date"), type: pick([/^type/, /^category/], "Type"), location: pick([/^location/, /^country/, /^region/], "Location"), photo: pick([/^(photo|image|picture)/], "Photo"), fx: pick([/^(effect|fx|animation)/], "Effect") };
     const out = []; let url = "/sites/" + st.id + "/lists/" + li.id + "/items?$expand=fields&$top=999";
     for (let n = 0; url && n < 10; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
     const val = v => v && typeof v === "object" ? (v.Url || v.url || v.Value || v.value || "") : (v ?? "");
-    return out.map(f => ({ holiday: val(f[M.holiday]), day: String(val(f[M.day])).slice(0, 10), type: val(f[M.type]), location: val(f[M.location]), photo: val(f[M.photo]) })).filter(x => x.day);
+    return out.map(f => ({ holiday: val(f[M.holiday]), day: String(val(f[M.day])).slice(0, 10), type: val(f[M.type]), location: val(f[M.location]), photo: val(f[M.photo]), fx: String(val(f[M.fx]) || "").trim() })).filter(x => x.day);
   }
   async function holFetch(accessToken) {
     return { holidays: await holFromList() };
@@ -2254,7 +2302,7 @@
       .catch(e => { cfgP = null; throw e; });
     return cfgP.then(m => { if (!m[key]) throw new Error(key + " missing"); return m[key]; });
   }
-  /* v185: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
+  /* v186: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
   let spSiteP = null; const spListC = {};
   function spSite() { return spSiteP || (spSiteP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id").then(r => r.id).catch(e => { spSiteP = null; throw e; })); }
   async function spList(key) {
@@ -2284,7 +2332,7 @@
       try { ensureBenefits(false, true); } catch (_) {}
     }, 0);
   }
-  /* v185: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
+  /* v186: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
   const PTO = { sid: "", rid: "", bid: "", choices: null, old: [], oldP: null }, PTO_FROM = new Date(2027, 0, 1);
     /* portal_config PTO_MODE: list = everyone, pilot:a@x.com,b@x.com = only these users, missing = list, excel = old Excel flows */
   async function ptoMode() { return true; }
@@ -2977,7 +3025,7 @@
       while (d <= e && g++ < 120) { const w = d.getDay(), k = ymd(d); if (w !== 0 && w !== 6 && !hol.has(k)) mp.set(k, { status: st, type: typeOf(r.type).n, pending: cat === "pending" }); d.setDate(d.getDate() + 1); } });
     return mp;
   }
-  /* v185: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
+  /* v186: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
   async function tsTeamLeaves(a, b) {
     await ptoIds(); const m = await ptoMap("req"), out = [], c = k => (m && m[k]) || k;
     const flt = "fields/" + c("StartDate") + " le '" + ymd(b) + "T00:00:00Z' and fields/" + c("EndDate") + " ge '" + ymd(a) + "T00:00:00Z'";
