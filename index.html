@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v201)</title>
+<title>Leave Request Portal (v202)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -946,7 +946,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v201 */
+  /* v202 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +960,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v201 */
+  /* v202 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +977,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v201 spacing */
+  /* v202 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1018,8 +1018,8 @@
   #resDetail.saving, #resTable.saving { position:relative; } #resDetail.saving::after, #resTable.saving::before { content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:3px solid color-mix(in srgb, var(--accent) 25%, transparent); border-top-color:var(--accent); animation:spin .8s linear infinite; z-index:60; }
   @media (max-width:340px){ .res-detail .assoc.hasbank:not(:has(.rd-in)){grid-template-columns:1fr!important} }
   .errd { display:block; margin-top:4px; font-size:11px; line-height:1.35; opacity:.8; word-break:break-word; font-weight:400; text-align:left; white-space:pre-wrap; }
-  #durChip.durnote.warn { flex-direction:column; align-items:flex-end; white-space:normal !important; line-height:17px; height:auto; } #durChip.durnote .ovw { margin-top:2px; font-size:12px; }
-  .durnote.warn { color:#b45309; } .durnote .ovw { display:block; margin-top:4px; font-weight:700; color:#d97706; } .durnote .ovw i { margin-right:3px; }
+  #durChip.durnote.warn { justify-content:space-between !important; gap:10px; } #durChip.durnote .ovw { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; margin:0; font-size:12px; } #durChip.durnote .dtx { flex:none; }
+  .durnote.warn { color:#b45309; } .durnote .ovw { font-weight:700; color:#d97706; } .durnote .ovw i { margin-right:3px; }
   #secReq .tablewrap { max-height:min(64vh, 680px); overflow:auto; } #secReq .tablewrap thead th { position:sticky; top:0; z-index:6; background: var(--pop); }
   .msg-body .cn-by { font-size:11.5px; opacity:.65; font-style:italic; }
 </style>
@@ -1030,7 +1030,7 @@
 
     <header class="top-header glass">
     <div class="hello">
-      <img class="ico" src="https://cdn-icons-png.flaticon.com/512/9267/9267412.png" alt="" onerror="this.style.display='none'">
+      <img data-ico="logo" class="ico" src="https://cdn-icons-png.flaticon.com/512/9267/9267412.png" alt="" onerror="this.style.display='none'">
       <span class="hi">Hello, </span><span class="hey">Hey, </span><b id="helloName">User</b><span class="hi ex">!</span><span class="hey ex">!</span>
     </div>
     <div class="spacer"></div>
@@ -1056,7 +1056,7 @@
             <section class="glass panel p-bal" id="secBal">
         <div class="card-head">
           <div class="title-block">
-            <img class="ico" src="https://cdn-icons-png.flaticon.com/512/8968/8968525.png" alt="" onerror="this.style.visibility='hidden'">
+            <img data-ico="balance" class="ico" src="https://cdn-icons-png.flaticon.com/512/8968/8968525.png" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
               <h2 class="ptitle">Current PTO Balance</h2>
               <p class="note">Last year PTO expires end of June (max 5 days rollover)</p>
@@ -1075,16 +1075,16 @@
             <div class="balrow used">
               <div class="hd"><span class="lbl">Used</span><span class="big" id="bUsed">-</span></div>
               <ul>
-                <li data-tip="Days of leave already taken"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/17434/17434197.png" alt="" onerror="this.style.visibility='hidden'">Taken: <b id="bTaken">-</b></li>
-                <li data-tip="Days that expired unused"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/5129/5129775.png" alt="" onerror="this.style.visibility='hidden'">Expired: <b id="bExp">-</b></li>
+                <li data-tip="Days of leave already taken"><img data-ico="taken" class="ico" src="https://cdn-icons-png.flaticon.com/512/17434/17434197.png" alt="" onerror="this.style.visibility='hidden'">Taken: <b id="bTaken">-</b></li>
+                <li data-tip="Days that expired unused"><img data-ico="expired" class="ico" src="https://cdn-icons-png.flaticon.com/512/5129/5129775.png" alt="" onerror="this.style.visibility='hidden'">Expired: <b id="bExp">-</b></li>
               </ul>
             </div>
             <div class="balrow avail">
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
                 <li data-tip="Annual leave quota for this year (base 12 days + seniority bonus)"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
-                <li data-tip="Unused PTO days carried over from the previous year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
-                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
+                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
+                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
               </ul>
             </div>
           </div>
@@ -1099,7 +1099,7 @@
             <section class="glass panel p-create" id="secCreate">
         <div class="card-head">
           <div class="title-block">
-            <img class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">
+            <img data-ico="create" class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
               <h2 class="ptitle">Create New Request</h2>
               <p class="note">Please also log the record in the RETAIL-ALL Locator</p>
@@ -1133,7 +1133,7 @@
             <section class="glass panel p-hist" id="secHist">
         <div class="card-head card-head-inline">
           <div class="title-block">
-            <img class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">
+            <img data-ico="history" class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
               <h2 class="ptitle">History <span class="count" id="hCount">( 0 )</span></h2>
               <p class="note">Current year and upcoming</p>
@@ -1161,7 +1161,7 @@
 
             <section class="glass panel span-all" id="secReq">
         <div class="phead">
-          <h2 class="ptitle"><img class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
+          <h2 class="ptitle"><img data-ico="requests" class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
           <div class="filters"><div class="dd compact" id="fType"></div><div class="dd compact" id="fStatus"></div></div>
         </div>
         <div class="tablewrap"><table>
@@ -1279,7 +1279,7 @@
 <div class="modal-backdrop" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
-      <h3 id="tvTitle"><img class="ben-ic" alt="" src="https://cdn-icons-png.flaticon.com/512/870/870194.png"><span>Business Travel</span></h3>
+      <h3 id="tvTitle"><img data-ico="travel" class="ben-ic" alt="" src="https://cdn-icons-png.flaticon.com/512/870/870194.png"><span>Business Travel</span></h3>
       <button type="button" class="modal-close" id="closeTravel" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body">
@@ -1324,8 +1324,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v201";
-  const APP_BUILD = "2026-12-25q";
+  const APP_VERSION = "v202";
+  const APP_BUILD = "2026-12-25r";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1436,7 +1436,7 @@
   const doCopy = el => { const v = el.dataset.copy; copyText(v).then(ok => { if (ok) { toast("Copied: " + (v.length > 40 ? v.slice(0, 40) + "..." : v), true); el.classList.add("copied"); setTimeout(() => el.classList.remove("copied"), 900); } else toast("Could not copy. Please select and copy manually.", false, null, 1); }); };
   document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-copy]"); if (!c) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); doCopy(c); }, true);
   document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-copy]")) { e.preventDefault(); doCopy(e.target); } });
-  /* v201: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
+  /* v202: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
   let LASTERR = "";
   const errNote = (what, e) => { LASTERR = what + " -> " + (e && e.status ? e.status + " " : "") + (e && e.code ? e.code + ": " : "") + ((e && e.message) || String(e)); try { console.warn("[err]", LASTERR); } catch (_) {} };
   const errSub = () => LASTERR ? `<div class="errd">${esc(LASTERR)}</div>` : "";
@@ -1530,7 +1530,7 @@
     try { if (createPick.S.rs) createPick.set(createPick.S.rs, createPick.S.re); } catch (_) {}
   }
 
-  /* v201: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
+  /* v202: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
      effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
   let HOLFX = { raf: 0, cv: null };
   function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 60, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
@@ -1712,7 +1712,7 @@
   $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
   let holLoc = "", holScroll = true, holView = "card", holYear = null, holType = "", holTblInit = false;
   const typeOk = x => !holType || (/holiday/i.test(x.h.type) && !isEventT(x.h.type));
-  const FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
+  let FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
   const flagKey = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? "US" : "VN";
   const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
   const isoKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
@@ -1741,7 +1741,7 @@
   const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\([^)]*\)/g, "").replace(/\b(Vietnamese|American|America)\s+/ig, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
   const wkndOnly = x => holSpan(x.h.holiday) === 1 && [0, 6].includes(x.d.getDay());
   const isEventT = t => /event|visitor/i.test(String(t || ""));
-  /* v201: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
+  /* v202: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
   function evRange(x) {
     const m = String(x.h.holiday || "").match(/\(\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*[-\u2013]\s*(?:(\d{1,2})\s*\/\s*)?(\d{1,2})\s*\)/); if (!m || !isEventT(x.h.type)) return null;
     const em = m[3] ? +m[3] : +m[1], ed = +m[4], e = new Date(x.d.getFullYear(), em - 1, ed); if (e < x.d) e.setFullYear(e.getFullYear() + 1);
@@ -1946,7 +1946,7 @@
     paint();
     return { S, reset() { S.rs = S.re = null; S.picking = false; paint(); drawCal(); }, set(a, b) { S.rs = a; S.re = b || a; S.picking = false; S.hover = null; const d = parseISO(a); S.y = d.getFullYear(); S.m = d.getMonth(); paint(); drawCal(); changed(); } };
   }
-  /* v201: warn when the chosen dates share a working day with an Approved / Waiting request of the same user */
+  /* v202: warn when the chosen dates share a working day with an Approved / Waiting request of the same user */
   function reqOverlap(a, b) {
     for (const q of (REQUESTS || [])) { const c = statusCat(String(q.status || "")); if (c !== "approved" && c !== "pending") continue;
       const qa = parseDate(q.start), qb = parseDate(q.end) || qa; if (!qa || !qb) continue;
@@ -1960,7 +1960,11 @@
       const chip = $("durChip");
       if (!S.rs) { chip.hidden = true; return; }
       const a = parseISO(S.rs), b = parseISO(S.re || S.rs), days = Math.round((b - a) / 864e5) + 1, wd = workdays(a, b);
-      const ov = reqOverlap(a, b), hn = holIn(a, b); chip.hidden = false; chip.classList.toggle("warn", !!ov); chip.innerHTML = esc(days + (days > 1 ? " days" : " day") + " · " + wd + (wd === 1 ? " working day" : " working days") + (hn ? " (excl. " + hn + " public holiday" + (hn > 1 ? "s" : "") + ")" : "")) + (ov ? `<span class="ovw"><i class="bi bi-exclamation-triangle-fill"></i> Overlaps your ${esc(statusCat(String(ov.status || "")) === "approved" ? "approved" : "pending")} ${esc(ov.type)} request (${esc(fmtDM(parseDate(ov.start)))}${ov.end && ov.end !== ov.start ? " - " + esc(fmtDM(parseDate(ov.end))) : ""})</span>` : "");
+      const ov = reqOverlap(a, b), hn = holIn(a, b), ovc = ov ? (statusCat(String(ov.status || "")) === "approved" ? "approved" : "pending") : "";
+      chip.hidden = false; chip.classList.toggle("warn", !!ov);
+      const dtx = days + (days > 1 ? " days" : " day") + " \u00b7 " + wd + (wd === 1 ? " working day" : " working days") + (hn ? " (excl. " + hn + " public holiday" + (hn > 1 ? "s" : "") + ")" : "");
+      const ovr = ov ? fmtDM(parseDate(ov.start)) + (ov.end && ov.end !== ov.start ? " - " + fmtDM(parseDate(ov.end)) : "") : "";
+      chip.innerHTML = (ov ? `<span class="ovw" title="${esc("Overlaps your " + ovc + " " + ov.type + " request: " + ovr)}"><i class="bi bi-exclamation-triangle-fill"></i> Overlaps ${esc(ovc)} ${esc(ov.type)} (${esc(ovr)})</span>` : "") + `<span class="dtx">${esc(dtx)}</span>`;
     }
   });
   function createMonthRangePicker(c) {
@@ -2093,7 +2097,7 @@
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
     $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b;
   }
-  let showAllRows = false;
+  let reqLimit = 15;
   function renderLegend() {
     $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === selectedHistoryType ? "sel" : ""}" data-c="${t.c}" data-tip="${esc(t.c + " - " + t.n)}"><i class="bi ${t.i}"></i><b>${t.c}</b></div>`).join("");
   }
@@ -2191,7 +2195,7 @@
       </div>
     </div>`;
   }
-  /* v201: a Waiting-for-Approval request is cancelled from the Approvals app (the flow then sets Cancelled): the x only shows how; an Approved request is cancelled here */
+  /* v202: a Waiting-for-Approval request is cancelled from the Approvals app (the flow then sets Cancelled): the x only shows how; an Approved request is cancelled here */
   const canCancel = r => { const c = statusCat(String(r.status || "")); if (c !== "approved" && c !== "pending") return false; const e = parseDate(r.end) || parseDate(r.start); if (!e) return false; const t = new Date(); t.setHours(0, 0, 0, 0); return e >= t; };
   const reqIdOf = r => { for (const k of Object.keys(r)) if (/^request_?id$/i.test(k.replace(/[^a-z0-9_]/gi, ""))) return r[k]; return r.id || r.ID || ""; };
   let cnReq = null;
@@ -2224,7 +2228,7 @@
     const SRANK = { pending: 0, approved: 1, rejected: 2, canceled: 3 };
     const all = REQUESTS.filter(r => (!ft || r.type === ft) && (!fs || statusCat(String(r.status || "")) === fs))
       .sort((a, b) => (SRANK[statusCat(String(a.status || ""))] - SRANK[statusCat(String(b.status || ""))]) || (skey(b) - skey(a)) || (ckey(b) - ckey(a)));
-    const rows = showAllRows ? all : all.slice(0, 10);
+    const rows = all.slice(0, reqLimit); RQ_MORE = all.length > reqLimit;
     $("pCount").textContent = "( " + all.length + (all.length !== REQUESTS.length ? " / " + REQUESTS.length : "") + " )";
     const SINFO = { pending: ["Waiting for Approval", "bi-clock-fill", "#f59e0b"], approved: ["Approved", "bi-check-circle-fill", "#22c55e"], rejected: ["Rejected", "bi-x-circle-fill", "#ef4444"], canceled: ["Cancelled", "bi-x-circle-fill", "#8b8f98"] };
     const gcount = {}; all.forEach(r => { const k = statusCat(String(r.status || "")); gcount[k] = (gcount[k] || 0) + 1; });
@@ -2254,14 +2258,18 @@
         <td>${renderMsgCell(r)}</td>
       </tr>`;
     }).join("") : '<tr><td colspan="7" class="empty">No requests yet</td></tr>';
-    const sa = $("showAll"); sa.hidden = all.length <= 10; sa.textContent = showAllRows ? "Show less" : "Show all (" + all.length + ")";
+    const sa = $("showAll"); sa.hidden = true; setTimeout(rqFill, 0);
   }
   function renderAll() { renderHistory(); renderTable(); }
   $("tbody").addEventListener("click", e => { const g = e.target.closest("tr.grp"); if (!g) return; const c = window.__gCol = window.__gCol || {}; c[g.dataset.g] = !c[g.dataset.g]; renderTable(); });
-  $("fType").onchange = () => { showAllRows = false; renderTable(); };
-  $("fStatus").onchange = () => { showAllRows = false; renderTable(); };
+  /* v202: History Requests loads 15 rows and adds 15 more whenever the table is scrolled near its end (or does not fill the card yet) */
+  let RQ_MORE = false;
+  function rqFill() { const w = document.querySelector("#secReq .tablewrap"); if (!w || !RQ_MORE) return; if (w.scrollHeight - w.scrollTop - w.clientHeight < 140) { reqLimit += 15; renderTable(); } }
+  document.querySelector("#secReq .tablewrap").addEventListener("scroll", rqFill, { passive: true });
+  $("fType").onchange = () => { reqLimit = 15; renderTable(); };
+  $("fStatus").onchange = () => { reqLimit = 15; renderTable(); };
   $("legend").onclick = e => { const el = e.target.closest(".lg"); if (el) { selectedHistoryType = el.dataset.c; renderHistory(); } };
-  $("showAll").onclick = () => { showAllRows = !showAllRows; renderTable(); };
+  
   (function () {
     const tip = $("tip"); let cur = null;
     function place(el, ev) {
@@ -2335,7 +2343,7 @@
       .catch(e => { cfgP = null; throw e; });
     return cfgP.then(m => { if (!m[key]) throw new Error("portal_config key missing: " + key); return m[key]; });
   }
-  /* v201: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
+  /* v202: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
   let spSiteP = null; const spListC = {};
   function spSite() { return spSiteP || (spSiteP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id").then(r => r.id).catch(e => { spSiteP = null; throw e; })); }
   async function spList(key) {
@@ -2355,19 +2363,31 @@
   document.addEventListener("input", e => { if (e.target && e.target.id === "note") e.target.classList.remove("invalid"); });
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   let bgDone = false;
+  /* v202: icons are configured in a SharePoint list (portal_config LIST_APP_ICONS): Title = key, Url = image link. Keys: logo balance taken expired rollover expiring create history requests travel flag_vn flag_us wework insurance perks contact */
+  async function applyIcons() {
+    let l; try { l = await spList("LIST_APP_ICONS"); } catch (_) { return; }
+    const out = []; let url = "/sites/" + l.sid + "/lists/" + l.lid + "/items?$expand=fields&$top=200";
+    for (let n = 0; url && n < 5; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
+    const M = {}; out.forEach(f => { const k = String(f.Title || "").trim().toLowerCase(), v0 = f.Url ?? f.URL ?? f.Link ?? f.Icon ?? f.IconUrl ?? f.Image ?? "", v = String(v0 && typeof v0 === "object" ? (v0.Url || v0.url || "") : v0).trim(); if (k && /^https:\/\//i.test(v)) M[k] = v; });
+    if (!Object.keys(M).length) return;
+    document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
+    if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
+    try { renderAll(); } catch (_) {}
+  }
   function bgPrefetch() {
     if (bgDone) return; bgDone = true;
+    applyIcons().catch(e => console.warn("icons", e));
     setTimeout(() => {
       loadHolidays().then(updateHolBadge).catch(() => {});
       loadPolicies().catch(() => {});
       dspLoad(true);
       ensureResources(false);
       try { ensureBenefits(false, true); } catch (_) {}
-      /* v201: warm the Timesheet (office days + team leave) in the background so the tab opens instantly */
+      /* v202: warm the Timesheet (office days + team leave) in the background so the tab opens instantly */
       setTimeout(() => { try { if (!TS.loaded && !TS.warm) { TS.warm = 1; tsLoad(true); } } catch (_) {} }, 1200);
     }, 0);
   }
-  /* v201: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
+  /* v202: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
   const PTO = { sid: "", rid: "", bid: "", choices: null, old: [], oldP: null }, PTO_FROM = new Date(2027, 0, 1);
     /* portal_config PTO_MODE: list = everyone, pilot:a@x.com,b@x.com = only these users, missing = list, excel = old Excel flows */
   async function ptoMode() { return true; }
@@ -3062,7 +3082,7 @@
       while (d <= e && g++ < 120) { const w = d.getDay(), k = ymd(d); if (w !== 0 && w !== 6 && !hol.has(k)) mp.set(k, { status: st, type: typeOf(r.type).n, pending: cat === "pending" }); d.setDate(d.getDate() + 1); } });
     return mp;
   }
-  /* v201: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
+  /* v202: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
   async function tsTeamLeaves(a, b) {
     await ptoIds(); const m = await ptoMap("req"), out = [], c = k => (m && m[k]) || k;
     const flt = "fields/" + c("StartDate") + " le '" + ymd(b) + "T23:59:59Z' and fields/" + c("EndDate") + " ge '" + ymd(a) + "T00:00:00Z'";
@@ -3423,7 +3443,7 @@
       ${r.perDesk ? `<div class="sub" style="margin:0"><b style="color:var(--text)">${esc(rentMoney(r.perDesk))}</b> per desk</div>` : ""}</div>
       ${lines.length ? `<div class="rent-ex">${lines.map(l => `<div><span class="e">${l[0]}</span><span>${l[1]}:</span><b>${esc(M(l[2]))}</b></div>`).join("")}<div class="tt"><span>TOTAL EXTRA FEES:</span><b>${esc(M(tot))}</b></div></div>` : ""}</div>`;
   }
-  const IC_WE = "https://companieslogo.com/img/orig/WE-ab70196a.png?t=1720244494", IC_INS = "https://cdn-icons-png.flaticon.com/512/913/913441.png", IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
+  let IC_WE = "https://companieslogo.com/img/orig/WE-ab70196a.png?t=1720244494", IC_INS = "https://cdn-icons-png.flaticon.com/512/913/913441.png", IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
