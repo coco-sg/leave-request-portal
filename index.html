@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v209)</title>
+<title>Leave Request Portal (v210)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -255,7 +255,12 @@
   .ap-comment b { color: var(--text); font-weight:600; }
   tbody tr { transition: background .15s; } tbody tr:hover td { background: var(--glass-strong); }
   .phead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
-  .filters { display:flex; flex-wrap:wrap; gap:10px; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; }
+  /* v210: quick toggles under the History Requests filters */
+  .fgrp { display:flex; flex-direction:column; align-items:stretch; gap:6px; min-width:0; }
+  .qchip { align-self:flex-end; display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 10px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--muted); font:inherit; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .qchip i { display:none; font-size:12px; } .qchip:hover { color:var(--text); border-color:var(--accent); }
+  .qchip.on { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color:var(--accent); color:var(--accent); } .qchip.on i { display:inline; }
   .dd.compact { width:auto; min-width:0; }
   .dd.compact .ctl { padding:5px 10px; font-size:12px; border-radius:11px; }
   .dd.compact .ddbtn { gap:6px; }
@@ -740,7 +745,7 @@
     .fpair { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap:10px; position:relative; } .fpair .field { margin-bottom:0; } .fpair .pickwrap { position:static; } .fpair .pop { left:auto; right:0; width:310px; max-width:100%; min-width:0; top: calc(100% + 6px); } .field label { line-height:1.2; } #note { height:70px; min-height:56px; } .fpair + .field { margin-top:12px; }
     .actions .btn { flex:1; justify-content:center; }
     .pop { width:100%; min-width:0; }
-    .filters { width:100%; flex-wrap:nowrap; gap:8px; } .filters .dd { flex:1 1 0; min-width:0; width:auto; }
+    .filters { width:100%; flex-wrap:nowrap; gap:8px; } .filters .fgrp { flex:1 1 0; min-width:0; } .filters .dd { flex:1 1 0; min-width:0; width:auto; } .qchip { font-size:11px; padding:0 8px; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
     .filters .ddm { left:0; right:auto; width:max-content; min-width:100%; max-width:90vw; }
     th, td { padding: 8px 6px; font-size: 12px; }
     .msgtxt, .ap-comment { max-width: 130px; }
@@ -806,7 +811,7 @@
   .rd-act { display:flex; gap:10px; margin-top:16px; } .rd-act .btn { height:38px; padding:0 18px; }
   .rq-cancel { border:0; background:none; color: var(--muted); width:22px; height:22px; margin-left:6px; border-radius:50%; cursor:pointer; font-size:11px; padding:0; vertical-align:middle; } .rq-cancel:hover { background: color-mix(in srgb, #ef4444 20%, transparent); color:#ef4444; }
 
-  /* v209: mock-up of the Approvals app inside the "cancel pending request" pop-up */
+  /* v210: mock-up of the Approvals app inside the "cancel pending request" pop-up */
   .cn-box { overflow-y:auto; } .cn-box.cn-wide { max-width:660px; }
   .cn-mock { margin:0 0 16px; text-align:left; } .cn-mock[hidden] { display:none; }
   .cn-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
@@ -970,7 +975,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v209 */
+  /* v210 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -984,7 +989,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v209 */
+  /* v210 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -1001,7 +1006,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v209 spacing */
+  /* v210 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1189,7 +1194,7 @@
             <section class="glass panel span-all" id="secReq">
         <div class="phead">
           <h2 class="ptitle"><img data-ico="requests" class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
-          <div class="filters"><div class="dd compact" id="fType"></div><div class="dd compact" id="fStatus"></div></div>
+          <div class="filters"><div class="fgrp"><div class="dd compact" id="fType"></div><button type="button" class="qchip" id="qPto" aria-pressed="false"><i class="bi bi-check2"></i>PTO only</button></div><div class="fgrp"><div class="dd compact" id="fStatus"></div><button type="button" class="qchip" id="qWait" aria-pressed="false"><i class="bi bi-check2"></i>Waiting for Approval only</button></div></div>
         </div>
         <div class="tablewrap"><table>
           <thead><tr><th>Type</th><th><span class="lg">Start Date</span><span class="sh">Start</span></th><th><span class="lg">End Date</span><span class="sh">End</span></th><th>Duration</th><th>Status</th><th>Created Time</th><th>Approver</th></tr></thead>
@@ -1352,8 +1357,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v209";
-  const APP_BUILD = "2026-12-25y";
+  const APP_VERSION = "v210";
+  const APP_BUILD = "2026-12-25z";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1464,7 +1469,7 @@
   const doCopy = el => { const v = el.dataset.copy; copyText(v).then(ok => { if (ok) { toast("Copied: " + (v.length > 40 ? v.slice(0, 40) + "..." : v), true); el.classList.add("copied"); setTimeout(() => el.classList.remove("copied"), 900); } else toast("Could not copy. Please select and copy manually.", false, null, 1); }); };
   document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-copy]"); if (!c) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); doCopy(c); }, true);
   document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-copy]")) { e.preventDefault(); doCopy(e.target); } });
-  /* v209: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
+  /* v210: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
   let LASTERR = "";
   const errNote = (what, e) => { LASTERR = what + " -> " + (e && e.status ? e.status + " " : "") + (e && e.code ? e.code + ": " : "") + ((e && e.message) || String(e)); try { console.warn("[err]", LASTERR); } catch (_) {} };
   const errSub = () => LASTERR ? `<div class="errd">${esc(LASTERR)}</div>` : "";
@@ -1510,7 +1515,7 @@
   $("themeBtn").onclick = () => { userChoseTheme = true; applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", !QP_THEME && !inTeams); };
   const ITEMS_TYPE = TYPES.map(t => ({ v:t.c, c:t.c, n:t.n, i:t.i }));
   const ITEMS_FTYPE = [{ v:"", c:"", n:"All types", i:"bi-grid" }].concat(ITEMS_TYPE);
-  const ITEMS_STATUS = [{ v:"", c:"", n:"All statuses", i:"bi-funnel" }, { v:"approved", c:"", n:"Approved", i:"bi-check-circle" }, { v:"pending", c:"", n:"Pending", i:"bi-hourglass-split" }, { v:"rejected", c:"", n:"Rejected", i:"bi-x-circle" }, { v:"canceled", c:"", n:"Canceled", i:"bi-dash-circle" }];
+  const ITEMS_STATUS = [{ v:"", c:"", n:"All statuses", i:"bi-funnel" }, { v:"approved", c:"", n:"Approved", i:"bi-check-circle" }, { v:"pending", c:"", n:"Waiting for Approval", i:"bi-hourglass-split" }, { v:"rejected", c:"", n:"Rejected", i:"bi-x-circle" }, { v:"canceled", c:"", n:"Canceled", i:"bi-dash-circle" }];
   function makeDD(id, items, init) {
     const el = $(id); let val = init;
     el.innerHTML = '<button type="button" class="ctl ddbtn"><i class="bi"></i><span class="ddl"></span><i class="bi bi-chevron-down chev"></i></button><div class="ddm"></div>';
@@ -1558,7 +1563,7 @@
     try { if (createPick.S.rs) createPick.set(createPick.S.rs, createPick.S.re); } catch (_) {}
   }
 
-  /* v209: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
+  /* v210: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
      effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
   let HOLFX = { raf: 0, cv: null };
   function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 60, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
@@ -1769,7 +1774,7 @@
   const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\([^)]*\)/g, "").replace(/\b(Vietnamese|American|America)\s+/ig, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
   const wkndOnly = x => holSpan(x.h.holiday) === 1 && [0, 6].includes(x.d.getDay());
   const isEventT = t => /event|visitor/i.test(String(t || ""));
-  /* v209: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
+  /* v210: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
   function evRange(x) {
     const m = String(x.h.holiday || "").match(/\(\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*[-\u2013]\s*(?:(\d{1,2})\s*\/\s*)?(\d{1,2})\s*\)/); if (!m || !isEventT(x.h.type)) return null;
     const em = m[3] ? +m[3] : +m[1], ed = +m[4], e = new Date(x.d.getFullYear(), em - 1, ed); if (e < x.d) e.setFullYear(e.getFullYear() + 1);
@@ -1974,14 +1979,14 @@
     paint();
     return { S, repaint() { paint(); }, reset() { S.rs = S.re = null; S.picking = false; paint(); drawCal(); }, set(a, b) { S.rs = a; S.re = b || a; S.picking = false; S.hover = null; const d = parseISO(a); S.y = d.getFullYear(); S.m = d.getMonth(); paint(); drawCal(); changed(); } };
   }
-  /* v209: warn when the chosen dates share a working day with an Approved / Waiting request of the same user */
+  /* v210: warn when the chosen dates share a working day with an Approved / Waiting request of the same user */
   function reqOverlap(a, b) {
     for (const q of (REQUESTS || [])) { const c = statusCat(String(q.status || "")); if (c !== "approved" && c !== "pending") continue;
       const qa = parseDate(q.start), qb = parseDate(q.end) || qa; if (!qa || !qb) continue;
       const s0 = qa > a ? qa : a, e0 = qb < b ? qb : b; if (s0 <= e0 && workdays(s0, e0) > 0) return q; }
     return null;
   }
-  /* v209: block 0-working-day requests and PTO requests above the available balance */
+  /* v210: block 0-working-day requests and PTO requests above the available balance */
   function createCheck(a, b) {
     const type = $("type").value, wd = workdays(a, b);
     if (wd === 0) return { kind: "zero", msg: "The selected dates have no working days (weekend or public holiday). Please choose other dates." };
@@ -2239,7 +2244,7 @@
       </div>
     </div>`;
   }
-  /* v209: a Waiting-for-Approval request is cancelled from the Approvals app (the flow then sets Cancelled): the x only shows how; an Approved request is cancelled here */
+  /* v210: a Waiting-for-Approval request is cancelled from the Approvals app (the flow then sets Cancelled): the x only shows how; an Approved request is cancelled here */
   const canCancel = r => { const c = statusCat(String(r.status || "")); if (c !== "approved" && c !== "pending") return false; const e = parseDate(r.start); if (!e) return false; const t = new Date(); t.setHours(0, 0, 0, 0); return e >= t; };
   const reqIdOf = r => { for (const k of Object.keys(r)) if (/^request_?id$/i.test(k.replace(/[^a-z0-9_]/gi, ""))) return r[k]; return r.id || r.ID || ""; };
   let cnReq = null;
@@ -2313,12 +2318,16 @@
   }
   function renderAll() { renderHistory(); renderTable(); }
   $("tbody").addEventListener("click", e => { const g = e.target.closest("tr.grp"); if (!g) return; const c = window.__gCol = window.__gCol || {}; c[g.dataset.g] = !c[g.dataset.g]; renderTable(); });
-  /* v209: History Requests loads 15 rows and adds 15 more whenever the table is scrolled near its end (or does not fill the card yet) */
+  /* v210: History Requests loads 15 rows and adds 15 more whenever the table is scrolled near its end (or does not fill the card yet) */
   let RQ_MORE = false;
   function rqFill() { const w = document.querySelector("#secReq .tablewrap"); if (!w || !RQ_MORE) return; if (w.scrollHeight - w.scrollTop - w.clientHeight < 140) { reqLimit += 15; renderTable(); } }
   document.querySelector("#secReq .tablewrap").addEventListener("scroll", rqFill, { passive: true });
-  $("fType").onchange = () => { reqLimit = 15; renderTable(); };
-  $("fStatus").onchange = () => { reqLimit = 15; renderTable(); };
+  const qSync = () => { $("qPto").classList.toggle("on", $("fType").value === "PTO"); $("qPto").setAttribute("aria-pressed", $("fType").value === "PTO"); $("qWait").classList.toggle("on", $("fStatus").value === "pending"); $("qWait").setAttribute("aria-pressed", $("fStatus").value === "pending"); };
+  $("fType").onchange = () => { reqLimit = 15; qSync(); renderTable(); };
+  $("fStatus").onchange = () => { reqLimit = 15; qSync(); renderTable(); };
+  $("qPto").onclick = () => { $("fType").value = $("fType").value === "PTO" ? "" : "PTO"; $("fType").dispatchEvent(new Event("change")); };
+  $("qWait").onclick = () => { $("fStatus").value = $("fStatus").value === "pending" ? "" : "pending"; $("fStatus").dispatchEvent(new Event("change")); };
+  qSync();
   $("legend").onclick = e => { const el = e.target.closest(".lg"); if (el) { selectedHistoryType = el.dataset.c; renderHistory(); } };
   
   (function () {
@@ -2394,7 +2403,7 @@
       .catch(e => { cfgP = null; throw e; });
     return cfgP.then(m => { if (!m[key]) throw new Error("portal_config key missing: " + key); return m[key]; });
   }
-  /* v209: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
+  /* v210: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
   let spSiteP = null; const spListC = {};
   function spSite() { return spSiteP || (spSiteP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id").then(r => r.id).catch(e => { spSiteP = null; throw e; })); }
   async function spList(key) {
@@ -2414,7 +2423,7 @@
   document.addEventListener("input", e => { if (e.target && e.target.id === "note") e.target.classList.remove("invalid"); });
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   let bgDone = false;
-  /* v209: icons are configured in a SharePoint list (portal_config LIST_APP_ICONS): Title = key, Url = image link. Keys: logo balance taken expired rollover expiring create history requests travel flag_vn flag_us wework insurance perks contact */
+  /* v210: icons are configured in a SharePoint list (portal_config LIST_APP_ICONS): Title = key, Url = image link. Keys: logo balance taken expired rollover expiring create history requests travel flag_vn flag_us wework insurance perks contact */
   async function applyIcons() {
     let l; try { l = await spList("LIST_APP_ICONS"); } catch (_) { return; }
     const out = []; let url = "/sites/" + l.sid + "/lists/" + l.lid + "/items?$expand=fields&$top=200";
@@ -2434,11 +2443,11 @@
       dspLoad(true);
       ensureResources(false);
       try { ensureBenefits(false, true); } catch (_) {}
-      /* v209: warm the Timesheet (office days + team leave) in the background so the tab opens instantly */
+      /* v210: warm the Timesheet (office days + team leave) in the background so the tab opens instantly */
       setTimeout(() => { try { if (!TS.loaded && !TS.warm) { TS.warm = 1; tsLoad(true); } } catch (_) {} }, 1200);
     }, 0);
   }
-  /* v209: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
+  /* v210: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
   const PTO = { sid: "", rid: "", bid: "", choices: null, old: [], oldP: null }, PTO_FROM = new Date(2027, 0, 1);
     /* portal_config PTO_MODE: list = everyone, pilot:a@x.com,b@x.com = only these users, missing = list, excel = old Excel flows */
   async function ptoMode() { return true; }
@@ -3136,7 +3145,7 @@
       while (d <= e && g++ < 120) { const w = d.getDay(), k = ymd(d); if (w !== 0 && w !== 6 && !hol.has(k)) mp.set(k, { status: st, type: typeOf(r.type).n, pending: cat === "pending" }); d.setDate(d.getDate() + 1); } });
     return mp;
   }
-  /* v209: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
+  /* v210: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
   async function tsTeamLeaves(a, b) {
     await ptoIds(); const m = await ptoMap("req"), out = [], c = k => (m && m[k]) || k;
     const flt = "fields/" + c("StartDate") + " le '" + ymd(b) + "T23:59:59Z' and fields/" + c("EndDate") + " ge '" + ymd(a) + "T00:00:00Z'";
