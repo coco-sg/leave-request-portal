@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v208)</title>
+<title>Leave Request Portal (v209)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -805,6 +805,30 @@
   .rd-in { width:100%; box-sizing:border-box; border:0; background: var(--input); color: var(--text); font:inherit; font-size:13.5px; padding:8px 10px; border-radius:10px; margin-top:2px; outline:none; } .rd-in:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent); }
   .rd-act { display:flex; gap:10px; margin-top:16px; } .rd-act .btn { height:38px; padding:0 18px; }
   .rq-cancel { border:0; background:none; color: var(--muted); width:22px; height:22px; margin-left:6px; border-radius:50%; cursor:pointer; font-size:11px; padding:0; vertical-align:middle; } .rq-cancel:hover { background: color-mix(in srgb, #ef4444 20%, transparent); color:#ef4444; }
+
+  /* v209: mock-up of the Approvals app inside the "cancel pending request" pop-up */
+  .cn-box { overflow-y:auto; } .cn-box.cn-wide { max-width:660px; }
+  .cn-mock { margin:0 0 16px; text-align:left; } .cn-mock[hidden] { display:none; }
+  .cn-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .cn-st { border:1px solid var(--border); border-radius:14px; background: var(--input); padding:10px; min-width:0; display:flex; flex-direction:column; gap:8px; }
+  .cn-sh { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; line-height:1.25; }
+  .cn-sh i { flex:0 0 auto; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:11px; font-weight:800; background:var(--accent); color:var(--on-accent); }
+  .cn-ms { border:1px solid var(--border); border-radius:10px; background: color-mix(in srgb, var(--text) 5%, transparent); padding:8px; font-size:10.5px; line-height:1.3; flex:1; display:flex; flex-direction:column; gap:6px; overflow:hidden; }
+  .cn-tabs { display:flex; gap:12px; border-bottom:1px solid var(--border); padding-bottom:5px; color:var(--muted); font-weight:600; } .cn-tabs .cn-on { color:var(--text); box-shadow:0 2px 0 var(--accent); }
+  .cn-tabs .cn-hl, .cn-btn.cn-hl, .cn-menu .cn-hl { position:relative; animation:cnPulse 1.6s ease-in-out infinite; }
+  .cn-row { display:flex; align-items:center; gap:6px; padding:5px 6px; border-radius:7px; background: color-mix(in srgb, var(--text) 6%, transparent); } .cn-row.me { outline:1.5px solid var(--accent); }
+  .cn-row b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; } .cn-row em { font-style:normal; font-size:9.5px; padding:1px 6px; border-radius:999px; background: color-mix(in srgb, var(--warn) 22%, transparent); color:var(--warn); font-weight:700; white-space:nowrap; }
+  .cn-sk { height:7px; border-radius:4px; background: color-mix(in srgb, var(--text) 12%, transparent); } .cn-sk.s { width:60%; }
+  .cn-ttl { font-weight:700; font-size:11px; } .cn-ttl small { display:block; font-weight:600; color:var(--warn); font-size:9.5px; margin-bottom:2px; }
+  .cn-bar { display:flex; gap:5px; align-items:center; margin-top:auto; flex-wrap:wrap; }
+  .cn-btn.cn-pill { width:26px; height:20px; padding:0; } .cn-bar { flex-wrap:nowrap; } .cn-btn { padding:4px 8px; border-radius:7px; border:1px solid var(--border); font-weight:700; white-space:nowrap; } .cn-btn.dim { opacity:.45; } .cn-btn.cn-hl { border-color:var(--accent); color:var(--accent); }
+  .cn-menu { margin-top:2px; border:1px solid var(--border); border-radius:8px; background: color-mix(in srgb, var(--text) 9%, var(--bg, transparent)); padding:3px; display:flex; flex-direction:column; gap:2px; width:78%; }
+  .cn-menu div { padding:5px 7px; border-radius:6px; font-weight:700; } .cn-menu .cn-hl { background: color-mix(in srgb, var(--accent) 22%, transparent); color:var(--accent); } .cn-menu .sk { height:7px; margin:5px 7px; border-radius:4px; background: color-mix(in srgb, var(--text) 12%, transparent); padding:0; }
+  .cn-cap { font-size:10.5px; color:var(--muted); margin-top:8px; text-align:center; }
+  @keyframes cnPulse { 0%,100% { box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 50% { box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 0%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .cn-tabs .cn-hl, .cn-btn.cn-hl, .cn-menu .cn-hl { animation:none; } }
+  @media (max-width:640px) { .cn-box.cn-wide .cn-act { position:sticky; bottom:-20px; padding:10px 0 4px; margin-bottom:-4px; background: var(--pop); } .cn-box.cn-wide { padding-bottom:16px; } .cn-steps { grid-template-columns:1fr; gap:8px; } .cn-st { padding:10px 12px; } .cn-ms { font-size:11.5px; } .cn-ttl { font-size:12px; } .cn-row em, .cn-ttl small { font-size:10.5px; } .cn-menu { width:70%; } }
+  @media (min-width:641px) and (max-width:900px) { .cn-box.cn-wide { max-width:600px; } .cn-ms { font-size:10px; } }
   #cancelModal { align-items:center; justify-content:center; } .cn-box { max-width:400px; width:calc(100% - 32px); padding:24px 22px 20px; text-align:center; border-radius:20px; }
   .cn-ic { width:52px; height:52px; border-radius:50%; margin:0 auto 10px; display:grid; place-items:center; font-size:24px; color:#f59e0b; background: color-mix(in srgb, #f59e0b 18%, transparent); } .cn-box h3 { margin:0 0 12px; font-size:18px; font-weight:800; }
   .durchip.stbadge { margin-left:6px; } .durchip.stbadge.ok { background: color-mix(in srgb, #14b8a6 20%, transparent); color:#14b8a6; } .durchip.stbadge.pd { background: color-mix(in srgb, #f59e0b 20%, transparent); color:#f59e0b; }
@@ -946,7 +970,7 @@
   .oc-blks { display:flex; flex-direction:column; gap:26px; flex:none; } .oc-blks .oc-is { border-left:0; padding-left:30px; } .oc-blks .oc-is + .oc-is { border-top:1px dashed var(--border); padding-top:22px; } .oc-blks { border-left:1px dashed var(--border); }
   .oc-cols { display:flex; gap:14px; align-items:flex-start; }
 
-  /* v208 */
+  /* v209 */
   .inf .rt-ico { display:inline-flex; align-items:center; justify-content:center; width:30px; flex:none; }
   .inf .rt-ico .av, .inf .rt-ico img { margin:0; }
   .res-tabs { width:100% !important; } .res-tabs .res-lay { margin-left:auto !important; }
@@ -960,7 +984,7 @@
   #tsExport { display:inline-flex; align-items:center; gap:6px; } #tsExport.nofit { display:none !important; } @media (max-width: 760px) { #tsExport span { display:none; } #tsExport { padding:0 10px !important; } }
   .oc-zm { margin-left:auto; } @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .oc-lg { display:none; } }
 
-  /* v208 */
+  /* v209 */
   #tsExport { align-self:stretch; height:auto !important; border-radius:11px; padding:0 12px; }
   .res-tbl .bk { display:inline-flex; align-items:center; gap:7px; } .res-tbl .bk-logo { width:20px; height:20px; border-radius:50%; object-fit:cover; background:#fff; flex:none; }
   .res-table { position:sticky; top:calc(var(--hdr-h, 60px) + 54px); max-height:calc(100vh - var(--hdr-h, 60px) - 70px); } .rt-bar { position:static; }
@@ -977,7 +1001,7 @@
   .cb-menu { position:fixed; z-index:99990; overflow-y:auto; background:var(--pop, #fff); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.22); padding:4px; scrollbar-width:thin; }
   .cb-it { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; font-size:12.5px; cursor:pointer; color:var(--text); white-space:nowrap; }
   .cb-it small { color:var(--muted); font-size:10.5px; margin-left:auto; padding-left:12px; } .cb-it.on, .cb-it:hover { background:var(--glass-strong); } .cb-it.add { color:var(--accent); font-weight:700; } .cb-it.none { color:var(--muted); cursor:default; }
-  /* v208 spacing */
+  /* v209 spacing */
   .p-create .field.top { flex:1 1 auto; display:flex !important; flex-direction:column; gap:6px; min-height:0; }
   .p-create #note { flex:1 1 auto; }
   .p-bal .bal { flex:1 1 auto; align-content:center; }
@@ -1239,6 +1263,7 @@
     <h3 id="cnTitle">Cancel this request?</h3>
     <div class="cn-sum" id="cnSum"></div>
     <p class="cn-note">The request will be marked as <b>Cancelled</b>. This cannot be undone from here.</p>
+    <div class="cn-mock" id="cnMock" hidden></div>
     <div class="cn-act"><button type="button" class="btn" id="cnKeep">Keep it</button><button type="button" class="btn danger" id="cnYes"><i class="bi bi-x-circle"></i>Yes, cancel request</button></div>
   </div>
 </div>
@@ -1327,8 +1352,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v208";
-  const APP_BUILD = "2026-12-25x";
+  const APP_VERSION = "v209";
+  const APP_BUILD = "2026-12-25y";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1439,7 +1464,7 @@
   const doCopy = el => { const v = el.dataset.copy; copyText(v).then(ok => { if (ok) { toast("Copied: " + (v.length > 40 ? v.slice(0, 40) + "..." : v), true); el.classList.add("copied"); setTimeout(() => el.classList.remove("copied"), 900); } else toast("Could not copy. Please select and copy manually.", false, null, 1); }); };
   document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-copy]"); if (!c) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); doCopy(c); }, true);
   document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-copy]")) { e.preventDefault(); doCopy(e.target); } });
-  /* v208: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
+  /* v209: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
   let LASTERR = "";
   const errNote = (what, e) => { LASTERR = what + " -> " + (e && e.status ? e.status + " " : "") + (e && e.code ? e.code + ": " : "") + ((e && e.message) || String(e)); try { console.warn("[err]", LASTERR); } catch (_) {} };
   const errSub = () => LASTERR ? `<div class="errd">${esc(LASTERR)}</div>` : "";
@@ -1533,7 +1558,7 @@
     try { if (createPick.S.rs) createPick.set(createPick.S.rs, createPick.S.re); } catch (_) {}
   }
 
-  /* v208: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
+  /* v209: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
      effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
   let HOLFX = { raf: 0, cv: null };
   function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 60, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
@@ -1744,7 +1769,7 @@
   const holName = t => String(t || "").replace(/\([^)]*(?:off|days?)[^)]*\)/ig, "").replace(/\d+\s*[- ]?\s*days?[- ]?\s*off/ig, "").replace(/\s+is\s+coming.*$/i, "").replace(/\([^)]*\)/g, "").replace(/\b(Vietnamese|American|America)\s+/ig, "").replace(/\s*:\s*[\d\/\u2013\-, ]+$/, "").replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").trim();
   const wkndOnly = x => holSpan(x.h.holiday) === 1 && [0, 6].includes(x.d.getDay());
   const isEventT = t => /event|visitor/i.test(String(t || ""));
-  /* v208: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
+  /* v209: an event/visitor row can carry its own range in the title, e.g. "JX visit Saigon office (1/18-20)" or "(1/30-2/2)"; the Date column is the first day */
   function evRange(x) {
     const m = String(x.h.holiday || "").match(/\(\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*[-\u2013]\s*(?:(\d{1,2})\s*\/\s*)?(\d{1,2})\s*\)/); if (!m || !isEventT(x.h.type)) return null;
     const em = m[3] ? +m[3] : +m[1], ed = +m[4], e = new Date(x.d.getFullYear(), em - 1, ed); if (e < x.d) e.setFullYear(e.getFullYear() + 1);
@@ -1949,14 +1974,14 @@
     paint();
     return { S, repaint() { paint(); }, reset() { S.rs = S.re = null; S.picking = false; paint(); drawCal(); }, set(a, b) { S.rs = a; S.re = b || a; S.picking = false; S.hover = null; const d = parseISO(a); S.y = d.getFullYear(); S.m = d.getMonth(); paint(); drawCal(); changed(); } };
   }
-  /* v208: warn when the chosen dates share a working day with an Approved / Waiting request of the same user */
+  /* v209: warn when the chosen dates share a working day with an Approved / Waiting request of the same user */
   function reqOverlap(a, b) {
     for (const q of (REQUESTS || [])) { const c = statusCat(String(q.status || "")); if (c !== "approved" && c !== "pending") continue;
       const qa = parseDate(q.start), qb = parseDate(q.end) || qa; if (!qa || !qb) continue;
       const s0 = qa > a ? qa : a, e0 = qb < b ? qb : b; if (s0 <= e0 && workdays(s0, e0) > 0) return q; }
     return null;
   }
-  /* v208: block 0-working-day requests and PTO requests above the available balance */
+  /* v209: block 0-working-day requests and PTO requests above the available balance */
   function createCheck(a, b) {
     const type = $("type").value, wd = workdays(a, b);
     if (wd === 0) return { kind: "zero", msg: "The selected dates have no working days (weekend or public holiday). Please choose other dates." };
@@ -2214,7 +2239,7 @@
       </div>
     </div>`;
   }
-  /* v208: a Waiting-for-Approval request is cancelled from the Approvals app (the flow then sets Cancelled): the x only shows how; an Approved request is cancelled here */
+  /* v209: a Waiting-for-Approval request is cancelled from the Approvals app (the flow then sets Cancelled): the x only shows how; an Approved request is cancelled here */
   const canCancel = r => { const c = statusCat(String(r.status || "")); if (c !== "approved" && c !== "pending") return false; const e = parseDate(r.start); if (!e) return false; const t = new Date(); t.setHours(0, 0, 0, 0); return e >= t; };
   const reqIdOf = r => { for (const k of Object.keys(r)) if (/^request_?id$/i.test(k.replace(/[^a-z0-9_]/gi, ""))) return r[k]; return r.id || r.ID || ""; };
   let cnReq = null;
@@ -2225,6 +2250,13 @@
     const pd = statusCat(String(r.status || "")) === "pending";
     $("cnTitle").textContent = pd ? "Cancel this request in Approvals" : "Cancel this request?";
     document.querySelector("#cancelModal .cn-note").innerHTML = pd ? 'This request is still <b>waiting for approval</b>. Open the <b>Approvals</b> app (Teams, Power Automate or Outlook), go to <b>Sent</b>, select this request and choose <b>Cancel approval</b>. The portal will show it as <b>Cancelled</b> shortly after.' : 'The request will be marked as <b>Cancelled</b>. This cannot be undone from here.';
+    { const mk = $("cnMock"); mk.hidden = !pd; $("cancelModal").querySelector(".cn-box").classList.toggle("cn-wide", pd);
+      if (pd) { const nm = esc((me && me.name) || "Your name"), dt = a ? a.toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "", ttl = "PTO request - " + nm + (dt ? " (" + dt + ")" : "");
+        mk.innerHTML = `<div class="cn-steps">
+          <div class="cn-st"><div class="cn-sh"><i>1</i><span>Open <b>Approvals</b>, tab <b>Sent</b></span></div><div class="cn-ms"><div class="cn-tabs"><span>Received</span><span class="cn-on cn-hl">Sent</span></div><div class="cn-row me"><b>${ttl}</b><em>Requested</em></div><div class="cn-row"><div class="cn-sk" style="flex:1"></div></div></div></div>
+          <div class="cn-st"><div class="cn-sh"><i>2</i><span>Open the request, click <b>More actions</b></span></div><div class="cn-ms"><div class="cn-ttl"><small>Requested</small>${ttl}</div><div class="cn-sk"></div><div class="cn-sk s"></div><div class="cn-bar"><span class="cn-btn cn-hl">More actions &#9662;</span><span class="cn-btn dim cn-pill"></span><span class="cn-btn dim cn-pill"></span></div></div></div>
+          <div class="cn-st"><div class="cn-sh"><i>3</i><span>Choose <b>Cancel approval</b></span></div><div class="cn-ms"><div class="cn-ttl"><small>Requested</small>${ttl}</div><div class="cn-bar"><span class="cn-btn">More actions &#9662;</span></div><div class="cn-menu"><div class="cn-hl">Cancel approval</div><div class="sk"></div></div></div></div>
+        </div><div class="cn-cap">Illustration only - the Approvals app may look slightly different on your device.</div>`; } }
     $("cnYes").hidden = pd; $("cnYes").style.display = pd ? "none" : ""; $("cnKeep").textContent = pd ? "Got it" : "Keep it";
     $("cnYes").disabled = false; $("cnYes").classList.remove("busy"); $("cancelModal").classList.add("show");
   }
@@ -2281,7 +2313,7 @@
   }
   function renderAll() { renderHistory(); renderTable(); }
   $("tbody").addEventListener("click", e => { const g = e.target.closest("tr.grp"); if (!g) return; const c = window.__gCol = window.__gCol || {}; c[g.dataset.g] = !c[g.dataset.g]; renderTable(); });
-  /* v208: History Requests loads 15 rows and adds 15 more whenever the table is scrolled near its end (or does not fill the card yet) */
+  /* v209: History Requests loads 15 rows and adds 15 more whenever the table is scrolled near its end (or does not fill the card yet) */
   let RQ_MORE = false;
   function rqFill() { const w = document.querySelector("#secReq .tablewrap"); if (!w || !RQ_MORE) return; if (w.scrollHeight - w.scrollTop - w.clientHeight < 140) { reqLimit += 15; renderTable(); } }
   document.querySelector("#secReq .tablewrap").addEventListener("scroll", rqFill, { passive: true });
@@ -2362,7 +2394,7 @@
       .catch(e => { cfgP = null; throw e; });
     return cfgP.then(m => { if (!m[key]) throw new Error("portal_config key missing: " + key); return m[key]; });
   }
-  /* v208: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
+  /* v209: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
   let spSiteP = null; const spListC = {};
   function spSite() { return spSiteP || (spSiteP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id").then(r => r.id).catch(e => { spSiteP = null; throw e; })); }
   async function spList(key) {
@@ -2382,7 +2414,7 @@
   document.addEventListener("input", e => { if (e.target && e.target.id === "note") e.target.classList.remove("invalid"); });
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   let bgDone = false;
-  /* v208: icons are configured in a SharePoint list (portal_config LIST_APP_ICONS): Title = key, Url = image link. Keys: logo balance taken expired rollover expiring create history requests travel flag_vn flag_us wework insurance perks contact */
+  /* v209: icons are configured in a SharePoint list (portal_config LIST_APP_ICONS): Title = key, Url = image link. Keys: logo balance taken expired rollover expiring create history requests travel flag_vn flag_us wework insurance perks contact */
   async function applyIcons() {
     let l; try { l = await spList("LIST_APP_ICONS"); } catch (_) { return; }
     const out = []; let url = "/sites/" + l.sid + "/lists/" + l.lid + "/items?$expand=fields&$top=200";
@@ -2402,11 +2434,11 @@
       dspLoad(true);
       ensureResources(false);
       try { ensureBenefits(false, true); } catch (_) {}
-      /* v208: warm the Timesheet (office days + team leave) in the background so the tab opens instantly */
+      /* v209: warm the Timesheet (office days + team leave) in the background so the tab opens instantly */
       setTimeout(() => { try { if (!TS.loaded && !TS.warm) { TS.warm = 1; tsLoad(true); } } catch (_) {} }, 1200);
     }, 0);
   }
-  /* v208: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
+  /* v209: PTO requests/balance stored in SharePoint lists (pto_requests, pto_balance). Switched on by portal_config PTO_MODE=list (or ?pto=list) */
   const PTO = { sid: "", rid: "", bid: "", choices: null, old: [], oldP: null }, PTO_FROM = new Date(2027, 0, 1);
     /* portal_config PTO_MODE: list = everyone, pilot:a@x.com,b@x.com = only these users, missing = list, excel = old Excel flows */
   async function ptoMode() { return true; }
@@ -3104,7 +3136,7 @@
       while (d <= e && g++ < 120) { const w = d.getDay(), k = ymd(d); if (w !== 0 && w !== 6 && !hol.has(k)) mp.set(k, { status: st, type: typeOf(r.type).n, pending: cat === "pending" }); d.setDate(d.getDate() + 1); } });
     return mp;
   }
-  /* v208: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
+  /* v209: team leave read straight from pto_requests (Approved/Pending overlapping the range) */
   async function tsTeamLeaves(a, b) {
     await ptoIds(); const m = await ptoMap("req"), out = [], c = k => (m && m[k]) || k;
     const flt = "fields/" + c("StartDate") + " le '" + ymd(b) + "T23:59:59Z' and fields/" + c("EndDate") + " ge '" + ymd(a) + "T00:00:00Z'";
