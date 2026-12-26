@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v239)</title>
+<title>Leave Request Portal (v241)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1009,17 +1009,20 @@
   .tv-tbl .vc, .tv-tbl .vs { display:none; } .tv-tbl .tv-cnt { margin:0; } .tv-tbl .tv-visa2 { padding:8px 12px !important; gap:6px; } .tv-tw { max-height:34vh; } .tv-t { font-size:12px; } .tv-t th, .tv-t td { padding:4px 8px; } .tv-nev .tv-chips { gap:4px; } .tv-nev .tv-chip { font-size:11.5px; }
   .ms-sub { font-size:13px; color:var(--muted); margin:0 0 10px; line-height:1.4; } .ms-h { font-size:15px !important; }
   .tl { position:relative; padding-left:20px; display:flex; flex-direction:column; } .tl::before { content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--border); border-radius:2px; }
-  .tl-n { position:relative; padding:0 0 14px; display:flex; flex-direction:column; gap:6px; } .tl-n:last-child { padding-bottom:0; }
+  .tl-n { position:relative; padding:0 0 14px; display:grid; grid-template-columns:104px minmax(0, 1fr); gap:10px; align-items:start; } .tl-n:last-child { padding-bottom:0; }
   .tl-dot { position:absolute; left:-20px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--pop); border:3px solid var(--muted); box-sizing:border-box; } .tl-n.now .tl-dot { border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); } .tl-n.adh .tl-dot { border-style:dashed; }
   .tl-d { display:flex; gap:4px; align-items:center; flex-wrap:wrap; } .tl-d i { font-style:normal; font-weight:800; font-size:12px; padding:2px 8px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .tl-n.now .tl-d i { border-color:var(--accent); } .tl-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
   .ms-ic { width:16px; height:16px; object-fit:contain; flex:none; }
   .new-b { margin-left:6px; font-size:10px; font-weight:900; letter-spacing:.04em; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; vertical-align:middle; }
-  .ed-b { margin-left:8px; font-size:11px; color:var(--muted); cursor:pointer; padding:2px 6px; border-radius:8px; opacity:.75; } .ed-b:hover { color:var(--accent); opacity:1; background:var(--glass); }
+  .ed-b { margin-left:8px; font-size:11px; color:var(--muted); cursor:pointer; padding:2px 6px; border-radius:8px; opacity:.28; transition:opacity .15s, color .15s; } .ed-b:hover { color:var(--accent); opacity:1; background:var(--glass); }
   .ts-ex-ic { width:18px; height:18px; object-fit:contain; }
   .pk-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; margin:6px 0; }
   .pk-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:12px 8px; border-radius:14px; background:var(--input); border:1px solid var(--border); overflow:hidden; outline:none; }
   .pk-ci img { width:48px; height:48px; object-fit:contain; } .pk-ct { font-size:12.5px; font-weight:700; line-height:1.25; } .pk-ca { font-size:13px; font-weight:800; color:var(--accent); }
   .pk-hov { position:absolute; inset:0; padding:8px; background:color-mix(in srgb, var(--pop) 94%, transparent); font-size:11.5px; line-height:1.35; display:flex; flex-direction:column; justify-content:center; gap:3px; opacity:0; transition:opacity .15s; overflow:auto; } .pk-card:hover .pk-hov, .pk-card:focus .pk-hov { opacity:1; }
+  #travelModal .modal-box { max-height:68vh; display:flex; flex-direction:column; } #travelModal .modal-body { overflow:auto; flex:1; min-height:0; } #travelModal .tv-trip { padding:5px 0; } #travelModal .tv-tw { max-height:24vh; }
+  .icas-d { display:flex; flex-direction:column; gap:5px; font-size:11.5px; line-height:1.4; color:var(--muted); width:100%; } .icas-d a { color:var(--text); font-weight:700; text-decoration:none; } .icas-d .cd { color:var(--text); font-weight:800; } .icas-d .icas-img { width:100%; height:auto; max-width:100%; max-height:none; border-radius:10px; }
+  .adm-t td .ctl { min-width:90px; padding:4px 6px; font-size:12px; height:auto; } .adm-t td textarea.ctl { min-width:170px; } .adm-t td .dd { min-width:100px; } .adm-t td .ddbtn { padding:4px 8px; font-size:12px; height:auto; } .adm-t tr.ed td { background:color-mix(in srgb, var(--accent) 9%, transparent); vertical-align:middle; }
   #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:46vh; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
   .tv-nev h5 { margin:6px 0; font-size:13px; font-weight:800; } .tv-nev h5 small { font-weight:600; color:var(--muted); margin-left:6px; } .tv-yr { margin-left:6px; font-size:11px; color:var(--accent); }
   .ben-col { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-col > * { width:100%; box-sizing:border-box; } .ben-col > button.ben-card { display:block; text-align:left; }
@@ -1128,7 +1131,7 @@
       <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-people-fill"></i><span>Team Space</span></button>
       <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Associate Care</span></button>
     </nav>
-    <button class="iconbtn" id="fbBtn" type="button" title="Feedback" aria-label="Feedback"><i class="bi bi-chat-heart"></i></button>
+    <button class="iconbtn" id="fbBtn" type="button" title="Feedback" aria-label="Feedback"><i class="bi bi-chat-dots"></i></button>
     <button class="iconbtn" id="srchBtn" type="button" title="Search" aria-label="Search"><i class="bi bi-search"></i></button>
     <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
     <div class="srch-box" id="srchBox" hidden>
@@ -1368,6 +1371,12 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" style="z-index:3000">
+  <div class="modal-box" style="width:min(920px,100vw);height:88vh;display:flex;flex-direction:column">
+    <div class="modal-hd"><h3><i class="bi bi-file-earmark-pdf" style="margin-right:8px"></i><span id="pdfTitle">Document</span></h3><button type="button" class="modal-close" id="closePdf" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+    <div class="modal-body" style="padding:0;flex:1;min-height:0;position:relative"><div id="pdfWait" class="empty" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">Loading...</div><iframe id="pdfFrame" title="Document" style="width:100%;height:100%;border:0;position:relative"></iframe></div>
+  </div>
+</div>
 <div class="modal-backdrop" id="benModal" role="dialog" aria-modal="true" aria-labelledby="benTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
@@ -1426,7 +1435,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v239";
+  const APP_VERSION = "v241";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1595,7 +1604,7 @@
       { const bi = btn.querySelector("i"); bi.className = "bi " + t.i; bi.style.color = t.col || ""; } btn.querySelector(".ddl").textContent = lab(t);
       menu.innerHTML = items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}"><i class="bi ${x.i}"${x.col ? ` style="color:${x.col}"` : ""}></i>${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
     }
-    Object.defineProperty(el, "value", { get: () => val, set: v => { val = v; paint(); } });
+    Object.defineProperty(el, "value", { configurable: true, get: () => val, set: v => { val = v; paint(); } });
     const close = () => { menu.classList.remove("show"); btn.classList.remove("open"); };
     btn.onclick = () => { const o = menu.classList.contains("show"); document.querySelectorAll(".ddm.show").forEach(m => m.classList.remove("show")); document.querySelectorAll(".ddbtn.open").forEach(b => b.classList.remove("open")); if (!o) { menu.classList.add("show"); btn.classList.add("open"); } };
     menu.onclick = e => { const it = e.target.closest(".ddi"); if (!it) return; val = it.dataset.v; paint(); close(); el.dispatchEvent(new Event("change")); };
@@ -1697,11 +1706,11 @@
   function invHtml() {
     const wait = !invLoaded && !mileLoaded;
     if (wait && trvLoaded) return "";
-    const cp = v => `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>`;
-    const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span>${cp(v)}</span>` : "";
+    const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span></span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
+    const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.phone, INV.email].filter(Boolean).join("\n") : "";
     const inv = wait ? skel("lines", 3) : !INV ? "" : `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV.name || "")}</span></div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}<div class="inv-r">${it("bi-telephone-fill", INV.phone)}${it("bi-envelope-fill", INV.email)}</div>`;
-    return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${edB("invoice_info")}${mileLoaded ? '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>' : ""}</h4>${inv}</div>`;
+    return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>' : ""}</h4>${inv}</div>`;
   }
   function recHtml() {
     const rf = PERKS.find(p => /referral/i.test(p.perk || "")), parts = rf ? String(rf.amount || "").split("/") : [], amt = (parts[0] || "").trim(), per = parts.slice(1).join("/").trim();
@@ -1724,9 +1733,13 @@
     return `<div class="ms" id="msCard">${noHead ? "" : `<h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Expense<span class="cnt">Day ${day}</span></h5>`}<div class="ms-sub">Key dates each month for expenses, timesheets and HR flows</div><div class="tl">${rows || '<div class="empty">No data</div>'}${adhoc}</div>${notes}</div>`;
   }
   function icasHtml() {
-    return `<button type="button" class="ben-card icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}</div>
+    return `<div class="ben-card static icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}</div>
       <div class="icas-mid"><span class="icas-pi"><i class="bi bi-headset"></i></span><span>Personal Assistance Service</span></div>
-      <div class="icas-tag">Call. Anytime. Whatever the reason</div></button>`;
+      <div class="icas-tag">Call. Anytime. Whatever the reason</div>
+      <div class="icas-d"><div>Your Employee Assistance Programme helpline is available 24 hours a day, 365 days a year.</div>
+        <div><i class="bi bi-telephone-fill"></i> <a href="tel:18001798">1800.1798</a> &middot; <a href="tel:+84903079805">+84.903.079.805</a></div>
+        <div>Website: <a href="https://app.icas.health" target="_blank" rel="noopener noreferrer">app.icas.health</a> &middot; Company code: <span class="cd">CES</span></div>
+        ${icoImg("icas_pas", "icas-img", "")}</div></div>`;
   }
   function icasClose() { const p = $("icasPop"); if (p) p.remove(); }
   function icasOpen(anchor) {
@@ -1749,17 +1762,31 @@
     place(); p.querySelectorAll("img").forEach(im => { im.addEventListener("load", place); });
   }
   document.addEventListener("click", e => {
-    const c = e.target.closest("#icasCard"); if (c) { const open = $("icasPop"); if (open) icasClose(); else icasOpen(c); return; }
     if (e.target.closest(".icas-x") || ($("icasPop") && !e.target.closest("#icasPop"))) icasClose();
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") icasClose(); });
   window.addEventListener("scroll", icasClose, { passive: true }); window.addEventListener("resize", icasClose);
 
   /* admin: add / edit / delete rows of the information lists (ADMINS group) */
+  let pdfUrl = "";
+  function pdfClose() { $("pdfModal").classList.remove("show"); $("pdfFrame").src = "about:blank"; if (pdfUrl) { URL.revokeObjectURL(pdfUrl); pdfUrl = ""; } }
+  async function pdfView(url, title) {
+    $("pdfTitle").textContent = title || "Document"; $("pdfWait").style.display = "flex"; $("pdfFrame").src = "about:blank"; $("pdfModal").classList.add("show");
+    try {
+      const t = await getToken(), id = "u!" + btoa(url).replace(/=+$/, "").replace(/\//g, "_").replace(/\+/g, "-");
+      const r = await fetch("https://graph.microsoft.com/v1.0/shares/" + id + "/driveItem/content", { headers: { Authorization: "Bearer " + t } });
+      if (!r.ok) throw new Error("pdf " + r.status);
+      pdfUrl = URL.createObjectURL(new Blob([await r.blob()], { type: "application/pdf" })); $("pdfFrame").src = pdfUrl; $("pdfWait").style.display = "none";
+    } catch (e) { pdfClose(); window.open(url, "_blank", "noopener"); }
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.ct-btn"); if (a && /\/:b:\/|\.pdf(\?|$)/i.test(a.getAttribute("href") || "")) { e.preventDefault(); pdfView(a.href, (a.textContent || "").trim() || "Contract"); return; }
+    if (e.target.closest("#closePdf") || e.target === $("pdfModal")) pdfClose();
+  });
   const edB = id => isAdminUser() ? `<span class="ed-b" role="button" tabindex="0" data-ed="${id}" data-tip="Edit data"><i class="bi bi-pencil-fill"></i></span>` : "";
   document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; admOpen(); }, true);
   const ADM_LISTS = [
-    { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"], ["DisplayType", "Display type", "choice", 1, ["Row", "Card"]]] },
+    { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"], ["DisplayType", "Display", "choice", 1, ["Row", "Card"]]] },
     { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
     { id: "insurances", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
     { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
@@ -1779,15 +1806,18 @@
   function admRender(loading) {
     const body = $("admBody"); if (!body) return; const c = admCfg();
     const sel = `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div><div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
-    if (AM.edit) {
-      const cur = AM.edit.id ? (AM.rows.find(r => String(r.id) === String(AM.edit.id)) || {}).f || {} : {};
-      const fld = (f, lb, ty, opts) => { const v = cur[f]; let i; if (ty === "multi") i = `<textarea class="ctl adm-in" data-f="${f}" rows="3">${esc(admVal(["", "", ty], v))}</textarea>`; else if (ty === "bool") i = `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`; else if (ty === "choice") i = `<select class="ctl adm-in" data-f="${f}"><option value=""></option>${(opts || []).map(o => `<option${String(v) === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`; else i = `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`; return `<label class="adm-f${ty === "multi" ? " w" : ""}${ty === "bool" ? " b" : ""}"><span>${esc(lb)}</span>${i}</label>`; };
-      body.innerHTML = sel + `<div class="adm-form"><h5>${AM.edit.id ? "Edit row" : "Add row"} - ${esc(c.name)}</h5><div class="adm-g">${c.p ? fld("@" + c.p, "Employee (email)", "text").replace(/value="[^"]*"/, `value="${esc(AM.edit.id ? (AM.mail[cur[c.p + "LookupId"]] || "") : "")}"`) : fld("Title", c.t, "text")}${c.cols.map(x => fld(x[0], x[1], x[2], x[4])).join("")}</div><div class="adm-act"><button type="button" class="btn" id="admCancel">Cancel</button><button type="button" class="btn primary" id="admSave"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save</button></div></div>`;
-      return;
-    }
-    const show = c.cols.filter(x => x[3]);
-    const tr = AM.rows.map(r => `<tr data-id="${r.id}"><td><b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
-    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${tr || '<tr><td colspan="9" class="empty">No rows</td></tr>'}</tbody></table></div>`;
+    const ed = AM.edit, show = ed ? c.cols : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" };
+    const cell = (f, ty, opts, v) => {
+      if (ty === "multi") return `<textarea class="ctl adm-in" data-f="${f}" rows="2">${esc(admVal(["", "", ty], v))}</textarea>`;
+      if (ty === "bool") return `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`;
+      if (ty === "choice") return `<div class="dd adm-in adm-dd" id="admdd_${f}" data-f="${f}" data-v="${esc(v == null ? "" : v)}" data-o="${esc(JSON.stringify(opts || []))}"></div>`;
+      return `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`;
+    };
+    const editRow = r => { const f = r ? r.f : {};
+      return `<tr class="ed"><td>${c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button></td></tr>`; };
+    const tr = AM.rows.map(r => ed && String(ed.id) === String(r.id) ? editRow(r) : `<tr data-id="${r.id}"><td><b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
+    body.querySelectorAll(".adm-dd").forEach(el => { const o = JSON.parse(el.dataset.o || "[]"); makeDD(el.id, [{ v: "", n: "-", i: "bi-dash-lg" }].concat(o.map(x => ({ v: x, n: esc(x), i: ICO[x] || "bi-tag" }))), el.dataset.v || ""); });
   }
   function admReload(c) { try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
   async function admSave() {
@@ -3806,7 +3836,7 @@
   }
   function renderBenefits() {
     const box = $("benGrid"); if (!box) return;
-    let h = isAdminUser() ? '<div class="ben-admin"><button type="button" class="btn" id="admManage"><i class="bi bi-pencil-square"></i>Manage data</button></div>' : ""; const adminH = h;
+    let h = isAdminUser() ? '<div class="ben-admin"><button type="button" class="btn" id="admManage"><i class="bi bi-pencil-square"></i>Manage data</button></div>' : ""; h = ""; const adminH = h;
     if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4>${trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 3)}</div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
@@ -3904,7 +3934,7 @@
   $("benGrid").addEventListener("click", e => {
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
-    if (e.target.closest("#msBtn")) { $("benTitle").lastElementChild.textContent = "Monthly Expense"; $("benIc").style.display = "none"; $("benBody").innerHTML = edB("flows") + mileInner(true); $("benModal").classList.add("show"); return; }
+    if (e.target.closest("#msBtn")) { $("benTitle").lastElementChild.innerHTML = "Monthly Expense" + edB("flows"); $("benIc").style.display = "none"; $("benBody").innerHTML = mileInner(true); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Premium Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
