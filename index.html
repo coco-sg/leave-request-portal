@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v231)</title>
+<title>Leave Request Portal (v233)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1407,7 +1407,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v231";
+  const APP_VERSION = "v233";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1672,6 +1672,7 @@
   }
   /* v226: Recruitment, Monthly milestones (list "flows"), ICAS cards + admin list editor */
   let MILE = [], mileLoaded = false, ICON_MAP = {}, INV = null, invLoaded = false;
+  let CAREERS_URL = "https://careers.smartrecruiters.com/CustomizedEnergySolutions"; /* overridden by portal_config CAREERS_URL */
   const icoSrc = k => ICON_MAP[k] || "";
   const icoImg = (k, cls, fb) => { const u = icoSrc(k); return u ? `<img class="${cls}" data-ico="${k}" alt="" src="${esc(u)}" onerror="this.style.display='none'">` : fb; };
   function invHtml() {
@@ -1794,6 +1795,7 @@
   });
   document.addEventListener("click", e => { const t = e.target.closest && e.target.closest(".adm-tile"); if (t) { AM.l = t.dataset.l; admLoad(); } });
   async function travelFromLists() {
+    cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
     const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
       await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
       return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _rid: x.id, _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
