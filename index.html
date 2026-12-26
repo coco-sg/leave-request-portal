@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v234)</title>
+<title>Leave Request Portal (v235)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -500,7 +500,7 @@
   .ben-nav { display:none; } .ben-nav[hidden] { display:none !important; }
   @media (max-width: 1000px) { .ben-nav { display:flex; gap:6px; position:sticky; top:60px; z-index:40; margin:0 0 14px; padding:6px; border-radius:16px; background: var(--pop); border:1px solid var(--border); box-shadow: var(--shadow); overflow-x:auto; scrollbar-width:none; }
     .ben-nav::-webkit-scrollbar { display:none; } .ben-nav button { flex:1 1 0; min-width:54px; height:54px; border:0; border-radius:12px; background:transparent; color: var(--muted); font:inherit; font-weight:700; font-size:10.5px; line-height:1.1; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:0 6px; transition: background .15s, color .15s; } .ben-nav button i { font-size:19px; line-height:1; } .ben-nav button.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); } .ben-nav button span { display:block; white-space:nowrap; } }
-  .ben-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px; align-items:start; }
+  .ben-grid { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:16px; align-items:start; }
   .ben-right { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:16px; align-items:stretch; min-width:0; } .ben-right > .ben-card { align-self:stretch; }
   @media (max-width: 1000px) { .ben-grid { grid-template-columns: 1fr; } }
   @media (max-width: 680px) { .ben-right { grid-template-columns: 1fr; } }
@@ -1004,6 +1004,7 @@
   .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
   .tv-ok, .tv-ap { color:#14b8a6 !important; } .tv-rj { color:#ef4444 !important; } .tv-wt { color:#f59e0b !important; } .tv-no { color:var(--muted) !important; } .tv-bar { display:flex; gap:8px; align-items:center; } .tv-bar .btn.ico { width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
   #travelModal .tv-box { width:min(1180px, 100vw) !important; }
+  .tv-tbl .vc, .tv-tbl .vs { display:none; } .tv-tbl .tv-cnt { margin:0; } .tv-tbl .tv-visa2 { padding:8px 12px !important; gap:6px; } .tv-tw { max-height:34vh; } .tv-t { font-size:12px; } .tv-t th, .tv-t td { padding:4px 8px; } .tv-nev .tv-chips { gap:4px; } .tv-nev .tv-chip { font-size:11.5px; }
   #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:46vh; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
   .tv-nev h5 { margin:6px 0; font-size:13px; font-weight:800; } .tv-nev h5 small { font-weight:600; color:var(--muted); margin-left:6px; } .tv-yr { margin-left:6px; font-size:11px; color:var(--accent); }
   .ben-col { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-col > * { width:100%; box-sizing:border-box; } .ben-col > button.ben-card { display:block; text-align:left; }
@@ -1409,7 +1410,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v234";
+  const APP_VERSION = "v235";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1680,7 +1681,7 @@
   function invHtml() {
     const wait = !invLoaded && !mileLoaded;
     if (wait && trvLoaded) return "";
-    const cp = v => `<button type="button" class="inv-cp" data-copy="${esc(v)}" aria-label="Copy" data-tip="Copy"><i class="bi bi-clipboard"></i></button>`;
+    const cp = v => `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(v)}" data-tip="Copy"></i>`;
     const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span>${cp(v)}</span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
     const inv = wait ? skel("lines", 3) : !INV ? "" : `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV.name || "")}</span></div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}<div class="inv-r">${it("bi-telephone-fill", INV.phone)}${it("bi-envelope-fill", INV.email)}</div>`;
@@ -3813,7 +3814,7 @@
   }
   let trvSel = null, trvPg = null;
   function renderTravel() {
-    { const tt = $("tvTools"); if (tt && !isAdminUser()) tt.innerHTML = ""; }
+    { const tt = $("tvTools"); if (tt && !isAdminUser()) { tt.innerHTML = ""; $("tvBody").classList.remove("tv-tbl"); } }
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
     if (!trvLoaded) { body.innerHTML = trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 4); return; }
     const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
@@ -3840,6 +3841,7 @@
     if (isAdminUser()) {
       const vw = `<button type="button" class="btn ico${trvView === "card" ? " primary" : ""}" data-vw="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-fill"></i></button><button type="button" class="btn ico${trvView === "table" ? " primary" : ""}" data-vw="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button><button type="button" class="btn ico" data-tadd="1" data-tip="Add" aria-label="Add"><i class="bi bi-plus-lg"></i></button>`;
       const tt = $("tvTools"); if (tt) tt.innerHTML = vw;
+      body.classList.toggle("tv-tbl", trvView === "table");
       if (trvView === "table") { const k = body.innerHTML.lastIndexOf("<div><div class=\"tv-trip\">"), k2 = body.innerHTML.lastIndexOf("<div><div class=\"empty\">No records"), kk = Math.max(k, k2); if (kk > 0) body.innerHTML = body.innerHTML.slice(0, kk) + tvTable(list); }
     }
   }
