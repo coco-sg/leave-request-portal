@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v268)</title>
+<title>Leave Request Portal (v269)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1090,6 +1090,14 @@
   .inv-cp { border:0; background:transparent; color:var(--muted); cursor:pointer; padding:0 2px; font-size:13px; } .inv-cp:hover { color:var(--accent); }
   .tl-d i.on { background:var(--accent) !important; color:#111 !important; border-color:transparent !important; }
   .pk-cards:not(.ins-tiles) { grid-template-columns:repeat(auto-fill, minmax(max(96px, calc((100% - 16px) / 3)), 1fr)) !important; }
+  .tl::before { display:none !important; } .tl-n::after { content:""; position:absolute; left:-14px; top:18px; bottom:-4px; width:0; border-left:2px dashed color-mix(in srgb, #22c55e 45%, transparent); } .tl-n:last-child::after { display:none; } .tl-n.past::after { border-left:2px solid #22c55e; }
+  .tl-dot { border-color:#22c55e !important; background:var(--pop) !important; box-shadow:none !important; } .tl-n.past .tl-dot { background:#22c55e !important; } .tl-n.now .tl-dot { background:#22c55e !important; box-shadow:0 0 0 4px color-mix(in srgb, #22c55e 28%, transparent) !important; } .tl-n.up .tl-dot, .tl-n.adh .tl-dot { border-style:solid; opacity:.55; }
+  .tl-n.past .tl-d i, .tl-n.up .tl-d i { opacity:.5; } .tl-n.past .ms-its, .tl-n.up .ms-its { opacity:.55; } .tl-n.now .tl-d i { border-color:#22c55e; } .tl-d .nw { background:#22c55e !important; } .tl-d i.on { background:var(--accent) !important; opacity:1 !important; }
+  .ct-l { grid-template-columns:minmax(150px, max-content) minmax(0, 1fr) !important; } .ct-l > span:first-child { white-space:nowrap; }
+  #resRefresh .bt { } @media (max-width:640px) { #resRefresh .bt, .ov-lnk .bt { display:none; } #resRefresh, .ov-lnk { padding-left:11px; padding-right:11px; } }
+  .res-head .ov-grp { display:inline-flex; gap:8px; align-items:center; flex-wrap:nowrap; } .ov-lnk { text-decoration:none; display:inline-flex; align-items:center; gap:6px; } .ov-lnk[hidden] { display:none !important; } .ov-lnk i { color:var(--accent); }
+  .res-head.ovl-2 .ov-grp { order:-1; } .res-head.ovl-3 { flex-wrap:wrap; } .res-head.ovl-3 .ov-grp { flex-basis:100%; order:5; margin-top:6px; }
+  .wx { display:none; align-items:center; gap:6px; margin-left:10px; font-size:14px; font-weight:700; color:var(--muted); white-space:nowrap; } .wx i { color:var(--accent); font-size:17px; } @media (min-width:1001px) { .wx:not([hidden]) { display:inline-flex; } }
   .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
@@ -1179,7 +1187,7 @@
     <header class="top-header glass">
     <div class="hello">
       <img data-ico="logo" class="ico" alt="" onerror="this.style.display='none'">
-      <span class="hi" id="greetTxt">Hello, </span><span class="hey">Hi, </span><b id="helloName">User</b><span class="hi ex">!</span><span class="hey ex">!</span>
+      <span class="hi" id="greetTxt">Hello, </span><span class="hey">Hi, </span><b id="helloName">User</b><span class="hi ex">!</span><span class="hey ex">!</span><span class="wx" id="wx" hidden></span>
     </div>
     <div class="spacer"></div>
     <nav class="nav-group" aria-label="Portal sections">
@@ -1355,7 +1363,7 @@
         <h2 class="ptitle">Overview</h2>
         <div class="yrnav"><button type="button" class="yrbtn" id="yrPrev" aria-label="Previous year"><i class="bi bi-chevron-left"></i></button><div class="dd compact" id="resYear"></div><button type="button" class="yrbtn" id="yrNext" aria-label="Next year"><i class="bi bi-chevron-right"></i></button></div>
         <div class="spacer"></div>
-        <button class="btn" id="resRefresh" type="button"><i class="bi bi-arrow-clockwise"></i>Refresh</button>
+        <div class="ov-grp"><a class="btn ov-lnk" id="ovIe" target="_blank" rel="noopener noreferrer" hidden data-tip="Industry Experts"><i class="bi bi-mortarboard-fill"></i><span class="bt">Industry Experts</span></a><a class="btn ov-lnk" id="ovRa" target="_blank" rel="noopener noreferrer" hidden data-tip="Retail-All Team Space"><i class="bi bi-shop"></i><span class="bt">Retail-All Team Space</span></a><button class="btn" id="resRefresh" type="button" data-tip="Refresh"><i class="bi bi-arrow-clockwise"></i><span class="bt">Refresh</span></button></div>
       </div>
       <div class="kpis" id="kpis"></div>
     </div>
@@ -1495,7 +1503,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v268";
+  const APP_VERSION = "v269";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1865,8 +1873,9 @@
     const order = [], map = new Map(); mon.forEach(x => { let g = map.get(x.schedule); if (!g) { g = { s: x.schedule, items: [] }; map.set(x.schedule, g); order.push(g); } g.items.push(x); });
     const it = x => `<span class="ms-it">${ic(x.icon)}${esc(x.name)}</span>`;
     const node = (g, cls, lab) => `<div class="tl-n${cls}"><span class="tl-dot"></span><div class="tl-d">${lab}${cls.includes("now") ? '<span class="nw">Now</span>' : ""}</div><div class="ms-its">${g.items.map(it).join("")}</div></div>`;
-    const rows = order.map(g => node(g, days(g.s).includes(day) ? " now" : "", badges(g.s) || esc(g.s))).join("");
-    const adhoc = adh.length ? node({ items: adh }, " adh", "<i>As needed</i>") : "";
+    const MN = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], tst = g => { const d = days(g.s); if (d.length) return d.includes(day) ? " now" : Math.max(...d) < day ? " past" : " up"; const ms = [...String(g.s || "").toLowerCase().matchAll(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/g)].map(m => MN.indexOf(m[0])), cm = new Date().getMonth(); if (!ms.length) return " up"; return ms.includes(cm) ? " now" : Math.max(...ms) < cm ? " past" : " up"; };
+    const rows = order.map(g => node(g, tst(g), badges(g.s) || esc(g.s))).join("");
+    const adhoc = adh.length ? node({ items: adh }, " adh up", "<i>As needed</i>") : "";
     const notes = "";
     return `<div class="ms" id="msCard">${noHead ? "" : `<h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Expense<span class="cnt">Day ${day}</span></h5>`}<div class="ms-sub">Key dates each month for expenses, timesheets and HR flows</div><div class="tl">${rows || '<div class="empty">No data</div>'}${adhoc}</div>${notes}${gd.length ? `<div class="ms-guides">${gd.map(x => { const o = splitLang(x.note); return `<div class="ms-g" data-lang="${glang()}"><div class="ms-gh">${ic(x.icon) || '<i class="bi bi-receipt"></i>'}<b>${esc(x.name)}</b>${o ? '<span class="g-lt"><button type="button" data-gl="vi">VI</button><button type="button" data-gl="en">EN</button></span>' : ""}</div>${x.note ? (o ? ["vi", "en"].filter(k => o[k]).map(k => `<div class="ms-gb" data-l="${k}">${fmtMultiline(o[k])}</div>`).join("") : `<div class="ms-gb">${fmtMultiline(String(x.note))}</div>`) : ""}</div>`; }).join("")}</div>` : ""}</div>`;
   }
@@ -2025,7 +2034,10 @@
   });
   document.addEventListener("click", e => { const t = e.target.closest && e.target.closest(".adm-tile"); if (t) { AM.l = t.dataset.l; admLoad(); } });
   async function travelFromLists() {
-    cfgP && cfgP.then(m => { CFGM = m; }).catch(() => {}); cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
+    cfgP && cfgP.then(m => { CFGM = m; }).catch(() => {});
+    [["LINK_INDUSTRY_EXPERTS", "ovIe"], ["LINK_RETAIL_ALL", "ovRa"]].forEach(([k, id]) => cfg(k).then(v => { if (/^https:\/\//i.test(v)) { const a = $(id); if (a) { a.href = v; a.hidden = false; } } }).catch(() => { LASTERR = ""; }));
+    { let L = ""; try { const q = new URLSearchParams(location.search).get("ovl"); if (q) localStorage.setItem("lrp-ovl", q); L = localStorage.getItem("lrp-ovl") || "1"; } catch (_) {} const h = document.querySelector(".res-head"); if (h) h.classList.add("ovl-" + L); }
+    if (matchMedia("(min-width:1001px)").matches) Promise.all([cfg("WEATHER_LAT").catch(() => "10.78"), cfg("WEATHER_LON").catch(() => "106.70")]).then(([la, lo]) => { LASTERR = ""; const k = "lrp-wx"; let c = null; try { c = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (_) {} const show = w => { const el = $("wx"); if (!el || !w) return; const x = w.code, ic = x === 0 ? "bi-sun-fill" : x <= 2 ? "bi-cloud-sun-fill" : x === 3 ? "bi-cloud-fill" : x <= 48 ? "bi-cloud-fog2-fill" : x <= 57 ? "bi-cloud-drizzle-fill" : x <= 67 ? "bi-cloud-rain-fill" : x <= 77 ? "bi-cloud-snow-fill" : x <= 82 ? "bi-cloud-rain-heavy-fill" : "bi-cloud-lightning-rain-fill"; el.innerHTML = `<i class="bi ${ic}"></i>${Math.round(w.t)}\u00B0C`; el.hidden = false; }; if (c && Date.now() - c.at < 18e5) { show(c); return; } fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(la) + "&longitude=" + encodeURIComponent(lo) + "&current=temperature_2m,weather_code").then(r => r.json()).then(j => { const w = { t: j.current.temperature_2m, code: j.current.weather_code, at: Date.now() }; try { sessionStorage.setItem(k, JSON.stringify(w)); } catch (_) {} show(w); }).catch(() => {}); }); cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
     const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
       await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
       return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _rid: x.id, _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
