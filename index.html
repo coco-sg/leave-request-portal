@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v292)</title>
+<title>Leave Request Portal (v293)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1175,6 +1175,7 @@
   .oc-sv path { stroke-linejoin:round; }
   .cbw { display:inline-flex; align-items:center; gap:7px; } .cbw .tdot { flex:none; }
   .cb-img { width:18px; height:18px; border-radius:50%; object-fit:cover; background:#fff; flex:none; } .cb-it .tdot { flex:none; }
+  #dspModal { --accent:#10b981; --on-accent:#fff; } #dspModal.fb { --accent:#f59e0b; --on-accent:#1f2937; }
   .dsp-tabs { margin-top:12px; } .dsp-tabs button { position:relative; } .dsp-cnt:not(:empty) { margin-left:4px; font-size:10px; padding:1px 6px; border-radius:999px; background:var(--accent); color:var(--on-accent); }
   .policy-btn { position:relative; } .dsp-b { position:absolute; top:-6px; right:-4px; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#f59e0b; color:#fff; font-size:10.5px; font-weight:800; display:grid; place-items:center; } .dsp-b[hidden] { display:none; }
   #dspModal .dsp-box h3 { text-align:center; } #dspModal .dsp-box { max-width:720px !important; width:calc(100% - 32px); text-align:left; } #dspNew, #dspMine { display:flex; flex-direction:column; height:min(52vh,360px); } #dspNew[hidden], #dspMine[hidden] { display:none; } #dspNew .cn-act, #dspMine .cn-act { margin-top:auto; padding-top:14px; flex:none; } #dspNew .dsp-f:nth-of-type(2) { flex:1; display:flex; flex-direction:column; min-height:0; } #dspNew .dsp-f textarea { flex:1; min-height:70px; height:auto; resize:none; } .dsp-wrap { margin-top:12px; flex:1; min-height:0; overflow:auto; border:1px solid var(--border); border-radius:14px; }
@@ -1542,7 +1543,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v292";
+  const APP_VERSION = "v293";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2446,7 +2447,7 @@
   $("dspList").onclick = e => { const r = e.target.closest("tr.r"); if (r) r.classList.toggle("open"); };
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
   function dspOpenAs(mode) {
-    DSP.mode = mode; const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
+    DSP.mode = mode; $("dspModal").classList.toggle("fb", mode === "feedback"); const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
     dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
   $("dspOpen").onclick = () => dspOpenAs("dispute");
