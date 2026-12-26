@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v275)</title>
+<title>Leave Request Portal (v276)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1526,7 +1526,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v275";
+  const APP_VERSION = "v276";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2242,7 +2242,9 @@
   const flagKey = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? "US" : "VN";
   const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
   const isoKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  const holItems = () => { const cy = new Date().getFullYear(); return HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && x.d.getFullYear() >= cy).sort((a, b) => a.d - b.d); };
+  /* new members starting within the next 7 days appear as virtual "Event" rows (from Resources.Onboard) */
+  const onbItems = () => { if (typeof RESOURCES === "undefined" || !RESOURCES.length) return []; const t0 = new Date(); t0.setHours(0, 0, 0, 0); const t1 = new Date(t0); t1.setDate(t1.getDate() + 7); return RESOURCES.filter(r => r.on && !(r.off && r.off < t0)).map(r => ({ r, d: new Date(r.on.getFullYear(), r.on.getMonth(), r.on.getDate()) })).filter(x => x.d >= t0 && x.d <= t1).map(x => ({ h: { holiday: "Welcome " + (x.r.account || x.r.name) + " onboard", day: "", type: "Event", location: "Vietnam", photo: "", fx: "", virtual: true }, d: x.d })); };
+  const holItems = () => { const cy = new Date().getFullYear(); return HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && x.d.getFullYear() >= cy).concat(onbItems()).sort((a, b) => a.d - b.d); };
   function renderUpcoming() {
     const box = $("upc"); if (!box) return; if (!holidaysLoaded) { box.hidden = true; return; }
     const t0 = new Date(); t0.setHours(0, 0, 0, 0); const m0 = t0.getFullYear() * 12 + t0.getMonth();
@@ -4442,7 +4444,7 @@ function mpMenu(btn) {
         const accessToken = await getToken();
         const j = { resources: await resLoadList() };
         RESOURCES = prepResources(Array.isArray(j.resources) ? j.resources : []);
-        resLoaded = true; resErr = "";
+        resLoaded = true; resErr = ""; try { updateHolBadge(); } catch (_) {}
         const years = RESOURCES.map(r => r.on && r.on.getFullYear()).filter(Boolean), cur = new Date().getFullYear();
         if (!resYearInit) {
           const first = Math.max(Math.min(...years, cur), cur - 7), items = [];
