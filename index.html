@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v265)</title>
+<title>Leave Request Portal (v266)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1493,7 +1493,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v265";
+  const APP_VERSION = "v266";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1801,7 +1801,7 @@
   }
 
   let REF = [], refLoaded = false, refF = { q: "", dur: "", st: "Passed", who: "", grp: "year" };
-  async function loadReferrals() { try { REF = (await listObjs("LIST_REFERRALS", "referrals")).map(f => ({ id: f.id, name: f.Title || "", email: f.CandidateEmail || "", role: f.Role || "", res: f.Result || "", onb: f.OnboardDate || "", ref: f.ReferrerName || "", bd: f.BonusDate || refBonusDate(f.OnboardDate), calc: !f.BonusDate && !!f.OnboardDate, bs: f.BonusStatus || "" })); } catch (e) { REF = []; } refLoaded = true; }
+  async function loadReferrals() { try { REF = (await listObjs("LIST_REFERRALS", "referrals")).map(f => ({ id: f.id, name: f.Title || "", email: f.CandidateEmail || "", role: f.Role || "", res: f.Result || "", onb: f.OnboardDate || "", ref: f.ReferrerName || "", bd: f.BonusDate || f.BonusDue || "", calc: !f.BonusDate && !!f.BonusDue, bs: f.BonusStatus || "" })); } catch (e) { REF = []; } refLoaded = true; }
   const refBonusDate = onb => { const m = String(onb || "").match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return ""; const d = new Date(Date.UTC(+m[1] + 1, +m[2] - 1 + (+m[3] > 1 ? 1 : 0), 1)); return d.toISOString().slice(0, 10) + "T12:00:00Z"; };
   const refYear = r => r.onb ? String(r.onb).slice(0, 4) : "";
   const RES_STY = r => /^passed$/i.test(r) ? ["ok", "bi-check-circle-fill"] : /^passed/i.test(r) ? ["wt", "bi-hourglass-split"] : /^(failed|declined|withdraw|quit)/i.test(r) ? ["bad", "bi-x-circle-fill"] : ["", ""];
@@ -1929,7 +1929,7 @@
     { id: "insurances", ic: "Icon", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
     { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
     { id: "travel_visa", hide: true, key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
-    { id: "referrals", key: "LIST_REFERRALS", name: "Referral", t: "Referrer (email)", p: "Referrer", opt: true, cols: [["Title", "Candidate", "text", 1], ["CandidateEmail", "Candidate email", "text"], ["Role", "Role", "choice", 1, ["BA/QA", "BA/PM", "QA Tester", "UAT Tester", "Developer", "Data Operation Analyst", "Help Desk", "Senior Linux Server Admin"]], ["Result", "Result", "choice", 1, ["Passed", "Passed Round 1", "Passed Round 2", "Passed Round 3", "Failed", "Failed Round 1", "Failed Round 2", "Declined", "Withdraw", "Quit", "-"]], ["OnboardDate", "Onboard date", "date", 1], ["BonusDate", "Bonus date", "date", 1], ["BonusStatus", "Bonus status", "choice", 1, ["Paid-off", "Waiting", "-"]]] },
+    { id: "referrals", key: "LIST_REFERRALS", name: "Referral", t: "Referrer (email)", p: "Referrer", opt: true, cols: [["Title", "Candidate", "text", 1], ["CandidateEmail", "Candidate email", "text"], ["Role", "Role", "choice", 1, ["BA/QA", "BA/PM", "QA Tester", "UAT Tester", "Developer", "Data Operation Analyst", "Help Desk", "Senior Linux Server Admin"]], ["Result", "Result", "choice", 1, ["Passed", "Passed Round 1", "Passed Round 2", "Passed Round 3", "Failed", "Failed Round 1", "Failed Round 2", "Declined", "Withdraw", "Quit", "-"]], ["OnboardDate", "Onboard date", "date", 1], ["BonusDate", "Bonus date (override)", "date"], ["BonusStatus", "Bonus status", "choice", 1, ["Paid-off", "Waiting", "-"]]] },
     { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi"], ["Phone", "Phone", "text"], ["Email", "Email", "text"]] },
     { id: "flows", ic: "Icon", key: "LIST_FLOWS", name: "Monthly Expense", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (image URL)", "text"]] },
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"], ["IsNew", "New", "bool"]] },
@@ -1967,7 +1967,6 @@
     if (!isAdminUser() || AM.busy) return; const c = admCfg(), f = {}; let bad = "";
     document.querySelectorAll("#" + (AM.host || AM.pane || "admBody") + " .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
       if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
-    if (c.id === "referrals" && !f.BonusDate && f.OnboardDate) f.BonusDate = refBonusDate(f.OnboardDate);
     if (c.p && !c.opt) { if (!f["@" + c.p]) bad = c.t; } else if (!f.Title) bad = c.t; if (bad) { toast("Please fill in: " + bad, false); return; }
     AM.busy = true; admBusy();
     try {
@@ -1988,7 +1987,6 @@
         const row = AM.rows.find(r => String(r.id) === tr.dataset.id); if (!row) continue; const f = {}; let changed = false;
         tr.querySelectorAll(".adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
           if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
-        if (c.id === "referrals" && !f.BonusDate && f.OnboardDate) { f.BonusDate = refBonusDate(f.OnboardDate); changed = true; }
         if (c.p) { const em = String(f["@" + c.p] || "").toLowerCase(); delete f["@" + c.p]; if (em !== String(AM.mail[row.f[c.p + "LookupId"]] || "").toLowerCase()) { if (em) { f[c.p + "LookupId"] = await resUserId(l.sid, em); changed = true; if (c.id === "referrals") { const rr = resByEmail(em); if (rr) f.ReferrerName = rr.account || rr.name; } } } }
         Object.keys(f).forEach(k => { if (k === c.p + "LookupId") return; const col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text"; if (norm(ty, f[k]) !== norm(ty, row.f[k])) changed = true; });
         if (!changed) continue;
