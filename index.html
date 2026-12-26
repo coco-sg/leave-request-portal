@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v226)</title>
+<title>Leave Request Portal (v228)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1002,6 +1002,10 @@
   .res-table { position:relative; top:auto; }
   /* v226 cards */
   .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
+  .ben-left { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-left > .ben-card { width:100%; box-sizing:border-box; }
+  .inv .inv-n { font-weight:800; font-size:14px; line-height:1.3; } .inv .inv-r { display:flex; align-items:flex-start; gap:8px; font-size:13px; } .inv .inv-r > i { color:var(--accent); margin-top:2px; } .inv .inv-r > span { flex:1; min-width:0; overflow-wrap:anywhere; } .inv .inv-r .b { font-weight:800; font-size:15px; }
+  .inv-cp { border:0; background:transparent; color:var(--muted); cursor:pointer; padding:0 2px; font-size:13px; } .inv-cp:hover { color:var(--accent); }
+  .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
   .rec-btn { display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; text-decoration:none; font-weight:800; font-size:13px; padding:10px 14px; border-radius:12px; background:var(--accent); color:#111; } .rec-btn:hover { filter:brightness(1.08); }
@@ -1395,7 +1399,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v226";
+  const APP_VERSION = "v228";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1578,6 +1582,7 @@
   let policiesLoaded = false, holidaysLoaded = false, polReq = null, holReq = null, polErr = "", holErr = "";
   const truthy = v => v === true || /^(1|true|yes|y)$/i.test(String(v ?? "").trim());
   let polLang = "vi";
+  const allowedTxt = a => { a = String(a ?? ""); return polLang !== "vi" ? a : a.replace(/(\d+)\s*days?\b/gi, "$1 ngày").replace(/(\d+)\s*weeks?\b/gi, "$1 tuần").replace(/(\d+)\s*months?\b/gi, "$1 tháng").replace(/(\d+)\s*years?\b/gi, "$1 năm").replace(/\bhalf day\b/gi, "nửa ngày"); };
   const en = (e, v) => polLang === "vi" ? String(v || e || "") : String(e || v || "");
   function normalizePolicies(raw) {
     const pol = Array.isArray(raw?.policies) ? raw.policies : [], nts = Array.isArray(raw?.policies_note) ? raw.policies_note : (Array.isArray(raw?.notes) ? raw.notes : []);
@@ -1658,7 +1663,14 @@
     };
   }
   /* v226: Recruitment, Monthly milestones (list "flows"), ICAS cards + admin list editor */
-  let MILE = [], mileLoaded = false, ICON_MAP = {};
+  let MILE = [], mileLoaded = false, ICON_MAP = {}, INV = null, invLoaded = false;
+  function invHtml() {
+    if (!invLoaded) return trvLoaded ? "" : `<div class="ben-card static inv" id="invCard"><h4><i class="bi bi-receipt"></i>Invoice Information</h4>${skel("lines", 3)}</div>`;
+    if (!INV) return "";
+    const cp = v => `<button type="button" class="inv-cp" data-copy="${esc(v)}" aria-label="Copy" data-tip="Copy"><i class="bi bi-clipboard"></i></button>`;
+    const row = (ic, v, b) => v ? `<div class="inv-r"><i class="bi ${ic}"></i><span${b ? ' class="b"' : ""}>${esc(v)}</span>${cp(v)}</div>` : "";
+    return `<div class="ben-card static inv" id="invCard"><h4><i class="bi bi-receipt"></i>Invoice Information</h4><div class="inv-n">${esc(INV.name || "")}</div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}${row("bi-telephone-fill", INV.phone)}${row("bi-envelope-fill", INV.email)}</div>`;
+  }
   const CAREERS_URL = "https://careers.smartrecruiters.com/CustomizedEnergySolutions";
   const icoSrc = k => ICON_MAP[k] || "";
   const icoImg = (k, cls, fb) => { const u = icoSrc(k); return u ? `<img class="${cls}" data-ico="${k}" alt="" src="${esc(u)}" onerror="this.style.display='none'">` : fb; };
@@ -1677,8 +1689,9 @@
     const order = [], map = new Map(); mon.forEach(x => { let g = map.get(x.schedule); if (!g) { g = { s: x.schedule, items: [] }; map.set(x.schedule, g); order.push(g); } g.items.push(x); });
     const it = x => `<span class="ms-it${/expense/i.test(x.name) ? " ex" : ""}">${ic(x.icon) ? `<span class="e">${esc(ic(x.icon))}</span>` : ""}${esc(x.name)}</span>`;
     const rows = order.map(g => { const d = days(g.s), now = d.includes(day); return `<div class="ms-row${now ? " now" : ""}"><div class="ms-d">${d.length ? d.map(n => `<i>${n}${["th", "st", "nd", "rd"][(n % 10 > 3 || Math.floor(n % 100 / 10) === 1) ? 0 : n % 10]}</i>`).join("") : esc(g.s)}${now ? '<span class="nw">Now</span>' : ""}</div><div class="ms-its">${g.items.map(it).join("")}</div></div>`; }).join("");
+    const notes = srt.filter(x => /\*/.test(x.name || "") && x.note).map(x => `<div class="ms-note">${fmtMultiline(String(x.note))}</div>`).join("");
     const adhoc = adh.length ? `<div class="ms-adhoc"><span class="k">As needed</span><div class="ms-its">${adh.map(it).join("")}</div></div>` : "";
-    return `<div class="ben-card static ms" id="msCard"><h4><i class="bi bi-calendar-check-fill"></i>Monthly Milestones<span class="cnt">Day ${day}</span></h4><div class="sub" style="margin:0">Key dates each month for expenses, timesheets and HR flows</div><div class="ms-list">${rows || '<div class="empty">No data</div>'}</div>${adhoc}</div>`;
+    return `<div class="ben-card static ms" id="msCard"><h4><i class="bi bi-calendar-check-fill"></i>Monthly Milestones<span class="cnt">Day ${day}</span></h4><div class="sub" style="margin:0">Key dates each month for expenses, timesheets and HR flows</div><div class="ms-list">${rows || '<div class="empty">No data</div>'}</div>${adhoc}${notes}</div>`;
   }
   function icasHtml() {
     return `<button type="button" class="ben-card icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}</div>
@@ -1715,26 +1728,27 @@
     { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
     { id: "insurances", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
     { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
-    { id: "travel_visa", key: "LIST_TRAVEL", name: "Business Travel", t: "Name", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Email", "Email", "text", 1], ["Seniority", "Seniority", "num"], ["ApplyTimes", "Apply times", "num"], ["TraveledTimes", "Traveled times", "num"], ["RejectedTimes", "Rejected times", "num"], ["Status", "Status", "text", 1], ["Completed", "Completed", "bool", 1]] },
-    { id: "flows", key: "LIST_FLOWS", name: "Monthly Milestones", t: "Item", rl: "trv", cols: [["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (emoji)", "text"]] },
+    { id: "travel_visa", key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
+    { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice Information", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi"], ["Phone", "Phone", "text"], ["Email", "Email", "text"]] },
+    { id: "flows", key: "LIST_FLOWS", name: "Monthly Milestones", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (emoji)", "text"]] },
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"]] },
     { id: "policies_note", key: "LIST_POLICIES_NOTE", name: "Policy notes", t: "Key (section-order)", rl: "pol", cols: [["SectionId", "Section", "text", 1], ["SortOrder", "Sort order", "num", 1], ["BlockType", "Block type", "text", 1], ["TitleVI", "Title (VI)", "text"], ["TitleEN", "Title (EN)", "text"], ["Col1VI", "Col 1 (VI)", "text"], ["Col1EN", "Col 1 (EN)", "text"], ["Col2VI", "Col 2 (VI)", "text"], ["Col2EN", "Col 2 (EN)", "text"], ["TextVI", "Text (VI)", "multi"], ["TextEN", "Text (EN)", "multi"], ["Url", "Link URL", "multi"], ["Tone", "Tone", "text"], ["IconUrl", "Icon URL", "multi"]] }
   ];
-  const AM = { l: null, rows: [], edit: null, busy: false, del: null };
+  const AM = { l: null, rows: [], mail: {}, edit: null, busy: false, del: null };
   const admCfg = () => ADM_LISTS.find(x => x.id === AM.l) || ADM_LISTS[0];
   const admVal = (c, v) => { if (v === undefined || v === null) return ""; if (c[2] === "date") return String(v).slice(0, 10); return String(v); };
-  async function admLoad() { const c = admCfg(); AM.rows = []; AM.edit = null; AM.del = null; admRender(true); try { const l = await spListN(c.key, c.id); AM.rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)); } catch (e) { errNote("adm", e); toast("", false); } admRender(); }
+  async function admLoad() { const c = admCfg(); AM.rows = []; AM.edit = null; AM.del = null; admRender(true); try { const l = await spListN(c.key, c.id); AM.rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)); AM.mail = {}; if (c.p) { const ids = [...new Set(AM.rows.map(r => r.f[c.p + "LookupId"]).filter(Boolean))]; await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); AM.mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } })); } } catch (e) { errNote("adm", e); toast("", false); } admRender(); }
   function admRender(loading) {
     const body = $("admBody"); if (!body) return; const c = admCfg();
     const sel = `<div class="adm-bar"><select class="ctl" id="admSel" aria-label="List">${ADM_LISTS.map(x => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
     if (AM.edit) {
       const cur = AM.edit.id ? (AM.rows.find(r => String(r.id) === String(AM.edit.id)) || {}).f || {} : {};
-      const fld = (f, lb, ty) => { const v = cur[f]; let i; if (ty === "multi") i = `<textarea class="ctl adm-in" data-f="${f}" rows="3">${esc(admVal(["", "", ty], v))}</textarea>`; else if (ty === "bool") i = `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`; else i = `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`; return `<label class="adm-f${ty === "multi" ? " w" : ""}${ty === "bool" ? " b" : ""}"><span>${esc(lb)}</span>${i}</label>`; };
-      body.innerHTML = sel + `<div class="adm-form"><h5>${AM.edit.id ? "Edit row" : "Add row"} - ${esc(c.name)}</h5><div class="adm-g">${fld("Title", c.t, "text")}${c.cols.map(x => fld(x[0], x[1], x[2])).join("")}</div><div class="adm-act"><button type="button" class="btn" id="admCancel">Cancel</button><button type="button" class="btn primary" id="admSave"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save</button></div></div>`;
+      const fld = (f, lb, ty, opts) => { const v = cur[f]; let i; if (ty === "multi") i = `<textarea class="ctl adm-in" data-f="${f}" rows="3">${esc(admVal(["", "", ty], v))}</textarea>`; else if (ty === "bool") i = `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`; else if (ty === "choice") i = `<select class="ctl adm-in" data-f="${f}"><option value=""></option>${(opts || []).map(o => `<option${String(v) === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`; else i = `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`; return `<label class="adm-f${ty === "multi" ? " w" : ""}${ty === "bool" ? " b" : ""}"><span>${esc(lb)}</span>${i}</label>`; };
+      body.innerHTML = sel + `<div class="adm-form"><h5>${AM.edit.id ? "Edit row" : "Add row"} - ${esc(c.name)}</h5><div class="adm-g">${c.p ? fld("@" + c.p, "Employee (email)", "text").replace(/value="[^"]*"/, `value="${esc(AM.edit.id ? (AM.mail[cur[c.p + "LookupId"]] || "") : "")}"`) : fld("Title", c.t, "text")}${c.cols.map(x => fld(x[0], x[1], x[2], x[4])).join("")}</div><div class="adm-act"><button type="button" class="btn" id="admCancel">Cancel</button><button type="button" class="btn primary" id="admSave"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save</button></div></div>`;
       return;
     }
     const show = c.cols.filter(x => x[3]);
-    const tr = AM.rows.map(r => `<tr data-id="${r.id}"><td><b>${esc(admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+    const tr = AM.rows.map(r => `<tr data-id="${r.id}"><td><b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
     body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${tr || '<tr><td colspan="9" class="empty">No rows</td></tr>'}</tbody></table></div>`;
   }
   function admReload(c) { try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
@@ -1742,10 +1756,11 @@
     if (!isAdminUser() || AM.busy) return; const c = admCfg(), f = {}; let bad = "";
     document.querySelectorAll("#admBody .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
       if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
-    if (!f.Title) bad = c.t; if (bad) { toast("Please fill in: " + bad, false); return; }
+    if (c.p) { if (!f["@" + c.p]) bad = c.t; } else if (!f.Title) bad = c.t; if (bad) { toast("Please fill in: " + bad, false); return; }
     AM.busy = true; admRender();
     try {
       const l = await spListN(c.key, c.id);
+      if (c.p) { f[c.p + "LookupId"] = await resUserId(l.sid, f["@" + c.p]); delete f["@" + c.p]; }
       if (AM.edit.id) { const out = {}; Object.keys(f).forEach(k => { out[k] = f[k]; }); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out); }
       else { const out = {}; Object.keys(f).forEach(k => { if (f[k] !== null) out[k] = f[k]; }); await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: out }); }
       AM.busy = false; toast("Saved", true); admReload(c); await admLoad();
@@ -1769,10 +1784,20 @@
   });
   document.addEventListener("change", e => { if (e.target && e.target.id === "admSel") { AM.l = e.target.value; admLoad(); } });
   async function travelFromLists() {
-    const [t, pk, ct, rn, ins, fl] = await Promise.all([listObjs("LIST_TRAVEL", "travel_visa"), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows")]);
+    const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
+      await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
+      return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
+    let rs = []; try { rs = await listObjs("LIST_RESOURCES", "resources"); } catch (_) { LASTERR = ""; }
+    const rmap = {}; rs.forEach(r => { const k = String(r.Title || "").trim().toLowerCase(); if (k) rmap[k] = r; });
+    const cnt = {}, t = tl.map(f => {
+      const e = f._mail, r = rmap[e] || {}, c = cnt[e] = cnt[e] || { a: 0, t: 0, r: 0 }, st = String(f.Status || ""), hasNo = f.No !== undefined && f.No !== null && f.No !== "";
+      if (hasNo) { if (st !== "-") c.a++; if (/reject/i.test(st)) c.r++; if (/approv/i.test(st) && f.Completed === true) c.t++; }
+      return Object.assign({}, f, { _name: String(f.Title || r.FullName || e.split("@")[0] || "").trim(), _sen: r.Seniority, _a: c.a, _t: !st || /reject/i.test(st) || !hasNo ? "" : c.t, _r: !st || st === "-" || !hasNo ? "" : c.r });
+    });
     return {
-      milestones: fl.map(f => ({ name: f.Title, sort: f.SortOrder, schedule: f.Schedule, group: f.GroupKey, icon: f.Icon })),
-      trips: t.map(f => ({ Trip: LST_D(f.Trip), No: f.No, Name: f.Title, Email: f.Email, Seniority: f.Seniority, ApplyTimes: f.ApplyTimes, TraveledTimes: f.TraveledTimes, RejectedTimes: f.RejectedTimes, Status: f.Status, Completed: f.Completed })),
+      invoice: iv.map(f => ({ name: f.Title, tax: f.TaxCode, address: f.Address, phone: f.Phone, email: f.Email })),
+      milestones: fl.map(f => ({ note: f.Note, name: f.Title, sort: f.SortOrder, schedule: f.Schedule, group: f.GroupKey, icon: f.Icon })),
+      trips: t.map(f => ({ Trip: LST_D(f.Trip), No: f.No, Name: f._name, Email: f._mail, Seniority: f._sen, ApplyTimes: f._a, TraveledTimes: f._t, RejectedTimes: f._r, Status: f.Status, Completed: f.Completed })),
       perks: pk.map(f => ({ perk: f.Title, amount: f.Amount, notes: f.Notes, url: f.Url, linkText: f.LinkText, icon: f.PerkIcon })),
       contacts: ct.map(f => ({ org: f.Title, role: f.Role, phone: f.Phone, email: f.Email, notes: f.Notes, url: f.Url, linkText: f.LinkText, logo: f.OrgLogo, icon: f.ContactIcon })),
       rentals: rn.map(f => ({ Year: LST_D(f.Year), Name: f.Title, Room: f.Room, Desks: f.Desks, Duration: f.DurationMonth, EndDate: LST_D(f.EndDate), RetailRate: f.RetailRate, Discount: f.Discount, MonthlyFee: f.MonthlyFee, PerDesk: f.MonthlyFeePerDesk, Deposit: f.Deposit, SetupFee: f.SetupFee, ConferenceCredit: f.ConferenceCredit, PrintCopyCredit: f.PrintCopyCredit, Current: f.Current, ExtraMembershipFee: f.ExtraMembershipFee, ExtraMembership: f.NumExtraMembership, MonthlyExtraMembershipFee: f.MonthlyExtraMembershipFee, LockerFee: f.LockerFee, MonthlyParkingFee: f.MonthlyParkingFee, MonthlyParkingSlot: f.MonthlyParkingSlot })),
@@ -1833,7 +1858,7 @@
     let polNo = 0;
     const rowsHtml = shown.length
       ? shown.map((r) => { const sub = isSubR(r); if (!sub) polNo++; const c = polType(r), ic = c ? `<i class="bi ${typeOf(c).i} pol-ic"></i>` : '<i class="bi bi-calendar-check pol-ic"></i>';
-          return `<tr class="${r.emphasis ? "emph" : ""} ${sub ? "pol-subrow" : ""} pol-click" data-nm="${esc(en(r.nameEn, r.nameVi))}"><td class="nw pol-no">${sub ? "" : polNo}</td><td>${sub ? "" : ic}${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(r.allowed)}</b></td></tr>`; }).join("")
+          return `<tr class="${r.emphasis ? "emph" : ""} ${sub ? "pol-subrow" : ""} pol-click" data-nm="${esc(en(r.nameEn, r.nameVi))}"><td class="nw pol-no">${sub ? "" : polNo}</td><td>${sub ? "" : ic}${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(allowedTxt(r.allowed))}</b></td></tr>`; }).join("")
       : '<tr><td colspan="3" class="empty">No policy rows</td></tr>';
     const moreBtn = hasPrio ? `<button type="button" class="btn pol-more" id="polToggle">${polShowAll ? "Show priority only" : "Show all (" + POLICY_ROWS.length + ")"}</button>` : "";
     const sections = [], map = new Map();
@@ -3578,6 +3603,7 @@
         const arr = Array.isArray(j.trips) ? j.trips : Array.isArray(j.travel) ? j.travel : Array.isArray(j.data) ? j.data : Array.isArray(j.items) ? j.items : [];
         TRAVEL = normTravel(arr); trvLoaded = true; trvErr = "";
         if (Array.isArray(j.milestones)) { MILE = j.milestones; mileLoaded = true; }
+        if (Array.isArray(j.invoice)) { INV = j.invoice[0] || null; invLoaded = true; }
         if (Array.isArray(j.perks)) { PERKS = normPerks(j.perks); perkLoaded = true; }
         if (Array.isArray(j.contacts)) { CONTACTS = normContacts(j.contacts); ctLoaded = true; }
         if (Array.isArray(j.rentals || j.rental || j.office)) { RENT = normRent(j.rentals || j.rental || j.office); rentLoaded = true; }
@@ -3697,6 +3723,7 @@
   function perksHtml() {
     const order = [], map = new Map(), foot = [];
     PERKS.forEach(p => {
+      if (/referral/i.test(p.perk || "")) return;
       if (!p.perk && !p.amount) { foot.push(p); return; }
       const k = (p.perk || "").trim().toLowerCase(); let g = map.get(k);
       if (!g) { g = { perk: p.perk, icon: "", amounts: [], lines: [] }; map.set(k, g); order.push(g); }
@@ -3730,7 +3757,7 @@
   }
   function renderBenefits() {
     const box = $("benGrid"); if (!box) return;
-    let h = isAdminUser() ? '<div class="ben-admin"><button type="button" class="btn" id="admManage"><i class="bi bi-pencil-square"></i>Manage data</button></div>' : "";
+    let h = isAdminUser() ? '<div class="ben-admin"><button type="button" class="btn" id="admManage"><i class="bi bi-pencil-square"></i>Manage data</button></div>' : ""; const adminH = h;
     if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4>${trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 3)}</div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
@@ -3742,10 +3769,10 @@
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
       return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
-    h += `<div class="ben-right"><div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
-    h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>${insHtml}${rentLoaded ? rentCard() : ""}${recHtml()}${mileHtml()}${icasHtml()}</div>`;
+    h = adminH + `<div class="ben-left">${invHtml()}${h.slice(adminH.length)}</div>` + `<div class="ben-right">${recHtml()}<div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
+    h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>${insHtml}${rentLoaded ? rentCard() : ""}${icasHtml()}${mileHtml()}</div>`;
     box.innerHTML = h;
-    const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-telephone-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"], ["recCard", "bi-people-fill", "Recruit"], ["msCard", "bi-calendar-check-fill", "Monthly"]].filter(x => $(x[0]));
+    const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["recCard", "bi-people-fill", "Recruit"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-telephone-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"], ["msCard", "bi-calendar-check-fill", "Monthly"]].filter(x => $(x[0]));
     const nv = $("benNav"); if (nv) { nv.hidden = NAVS.length < 2; nv.innerHTML = NAVS.map(x => `<button type="button" data-go="${x[0]}" aria-label="${x[2]}" data-tip="${x[2]}" data-sm="1"><i class="bi ${x[1]}"></i><span>${x[2]}</span></button>`).join(""); benNavSpy(); }
   }
   function benNavTop() { const hd = document.querySelector(".top-header"), r = hd ? hd.getBoundingClientRect() : null; return (r ? r.bottom : 70) + 6; }
@@ -4053,7 +4080,7 @@
     const hayOf = o => Object.values(o).filter(v => typeof v === "string" || typeof v === "number").join(" ");
     function contentItems() {
       const o = [];
-      try { POLICY_ROWS.forEach(r => o.push({ g: "Policies", t: cut(r.nameVi || r.nameEn, 70), i: "bi-file-earmark-text", s: cut(r.allowed, 24), h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } })); } catch (e) {}
+      try { POLICY_ROWS.forEach(r => o.push({ g: "Policies", t: cut(r.nameVi || r.nameEn, 70), i: "bi-file-earmark-text", s: cut(allowedTxt(r.allowed), 24), h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } })); } catch (e) {}
       try { POLICY_NOTES.forEach(r => { const t = r.titleVi || r.titleEn || r.textVi || r.textEn || r.col1Vi || r.col1En; if (t) o.push({ g: "Policies", t: cut(t, 70), i: "bi-info-circle", s: "", h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } }); }); } catch (e) {}
       try { HOLIDAYS.forEach(r => o.push({ g: "Holidays", t: cut(r.holiday, 70), i: "bi-calendar-event", s: cut(r.day, 24), h: hayOf(r), f: () => openHolidays(false) })); } catch (e) {}
       try { CONTACTS.forEach(r => o.push({ g: "Contacts", t: cut([r.org, r.role].filter(Boolean).join(" - "), 70), i: "bi-telephone-fill", s: cut(r.phone || r.email, 24), h: hayOf(r), f: () => goEl("benefits", "ctCard") })); } catch (e) {}
