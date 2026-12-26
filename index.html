@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v284)</title>
+<title>Leave Request Portal (v285)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -270,7 +270,7 @@
   .dd.compact .ddi .code { min-width:40px; }
   .dd.compact .ddi .nm { white-space:nowrap; padding-right:6px; }
   td.nw, th.nw { white-space:nowrap; }
-  #tip { position:fixed; z-index:200; pointer-events:none; max-width:300px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
+  #tip { position:fixed; z-index:200; pointer-events:none; max-width:440px; padding:8px 12px; border-radius:12px; font-size:12.5px; line-height:1.4; background: var(--pop); color: var(--text); border:1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity:0; transition: opacity .12s; white-space:pre-wrap; }
   #tip, .big-tip { background:#fff !important; color:#111 !important; border:0 !important; box-shadow:0 10px 32px rgba(0,0,0,.35) !important; } #tip *, .big-tip * { color:#111 !important; }
   #tip.show { opacity:1; } #tip.sm { font-size:11px; line-height:1.3; padding:4px 8px; border-radius:9px; max-width:220px; }
   .showall { display:block; margin:12px auto 0; background:none; border:0; color: var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; } .showall:hover { color: var(--text); }
@@ -1126,7 +1126,7 @@
   @media (max-width:560px) { .lb-r { grid-template-columns:34px 24px 34px minmax(0, 1fr); gap:6px; } .lb-m1, .lb-d { font-size:12px; } .lb-qh { font-size:20px; } }
   .ts-ban { display:none; } @media (min-width:1101px) { .ts-ban { display:flex; gap:6px; align-items:center; flex:1 1 auto; min-width:0; overflow:hidden; justify-content:center; cursor:pointer; } .ts-ban:empty { display:none; } }
   .ts-bi { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:3px 10px 3px 4px; border-radius:999px; background:var(--input); white-space:nowrap; max-width:240px; } .ts-bi b { font-size:12px; background:var(--glass-strong, var(--glass)); border-radius:999px; padding:1px 7px; } .ts-bi i { font-style:normal; color:var(--muted); font-size:11px; } .ts-bi > span { overflow:hidden; text-overflow:ellipsis; } .ts-bi.ev b { background:var(--accent); color:#111; }
-  .ts-tbl th.ev, .ts-tbl td.ev { position:relative; } .ts-tbl th.ev::after { content:""; position:absolute; left:50%; bottom:1px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--accent); } .ts-tbl td.ev { box-shadow:inset 0 0 0 999px color-mix(in srgb, var(--accent) 7%, transparent); }
+  .ts-tbl th.ev, .ts-tbl td.ev { position:relative; } .ts-tbl th.ev::after { content:""; position:absolute; left:50%; bottom:1px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#f59e0b; } .ts-tbl th.ev { box-shadow:inset 0 0 0 999px color-mix(in srgb, #f59e0b 24%, transparent); } .ts-tbl td.ev { box-shadow:inset 0 0 0 999px color-mix(in srgb, #f59e0b 20%, transparent); }
   .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
@@ -1541,7 +1541,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v284";
+  const APP_VERSION = "v285";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3652,12 +3652,13 @@
   const tsShown = key => TS.opt.has(key) ? TS.opt.get(key) : TS.cells.get(key);
   /* Events and Visitors (from Holidays) are shown on the Timesheet grid with hover only - not in the legend */
   function tsEvMap() { const mp = new Map(); if (!holidaysLoaded) return mp; groupEvents(holItems().filter(x => isEventT(x.h.type))).forEach(g => { const nm = holName(g.x.h.holiday); for (let d = new Date(g.x.d), n = 0; d <= g.end && n < 62; d.setDate(d.getDate() + 1), n++) { const k = ymd(d), a = mp.get(k) || []; if (!a.includes(nm)) a.push(nm); mp.set(k, a); } }); return mp; }
+  const sdm = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   function tsBanner() {
     const b = $("tsBan"); if (!b) return; if (!holidaysLoaded) { b.innerHTML = ""; return; }
     const t0 = new Date(); t0.setHours(0, 0, 0, 0); const m0 = t0.getFullYear() * 12 + t0.getMonth();
     const items = holItems().filter(x => { const m = x.d.getFullYear() * 12 + x.d.getMonth(); return m >= m0 && m <= m0 + 1 && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")); });
     const gs = groupEvents(items).filter(g => g.end >= t0).slice(0, 4);
-    b.innerHTML = gs.map(g => { const x = g.x, ev = isEventT(x.h.type), nm = holName(x.h.holiday), rng = g.end > x.d ? " - " + fmtDM(g.end) : ""; return `<span class="ts-bi${ev ? " ev" : ""}" data-tip="${esc(nm + " \u00B7 " + fmtDM(x.d) + rng)}"><b>${pad(x.d.getDate())}</b><i>${x.d.toLocaleDateString("en-US", { month: "short" })}</i><span>${esc(nm)}</span></span>`; }).join("");
+    b.innerHTML = gs.map(g => { const x = g.x, ev = isEventT(x.h.type), nm = holName(x.h.holiday), rng = g.end > x.d ? " - " + fmtDM(g.end) : ""; return `<span class="ts-bi${ev ? " ev" : ""}" data-tip="${esc(nm + " \u00B7 " + sdm(x.d) + (g.end > x.d ? " - " + sdm(g.end) : ""))}"><b>${pad(x.d.getDate())}</b><i>${x.d.toLocaleDateString("en-US", { month: "short" })}</i><span>${esc(nm)}</span></span>`; }).join("");
   }
   function tsHolMap() {
     const mp = new Map(); if (!holidaysLoaded) return mp;
