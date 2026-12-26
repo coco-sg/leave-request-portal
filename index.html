@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v276)</title>
+<title>Leave Request Portal (v278)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1113,6 +1113,9 @@
   .lb-l { display:flex; align-items:flex-start; gap:8px; line-height:1.35; } .lb-l > span { flex:1; min-width:0; } .lb-ok { color:#14b8a6; font-size:15px; margin-top:2px; } .lb-x { border:0; background:transparent; color:var(--muted); cursor:pointer; padding:0 4px; transition:transform .15s; } .lb-x.open { transform:rotate(180deg); } .lb-s { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); margin-top:3px; } .lb-pp { display:inline-flex; gap:2px; }
   .lb-more { margin-top:8px; } .lb-txt { font-size:13.5px; color:var(--muted); line-height:1.5; } .lb-med { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; } .lb-m { max-width:240px; max-height:170px; border-radius:12px; object-fit:cover; } .lb-v { width:min(100%, 420px); border-radius:12px; background:#000; } .lb-vid { width:min(100%, 420px); aspect-ratio:16/9; } .lb-vid iframe { width:100%; height:100%; border:0; border-radius:12px; }
   @media (max-width:560px) { .lb-r { grid-template-columns:34px 24px 34px minmax(0, 1fr); gap:6px; } .lb-m1, .lb-d { font-size:15px; } .lb-qh { font-size:28px; } }
+  .ts-ban { display:none; } @media (min-width:1101px) { .ts-ban { display:flex; gap:6px; align-items:center; flex:1 1 auto; min-width:0; overflow:hidden; justify-content:center; cursor:pointer; } .ts-ban:empty { display:none; } }
+  .ts-bi { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:3px 10px 3px 4px; border-radius:999px; background:var(--input); white-space:nowrap; max-width:240px; } .ts-bi b { font-size:12px; background:var(--glass-strong, var(--glass)); border-radius:999px; padding:1px 7px; } .ts-bi i { font-style:normal; color:var(--muted); font-size:11px; } .ts-bi > span { overflow:hidden; text-overflow:ellipsis; } .ts-bi.ev b { background:var(--accent); color:#111; }
+  .ts-tbl th.ev, .ts-tbl td.ev { position:relative; } .ts-tbl th.ev::after { content:""; position:absolute; left:50%; bottom:1px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--accent); } .ts-tbl td.ev { box-shadow:inset 0 0 0 999px color-mix(in srgb, var(--accent) 7%, transparent); }
   .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
@@ -1360,7 +1363,7 @@
           <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
         </div>
       </div>
-      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><div class="ts-right"><button type="button" class="ts-btn" id="tsExport" data-tip="Export to Excel" aria-label="Export to Excel"><i class="bi bi-file-earmark-excel"></i><span>Export</span></button><div class="dd compact" id="tsFlt"></div><div class="seg" id="tsView" role="tablist" aria-label="Group by"><button type="button" data-v="group" class="on" aria-label="Group" data-tip="Group"><i class="bi bi-people-fill"></i><span class="tx">Group</span></button><button type="button" data-v="role" aria-label="Role" data-tip="Role"><i class="bi bi-person-badge-fill"></i><span class="tx">Role</span></button></div><span class="ts-chip" id="tsChip"></span></div></div>
+      <div class="ts-lgrow"><div class="ts-legend" id="tsLegend"></div><div class="ts-ban" id="tsBan"></div><div class="ts-right"><button type="button" class="ts-btn" id="tsExport" data-tip="Export to Excel" aria-label="Export to Excel"><i class="bi bi-file-earmark-excel"></i><span>Export</span></button><div class="dd compact" id="tsFlt"></div><div class="seg" id="tsView" role="tablist" aria-label="Group by"><button type="button" data-v="group" class="on" aria-label="Group" data-tip="Group"><i class="bi bi-people-fill"></i><span class="tx">Group</span></button><button type="button" data-v="role" aria-label="Role" data-tip="Role"><i class="bi bi-person-badge-fill"></i><span class="tx">Role</span></button></div><span class="ts-chip" id="tsChip"></span></div></div>
       <div class="ts-wrap" id="tsWrap"><div class="skel" role="status" aria-label="Loading"><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div><div class="sk-r"><i class="sk-av"></i><div class="sk" style="flex:none;width:90px"></div><div class="sk" style="opacity:.7"></div></div></div></div>
       <div class="ts-sum" id="tsSum"></div>
     </div>
@@ -1526,7 +1529,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v276";
+  const APP_VERSION = "v278";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1966,6 +1969,7 @@
     { id: "travel_visa", hide: true, key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
     { id: "referrals", key: "LIST_REFERRALS", name: "Referral", t: "Referrer (email)", p: "Referrer", opt: true, cols: [["Title", "Candidate", "text", 1], ["CandidateEmail", "Candidate email", "text"], ["Role", "Role", "choice", 1, ["BA/QA", "BA/PM", "QA Tester", "UAT Tester", "Developer", "Data Operation Analyst", "Help Desk", "Senior Linux Server Admin"]], ["Result", "Result", "choice", 1, ["Passed", "Passed Round 1", "Passed Round 2", "Passed Round 3", "Failed", "Failed Round 1", "Failed Round 2", "Declined", "Withdraw", "Quit", "-"]], ["OnboardDate", "Onboard date", "date", 1], ["BonusDate", "Bonus date (override)", "date"], ["BonusStatus", "Bonus status", "choice", 1, ["Paid-off", "Waiting", "-"]]] },
     { id: "looking_back", hide: true, key: "LIST_LOOKING_BACK", name: "Looking back", t: "Title (bold part)", rl: "lb", cols: [["EventDate", "Date", "date", 1], ["Detail", "Detail", "multi", 1], ["Icon", "Icon (app_icons key or image URL)", "text", 1], ["Done", "Done", "bool", 1], ["People", "People (account/email per line)", "multi"], ["SubText", "Sub text", "text"], ["Media", "Media URLs (image / mp4 / YouTube, one per line)", "multi"], ["ReadMore", "Read more", "multi"], ["Url", "Link URL", "text"], ["LinkText", "Link text", "text"]] },
+    { id: "holidays", key: "LIST_HOLIDAYS", name: "Holidays & Events", t: "Name", rl: "hol", cols: [["Date", "Date", "date", 1], ["HolidayType", "Type", "choice", 1, ["Holiday", "Event", "Meeting", "Visitor"]], ["Location", "Location", "choice", 1, ["Vietnam", "US", "Global", "Japan", "India"]], ["Photo", "Photo (image URL)", "multi"], ["Description", "Description", "multi"], ["Note", "Note", "multi"], ["Reminder", "Reminder", "date"], ["Effect", "Effect", "multi"]] },
     { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi"], ["Phone", "Phone", "text"], ["Email", "Email", "text"]] },
     { id: "flows", ic: "Icon", key: "LIST_FLOWS", name: "Monthly Expense", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (image URL)", "text"]] },
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"], ["IsNew", "New", "bool"]] },
@@ -1997,7 +2001,7 @@
     body.querySelectorAll(".adm-dd").forEach(el => { const o = JSON.parse(el.dataset.o || "[]"); makeDD(el.id, [{ v: "", n: "-", i: "bi-dash-lg" }].concat(o.map(x => { const st = isRef ? optSt(x) : null; return { v: x, n: esc(x), i: st ? st[0] : (ICO[x] || "bi-tag"), col: st ? st[1] : "" }; })), el.dataset.v || ""); });
     body.querySelectorAll(".adm-emp").forEach(el => { const em = String(el.dataset.v || "").toLowerCase(); const L = typeof empList === "function" ? empList() : []; const its = [{ v: "", n: "-", i: "bi-dash-lg" }].concat(L.map(r => ({ v: String(r.email).toLowerCase(), n: esc(r.account || r.name), h: empAv(r) + esc(r.account || r.name), i: "bi-person-fill" }))); if (em && !its.some(x => x.v === em)) its.push({ v: em, n: esc(em), i: "bi-person-fill" }); makeDD(el.id + (el.closest("tr") ? "" : ""), its, em); });
   }
-  function admReload(c) { if (c.id === "referrals") { refLoaded = false; return; } if (c.id === "looking_back") { LB.loaded = false; if ($("view-lookback").classList.contains("active")) lbEnter(); return; } try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
+  function admReload(c) { if (c.id === "referrals") { refLoaded = false; return; } if (c.id === "holidays") { try { loadHolidays(true).then(updateHolBadge).catch(() => {}); } catch (_) {} return; } if (c.id === "looking_back") { LB.loaded = false; if ($("view-lookback").classList.contains("active")) lbEnter(); return; } try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
   const admBusy = () => { if (AM.host) { const b = $("tvfSave"); if (b) b.disabled = AM.busy; } else admRender(); };
   async function admSave() {
     if (!isAdminUser() || AM.busy) return; const c = admCfg(), f = {}; let bad = "";
@@ -2374,6 +2378,7 @@
   $("holYr").onchange = e => { if (e.target.id === "holYsel") setHolYear(+e.target.value); };
   $("holType").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return; holType = b.dataset.t; $("holType").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); renderHolidayCal(); $("holidayBody").scrollTop = 0; if (holView === "card") scrollToCurrentMonth(); };
   $("openHolidays").onclick = () => openHolidays(false);
+  $("tsBan").onclick = () => openHolidays(false);
   $("upc").onclick = e => { if (e.target.closest(".upc-r")) openHolidays(false); };
   const dspClose = () => $("dspModal").classList.remove("show");
   /* Dispute tracking: SharePoint list "pto_disputes" (Title=email, Reason, Details, Balance, Status, Response, ResolvedOn) */
@@ -3621,6 +3626,15 @@
     TS.run.delete(key); if (!TS.run.size) tsChip("ok", "Saved"); tsRender();
   }
   const tsShown = key => TS.opt.has(key) ? TS.opt.get(key) : TS.cells.get(key);
+  /* Events and Visitors (from Holidays) are shown on the Timesheet grid with hover only - not in the legend */
+  function tsEvMap() { const mp = new Map(); if (!holidaysLoaded) return mp; groupEvents(holItems().filter(x => isEventT(x.h.type))).forEach(g => { const nm = holName(g.x.h.holiday); for (let d = new Date(g.x.d), n = 0; d <= g.end && n < 62; d.setDate(d.getDate() + 1), n++) { const k = ymd(d), a = mp.get(k) || []; if (!a.includes(nm)) a.push(nm); mp.set(k, a); } }); return mp; }
+  function tsBanner() {
+    const b = $("tsBan"); if (!b) return; if (!holidaysLoaded) { b.innerHTML = ""; return; }
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0); const m0 = t0.getFullYear() * 12 + t0.getMonth();
+    const items = holItems().filter(x => { const m = x.d.getFullYear() * 12 + x.d.getMonth(); return m >= m0 && m <= m0 + 1 && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")); });
+    const gs = groupEvents(items).filter(g => g.end >= t0).slice(0, 4);
+    b.innerHTML = gs.map(g => { const x = g.x, ev = isEventT(x.h.type), nm = holName(x.h.holiday), rng = g.end > x.d ? " - " + fmtDM(g.end) : ""; return `<span class="ts-bi${ev ? " ev" : ""}" data-tip="${esc(nm + " \u00B7 " + fmtDM(x.d) + rng)}"><b>${pad(x.d.getDate())}</b><i>${x.d.toLocaleDateString("en-US", { month: "short" })}</i><span>${esc(nm)}</span></span>`; }).join("");
+  }
   function tsHolMap() {
     const mp = new Map(); if (!holidaysLoaded) return mp;
     HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && /holiday/i.test(x.h.type) && !isEventT(x.h.type) && flagKey(x.h.location) === "VN").forEach(x => {
@@ -3783,18 +3797,19 @@
     if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
     if (!TS.loaded) { box.innerHTML = skel("rows", 10); return; }
     tsFltSync();
+    tsBanner();
     const rows = tsRows(), nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = ymd(new Date()), days = [];
     for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i); days.push({ d: ymd(d), n: i, w: "SMTWTFS"[d.getDay()], wk: d.getDay() === 0 || d.getDay() === 6, t: ymd(d) === today }); }
-    const hol = tsHolMap(), lv = tsLeaveMap(hol), tlv = {}; Object.keys(TS.team || {}).forEach(e => { tlv[e] = tsLeaveMap(hol, TS.team[e]); });
-    const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""}"${hol.has(x.d) ? ` data-tip="${esc(hol.get(x.d))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
+    const hol = tsHolMap(), evm = tsEvMap(), lv = tsLeaveMap(hol), tlv = {}; Object.keys(TS.team || {}).forEach(e => { tlv[e] = tsLeaveMap(hol, TS.team[e]); });
+    const head = days.map(x => `<th class="${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${hol.has(x.d) ? "hol" : ""} ${evm.has(x.d) ? "ev" : ""}"${hol.has(x.d) || evm.has(x.d) ? ` data-tip="${esc([hol.get(x.d)].concat(evm.get(x.d) || []).filter(Boolean).join(" | "))}" data-sm="1"` : ""}><small>${x.w}</small><b>${x.n}</b></th>`).join("");
     const cnt = days.map(() => 0);
     const gcnt = {}; rows.forEach(o => { gcnt[o.g] = (gcnt[o.g] || 0) + 1; }); let lastG = null;
     const body = rows.map(o => (o.g !== lastG ? (lastG = o.g, `<tr class="gh" style="--tc:${tsHex(o.g)}"><th colspan="2"><i class="tdot" style="background:${tsHex(o.g)}"></i>${esc(gn(o.g))}<small>${gcnt[o.g]}</small></th><td colspan="${nd}"></td></tr>`) : "") + `<tr class="${o.me ? "me" : ""}"><th class="nm" data-tip="${esc(o.r.name)}" data-sm="1"><div class="ts-nmi">${rav(o.r, 22).replace(/ data-tip="[^"]*"/, "")}<span class="t">${esc(o.r.account || o.r.name)}</span></div></th>${TS.view === "role" ? `<th class="rl" data-tip="${esc(gn(o.team))}" data-sm="1"><i class="tdot" style="background:${teamHex(o.team)};margin:0"></i></th>` : `<th class="rl" data-tip="${esc(isManaged(o.r) ? (o.r.title || roleLabel(o.r) || "") : (roleLabel(o.r) || ""))}" data-sm="1">${esc(isManaged(o.r) ? titleAbbr(o.r.title) || roleAbbr(o.r.role) : roleAbbr(o.r.role) || "-")}</th>`}${days.map((x, i) => {
       const k = tsKey(o.email, x.d), sv = tsShown(k), pend = TS.opt.has(k), L = sv ? null : ((o.me ? lv.get(x.d) : null) || (tlv[o.email] && tlv[o.email].get(x.d)) || null), v = sv || (L ? { status: L.status, note: "" } : null), H = hol.get(x.d);
       if (v && v.status === "Office") cnt[i]++;
       const mk = v ? (v.status === "Office" ? '<i class="bi bi-check-lg"></i>' : esc(v.status)) : (H ? '<i class="bi bi-stars cele"></i>' : "");
-      const tt = v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || "";
-      return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` data-tip="${esc(tt)}" data-sm="1"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
+      const E = evm.get(x.d), tt = [v && v.note ? v.note : L ? L.type + (L.pending ? " (pending approval)" : " (approved)") : H || ""].concat(E || []).filter(Boolean).join(" | ");
+      return `<td class="c ${x.wk ? "wk" : ""} ${x.t ? "today" : ""} ${H ? "hol" : ""} ${E ? "ev" : ""} ${v && v.note ? "has-note" : ""} ${pend || (L && L.pending) ? "pend" : ""}" data-k="${esc(k)}"${L ? ' data-lv="1"' : ""}${tt ? ` data-tip="${esc(tt)}" data-sm="1"` : ""}><span class="m ${v ? "st-" + esc(v.status) : H ? "hd" : ""}">${mk}</span></td>`; }).join("")}</tr>`).join("");
     const keepL = box.scrollLeft, keepT = box.scrollTop;
     box.innerHTML = `<table class="ts-tbl${TS.view === "role" ? " rolev" : ""}"><thead><tr><th class="nm">Associate (${rows.length})</th><th class="rl">${TS.view === "role" ? "" : "Role"}</th>${head}</tr></thead><tbody>${body || `<tr><td colspan="${nd + 2}" class="empty">No associates</td></tr>`}</tbody><tfoot><tr><th class="nm">In office</th><th class="rl"></th>${cnt.map(n => `<td>${n || ""}</td>`).join("")}</tr></tfoot></table>`;
     const sk = ymd(m);
