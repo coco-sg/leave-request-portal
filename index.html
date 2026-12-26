@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v256)</title>
+<title>Leave Request Portal (v257)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1054,6 +1054,9 @@
     #admBody .adm-t tr, #benBody .adm-t tr { background:var(--input); border-radius:14px; margin-bottom:10px; padding:8px 12px; } #admBody .adm-t td, #benBody .adm-t td { border:0; max-width:none; padding:4px 0; white-space:normal; } #admBody .adm-t td::before, #benBody .adm-t td::before { content:attr(data-label); display:block; font-size:11px; color:var(--muted); font-weight:700; margin-bottom:2px; }
     #admBody .adm-t td.adm-a::before, #benBody .adm-t td.adm-a::before { display:none; } #admBody .adm-t td.adm-a, #benBody .adm-t td.adm-a { text-align:left; display:flex; gap:8px; } #admBody .adm-t td .ctl, #benBody .adm-t td .ctl, #admBody .adm-t td .dd, #benBody .adm-t td .dd { width:100%; } #admBody .adm-t td textarea.ctl, #benBody .adm-t td textarea.ctl { height:64px; }
   }
+
+  @media (min-width: 901px) { #admBody .adm-t, #benBody .adm-t { table-layout:fixed; width:100%; } #admBody .adm-t td .ctl, #benBody .adm-t td .ctl, #admBody .adm-t td .dd, #benBody .adm-t td .dd { min-width:0 !important; width:100%; } #admBody .adm-t td, #admBody .adm-t th, #benBody .adm-t td, #benBody .adm-t th { overflow:hidden; text-overflow:ellipsis; overflow-wrap:anywhere; } #admBody .adm-t td .ddbtn, #benBody .adm-t td .ddbtn { min-width:0; width:100%; } .adm-t .adm-a { width:84px; } }
+  @media (min-width: 681px) and (max-width: 1000px) { .ben-grid { display:block !important; column-count:2; column-gap:16px; } .ben-grid > .ben-col { display:contents !important; } .ben-grid > .ben-col > *, .ben-grid > .ben-card, .ben-grid > button { break-inside:avoid; margin-bottom:16px; display:flex; } .ben-grid > .ben-col > button.ben-card { display:flex; flex-direction:column; } }
   .rec-btn.sm { margin-left:auto; flex:1 1 0; min-width:0; max-width:max-content; padding:5px 9px; font-size:10.5px; line-height:1.2; border-radius:12px; gap:6px; white-space:normal; text-align:left; justify-content:flex-start; } .rec-btn.sm span { min-width:0; } #recCard h4 { flex-wrap:nowrap; } #recCard h4 .ben-ic, #recCard h4 .rec-btn i, #recCard h4 .rec-sr { flex:none; } .rec-btn.sm .rec-sr { height:16px; }
   .pk-cards { grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)) !important; gap:6px !important; } .pk-card { padding:10px 6px !important; } .pk-ct { font-size:11px !important; } .pk-ca { font-size:11.5px !important; white-space:nowrap; } .pk-hov { font-size:10.5px !important; }
   #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:420px; } .tv-tw thead th { position:sticky; top:0; background:var(--pop); z-index:1; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
@@ -1471,7 +1474,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v256";
+  const APP_VERSION = "v257";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1871,7 +1874,7 @@
     const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
     body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
     { const hs = [...body.querySelectorAll(".adm-t thead th")].map(t => t.textContent.trim()); body.querySelectorAll(".adm-t tbody tr").forEach(tr => [...tr.children].forEach((td, k) => td.setAttribute("data-label", hs[k] || ""))); }
-    { const fx = body.querySelector(".adm-fix"); if (fx) body.style.setProperty("--fh", fx.offsetHeight + "px"); }
+    { const fx = body.querySelector(".adm-fix"); if (fx) body.style.setProperty("--fh", (fx.offsetHeight - 18) + "px"); }
     body.querySelectorAll(".adm-dd").forEach(el => { const o = JSON.parse(el.dataset.o || "[]"); makeDD(el.id, [{ v: "", n: "-", i: "bi-dash-lg" }].concat(o.map(x => ({ v: x, n: esc(x), i: ICO[x] || "bi-tag" }))), el.dataset.v || ""); });
   }
   function admReload(c) { try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
