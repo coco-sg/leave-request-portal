@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v260)</title>
+<title>Leave Request Portal (v261)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1066,7 +1066,8 @@
   .rf-sum { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; } .rf-sum > div { background:var(--input); border-radius:12px; padding:8px 10px; text-align:center; } .rf-sum span { display:block; font-size:11px; color:var(--muted); font-weight:700; } .rf-sum b { font-size:20px; }
   .rf-wrap { overflow:auto; } .rf-t { width:100%; border-collapse:collapse; font-size:12.5px; } .rf-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; } .rf-t td { padding:6px 8px; vertical-align:middle; } .rf-t .nw { white-space:nowrap; }
   .rf-b { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--input); white-space:nowrap; } .rf-b.ok { color:#14b8a6; } .rf-b.wt { color:#f59e0b; } .rf-b.bad { color:#ef4444; }
-  .hfilt { flex-wrap:nowrap; white-space:nowrap; } #hRangeText { max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } #hCount { white-space:nowrap; }
+  .card-head-inline:has(.hfilt) { flex-wrap:nowrap; align-items:center; } .card-head-inline:has(.hfilt) .title-block { min-width:0; flex:1 1 auto; } .card-head-inline:has(.hfilt) .title-text { min-width:0; } .card-head-inline:has(.hfilt) .title-text .note { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .card-head-inline:has(.hfilt) .hfilt { flex:none; margin-left:auto; gap:6px; }
+  .hfilt { flex-wrap:nowrap; white-space:nowrap; } #hRangeText { max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } #hCount { white-space:nowrap; }
   .rec-btn.sm { margin-left:auto; flex:1 1 0; min-width:0; max-width:max-content; padding:5px 9px; font-size:10.5px; line-height:1.2; border-radius:12px; gap:6px; white-space:normal; text-align:left; justify-content:flex-start; } .rec-btn.sm span { min-width:0; } #recCard h4 { flex-wrap:nowrap; } #recCard h4 .ben-ic, #recCard h4 .rec-btn i, #recCard h4 .rec-sr { flex:none; } .rec-btn.sm .rec-sr { height:16px; }
   .pk-cards { grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)) !important; gap:6px !important; } .pk-card { padding:10px 6px !important; } .pk-ct { font-size:11px !important; } .pk-ca { font-size:11.5px !important; white-space:nowrap; } .pk-hov { font-size:10.5px !important; }
   #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:420px; } .tv-tw thead th { position:sticky; top:0; background:var(--pop); z-index:1; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
@@ -1484,7 +1485,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v260";
+  const APP_VERSION = "v261";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
