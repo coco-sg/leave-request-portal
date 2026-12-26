@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v264)</title>
+<title>Leave Request Portal (v265)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1070,6 +1070,7 @@
   .p-create #note { flex:none !important; height:132px; } .p-create .actions { margin-top:auto; }
   .rec-btn { padding:6px 12px !important; font-size:12.5px !important; } .rec-bonus { border:0 !important; }
   @media (min-width:901px) { #benBody .adm-t.t-referrals { table-layout:auto; min-width:1280px; } .adm-t.t-referrals th:nth-child(1) { min-width:190px; } .adm-t.t-referrals th:nth-child(2) { min-width:170px; } .adm-t.t-referrals th:nth-child(3) { min-width:200px; } .adm-t.t-referrals th:nth-child(4), .adm-t.t-referrals th:nth-child(5) { min-width:150px; } .adm-t.t-referrals th:nth-child(6), .adm-t.t-referrals th:nth-child(7) { min-width:130px; } .adm-t.t-referrals th:nth-child(8) { min-width:130px; } #benModal.pane-edit:has(.t-referrals) .modal-box { width:min(1400px, 100vw) !important; } #benModal:has(.t-referrals) .modal-body { overflow-x:auto; } }
+  .ddq-w { position:sticky; top:0; z-index:2; background:var(--pop); padding:2px 0 6px; } .ddq { width:100%; height:30px; border:0; border-radius:10px; padding:0 10px; background:var(--input); color:var(--text); font:inherit; font-size:12.5px; outline:none; }
   .rf-sum { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; } .rf-sum > div { background:var(--input); border-radius:12px; padding:8px 10px; text-align:center; } .rf-sum span { display:block; font-size:11px; color:var(--muted); font-weight:700; } .rf-sum b { font-size:20px; }
   .rf-wrap { overflow:auto; } .rf-t { width:100%; border-collapse:collapse; font-size:12.5px; } .rf-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; } .rf-t td { padding:6px 8px; vertical-align:middle; } .rf-t .nw { white-space:nowrap; }
   .rf-b { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--input); white-space:nowrap; } .rf-b.ok { color:#14b8a6; } .rf-b.wt { color:#f59e0b; } .rf-b.bad { color:#ef4444; }
@@ -1492,7 +1493,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v264";
+  const APP_VERSION = "v265";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1679,11 +1680,12 @@
     function paint() {
       const t = items.find(x => x.v === val) || items[0];
       { const bi = btn.querySelector("i"); bi.className = "bi " + t.i; bi.style.color = t.col || ""; bi.style.display = t.h ? "none" : ""; } { const dl = btn.querySelector(".ddl"); if (t.h) dl.innerHTML = t.h; else dl.textContent = lab(t); }
-      menu.innerHTML = items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}">${x.h ? "" : `<i class="bi ${x.i}"${x.col ? ` style="color:${x.col}"` : ""}></i>`}${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.h || x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
+      menu.innerHTML = (items.length > 8 ? '<div class="ddq-w"><input class="ddq" type="text" placeholder="Search..." autocomplete="off"></div>' : "") + items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}">${x.h ? "" : `<i class="bi ${x.i}"${x.col ? ` style="color:${x.col}"` : ""}></i>`}${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.h || x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
     }
     Object.defineProperty(el, "value", { configurable: true, get: () => val, set: v => { val = v; paint(); } });
     const close = () => { menu.classList.remove("show"); btn.classList.remove("open"); };
-    btn.onclick = () => { const o = menu.classList.contains("show"); document.querySelectorAll(".ddm.show").forEach(m => m.classList.remove("show")); document.querySelectorAll(".ddbtn.open").forEach(b => b.classList.remove("open")); if (!o) { menu.classList.add("show"); btn.classList.add("open"); if (el.classList.contains("adm-in")) { const r = btn.getBoundingClientRect(), w = Math.max(r.width, 220), up = innerHeight - r.bottom < 240 && r.top > innerHeight - r.bottom; menu.style.cssText = `position:fixed;z-index:9000;left:${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px;width:${w}px;right:auto;max-height:${Math.max(120, Math.min(280, (up ? r.top : innerHeight - r.bottom) - 14))}px;overflow-y:auto;` + (up ? `bottom:${innerHeight - r.top + 4}px;top:auto;` : `top:${r.bottom + 4}px;`); } } };
+    btn.onclick = () => { const o = menu.classList.contains("show"); document.querySelectorAll(".ddm.show").forEach(m => m.classList.remove("show")); document.querySelectorAll(".ddbtn.open").forEach(b => b.classList.remove("open")); if (!o) { menu.classList.add("show"); btn.classList.add("open"); { const q = menu.querySelector(".ddq"); if (q) { q.value = ""; menu.querySelectorAll(".ddi").forEach(d => { d.style.display = ""; }); setTimeout(() => q.focus(), 30); } } if (el.classList.contains("adm-in")) { const r = btn.getBoundingClientRect(), w = Math.max(r.width, 220), up = innerHeight - r.bottom < 240 && r.top > innerHeight - r.bottom; menu.style.cssText = `position:fixed;z-index:9000;left:${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px;width:${w}px;right:auto;max-height:${Math.max(120, Math.min(280, (up ? r.top : innerHeight - r.bottom) - 14))}px;overflow-y:auto;` + (up ? `bottom:${innerHeight - r.top + 4}px;top:auto;` : `top:${r.bottom + 4}px;`); } } };
+    menu.oninput = e => { if (!e.target.classList.contains("ddq")) return; const q = e.target.value.trim().toLowerCase(); menu.querySelectorAll(".ddi").forEach(d => { d.style.display = !q || d.textContent.toLowerCase().includes(q) ? "" : "none"; }); };
     menu.onclick = e => { const it = e.target.closest(".ddi"); if (!it) return; val = it.dataset.v; paint(); close(); el.dispatchEvent(new Event("change")); };
     document.addEventListener("click", e => { if (!e.composedPath().includes(el)) close(); });
     paint();
