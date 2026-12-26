@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v270)</title>
+<title>Leave Request Portal (v271)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1090,9 +1090,9 @@
   .inv-cp { border:0; background:transparent; color:var(--muted); cursor:pointer; padding:0 2px; font-size:13px; } .inv-cp:hover { color:var(--accent); }
   .tl-d i.on { background:var(--accent) !important; color:#111 !important; border-color:transparent !important; }
   .pk-cards:not(.ins-tiles) { grid-template-columns:repeat(auto-fill, minmax(max(96px, calc((100% - 16px) / 3)), 1fr)) !important; }
-  .tl::before { display:none !important; } .tl-n::after { content:""; position:absolute; left:-14px; top:18px; bottom:-4px; width:0; border-left:2px dashed color-mix(in srgb, #22c55e 45%, transparent); } .tl-n:last-child::after { display:none; } .tl-n.past::after { border-left:2px solid #22c55e; }
-  .tl-dot { border-color:#22c55e !important; background:var(--pop) !important; box-shadow:none !important; } .tl-n.past .tl-dot { background:#22c55e !important; } .tl-n.now .tl-dot { background:#22c55e !important; box-shadow:0 0 0 4px color-mix(in srgb, #22c55e 28%, transparent) !important; } .tl-n.up .tl-dot, .tl-n.adh .tl-dot { border-style:solid; opacity:.55; }
-  .tl-n.past .tl-d i, .tl-n.up .tl-d i { opacity:.5; } .tl-n.past .ms-its, .tl-n.up .ms-its { opacity:.55; } .tl-n.now .tl-d i { border-color:#22c55e; } .tl-d .nw { background:#22c55e !important; } .tl-d i.on { background:var(--accent) !important; opacity:1 !important; }
+  .tl::before { display:none !important; } .tl-n::after { content:""; position:absolute; left:-14px; top:18px; bottom:-4px; width:0; border-left:2px dashed color-mix(in srgb, #14b8a6 45%, transparent); } .tl-n:last-child::after { display:none; } .tl-n.past::after { border-left:2px solid #14b8a6; }
+  .tl-dot { border-color:#14b8a6 !important; background:var(--pop) !important; box-shadow:none !important; } .tl-n.past .tl-dot { background:#14b8a6 !important; } .tl-n.now .tl-dot { background:#14b8a6 !important; box-shadow:0 0 0 4px color-mix(in srgb, #14b8a6 28%, transparent) !important; } .tl-n.up .tl-dot, .tl-n.adh .tl-dot { border-style:solid; opacity:.55; }
+  .tl-n.past .tl-d i, .tl-n.up .tl-d i { opacity:.5; } .tl-n.past .ms-its, .tl-n.up .ms-its { opacity:.55; } .tl-n.now .tl-d i { border-color:#14b8a6; } .tl-d .nw { background:#14b8a6 !important; } .tl-d i.on { background:var(--accent) !important; opacity:1 !important; }
   .ct-l { grid-template-columns:minmax(150px, max-content) minmax(0, 1fr) !important; } .ct-l > span:first-child { white-space:nowrap; }
   #resRefresh .bt { } @media (max-width:640px) { #resRefresh .bt, .ov-lnk .bt { display:none; } #resRefresh, .ov-lnk { padding-left:11px; padding-right:11px; } }
   .res-head .ov-grp { display:inline-flex; gap:8px; align-items:center; flex-wrap:nowrap; } .ov-lnk { text-decoration:none; display:inline-flex; align-items:center; gap:6px; } .ov-lnk[hidden] { display:none !important; } .ov-lnk i { color:var(--accent); }
@@ -1102,6 +1102,10 @@
   .ov-ic { width:16px; height:16px; object-fit:contain; } .ov-lnk:has(img.ov-ic[src]) .ov-fb, .ov-ic:not([src]) { display:none; }
   .wp-i { position:absolute; top:0; right:0; width:30px; height:30px; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; font-size:17px; display:grid; place-items:center; } .wp-i:hover { color:var(--accent); }
   .wp-h { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; font-weight:800; font-size:16px; margin:18px 0 6px; } .wp-h .wp-ic { width:44px; height:44px; } .wp-r { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); font-size:14px; } .wp-r .wp-ic { width:26px; height:26px; flex:none; object-fit:contain; } .wp-fb { color:var(--accent); font-size:20px; flex:none; } .wp-n { text-align:center; font-style:italic; color:var(--muted); margin-top:16px; font-size:13px; }
+  .wp-i { top:12px !important; right:12px !important; } .big-tip { max-width:min(420px, 88vw) !important; text-align:left; }
+  #wpModal .modal-hd { justify-content:center; position:relative; } #wpModal .modal-hd h3 { margin:0 auto; } #wpModal .modal-hd > div { position:static; } #wpModal #closeWP { position:absolute; right:14px; top:50%; transform:translateY(-50%); } #wpModal #wpLang { position:absolute; left:14px; top:50%; transform:translateY(-50%); }
+  .wp-r { padding:4px 0 !important; font-size:13.5px !important; gap:10px; line-height:1.35; } .wp-r .wp-ic { width:24px !important; height:24px !important; } .wp-h { margin:14px 0 4px !important; font-size:15.5px !important; } .wp-h .wp-ic { width:40px !important; height:40px !important; }
+  .ed-b { font-size:15px !important; padding:4px 8px !important; } .ed-b i { font-size:15px; }
   .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
@@ -1214,8 +1218,8 @@
     <div class="ben-nav" id="lvNav"><button type="button" data-go="secBal"><i class="bi bi-wallet2"></i><span>Balance</span></button><button type="button" data-go="secCreate"><i class="bi bi-plus-circle-fill"></i><span>Create</span></button><button type="button" data-go="secHist"><i class="bi bi-calendar-week"></i><span>History</span></button><button type="button" data-go="secReq"><i class="bi bi-list-check"></i><span>Requests</span></button></div>
     <div class="grid">
             <section class="glass panel p-up" id="upc" hidden></section>
-            <section class="glass panel p-bal" id="secBal">
-        <div class="card-head" style="position:relative">
+            <section class="glass panel p-bal" id="secBal" style="position:relative">
+        <div class="card-head">
           <div class="title-block">
             <img data-ico="balance" class="ico" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
@@ -1519,7 +1523,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v270";
+  const APP_VERSION = "v271";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2210,10 +2214,12 @@
     const box = $("wpBody"); if (!box) return; $("wpLang").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.l === polLang)); { const e = $("wpEd"); if (e) e.innerHTML = edB("policies_note"); }
     if (!policiesLoaded) { box.innerHTML = polErr ? '<div class="empty">Something went wrong.</div>' : skel("lines", 6); return; }
     const ns = POLICY_NOTES.filter(n => String(n.section).toLowerCase() === "working").sort((a, b) => a.sort - b.sort);
-    const ic = (u, fb) => safeUrl(u) ? `<img class="wp-ic" alt="" src="${esc(safeUrl(u))}" onerror="this.style.display='none'">` : fb;
+    const ic = (u, fb) => { const v = /^https:\/\//i.test(String(u || "")) ? safeUrl(u) : (u ? icoSrc(String(u).trim()) : ""); return v ? `<img class="wp-ic" alt="" src="${esc(v)}" onerror="this.style.display='none'">` : fb; };
     box.innerHTML = ns.length ? ns.map(n => { const t = String(n.type || "").toLowerCase(); if (t === "wp_head") return `<div class="wp-h">${ic(n.icon, "")}<span>${esc(en(n.titleEn, n.titleVi))}</span></div>`; if (t === "wp_note") return `<div class="wp-n">${fmtMultiline(en(n.textEn, n.textVi))}</div>`; const tx = en(n.textEn, n.textVi), l = safeUrl(n.url); return `<div class="wp-r">${ic(n.icon, '<i class="bi bi-check2-circle wp-fb"></i>')}<span>${l ? `<a class="lk" href="${esc(l)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(tx)}</a>` : fmtMultiline(tx)}</span></div>`; }).join("") : '<div class="empty">No working policies yet</div>';
   }
   async function openWP() { $("wpModal").classList.add("show"); renderWP(); try { await loadPolicies(false); } catch (e) { errNote("wp", e); } renderWP(); }
+  const wpPlain = () => POLICY_NOTES.filter(n => String(n.section).toLowerCase() === "working").sort((a, b) => a.sort - b.sort).map(n => { const t = String(n.type || "").toLowerCase(), x = en(n.titleEn, n.titleVi) || en(n.textEn, n.textVi); return t === "wp_head" ? "\n" + x.toUpperCase() : t === "wp_note" ? "\n" + x : "\u2022 " + x; }).join("\n").trim();
+  document.addEventListener("mouseover", e => { const b = e.target.closest && e.target.closest("#openWP"); if (!b || b.dataset.busy) return; if (policiesLoaded) { b.dataset.big = wpPlain(); return; } b.dataset.busy = "1"; loadPolicies(false).then(() => { b.dataset.big = wpPlain(); delete b.dataset.busy; if (b.matches(":hover")) bigTip(b); }).catch(() => { delete b.dataset.busy; }); }, true);
   $("openWP").onclick = openWP; $("closeWP").onclick = () => $("wpModal").classList.remove("show"); $("wpModal").onclick = e => { if (e.target === $("wpModal")) $("wpModal").classList.remove("show"); };
   $("wpLang").onclick = e => { const b = e.target.closest("button[data-l]"); if (!b) return; polLang = b.dataset.l; renderWP(); if ($("policyModal").classList.contains("show")) renderPoliciesModal(); };
   $("openPolicies").onclick = () => openPolicies(false);
