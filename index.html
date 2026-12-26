@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v247)</title>
+<title>Leave Request Portal (v248)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1003,9 +1003,9 @@
   /* v226 cards */
   .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
   .tv-ok, .tv-ap { color:#14b8a6 !important; } .tv-rj { color:#ef4444 !important; } .tv-wt { color:#f59e0b !important; } .tv-no { color:var(--muted) !important; } .tv-bar { display:flex; gap:8px; align-items:center; } .tv-bar .btn.ico { width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
-  #travelModal .tv-box { width:min(600px, 100vw) !important; } #travelModal.tv-wide .tv-box { width:min(900px, 100vw) !important; }
+  #travelModal .tv-box { width:min(760px, 100vw) !important; }
   .tv-trips { display:grid; grid-template-columns:1fr; gap:0; } #tvBody { gap:8px !important; }
-  .tv-tbl .vc, .tv-tbl .vs { display:none; } .tv-tbl .tv-cnt { margin:0; } .tv-tbl .tv-visa2 { padding:8px 12px !important; gap:6px; } .tv-tw { max-height:34vh; } .tv-t { font-size:12px; } .tv-t th, .tv-t td { padding:4px 8px; } .tv-nev .tv-chips { gap:4px; } .tv-nev .tv-chip { font-size:11.5px; }
+  .tv-tbl .vc, .tv-tbl .vs { display:none; } .tv-tbl .tv-cnt { margin:0; } .tv-tbl .tv-visa2 { padding:8px 12px !important; gap:6px; } .tv-t { font-size:12px; } .tv-t th, .tv-t td { padding:4px 8px; } .tv-nev .tv-chips { gap:4px; } .tv-nev .tv-chip { font-size:11.5px; }
   .ms-sub { font-size:13px; color:var(--muted); margin:0 0 10px; line-height:1.4; } .ms-h { font-size:15px !important; }
   .tl { position:relative; padding-left:20px; display:flex; flex-direction:column; } .tl::before { content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--border); border-radius:2px; }
   .tl-n { position:relative; padding:0 0 14px; display:grid; grid-template-columns:104px minmax(0, 1fr); gap:10px; align-items:start; } .tl-n:last-child { padding-bottom:0; }
@@ -1014,16 +1014,26 @@
   .ms-ic { width:16px; height:16px; object-fit:contain; flex:none; }
   .new-b { margin-left:6px; font-size:10px; font-weight:900; letter-spacing:.04em; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; vertical-align:middle; }
   .ed-b { margin-left:8px; font-size:11px; color:var(--text); cursor:pointer; padding:2px 6px; border-radius:8px; opacity:.3; transition:opacity .15s; } .ed-b:hover { color:var(--text); opacity:.95; background:var(--glass); }
+  .ben-card h4 .ed-b, .ben-card h4 .ed-b i { color:var(--text); } .ben-card h4 .ed-b { background:transparent; } .ben-card h4 .ed-b:hover { background:var(--glass); }
   #benModal .ed-b { color:var(--muted); opacity:.28; transition:opacity .15s, color .15s; } #benModal .ed-b:hover { color:var(--accent); opacity:1; background:var(--glass); }
   .ts-ex-ic { width:18px; height:18px; object-fit:contain; }
   .pk-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; margin:6px 0; }
   .pk-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:12px 8px; border-radius:14px; background:var(--input); border:1px solid var(--border); overflow:hidden; outline:none; }
   .pk-ci img { width:48px; height:48px; object-fit:contain; } .pk-ct { font-size:12.5px; font-weight:700; line-height:1.25; } .pk-ca { font-size:13px; font-weight:800; color:var(--accent); }
   .pk-hov { position:absolute; inset:0; padding:8px; background:color-mix(in srgb, var(--pop) 94%, transparent); font-size:11.5px; line-height:1.35; display:flex; flex-direction:column; justify-content:center; gap:3px; opacity:0; transition:opacity .15s; overflow:auto; } .pk-card:hover .pk-hov, .pk-card:focus .pk-hov { opacity:1; }
-  #travelModal .modal-box { max-height:68vh; display:flex; flex-direction:column; } #travelModal .modal-body { overflow:auto; flex:1; min-height:0; } #travelModal .tv-trip { padding:5px 0; } #travelModal .tv-tw { max-height:24vh; }
+  #travelModal .tv-trip { padding:5px 0; }
   .icas-d { display:flex; flex-direction:column; gap:5px; font-size:11.5px; line-height:1.4; color:var(--muted); width:100%; } .icas-d a { color:var(--text); font-weight:700; text-decoration:none; } .icas-d .cd { color:var(--text); font-weight:800; } .icas-d .icas-img { width:100%; height:auto; max-width:100%; max-height:none; border-radius:10px; }
   .adm-t td .ctl { min-width:90px; padding:4px 6px; font-size:12px; height:auto; } .adm-t td textarea.ctl { min-width:170px; } .adm-t td .dd { min-width:100px; } .adm-t td .ddbtn { padding:4px 8px; font-size:12px; height:auto; } .adm-t tr.ed td { background:color-mix(in srgb, var(--accent) 9%, transparent); vertical-align:middle; }
-  .rec-btn.sm { margin-left:auto; padding:4px 10px; font-size:12px; border-radius:999px; gap:6px; white-space:nowrap; } .rec-btn.sm .rec-sr { height:16px; }
+
+  .tv-form { border:1px solid var(--border); background:var(--input); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:10px; } .tv-form h5 { margin:0; font-size:13px; font-weight:800; } .tf-g { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; } .tf-g label { display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--muted); font-weight:700; } .tf-g label.ck { flex-direction:row; align-items:center; gap:8px; align-self:end; padding-bottom:8px; color:var(--text); } .tf-a { display:flex; gap:8px; justify-content:flex-end; } .tf-a .btn.danger { margin-right:auto; }
+  .tv-t tr.tv-yh td { background:color-mix(in srgb, var(--accent) 12%, transparent); font-weight:800; font-size:12.5px; border-top:0; } .tv-t tr.tv-yh small { color:var(--muted); font-weight:600; margin-left:6px; }
+  .icas-top { display:flex; align-items:center; } .icas-logo { max-height:26px !important; max-width:110px !important; } .icas-mid { font-size:15px !important; font-weight:800 !important; } .icas-mid .icas-pi { color:var(--accent); } .icas-tag { display:inline-block; align-self:flex-start; font-size:11px !important; font-weight:800 !important; padding:2px 10px; border-radius:999px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); }
+  .icas-d .icas-img { max-width:230px; align-self:center; cursor:zoom-in; margin-top:4px; }
+  .inv-wrap { display:flex; gap:12px; align-items:flex-start; } .inv-l { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; } .inv-q { flex:none; width:96px; display:flex; flex-direction:column; align-items:center; gap:4px; border:0; background:transparent; padding:0; color:var(--muted); cursor:zoom-in; font:inherit; } .inv-q img { width:96px; height:96px; object-fit:contain; background:#fff; border-radius:10px; padding:4px; box-sizing:border-box; } .inv-q span { font-size:10.5px; font-weight:700; } .inv-q:hover { color:var(--accent); }
+  #zoomModal { z-index:3500; } #zoomModal .zm-box { width:min(92vw, 560px); max-height:92vh; background:var(--card, #1b1f27); border-radius:18px; padding:14px; display:flex; flex-direction:column; align-items:center; gap:8px; position:relative; box-shadow:0 18px 50px rgba(0,0,0,.4); } #zoomModal img { width:100%; max-height:76vh; object-fit:contain; background:#fff; border-radius:12px; } #zoomModal .zm-cap { font-size:12px; color:var(--muted); font-weight:700; } #zoomModal .zm-x { position:absolute; top:8px; right:8px; z-index:1; }
+  @media (max-width: 560px) { .inv-wrap { flex-wrap:wrap; } .inv-q { width:84px; } .inv-q img { width:84px; height:84px; } #zoomModal .zm-box { width:96vw; padding:10px; } }
+  .pdf-hd a { margin-left:auto; margin-right:8px; font-size:12px; font-weight:700; color:var(--muted); text-decoration:none; white-space:nowrap; } .pdf-hd a:hover { color:var(--accent); }
+  .rec-btn.sm { margin-left:auto; padding:4px 10px; font-size:12px; border-radius:999px; gap:6px; white-space:nowrap; flex:none; width:auto; max-width:none; overflow:visible; text-overflow:clip; } #recCard h4 { flex-wrap:wrap; row-gap:6px; } .rec-btn.sm .rec-sr { height:16px; }
   .pk-cards { grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)) !important; gap:6px !important; } .pk-card { padding:10px 6px !important; } .pk-ct { font-size:11px !important; } .pk-ca { font-size:11.5px !important; white-space:nowrap; } .pk-hov { font-size:10.5px !important; }
   #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:46vh; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
   .tv-nev h5 { margin:6px 0; font-size:13px; font-weight:800; } .tv-nev h5 small { font-weight:600; color:var(--muted); margin-left:6px; } .tv-yr { margin-left:6px; font-size:11px; color:var(--accent); }
@@ -1373,9 +1383,11 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true"><div class="zm-box"><button type="button" class="modal-close zm-x" id="closeZoom" aria-label="Close"><i class="bi bi-x-lg"></i></button><img id="zoomImg" alt=""><div class="zm-cap">Click anywhere to close</div></div></div>
+
 <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" style="z-index:3000">
-  <div class="modal-box" style="width:min(920px,100vw);height:88vh;display:flex;flex-direction:column">
-    <div class="modal-hd"><h3><i class="bi bi-file-earmark-pdf" style="margin-right:8px"></i><span id="pdfTitle">Document</span></h3><button type="button" class="modal-close" id="closePdf" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+  <div class="modal-box" style="width:min(1200px,100vw);height:94vh;max-height:94vh;display:flex;flex-direction:column">
+    <div class="modal-hd pdf-hd"><h3><i class="bi bi-file-earmark-pdf" style="margin-right:8px"></i><span id="pdfTitle">Document</span></h3><a id="pdfOpen" href="#" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i> Open in new tab</a><button type="button" class="modal-close" id="closePdf" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
     <div class="modal-body" style="padding:0;flex:1;min-height:0;position:relative"><div id="pdfWait" class="empty" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">Loading...</div><iframe id="pdfFrame" title="Document" style="width:100%;height:100%;border:0;position:relative"></iframe></div>
   </div>
 </div>
@@ -1397,6 +1409,7 @@
     </div>
     <div class="modal-body">
       <div class="tv-bar"><div class="res-search" style="flex:1;min-width:0"><i class="bi bi-search"></i><input class="ctl" id="tvSearch" type="search" placeholder="Search name, email or trip" autocomplete="off"></div><div id="tvTools" class="tv-view"></div></div>
+      <div id="tvForm"></div>
       <div id="tvBody" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
   </div>
@@ -1437,7 +1450,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v247";
+  const APP_VERSION = "v248";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1711,7 +1724,8 @@
     const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span></span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
     const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.phone, INV.email].filter(Boolean).join("\n") : "";
-    const inv = wait ? skel("lines", 3) : !INV ? "" : `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV.name || "")}</span></div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}<div class="inv-r">${it("bi-telephone-fill", INV.phone)}${it("bi-envelope-fill", INV.email)}</div>`;
+    const qr = icoSrc("invoice_qr"), invL = wait ? skel("lines", 3) : !INV ? "" : `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV.name || "")}</span></div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}${row("bi-telephone-fill", INV.phone)}${row("bi-envelope-fill", INV.email)}`;
+    const inv = wait || !INV ? invL : `<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>`;
     return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>' : ""}</h4>${inv}</div>`;
   }
   function recHtml() {
@@ -1737,11 +1751,11 @@
   function icasHtml() {
     return `<div class="ben-card static icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}</div>
       <div class="icas-mid"><span class="icas-pi"><i class="bi bi-headset"></i></span><span>Personal Assistance Service</span></div>
-      <div class="icas-tag">Call. Anytime. Whatever the reason</div>
+      <span class="icas-tag">Call. Anytime. Whatever the reason</span>
       <div class="icas-d"><div>Your Employee Assistance Programme helpline is available 24 hours a day, 365 days a year.</div>
         <div><i class="bi bi-telephone-fill"></i> <a href="tel:18001798">1800.1798</a> &middot; <a href="tel:+84903079805">+84.903.079.805</a></div>
         <div>Website: <a href="https://app.icas.health" target="_blank" rel="noopener noreferrer">app.icas.health</a> &middot; Company code: <span class="cd">CES</span></div>
-        ${icoImg("icas_pas", "icas-img", "")}</div></div>`;
+        ${icoImg("icas_pas", "icas-img", "").replace("<img ", '<img data-zoom="1" title="Click to zoom" ')}</div></div>`;
   }
   function icasClose() { const p = $("icasPop"); if (p) p.remove(); }
   function icasOpen(anchor) {
@@ -1773,17 +1787,19 @@
   let pdfUrl = "";
   function pdfClose() { $("pdfModal").classList.remove("show"); $("pdfFrame").src = "about:blank"; if (pdfUrl) { URL.revokeObjectURL(pdfUrl); pdfUrl = ""; } }
   async function pdfView(url, title) {
-    $("pdfTitle").textContent = title || "Document"; $("pdfWait").style.display = "flex"; $("pdfFrame").src = "about:blank"; $("pdfModal").classList.add("show");
+    $("pdfTitle").textContent = title || "Document"; $("pdfOpen").href = url; $("pdfWait").style.display = "flex"; $("pdfFrame").src = "about:blank"; $("pdfModal").classList.add("show");
     try {
       const t = await getToken(), id = "u!" + btoa(url).replace(/=+$/, "").replace(/\//g, "_").replace(/\+/g, "-");
       const r = await fetch("https://graph.microsoft.com/v1.0/shares/" + id + "/driveItem/content", { headers: { Authorization: "Bearer " + t } });
       if (!r.ok) throw new Error("pdf " + r.status);
       pdfUrl = URL.createObjectURL(new Blob([await r.blob()], { type: "application/pdf" })); $("pdfFrame").src = pdfUrl; $("pdfWait").style.display = "none";
-    } catch (e) { pdfClose(); window.open(url, "_blank", "noopener"); }
+    } catch (e) { $("pdfFrame").src = url; $("pdfWait").style.display = "none"; }
   }
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("a.ct-btn"); if (a && /\/:b:\/|\.pdf(\?|$)/i.test(a.getAttribute("href") || "")) { e.preventDefault(); pdfView(a.href, (a.textContent || "").trim() || "Contract"); return; }
     if (e.target.closest("#closePdf") || e.target === $("pdfModal")) pdfClose();
+    const zq = e.target.closest && e.target.closest("[data-zoom]"); if (zq) { const im = zq.tagName === "IMG" ? zq : zq.querySelector("img"); if (im) { $("zoomImg").src = im.src; $("zoomModal").classList.add("show"); } return; }
+    if ($("zoomModal").classList.contains("show") && (e.target.closest("#zoomModal"))) { $("zoomModal").classList.remove("show"); return; }
   });
   const edB = id => isAdminUser() ? `<span class="ed-b" role="button" tabindex="0" data-ed="${id}" data-tip="Edit data"><i class="bi bi-pencil-fill"></i></span>` : "";
   document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; admOpen(); }, true);
@@ -1822,19 +1838,20 @@
     body.querySelectorAll(".adm-dd").forEach(el => { const o = JSON.parse(el.dataset.o || "[]"); makeDD(el.id, [{ v: "", n: "-", i: "bi-dash-lg" }].concat(o.map(x => ({ v: x, n: esc(x), i: ICO[x] || "bi-tag" }))), el.dataset.v || ""); });
   }
   function admReload(c) { try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
+  const admBusy = () => { if (AM.host) { const b = $("tvfSave"); if (b) b.disabled = AM.busy; } else admRender(); };
   async function admSave() {
     if (!isAdminUser() || AM.busy) return; const c = admCfg(), f = {}; let bad = "";
-    document.querySelectorAll("#admBody .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
+    document.querySelectorAll("#" + (AM.host || "admBody") + " .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
       if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
     if (c.p) { if (!f["@" + c.p]) bad = c.t; } else if (!f.Title) bad = c.t; if (bad) { toast("Please fill in: " + bad, false); return; }
-    AM.busy = true; admRender();
+    AM.busy = true; admBusy();
     try {
       const l = await spListN(c.key, c.id);
       if (c.p) { f[c.p + "LookupId"] = await resUserId(l.sid, f["@" + c.p]); delete f["@" + c.p]; }
       if (AM.edit.id) { const out = {}; Object.keys(f).forEach(k => { out[k] = f[k]; }); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out); }
       else { const out = {}; Object.keys(f).forEach(k => { if (f[k] !== null) out[k] = f[k]; }); await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: out }); }
-      AM.busy = false; toast("Saved", true); admReload(c); await admLoad();
-    } catch (e) { AM.busy = false; errNote("adm save", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); admRender(); }
+      AM.busy = false; toast("Saved", true); admReload(c); if (AM.host) { tvFormClose(); return; } await admLoad();
+    } catch (e) { AM.busy = false; errNote("adm save", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); admBusy(); }
   }
   async function admSaveAll() {
     if (!isAdminUser() || AM.busy) return; const c = admCfg(); let n = 0;
@@ -1856,10 +1873,10 @@
   }
   async function admDelete(id) {
     if (!isAdminUser()) return; const c = admCfg();
-    try { const l = await spListN(c.key, c.id); await tsG("DELETE", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id); toast("Deleted", true); admReload(c); await admLoad(); }
-    catch (e) { errNote("adm del", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); AM.del = null; admRender(); }
+    try { const l = await spListN(c.key, c.id); await tsG("DELETE", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id); toast("Deleted", true); admReload(c); if (AM.host) { tvFormClose(); return; } await admLoad(); }
+    catch (e) { errNote("adm del", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); AM.del = null; if (!AM.host) admRender(); }
   }
-  function admOpen() { if (!isAdminUser()) return; AM.l = AM.l || ADM_LISTS[0].id; $("admModal").classList.add("show"); admLoad(); }
+  function admOpen() { if (!isAdminUser()) return; AM.host = null; AM.l = AM.l || ADM_LISTS[0].id; $("admModal").classList.add("show"); admLoad(); }
   document.addEventListener("click", e => {
     if (e.target.closest("#admManage")) { admOpen(); return; }
     if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); try { if ($("travelModal").classList.contains("show")) renderTravel(); } catch (_) {} return; }
@@ -3901,7 +3918,7 @@
   }
   let trvSel = null, trvPg = null;
   function renderTravel() {
-    { const tt = $("tvTools"); if (tt && !isAdminUser()) { tt.innerHTML = ""; $("tvBody").classList.remove("tv-tbl"); $("travelModal").classList.remove("tv-wide"); } }
+    { const tt = $("tvTools"); if (tt && !isAdminUser()) { tt.innerHTML = ""; $("tvBody").classList.remove("tv-tbl"); } }
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
     if (!trvLoaded) { body.innerHTML = trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 4); return; }
     const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
@@ -3928,16 +3945,17 @@
     if (isAdminUser()) {
       const vw = `<button type="button" class="btn ico${trvView === "card" ? " primary" : ""}" data-vw="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-fill"></i></button><button type="button" class="btn ico${trvView === "table" ? " primary" : ""}" data-vw="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button><button type="button" class="btn ico" data-tadd="1" data-tip="Add" aria-label="Add"><i class="bi bi-plus-lg"></i></button>`;
       const tt = $("tvTools"); if (tt) tt.innerHTML = vw;
-      body.classList.toggle("tv-tbl", trvView === "table"); $("travelModal").classList.toggle("tv-wide", trvView === "table");
-      if (trvView === "table") { const kk = body.innerHTML.indexOf("<div class=\"tv-trips\">"); if (kk > 0) body.innerHTML = body.innerHTML.slice(0, kk) + tvTable(list); }
+      body.classList.toggle("tv-tbl", trvView === "table"); 
+      if (trvView === "table") { const kk = body.innerHTML.indexOf("<div class=\"tv-trips\">"); if (kk > 0) body.innerHTML = body.innerHTML.slice(0, kk) + tvTable(rows); }
     }
   }
   let trvView = "card";
   function tvTable(list) {
-    const rows = list.slice().sort((a, b) => ((b.d || 0) - (a.d || 0)) || String(a.name).localeCompare(String(b.name)));
+    const rows = list.slice().sort((a, b) => ((b.y || 0) - (a.y || 0)) || ((b.d || 0) - (a.d || 0)) || String(a.name).localeCompare(String(b.name)));
     const stI = o => o.st === "Rejected" ? '<i class="bi bi-x-circle-fill tv-rj"></i> Rejected' : o.st === "Approved" ? '<i class="bi bi-check-circle-fill tv-ap"></i> Approved' : '<i class="bi bi-clock-fill tv-wt"></i> ' + esc(o.st);
-    const tr = rows.map(o => { const r = resByEmail(o.email), nm = (r && (r.account || r.name)) || o.name || o.email.split("@")[0], can = o.st === "Approved" && o.rid;
-      return `<tr><td><b>${esc(nm)}</b></td><td class="nw">${esc(tvTitle(o.trip))}</td><td class="nw">${stI(o)}</td><td class="c">${can ? `<button type="button" class="tv-tg ico-b" data-tg="${o.rid}" data-tip="Click to toggle completed"><i class="bi ${o.done ? "bi-check-circle-fill tv-ok" : "bi-circle tv-no"}"></i></button>` : ""}</td><td class="c">${o.seniority !== "" && o.seniority !== undefined ? esc(o.seniority) : ""}</td><td class="c">${o.apply || ""}</td><td class="c">${o.traveled || ""}</td><td class="c">${o.rid ? `<button type="button" class="ico-b" data-ted="${o.rid}" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>` : ""}</td></tr>`; }).join("");
+    let lastY = null; const yc = {}; rows.forEach(o => { yc[o.y] = (yc[o.y] || 0) + 1; });
+    const tr = rows.map(o => { const yh = o.y !== lastY ? (lastY = o.y, `<tr class="tv-yh"><td colspan="8">${o.y || "-"}<small>${yc[o.y]} records</small></td></tr>`) : ""; const r = resByEmail(o.email), nm = (r && (r.account || r.name)) || o.name || o.email.split("@")[0], can = o.st === "Approved" && o.rid;
+      return yh + `<tr><td><b>${esc(nm)}</b></td><td class="nw">${esc(tvTitle(o.trip))}</td><td class="nw">${stI(o)}</td><td class="c">${can ? `<button type="button" class="tv-tg ico-b" data-tg="${o.rid}" data-tip="Click to toggle completed"><i class="bi ${o.done ? "bi-check-circle-fill tv-ok" : "bi-circle tv-no"}"></i></button>` : ""}</td><td class="c">${o.seniority !== "" && o.seniority !== undefined ? esc(o.seniority) : ""}</td><td class="c">${o.apply || ""}</td><td class="c">${o.traveled || ""}</td><td class="c">${o.rid ? `<button type="button" class="ico-b" data-ted="${o.rid}" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>` : ""}</td></tr>`; }).join("");
     const done = new Set(TRAVEL.filter(o => o.done).map(o => String(o.email || "").toLowerCase()));
     const nev = RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r) && !done.has(String(r.email || "").toLowerCase())).map(r => { let n = numOf(r.seniority); if (n === null) { const ws = parseDate(r.workingStart); if (ws) n = (Date.now() - ws) / (365.25 * 864e5); } return { r, n: n === null ? -1 : n }; }).sort((a, b) => b.n - a.n);
     return `<div class="tv-tw"><table class="adm-t tv-t"><thead><tr><th>Employee</th><th>Trip</th><th>Status</th><th class="c">Done</th><th class="c">Seniority</th><th class="c">Applied</th><th class="c">Traveled</th><th></th></tr></thead><tbody>${tr || '<tr><td colspan="8" class="empty">No records</td></tr>'}</tbody></table></div>
@@ -3948,11 +3966,28 @@
     try { const l = await spListN("LIST_TRAVEL", "travel_visa"); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id + "/fields", { Completed: nv }); toast(nv ? "Marked completed" : "Marked not completed", true); try { renderBenefits(); } catch (_) {} }
     catch (e) { o.done = !nv; o.completed = !nv; renderTravel(); errNote("tv toggle", e); toast("", false); }
   }
-  async function tvAdmin(id) { if (!isAdminUser()) return; AM.l = "travel_visa"; $("admModal").classList.add("show"); await admLoad(); AM.edit = { id: id || null }; admRender(); }
+  function tvFormClose() { AM.host = null; AM.edit = null; const f = $("tvForm"); if (f) f.innerHTML = ""; }
+  async function tvAdmin(id) {
+    if (!isAdminUser()) return; AM.l = "travel_visa"; AM.host = "tvForm"; AM.edit = { id: id || null }; AM.del = null; const c = admCfg(); let f = {}, mail = "";
+    if (id) { try { const l = await spListN(c.key, c.id), it = await tsG("GET", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id + "?$expand=fields"); f = it.fields || {}; const o = TRAVEL.find(x => String(x.rid) === String(id)); mail = o ? o.email : ""; } catch (e) { errNote("tv form", e); toast("", false); AM.host = null; return; } }
+    const opts = (c.cols.find(x => x[0] === "Status") || [])[4] || [], emp = RESOURCES.filter(r => isCurrent(r) && r.email).map(r => `<option value="${esc(r.email)}">${esc(r.account || r.name || "")}</option>`).join("");
+    $("tvForm").innerHTML = `<div class="tv-form"><h5>${id ? "Edit trip record" : "Add trip record"}</h5><div class="tf-g">
+      <label>Employee (email)<input class="ctl adm-in" data-f="@Employee" type="text" list="tvEmpDl" autocomplete="off" value="${esc(mail)}"><datalist id="tvEmpDl">${emp}</datalist></label>
+      <label>Trip (month)<input class="ctl adm-in" data-f="Trip" type="date" value="${esc(admVal(["", "", "date"], f.Trip))}"></label>
+      <label>#<input class="ctl adm-in" data-f="No" type="number" step="any" value="${esc(admVal(["", "", "num"], f.No))}"></label>
+      <label>Status<div class="dd adm-in adm-dd" id="tvf_Status" data-f="Status" data-v="${esc(f.Status == null ? "" : f.Status)}" data-o="${esc(JSON.stringify(opts))}"></div></label>
+      <label class="ck"><input type="checkbox" class="adm-in" data-f="Completed"${f.Completed ? " checked" : ""}>Completed</label></div>
+      <div class="tf-a">${id ? '<button type="button" class="btn danger" id="tvfDel"><i class="bi bi-trash3"></i>Delete</button>' : ""}<button type="button" class="btn" id="tvfCancel">Cancel</button><button type="button" class="btn primary" id="tvfSave"><i class="bi bi-check-lg"></i>Save</button></div></div>`;
+    const el = $("tvf_Status"); makeDD("tvf_Status", [{ v: "", n: "-", i: "bi-dash-lg" }].concat(opts.map(x => ({ v: x, n: esc(x), i: "bi-tag" }))), el.dataset.v || "");
+    try { $("tvForm").scrollIntoView({ block: "nearest" }); } catch (_) {}
+  }
   $("travelModal").addEventListener("click", e => {
     const t = e.target.closest("[data-tg]"); if (t) { tvToggle(t.dataset.tg); return; }
     const v = e.target.closest("[data-vw]"); if (v) { trvView = v.dataset.vw; renderTravel(); return; }
     const a = e.target.closest("[data-tadd]"); if (a) { tvAdmin(null); return; }
+    if (e.target.closest("#tvfCancel")) { tvFormClose(); return; }
+    if (e.target.closest("#tvfSave")) { admSave(); return; }
+    const dl = e.target.closest("#tvfDel"); if (dl) { if (!dl.dataset.c) { dl.dataset.c = "1"; dl.innerHTML = '<i class="bi bi-trash3-fill"></i>Confirm delete'; setTimeout(() => { if (dl.isConnected) { delete dl.dataset.c; dl.innerHTML = '<i class="bi bi-trash3"></i>Delete'; } }, 4000); return; } const id = AM.edit && AM.edit.id; if (id) admDelete(id); return; }
     const d = e.target.closest("[data-ted]"); if (d) tvAdmin(d.dataset.ted);
   });
   $("benGrid").addEventListener("click", e => {
