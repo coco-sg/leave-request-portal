@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v291)</title>
+<title>Leave Request Portal (v292)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1542,7 +1542,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v291";
+  const APP_VERSION = "v292";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1773,12 +1773,12 @@
   }
 
   /* v222: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
-     effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
+     effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed size opacity color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
   let HOLFX = { raf: 0, cv: null, ref: null, key: "", nx: 0 };
   /* while Timesheet shows another month, the holiday effect follows that month */
   function holFxSync() { const v = $("view-timesheet"), on = v && v.classList.contains("active") && typeof TS !== "undefined" && TS.month, n = new Date(); let key = "", ref = null; if (on) { const m = TS.month; key = m.getFullYear() + "-" + m.getMonth(); if (!(m.getFullYear() === n.getFullYear() && m.getMonth() === n.getMonth())) ref = new Date(m.getFullYear(), m.getMonth(), 1); } if (key === HOLFX.key) return; HOLFX.key = key; HOLFX.ref = ref; holFxStart(); }
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".nav-btn")) setTimeout(() => { try { holFxSync(); } catch (_) {} }, 80); });
-  function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 60, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
+  function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 0, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
   function holFxPick() {
     const q = location.search.match(/[?&]fx=([^&]+)/); if (q) return q[1] === "off" ? null : holFxParse(q[1]);
     const t0 = new Date(); t0.setHours(0, 0, 0, 0); const ref = HOLFX.ref, rs = ref && new Date(ref.getFullYear(), ref.getMonth(), 1), re = ref && new Date(ref.getFullYear(), ref.getMonth() + 1, 0);
@@ -1794,10 +1794,10 @@
     const o = holFxPick(); if (!o || !o.name) return;
     const cv = document.createElement("canvas"); cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99990"; document.body.appendChild(cv); HOLFX.cv = cv;
     const x = cv.getContext("2d"); let W = 0, H = 0; const fit = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; x.setTransform(r, 0, 0, r, 0, 0); }; fit(); addEventListener("resize", fit);
-    const R = (a, b) => a + Math.random() * (b - a), C = o.color, sp = o.speed || 1, soft = !["snow", "hearts", "fireworks"].includes(o.name), N = Math.max(1, Math.round((o.density || 60) * (soft ? .4 : 1) * (W < 600 ? .6 : 1))); if (soft) cv.style.opacity = ".5";
+    const R = (a, b) => a + Math.random() * (b - a), C = o.color, sp = o.speed || 1, soft = !["snow", "hearts", "fireworks"].includes(o.name), SZ = o.size > 0 ? o.size : (soft ? .6 : 1), N = Math.max(1, Math.round((o.density || (soft ? 24 : 60)) * (W < 600 ? .6 : 1))); { const op = o.opacity > 0 ? Math.min(o.opacity, 1) : (soft ? .5 : 1); if (op < 1) cv.style.opacity = String(op); }
     const PAL = { blossom: ["#fbbf24", "#f9a8d4", "#fde68a"], confetti: ["#f59e0b", "#3ecf8e", "#3b82f6", "#ec4899", "#a78bfa"], hearts: ["#f43f5e", "#fb7185", "#ec4899"], leaves: ["#f59e0b", "#ea580c", "#b45309", "#a16207"], lanterns: ["#ef4444", "#f59e0b"], stars: ["#fde047", "#fef9c3", "#fff"] };
     const col = () => C || (PAL[o.name] ? PAL[o.name][Math.floor(Math.random() * PAL[o.name].length)] : "#fff");
-    const mk = (init) => ({ x: R(0, W), y: init ? R(0, H) : (o.name === "lanterns" || o.name === "bats" ? H + 20 : -20), r: R(2, 5) * (soft ? .6 : 1), vy: R(.6, 1.8) * sp * (soft ? .8 : 1), vx: R(-.4, .4), a: R(0, 6.28), va: R(-.03, .03), c: col(), ph: R(0, 6.28) });
+    const mk = (init) => ({ x: R(0, W), y: init ? R(0, H) : (o.name === "lanterns" || o.name === "bats" ? H + 20 : -20), r: R(2, 5) * SZ, vy: R(.6, 1.8) * sp * (soft ? .8 : 1), vx: R(-.4, .4), a: R(0, 6.28), va: R(-.03, .03), c: col(), ph: R(0, 6.28) });
     let ps = [], fw = [], rk = [], fl = []; HOLFX.nx = 6;
     if (o.name !== "fireworks") for (let i = 0; i < N; i++) ps.push(mk(true));
     const draw = p => { x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.globalAlpha = .85;
