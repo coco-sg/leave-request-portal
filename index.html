@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v286)</title>
+<title>Leave Request Portal (v287)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1541,7 +1541,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v286";
+  const APP_VERSION = "v287";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1773,15 +1773,18 @@
 
   /* v222: holiday effects. SharePoint list "holidays", text column "Effect": e.g.  snow   |   snow density=80 before=3 after=1 color=#bfdbfe
      effects: snow blossom confetti hearts leaves bats lanterns stars fireworks | options: density speed color before after (days)  | ?fx=off disables, ?fx=<name> forces a preview */
-  let HOLFX = { raf: 0, cv: null };
+  let HOLFX = { raf: 0, cv: null, ref: null, key: "" };
+  /* while Timesheet shows another month, the holiday effect follows that month */
+  function holFxSync() { const v = $("view-timesheet"), on = v && v.classList.contains("active") && typeof TS !== "undefined" && TS.month, n = new Date(); let key = "", ref = null; if (on) { const m = TS.month; key = m.getFullYear() + "-" + m.getMonth(); if (!(m.getFullYear() === n.getFullYear() && m.getMonth() === n.getMonth())) ref = new Date(m.getFullYear(), m.getMonth(), 1); } if (key === HOLFX.key) return; HOLFX.key = key; HOLFX.ref = ref; holFxStart(); }
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".nav-btn")) setTimeout(() => { try { holFxSync(); } catch (_) {} }, 80); });
   function holFxParse(t) { const a = String(t || "").trim().split(/\s+/).filter(Boolean), o = { name: (a.shift() || "").toLowerCase(), density: 60, speed: 1, color: "", before: 0, after: 0 }; a.forEach(x => { const m = x.match(/^(\w+)=(.+)$/); if (m) { const k = m[1].toLowerCase(); o[k] = (k === "color") ? m[2] : (parseFloat(m[2]) || 0); } }); return o; }
   function holFxPick() {
     const q = location.search.match(/[?&]fx=([^&]+)/); if (q) return q[1] === "off" ? null : holFxParse(q[1]);
-    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0); const ref = HOLFX.ref, rs = ref && new Date(ref.getFullYear(), ref.getMonth(), 1), re = ref && new Date(ref.getFullYear(), ref.getMonth() + 1, 0);
     for (const h of HOLIDAYS) { if (!h.fx || /^(none|off)$/i.test(h.fx)) continue; if (h.location && flagKey(h.location) !== "VN") continue;
       const d = parseDate(h.day); if (!d) continue; const o = holFxParse(h.fx), a = new Date(d), b = new Date(d);
       a.setDate(a.getDate() - (o.before || 0)); { const m1 = new Date(d.getFullYear(), d.getMonth(), 1); if (m1 < a) a.setTime(m1.getTime()); } b.setDate(b.getDate() + holSpan(h.holiday) - 1 + (o.after || 0));
-      if (t0 >= a && t0 <= b) return o; }
+      if (ref ? (a <= re && b >= rs) : (t0 >= a && t0 <= b)) return o; }
     return null;
   }
   function holFxStop() { cancelAnimationFrame(HOLFX.raf); HOLFX.raf = 0; if (HOLFX.cv) { HOLFX.cv.remove(); HOLFX.cv = null; } }
@@ -3655,9 +3658,9 @@
   const sdm = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   function tsBanner() {
     const b = $("tsBan"); if (!b) return; if (!holidaysLoaded) { b.innerHTML = ""; return; }
-    const t0 = new Date(); t0.setHours(0, 0, 0, 0); const m0 = t0.getFullYear() * 12 + t0.getMonth();
-    const items = holItems().filter(x => { const m = x.d.getFullYear() * 12 + x.d.getMonth(); return m >= m0 && m <= m0 + 1 && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")); });
-    const gs = groupEvents(items).filter(g => g.end >= t0).slice(0, 4);
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0); const vm = TS.month, ms = new Date(vm.getFullYear(), vm.getMonth(), 1), me = new Date(vm.getFullYear(), vm.getMonth() + 1, 0), cur = t0 >= ms && t0 <= me, from = cur ? t0 : ms;
+    const items = holItems().filter(x => x.d >= ms && x.d <= me && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")));
+    const gs = groupEvents(items).filter(g => g.end >= from).slice(0, 4);
     b.innerHTML = gs.map(g => { const x = g.x, ev = isEventT(x.h.type), nm = holName(x.h.holiday), rng = g.end > x.d ? " - " + fmtDM(g.end) : ""; return `<span class="ts-bi${ev ? " ev" : ""}" data-tip="${esc(nm + " \u00B7 " + sdm(x.d) + (g.end > x.d ? " - " + sdm(g.end) : ""))}"><b>${pad(x.d.getDate())}</b><i>${x.d.toLocaleDateString("en-US", { month: "short" })}</i><span>${esc(nm)}</span></span>`; }).join("");
   }
   function tsHolMap() {
@@ -3822,7 +3825,7 @@
     if (!resLoaded) { box.innerHTML = skel("rows", 10); return; }
     if (!TS.loaded) { box.innerHTML = skel("rows", 10); return; }
     tsFltSync();
-    tsBanner();
+    tsBanner(); try { holFxSync(); } catch (_) {}
     const rows = tsRows(), nd = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), today = ymd(new Date()), days = [];
     for (let i = 1; i <= nd; i++) { const d = new Date(m.getFullYear(), m.getMonth(), i); days.push({ d: ymd(d), n: i, w: "SMTWTFS"[d.getDay()], wk: d.getDay() === 0 || d.getDay() === 6, t: ymd(d) === today }); }
     const hol = tsHolMap(), evm = tsEvMap(), lv = tsLeaveMap(hol), tlv = {}; Object.keys(TS.team || {}).forEach(e => { tlv[e] = tsLeaveMap(hol, TS.team[e]); });
