@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v224)</title>
+<title>Leave Request Portal (v226)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -999,7 +999,31 @@
   .res-table.saving .rt-wrap, .res-detail.saving, #resDetail.saving { opacity:.55; pointer-events:none; transition:opacity .2s; }
   .res-table.saving::after { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, transparent, var(--accent), transparent); background-size:50% 100%; background-repeat:no-repeat; animation:rtbar 1s linear infinite; z-index:50; }
   @keyframes rtbar { from { background-position:-50% 0; } to { background-position:150% 0; } }
-  .res-table { position:relative; }
+  .res-table { position:relative; top:auto; }
+  /* v226 cards */
+  .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
+  .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
+  .rec-btn { display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; text-decoration:none; font-weight:800; font-size:13px; padding:10px 14px; border-radius:12px; background:var(--accent); color:#111; } .rec-btn:hover { filter:brightness(1.08); }
+  .ms-list { display:flex; flex-direction:column; gap:6px; } .ms-row { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:12px; background:var(--input); border:1px solid transparent; }
+  .ms-row.now { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); }
+  .ms-d { flex:none; width:104px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; } .ms-d i { font-style:normal; font-weight:800; font-size:12px; min-width:26px; text-align:center; padding:2px 6px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .ms-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
+  .ms-its { display:flex; flex-wrap:wrap; gap:6px; flex:1; min-width:0; } .ms-it { font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; background:var(--glass); border:1px solid var(--border); } .ms-it.ex { color:var(--accent); border-color:var(--accent); font-weight:800; }
+  .ms-adhoc { display:flex; gap:10px; align-items:flex-start; padding-top:6px; border-top:1px dashed var(--border); } .ms-adhoc .k { flex:none; width:104px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:5px; }
+  .ben-card.icas { gap:8px; align-items:flex-start; } .icas-logo { max-height:38px; max-width:160px; object-fit:contain; } .icas-fb { font-size:22px; font-weight:900; letter-spacing:-.02em; color:#2d6cb5; } .icas-fb small { display:block; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.08em; }
+  .icas-mid { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; } .icas-pi, .icas-pi img { width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; object-fit:contain; } .icas-tag { font-size:15px; font-weight:900; line-height:1.25; }
+  .icas-pop { position:fixed; z-index:100000; background:#fff; color:#1b1f27; border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,.35); padding:16px 18px 18px; font-size:13px; max-height:calc(100vh - 24px); overflow:auto; }
+  .icas-pop h5 { margin:0 28px 10px 0; font-size:16px; font-weight:800; text-align:center; padding-bottom:8px; border-bottom:1px solid #e5e7eb; } .icas-x { position:absolute; top:10px; right:12px; border:0; background:transparent; font-size:15px; color:#6b7280; cursor:pointer; }
+  .icas-r { display:flex; gap:10px; align-items:flex-start; padding:6px 0; } .icas-r b { font-weight:800; } .icas-r a, .icas-l a { color:inherit; text-decoration:none; } .icas-ok { color:#22c55e; font-size:20px; } .icas-ph-ic { flex:none; width:26px; height:26px; border-radius:50%; background:#ef4a62; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
+  .icas-l { text-align:right; font-weight:800; padding:2px 0; } .icas-l a { color:#6b7280; } .icas-l span { font-weight:900; }
+  .icas-app { display:flex; gap:14px; justify-content:flex-end; align-items:center; margin-top:8px; } .icas-hub { display:flex; flex-direction:column; gap:6px; align-items:flex-start; } .icas-img { max-width:110px; max-height:46px; object-fit:contain; } .icas-img.icas_qr { max-width:120px; max-height:120px; }
+  .icas-ph { display:inline-flex; align-items:center; justify-content:center; min-width:84px; min-height:30px; padding:2px 8px; border:1px dashed #cbd5e1; border-radius:8px; font-size:11px; font-weight:700; color:#94a3b8; } .icas-qr .icas-ph { min-width:110px; min-height:110px; }
+  .icas-pop.arr-r::after, .icas-pop.arr-l::after { content:""; position:absolute; top:calc(var(--ay, 40px) - 9px); width:18px; height:18px; background:#fff; transform:rotate(45deg); } .icas-pop.arr-r::after { right:-8px; } .icas-pop.arr-l::after { left:-8px; }
+  .adm-box { width:min(980px, 100vw) !important; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
+  .adm-wrap { overflow:auto; max-height:60vh; } .adm-t { width:100%; border-collapse:collapse; font-size:12.5px; } .adm-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; position:sticky; top:0; background:var(--pop); } .adm-t td { padding:6px 8px; border-top:1px solid var(--border); vertical-align:top; max-width:260px; overflow:hidden; text-overflow:ellipsis; } .adm-a { white-space:nowrap; text-align:right; } .adm-a .btn.ico { height:28px; padding:0 9px; gap:5px; } .adm-a .btn.danger { background:#ef4444; color:#fff; border-color:#ef4444; }
+  .adm-form h5 { margin:0 0 10px; font-size:14px; } .adm-g { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px 14px; } .adm-f { display:flex; flex-direction:column; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted); } .adm-f.w { grid-column:1 / -1; } .adm-f.b { flex-direction:row; align-items:center; gap:8px; } .adm-f .ctl { width:100%; font-weight:500; color:var(--text); } .adm-act { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+  @media (max-width: 560px) { .ms-row, .ms-adhoc { flex-direction:column; gap:6px; } .ms-d, .ms-adhoc .k { width:auto; } }
+
   .chips { height:auto; min-height:0; } .bars { padding-top:6px; } .bal-footer { padding-top:16px !important; }
 
   .oc-is.oc-inl { gap:56px; border-left:0; padding-left:0; }
@@ -1303,6 +1327,16 @@
     <div class="cn-act"><button type="button" class="btn" id="tsExCancel">Cancel</button><button type="button" class="btn primary" id="tsExGo"><i class="bi bi-file-earmark-excel"></i>Export</button></div>
   </div>
 </div>
+<div class="modal-backdrop" id="admModal" role="dialog" aria-modal="true" aria-labelledby="admTitle">
+  <div class="modal-box tv-box adm-box">
+    <div class="modal-hd">
+      <h3 id="admTitle"><i class="bi bi-pencil-square"></i><span>Manage data</span></h3>
+      <button type="button" class="modal-close" id="closeAdm" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body" id="admBody"></div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="benModal" role="dialog" aria-modal="true" aria-labelledby="benTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
@@ -1361,7 +1395,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v224";
+  const APP_VERSION = "v226";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1613,10 +1647,142 @@
         if (o.name === "stars") { p.y += Math.sin(p.ph * .3) * .1; } else if (up ? p.y < -30 : p.y > H + 20) ps[i] = mk(false); if (p.x < -30) p.x = W + 20; if (p.x > W + 30) p.x = -20; draw(p); }); };
     HOLFX.raf = requestAnimationFrame(loop);
   }
+  /* v225: Policies / Travel / Benefits / Contacts / Insurances / Rental come from SharePoint lists (no Excel flows) */
+  const LST_D = v => (typeof v === "string" ? v.slice(0, 10) : v);
+  async function listObjs(key, dflt) { const l = await spListN(key, dflt); return (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)).map(it => it.f || it.fields || {}); }
+  async function policiesFromLists() {
+    const [p, n] = await Promise.all([listObjs("LIST_POLICIES", "policies"), listObjs("LIST_POLICIES_NOTE", "policies_note")]);
+    return {
+      policies: p.map(f => ({ sort: f.SortOrder, nameVi: f.NameVI, nameEn: f.Title, allowed: f.Allowed, emphasis: f.Emphasis, group: f.GroupKey, priority: f.Priority })),
+      policies_note: n.map(f => ({ section: f.SectionId, sort: f.SortOrder, type: f.BlockType, titleVi: f.TitleVI, titleEn: f.TitleEN, col1Vi: f.Col1VI, col1En: f.Col1EN, col2Vi: f.Col2VI, col2En: f.Col2EN, textVi: f.TextVI, textEn: f.TextEN, url: f.Url, tone: f.Tone, icon: f.IconUrl }))
+    };
+  }
+  /* v226: Recruitment, Monthly milestones (list "flows"), ICAS cards + admin list editor */
+  let MILE = [], mileLoaded = false, ICON_MAP = {};
+  const CAREERS_URL = "https://careers.smartrecruiters.com/CustomizedEnergySolutions";
+  const icoSrc = k => ICON_MAP[k] || "";
+  const icoImg = (k, cls, fb) => { const u = icoSrc(k); return u ? `<img class="${cls}" data-ico="${k}" alt="" src="${esc(u)}" onerror="this.style.display='none'">` : fb; };
+  function recHtml() {
+    const rf = PERKS.find(p => /referral/i.test(p.perk || "")), parts = rf ? String(rf.amount || "").split("/") : [], amt = (parts[0] || "").trim(), per = parts.slice(1).join("/").trim();
+    return `<div class="ben-card static rec" id="recCard"><h4><i class="bi bi-people-fill"></i>Recruitment</h4>
+      <div class="sub" style="margin:0">Know someone great? Refer them and get rewarded.</div>
+      ${amt ? `<div class="rec-bonus"><span class="k">Referral bonus</span><div class="v"><b>${esc(amt)}</b>${per ? `<small>/${esc(per)}</small>` : ""}</div>${rf.notes ? `<div class="pk-note">${fmtMultiline(rf.notes)}</div>` : ""}</div>` : (perkLoaded ? "" : skel("lines", 2))}
+      <a class="rec-btn" href="${CAREERS_URL}" target="_blank" rel="noopener noreferrer"><i class="bi bi-briefcase-fill"></i>Careers at Customized Energy Solutions<i class="bi bi-box-arrow-up-right"></i></a>
+      <div class="sub" style="margin:0">Check open positions on SmartRecruiters.</div></div>`;
+  }
+  function mileHtml() {
+    if (!mileLoaded) return `<div class="ben-card static ms" id="msCard"><h4><i class="bi bi-calendar-check-fill"></i>Monthly Milestones</h4>${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}</div>`;
+    const day = new Date().getDate(), days = s => [...String(s || "").matchAll(/(\d+)\s*(?:st|nd|rd|th)/gi)].map(m => +m[1]), ic = v => { v = String(v || "").trim(); return v && v.length <= 6 ? v : ""; };
+    const srt = MILE.slice().sort((a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0)), mon = srt.filter(x => /monthly/i.test(x.group)), adh = srt.filter(x => !/monthly/i.test(x.group));
+    const order = [], map = new Map(); mon.forEach(x => { let g = map.get(x.schedule); if (!g) { g = { s: x.schedule, items: [] }; map.set(x.schedule, g); order.push(g); } g.items.push(x); });
+    const it = x => `<span class="ms-it${/expense/i.test(x.name) ? " ex" : ""}">${ic(x.icon) ? `<span class="e">${esc(ic(x.icon))}</span>` : ""}${esc(x.name)}</span>`;
+    const rows = order.map(g => { const d = days(g.s), now = d.includes(day); return `<div class="ms-row${now ? " now" : ""}"><div class="ms-d">${d.length ? d.map(n => `<i>${n}${["th", "st", "nd", "rd"][(n % 10 > 3 || Math.floor(n % 100 / 10) === 1) ? 0 : n % 10]}</i>`).join("") : esc(g.s)}${now ? '<span class="nw">Now</span>' : ""}</div><div class="ms-its">${g.items.map(it).join("")}</div></div>`; }).join("");
+    const adhoc = adh.length ? `<div class="ms-adhoc"><span class="k">As needed</span><div class="ms-its">${adh.map(it).join("")}</div></div>` : "";
+    return `<div class="ben-card static ms" id="msCard"><h4><i class="bi bi-calendar-check-fill"></i>Monthly Milestones<span class="cnt">Day ${day}</span></h4><div class="sub" style="margin:0">Key dates each month for expenses, timesheets and HR flows</div><div class="ms-list">${rows || '<div class="empty">No data</div>'}</div>${adhoc}</div>`;
+  }
+  function icasHtml() {
+    return `<button type="button" class="ben-card icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}</div>
+      <div class="icas-mid"><span class="icas-pi">${icoImg("icas_pas", "icas-pas", '<i class="bi bi-headset"></i>')}</span><span>Personal Assistance Service</span></div>
+      <div class="icas-tag">Call. Anytime. Whatever the reason</div></button>`;
+  }
+  function icasClose() { const p = $("icasPop"); if (p) p.remove(); }
+  function icasOpen(anchor) {
+    icasClose();
+    const p = document.createElement("div"); p.id = "icasPop"; p.className = "icas-pop"; p.setAttribute("role", "dialog");
+    const ph = (k, t) => icoImg(k, "icas-img " + k, `<span class="icas-ph">${t}</span>`);
+    p.innerHTML = `<button type="button" class="icas-x" aria-label="Close"><i class="bi bi-x-lg"></i></button><h5>Personal Assistance Service</h5>
+      <div class="icas-r"><i class="bi bi-patch-check icas-ok"></i><b>Your Employee Assistance Programme helpline is available 24 hours a day, 365 days a year.</b></div>
+      <div class="icas-r"><span class="icas-ph-ic"><i class="bi bi-telephone-fill"></i></span><b><a href="tel:18001798">1800.1798</a><br><a href="tel:+84903079805">+84.903.079.805</a></b></div>
+      <div class="icas-l">Access the website: <a href="https://app.icas.health" target="_blank" rel="noopener noreferrer">https://app.icas.health</a></div>
+      <div class="icas-l">Your company code: <span>CES</span></div>
+      <div class="icas-app"><div class="icas-hub">${ph("icas_hub", "Hub")}${ph("icas_gplay", "Google Play")}${ph("icas_appstore", "App Store")}</div><div class="icas-qr">${ph("icas_qr", "QR")}</div></div>`;
+    document.body.appendChild(p);
+    const r = anchor.getBoundingClientRect(), W = Math.min(390, innerWidth - 24), H = p.offsetHeight; p.style.width = W + "px";
+    let left = r.left - W - 14, side = "r"; if (left < 12) { left = r.right + 14; side = "l"; } if (left + W > innerWidth - 12) { left = Math.max(12, (innerWidth - W) / 2); side = ""; }
+    const top = Math.max(12, Math.min(r.top + r.height / 2 - 60, innerHeight - H - 12)); p.style.left = left + "px"; p.style.top = top + "px";
+    if (side) { p.classList.add("arr-" + side); p.style.setProperty("--ay", Math.max(18, Math.min(H - 18, r.top + r.height / 2 - top)) + "px"); }
+  }
+  document.addEventListener("click", e => {
+    const c = e.target.closest("#icasCard"); if (c) { const open = $("icasPop"); if (open) icasClose(); else icasOpen(c); return; }
+    if (e.target.closest(".icas-x") || ($("icasPop") && !e.target.closest("#icasPop"))) icasClose();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") icasClose(); });
+  window.addEventListener("scroll", icasClose, { passive: true }); window.addEventListener("resize", icasClose);
+
+  /* admin: add / edit / delete rows of the information lists (ADMINS group) */
+  const ADM_LISTS = [
+    { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"]] },
+    { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
+    { id: "insurances", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
+    { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
+    { id: "travel_visa", key: "LIST_TRAVEL", name: "Business Travel", t: "Name", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Email", "Email", "text", 1], ["Seniority", "Seniority", "num"], ["ApplyTimes", "Apply times", "num"], ["TraveledTimes", "Traveled times", "num"], ["RejectedTimes", "Rejected times", "num"], ["Status", "Status", "text", 1], ["Completed", "Completed", "bool", 1]] },
+    { id: "flows", key: "LIST_FLOWS", name: "Monthly Milestones", t: "Item", rl: "trv", cols: [["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (emoji)", "text"]] },
+    { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"]] },
+    { id: "policies_note", key: "LIST_POLICIES_NOTE", name: "Policy notes", t: "Key (section-order)", rl: "pol", cols: [["SectionId", "Section", "text", 1], ["SortOrder", "Sort order", "num", 1], ["BlockType", "Block type", "text", 1], ["TitleVI", "Title (VI)", "text"], ["TitleEN", "Title (EN)", "text"], ["Col1VI", "Col 1 (VI)", "text"], ["Col1EN", "Col 1 (EN)", "text"], ["Col2VI", "Col 2 (VI)", "text"], ["Col2EN", "Col 2 (EN)", "text"], ["TextVI", "Text (VI)", "multi"], ["TextEN", "Text (EN)", "multi"], ["Url", "Link URL", "multi"], ["Tone", "Tone", "text"], ["IconUrl", "Icon URL", "multi"]] }
+  ];
+  const AM = { l: null, rows: [], edit: null, busy: false, del: null };
+  const admCfg = () => ADM_LISTS.find(x => x.id === AM.l) || ADM_LISTS[0];
+  const admVal = (c, v) => { if (v === undefined || v === null) return ""; if (c[2] === "date") return String(v).slice(0, 10); return String(v); };
+  async function admLoad() { const c = admCfg(); AM.rows = []; AM.edit = null; AM.del = null; admRender(true); try { const l = await spListN(c.key, c.id); AM.rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)); } catch (e) { errNote("adm", e); toast("", false); } admRender(); }
+  function admRender(loading) {
+    const body = $("admBody"); if (!body) return; const c = admCfg();
+    const sel = `<div class="adm-bar"><select class="ctl" id="admSel" aria-label="List">${ADM_LISTS.map(x => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
+    if (AM.edit) {
+      const cur = AM.edit.id ? (AM.rows.find(r => String(r.id) === String(AM.edit.id)) || {}).f || {} : {};
+      const fld = (f, lb, ty) => { const v = cur[f]; let i; if (ty === "multi") i = `<textarea class="ctl adm-in" data-f="${f}" rows="3">${esc(admVal(["", "", ty], v))}</textarea>`; else if (ty === "bool") i = `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`; else i = `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`; return `<label class="adm-f${ty === "multi" ? " w" : ""}${ty === "bool" ? " b" : ""}"><span>${esc(lb)}</span>${i}</label>`; };
+      body.innerHTML = sel + `<div class="adm-form"><h5>${AM.edit.id ? "Edit row" : "Add row"} - ${esc(c.name)}</h5><div class="adm-g">${fld("Title", c.t, "text")}${c.cols.map(x => fld(x[0], x[1], x[2])).join("")}</div><div class="adm-act"><button type="button" class="btn" id="admCancel">Cancel</button><button type="button" class="btn primary" id="admSave"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save</button></div></div>`;
+      return;
+    }
+    const show = c.cols.filter(x => x[3]);
+    const tr = AM.rows.map(r => `<tr data-id="${r.id}"><td><b>${esc(admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${tr || '<tr><td colspan="9" class="empty">No rows</td></tr>'}</tbody></table></div>`;
+  }
+  function admReload(c) { try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
+  async function admSave() {
+    if (!isAdminUser() || AM.busy) return; const c = admCfg(), f = {}; let bad = "";
+    document.querySelectorAll("#admBody .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
+      if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
+    if (!f.Title) bad = c.t; if (bad) { toast("Please fill in: " + bad, false); return; }
+    AM.busy = true; admRender();
+    try {
+      const l = await spListN(c.key, c.id);
+      if (AM.edit.id) { const out = {}; Object.keys(f).forEach(k => { out[k] = f[k]; }); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out); }
+      else { const out = {}; Object.keys(f).forEach(k => { if (f[k] !== null) out[k] = f[k]; }); await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: out }); }
+      AM.busy = false; toast("Saved", true); admReload(c); await admLoad();
+    } catch (e) { AM.busy = false; errNote("adm save", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); admRender(); }
+  }
+  async function admDelete(id) {
+    if (!isAdminUser()) return; const c = admCfg();
+    try { const l = await spListN(c.key, c.id); await tsG("DELETE", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id); toast("Deleted", true); admReload(c); await admLoad(); }
+    catch (e) { errNote("adm del", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); AM.del = null; admRender(); }
+  }
+  function admOpen() { if (!isAdminUser()) return; AM.l = AM.l || ADM_LISTS[0].id; $("admModal").classList.add("show"); admLoad(); }
+  document.addEventListener("click", e => {
+    if (e.target.closest("#admManage")) { admOpen(); return; }
+    if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); return; }
+    if (!e.target.closest("#admModal")) return;
+    if (e.target.closest("#admAdd")) { AM.edit = { id: null }; admRender(); return; }
+    if (e.target.closest("#admCancel")) { AM.edit = null; admRender(); return; }
+    if (e.target.closest("#admSave")) { admSave(); return; }
+    const b = e.target.closest("button[data-a]"); if (b) { const id = b.closest("tr").dataset.id;
+      if (b.dataset.a === "edit") { AM.edit = { id }; AM.del = null; admRender(); } else if (b.dataset.a === "del") { AM.del = id; admRender(); setTimeout(() => { if (AM.del === id) { AM.del = null; if (!AM.edit) admRender(); } }, 4000); } else if (b.dataset.a === "del2") { admDelete(id); } }
+  });
+  document.addEventListener("change", e => { if (e.target && e.target.id === "admSel") { AM.l = e.target.value; admLoad(); } });
+  async function travelFromLists() {
+    const [t, pk, ct, rn, ins, fl] = await Promise.all([listObjs("LIST_TRAVEL", "travel_visa"), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows")]);
+    return {
+      milestones: fl.map(f => ({ name: f.Title, sort: f.SortOrder, schedule: f.Schedule, group: f.GroupKey, icon: f.Icon })),
+      trips: t.map(f => ({ Trip: LST_D(f.Trip), No: f.No, Name: f.Title, Email: f.Email, Seniority: f.Seniority, ApplyTimes: f.ApplyTimes, TraveledTimes: f.TraveledTimes, RejectedTimes: f.RejectedTimes, Status: f.Status, Completed: f.Completed })),
+      perks: pk.map(f => ({ perk: f.Title, amount: f.Amount, notes: f.Notes, url: f.Url, linkText: f.LinkText, icon: f.PerkIcon })),
+      contacts: ct.map(f => ({ org: f.Title, role: f.Role, phone: f.Phone, email: f.Email, notes: f.Notes, url: f.Url, linkText: f.LinkText, logo: f.OrgLogo, icon: f.ContactIcon })),
+      rentals: rn.map(f => ({ Year: LST_D(f.Year), Name: f.Title, Room: f.Room, Desks: f.Desks, Duration: f.DurationMonth, EndDate: LST_D(f.EndDate), RetailRate: f.RetailRate, Discount: f.Discount, MonthlyFee: f.MonthlyFee, PerDesk: f.MonthlyFeePerDesk, Deposit: f.Deposit, SetupFee: f.SetupFee, ConferenceCredit: f.ConferenceCredit, PrintCopyCredit: f.PrintCopyCredit, Current: f.Current, ExtraMembershipFee: f.ExtraMembershipFee, ExtraMembership: f.NumExtraMembership, MonthlyExtraMembershipFee: f.MonthlyExtraMembershipFee, LockerFee: f.LockerFee, MonthlyParkingFee: f.MonthlyParkingFee, MonthlyParkingSlot: f.MonthlyParkingSlot })),
+      insurances: ins.map(f => ({ Year: f.Year, Category: f.Category, Item: f.Title, Coverage: f.Coverage, CesPays: f.CesPays, Value: f.Value, People: f.People, UnitPrice: f.UnitPrice, Notes: f.Notes, Icon: f.Icon, Contract: f.ContractLink }))
+    };
+  }
   function loadPolicies(force) {
     if (policiesLoaded && !force) return Promise.resolve();
     if (!polReq) polReq = (async () => {
-      try { const accessToken = await getToken(); normalizePolicies(await postJSON("POLICIES_URL", { accessToken, clientVersion: APP_VERSION })); polErr = ""; }
+      try { await getToken(); normalizePolicies(await policiesFromLists()); polErr = ""; }
       catch (e) { polErr = (e && e.message) || String(e); throw e; }
       finally { polReq = null; }
     })();
@@ -2435,6 +2601,7 @@
     for (let n = 0; url && n < 5; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
     const M = {}; out.forEach(f => { const k = String(f.Title || "").trim().toLowerCase(), v0 = f.Url ?? f.URL ?? f.Link ?? f.Icon ?? f.IconUrl ?? f.Image ?? "", v = String(v0 && typeof v0 === "object" ? (v0.Url || v0.url || "") : v0).trim(); if (k && /^https:\/\//i.test(v)) M[k] = v; });
     if (!Object.keys(M).length) return;
+    ICON_MAP = M;
     document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
     if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
     try { renderAll(); } catch (_) {}
@@ -3406,10 +3573,11 @@
     if (trvReq) return trvReq;
     trvReq = (async () => {
       try {
-        const accessToken = await getToken();
-        const j = await postJSON("TRAVEL_URL", { accessToken, clientVersion: APP_VERSION });
+        await getToken();
+        const j = await travelFromLists();
         const arr = Array.isArray(j.trips) ? j.trips : Array.isArray(j.travel) ? j.travel : Array.isArray(j.data) ? j.data : Array.isArray(j.items) ? j.items : [];
         TRAVEL = normTravel(arr); trvLoaded = true; trvErr = "";
+        if (Array.isArray(j.milestones)) { MILE = j.milestones; mileLoaded = true; }
         if (Array.isArray(j.perks)) { PERKS = normPerks(j.perks); perkLoaded = true; }
         if (Array.isArray(j.contacts)) { CONTACTS = normContacts(j.contacts); ctLoaded = true; }
         if (Array.isArray(j.rentals || j.rental || j.office)) { RENT = normRent(j.rentals || j.rental || j.office); rentLoaded = true; }
@@ -3562,7 +3730,7 @@
   }
   function renderBenefits() {
     const box = $("benGrid"); if (!box) return;
-    let h = "";
+    let h = isAdminUser() ? '<div class="ben-admin"><button type="button" class="btn" id="admManage"><i class="bi bi-pencil-square"></i>Manage data</button></div>' : "";
     if (!trvLoaded) h += `<div class="ben-card"><h4>${'<img class="ben-ic" alt="" src="' + IC_TRAVEL + '">'}Business Travel</h4>${trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 3)}</div>`;
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
@@ -3575,9 +3743,9 @@
     const insHtml = insLoaded ? (() => { const sm = insSummary();
       return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
     h += `<div class="ben-right"><div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
-    h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
+    h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>${insHtml}${rentLoaded ? rentCard() : ""}${recHtml()}${mileHtml()}${icasHtml()}</div>`;
     box.innerHTML = h;
-    const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-telephone-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"]].filter(x => $(x[0]));
+    const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-telephone-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"], ["recCard", "bi-people-fill", "Recruit"], ["msCard", "bi-calendar-check-fill", "Monthly"]].filter(x => $(x[0]));
     const nv = $("benNav"); if (nv) { nv.hidden = NAVS.length < 2; nv.innerHTML = NAVS.map(x => `<button type="button" data-go="${x[0]}" aria-label="${x[2]}" data-tip="${x[2]}" data-sm="1"><i class="bi ${x[1]}"></i><span>${x[2]}</span></button>`).join(""); benNavSpy(); }
   }
   function benNavTop() { const hd = document.querySelector(".top-header"), r = hd ? hd.getBoundingClientRect() : null; return (r ? r.bottom : 70) + 6; }
