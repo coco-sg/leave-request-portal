@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v244)</title>
+<title>Leave Request Portal (v245)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1003,9 +1003,8 @@
   /* v226 cards */
   .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
   .tv-ok, .tv-ap { color:#14b8a6 !important; } .tv-rj { color:#ef4444 !important; } .tv-wt { color:#f59e0b !important; } .tv-no { color:var(--muted) !important; } .tv-bar { display:flex; gap:8px; align-items:center; } .tv-bar .btn.ico { width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
-  #travelModal .tv-box { width:min(1180px, 100vw) !important; }
-  @media (min-width: 800px) { #travelModal .tv-visa2 { flex-direction:row !important; align-items:center; gap:18px !important; padding:10px 16px !important; } #travelModal .tv-visa2 .tv-cnt { flex:none; width:380px; } #travelModal .tv-visa2 b { font-size:28px; } #travelModal .tv-visa2 .vc { flex:1 !important; width:auto !important; height:84px !important; } #travelModal .tv-visa2 .vs { flex-direction:column !important; gap:2px !important; margin:0 !important; } }
-  .tv-trips { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:0 22px; } #tvBody { gap:8px !important; }
+  #travelModal .tv-box { width:min(600px, 100vw) !important; } #travelModal.tv-wide .tv-box { width:min(900px, 100vw) !important; }
+  .tv-trips { display:grid; grid-template-columns:1fr; gap:0; } #tvBody { gap:8px !important; }
   .tv-tbl .vc, .tv-tbl .vs { display:none; } .tv-tbl .tv-cnt { margin:0; } .tv-tbl .tv-visa2 { padding:8px 12px !important; gap:6px; } .tv-tw { max-height:34vh; } .tv-t { font-size:12px; } .tv-t th, .tv-t td { padding:4px 8px; } .tv-nev .tv-chips { gap:4px; } .tv-nev .tv-chip { font-size:11.5px; }
   .ms-sub { font-size:13px; color:var(--muted); margin:0 0 10px; line-height:1.4; } .ms-h { font-size:15px !important; }
   .tl { position:relative; padding-left:20px; display:flex; flex-direction:column; } .tl::before { content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--border); border-radius:2px; }
@@ -1014,7 +1013,7 @@
   .tl-d { display:flex; gap:4px; align-items:center; flex-wrap:wrap; } .tl-d i { font-style:normal; font-weight:800; font-size:12px; padding:2px 8px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .tl-n.now .tl-d i { border-color:var(--accent); } .tl-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
   .ms-ic { width:16px; height:16px; object-fit:contain; flex:none; }
   .new-b { margin-left:6px; font-size:10px; font-weight:900; letter-spacing:.04em; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; vertical-align:middle; }
-  .ed-b { margin-left:8px; font-size:11px; color:var(--muted); cursor:pointer; padding:2px 6px; border-radius:8px; opacity:.28; transition:opacity .15s, color .15s; } .ed-b:hover { color:var(--accent); opacity:1; background:var(--glass); }
+  .ed-b { margin-left:8px; font-size:11px; color:var(--text); cursor:pointer; padding:2px 6px; border-radius:8px; opacity:.3; transition:opacity .15s; } .ed-b:hover { color:var(--text); opacity:.95; background:var(--glass); }
   .ts-ex-ic { width:18px; height:18px; object-fit:contain; }
   .pk-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; margin:6px 0; }
   .pk-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:12px 8px; border-radius:14px; background:var(--input); border:1px solid var(--border); overflow:hidden; outline:none; }
@@ -1437,7 +1436,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v244";
+  const APP_VERSION = "v245";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3901,7 +3900,7 @@
   }
   let trvSel = null, trvPg = null;
   function renderTravel() {
-    { const tt = $("tvTools"); if (tt && !isAdminUser()) { tt.innerHTML = ""; $("tvBody").classList.remove("tv-tbl"); } }
+    { const tt = $("tvTools"); if (tt && !isAdminUser()) { tt.innerHTML = ""; $("tvBody").classList.remove("tv-tbl"); $("travelModal").classList.remove("tv-wide"); } }
     const body = $("tvBody"), q = trvQ.trim().toLowerCase(), cy = new Date().getFullYear();
     if (!trvLoaded) { body.innerHTML = trvErr ? `<div class="empty">Something went wrong.${errSub()}<br><button type="button" class="btn" id="trvRetry" style="margin-top:10px">Retry</button></div>` : skel("lines", 4); return; }
     const hit = o => !q || (o.name + " " + o.email + " " + tvTitle(o.trip)).toLowerCase().includes(q);
@@ -3928,7 +3927,7 @@
     if (isAdminUser()) {
       const vw = `<button type="button" class="btn ico${trvView === "card" ? " primary" : ""}" data-vw="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-fill"></i></button><button type="button" class="btn ico${trvView === "table" ? " primary" : ""}" data-vw="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button><button type="button" class="btn ico" data-tadd="1" data-tip="Add" aria-label="Add"><i class="bi bi-plus-lg"></i></button>`;
       const tt = $("tvTools"); if (tt) tt.innerHTML = vw;
-      body.classList.toggle("tv-tbl", trvView === "table");
+      body.classList.toggle("tv-tbl", trvView === "table"); $("travelModal").classList.toggle("tv-wide", trvView === "table");
       if (trvView === "table") { const kk = body.innerHTML.indexOf("<div class=\"tv-trips\">"); if (kk > 0) body.innerHTML = body.innerHTML.slice(0, kk) + tvTable(list); }
     }
   }
