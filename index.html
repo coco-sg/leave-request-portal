@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v297)</title>
+<title>Leave Request Portal (v298)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1117,6 +1117,14 @@
   @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .adm-bar { flex-wrap:nowrap; gap:6px; } .adm-bar > b { display:none; } .adm-bar .btn { font-size:0; gap:0; padding:0 12px; height:38px; } .adm-bar .btn i { font-size:16px; } .adm-bar #admAdd, .adm-bar #admSaveAll, .adm-bar #admCancel, .adm-bar #panBack { font-size:13px; gap:6px; } #admSubDD .ddbtn { display:flex; align-items:center; gap:8px; } #admSubDD .ben-ic { vertical-align:middle; flex:none; } }
   .adm-sub { display:none; } #admSubDD .ben-ic { width:20px; height:20px; } #admSubDD .ddbtn { width:100%; }
   @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .adm-tiles { display:none; } .adm-sub { display:block; margin-bottom:10px; } #admBody .adm-fix, #benBody .adm-fix { position:static; margin-top:0; padding-top:0; } }
+  /* v298 */
+  #navLB { overflow:visible; } @media (max-width:760px) { #navLB { padding:0 6px !important; min-width:36px; justify-content:center; } #navLB .nav-yr { margin:0; padding:2px 8px; font-size:11px; white-space:nowrap; } }
+  #dspModal .cn-ic { background:color-mix(in srgb, var(--accent) 20%, transparent) !important; color:var(--accent) !important; } #dspModal .cn-ic i { color:var(--accent) !important; }
+  @media (max-width:700px) { .dsp-tbl tr { display:grid !important; grid-template-columns:1fr auto; grid-template-areas:"s st" "r r" "d d" "h u"; gap:2px 10px; padding:8px 2px; } .dsp-tbl td { padding:2px 8px !important; min-width:0; } .dsp-tbl td:nth-child(1) { grid-area:s; } .dsp-tbl td:nth-child(2) { grid-area:r; } .dsp-tbl td:nth-child(3) { grid-area:d; } .dsp-tbl td:nth-child(4) { grid-area:st; text-align:right; } .dsp-tbl td:nth-child(5) { grid-area:h; } .dsp-tbl td:nth-child(6) { grid-area:u; text-align:right; } .dsp-tbl td:nth-child(4)::before, .dsp-tbl td:nth-child(6)::before { text-align:right; } .dsp-tbl td { font-size:12.5px; } }
+  .ben-card h4:has(.dtl), #recCard h4 { position:static !important; } #recCard #refBtn { position:absolute !important; top:6px !important; right:6px !important; }
+  .ed-b, #benModal .ed-b, .ben-card h4 .ed-b { opacity:1 !important; color:var(--muted) !important; background:color-mix(in srgb, var(--text) 14%, transparent) !important; border-radius:8px; } .ed-b i, #benModal .ed-b i, .ben-card h4 .ed-b i { color:inherit !important; } .ed-b:hover, #benModal .ed-b:hover, .ben-card h4 .ed-b:hover { color:var(--text) !important; background:color-mix(in srgb, var(--text) 30%, transparent) !important; }
+  .ben-card > h4 .ed-b, .ben-card > .ed-b { position:absolute; top:6px; right:6px; margin:0 !important; z-index:2; } .ben-card:has(.dtl) > h4 .ed-b { right:38px; } .ben-card:has(#refBtn) > h4 .ed-b { right:38px; } .ben-card > h4 { padding-right:34px; }
+  @media (max-width:760px) { .tl-n { grid-template-columns:132px minmax(0, 1fr); gap:6px; padding-bottom:10px; } .tl-d { gap:3px; } .tl-d i { font-size:11px; padding:1px 6px; } .ms-its { gap:4px; } .ms-it { font-size:11.5px; padding:2px 8px; gap:4px; } .ms-it img, .ms-it .ben-ic { width:18px; height:18px; } }
   .nav-yr { font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; margin-left:6px; color:#fff; background:#ec4899; line-height:1.5; }
   #dspOpen { background:color-mix(in srgb, #10b981 16%, transparent); color:#10b981; } #dspOpen i { color:#10b981; } #dspOpen:hover { background:color-mix(in srgb, #10b981 26%, transparent); }
   .wp-pop .wp-r { padding:2px 0 !important; font-size:12px !important; gap:8px; line-height:1.3; } .wp-pop .wp-r .wp-ic { width:18px !important; height:18px !important; } .wp-pop .wp-h { margin:8px 0 2px !important; font-size:13.5px !important; gap:4px; } .wp-pop .wp-h .wp-ic { width:30px !important; height:30px !important; } .wp-pop .wp-n { font-size:11.5px; margin-top:8px; } .wp-pop .wp-fb { font-size:16px; } .wp-pop .wp-top b { font-size:13.5px; }
@@ -1550,7 +1558,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v297";
+  const APP_VERSION = "v298";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
