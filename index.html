@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v230)</title>
+<title>Leave Request Portal (v231)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1002,6 +1002,8 @@
   .res-table { position:relative; top:auto; }
   /* v226 cards */
   .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
+  #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:46vh; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
+  .tv-nev h5 { margin:6px 0; font-size:13px; font-weight:800; } .tv-nev h5 small { font-weight:600; color:var(--muted); margin-left:6px; } .tv-yr { margin-left:6px; font-size:11px; color:var(--accent); }
   .ben-col { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-col > * { width:100%; box-sizing:border-box; } .ben-col > button.ben-card { display:block; text-align:left; }
   .inv .inv-n { display:flex; align-items:center; gap:8px; } .inv .inv-logo { width:28px; height:28px; object-fit:contain; flex:none; } .inv .inv-r { flex-wrap:wrap; gap:6px 14px; } .inv .inv-i { display:inline-flex; align-items:flex-start; gap:6px; min-width:0; } .inv .inv-i > i { color:var(--accent); margin-top:2px; } .inv .inv-i.b { font-weight:800; font-size:15px; }
   .inv .ms { margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px; } .ms-h { margin:0; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; } .ms-h .cnt { margin-left:auto; font-size:11px; color:var(--muted); font-weight:700; }
@@ -1405,7 +1407,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v230";
+  const APP_VERSION = "v231";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1670,6 +1672,8 @@
   }
   /* v226: Recruitment, Monthly milestones (list "flows"), ICAS cards + admin list editor */
   let MILE = [], mileLoaded = false, ICON_MAP = {}, INV = null, invLoaded = false;
+  const icoSrc = k => ICON_MAP[k] || "";
+  const icoImg = (k, cls, fb) => { const u = icoSrc(k); return u ? `<img class="${cls}" data-ico="${k}" alt="" src="${esc(u)}" onerror="this.style.display='none'">` : fb; };
   function invHtml() {
     const wait = !invLoaded && !mileLoaded;
     if (wait && trvLoaded) return "";
@@ -1731,7 +1735,7 @@
     { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
     { id: "insurances", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
     { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
-    { id: "travel_visa", key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
+    { id: "travel_visa", hide: true, key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
     { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice Information", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi"], ["Phone", "Phone", "text"], ["Email", "Email", "text"]] },
     { id: "flows", key: "LIST_FLOWS", name: "Monthly Milestones", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (emoji)", "text"]] },
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"]] },
@@ -1746,7 +1750,7 @@
       invoice_info: () => icoImg("invoice", "ben-ic", bi("bi-receipt")), flows: () => icoImg("milestones", "ben-ic", bi("bi-calendar-check-fill")), policies: () => bi("bi-file-earmark-text"), policies_note: () => bi("bi-journal-text") }[id] || (() => bi("bi-card-list")))(); };
   function admRender(loading) {
     const body = $("admBody"); if (!body) return; const c = admCfg();
-    const sel = `<div class="adm-tiles">${ADM_LISTS.map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div><div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
+    const sel = `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div><div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
     if (AM.edit) {
       const cur = AM.edit.id ? (AM.rows.find(r => String(r.id) === String(AM.edit.id)) || {}).f || {} : {};
       const fld = (f, lb, ty, opts) => { const v = cur[f]; let i; if (ty === "multi") i = `<textarea class="ctl adm-in" data-f="${f}" rows="3">${esc(admVal(["", "", ty], v))}</textarea>`; else if (ty === "bool") i = `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`; else if (ty === "choice") i = `<select class="ctl adm-in" data-f="${f}"><option value=""></option>${(opts || []).map(o => `<option${String(v) === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`; else i = `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`; return `<label class="adm-f${ty === "multi" ? " w" : ""}${ty === "bool" ? " b" : ""}"><span>${esc(lb)}</span>${i}</label>`; };
@@ -1780,7 +1784,7 @@
   function admOpen() { if (!isAdminUser()) return; AM.l = AM.l || ADM_LISTS[0].id; $("admModal").classList.add("show"); admLoad(); }
   document.addEventListener("click", e => {
     if (e.target.closest("#admManage")) { admOpen(); return; }
-    if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); return; }
+    if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); try { if ($("travelModal").classList.contains("show")) renderTravel(); } catch (_) {} return; }
     if (!e.target.closest("#admModal")) return;
     if (e.target.closest("#admAdd")) { AM.edit = { id: null }; admRender(); return; }
     if (e.target.closest("#admCancel")) { AM.edit = null; admRender(); return; }
@@ -1792,7 +1796,7 @@
   async function travelFromLists() {
     const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
       await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
-      return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
+      return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _rid: x.id, _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
     let rs = []; try { rs = await listObjs("LIST_RESOURCES", "resources"); } catch (_) { LASTERR = ""; }
     const rmap = {}; rs.forEach(r => { const k = String(r.Title || "").trim().toLowerCase(); if (k) rmap[k] = r; });
     const cnt = {}, t = tl.map(f => {
@@ -1803,7 +1807,7 @@
     return {
       invoice: iv.map(f => ({ name: f.Title, tax: f.TaxCode, address: f.Address, phone: f.Phone, email: f.Email })),
       milestones: fl.map(f => ({ note: f.Note, name: f.Title, sort: f.SortOrder, schedule: f.Schedule, group: f.GroupKey, icon: f.Icon })),
-      trips: t.map(f => ({ Trip: LST_D(f.Trip), No: f.No, Name: f._name, Email: f._mail, Seniority: f._sen, ApplyTimes: f._a, TraveledTimes: f._t, RejectedTimes: f._r, Status: f.Status, Completed: f.Completed })),
+      trips: t.map(f => ({ RowId: f._rid, Trip: LST_D(f.Trip), No: f.No, Name: f._name, Email: f._mail, Seniority: f._sen, ApplyTimes: f._a, TraveledTimes: f._t, RejectedTimes: f._r, Status: f.Status, Completed: f.Completed })),
       perks: pk.map(f => ({ perk: f.Title, amount: f.Amount, notes: f.Notes, url: f.Url, linkText: f.LinkText, icon: f.PerkIcon })),
       contacts: ct.map(f => ({ org: f.Title, role: f.Role, phone: f.Phone, email: f.Email, notes: f.Notes, url: f.Url, linkText: f.LinkText, logo: f.OrgLogo, icon: f.ContactIcon })),
       rentals: rn.map(f => ({ Year: LST_D(f.Year), Name: f.Title, Room: f.Room, Desks: f.Desks, Duration: f.DurationMonth, EndDate: LST_D(f.EndDate), RetailRate: f.RetailRate, Discount: f.Discount, MonthlyFee: f.MonthlyFee, PerDesk: f.MonthlyFeePerDesk, Deposit: f.Deposit, SetupFee: f.SetupFee, ConferenceCredit: f.ConferenceCredit, PrintCopyCredit: f.PrintCopyCredit, Current: f.Current, ExtraMembershipFee: f.ExtraMembershipFee, ExtraMembership: f.NumExtraMembership, MonthlyExtraMembershipFee: f.MonthlyExtraMembershipFee, LockerFee: f.LockerFee, MonthlyParkingFee: f.MonthlyParkingFee, MonthlyParkingSlot: f.MonthlyParkingSlot })),
@@ -3587,7 +3591,7 @@
       const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]);
       const g = (...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && m[k] !== "") return m[k]; return ""; };
       const num = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
-      const o = { trip: String(g("trip", "tripname")).trim(), no: g("#", "no", "number"), name: String(g("name", "fullname", "account")).trim(), email: String(g("email")).trim().toLowerCase(),
+      const o = { rid: g("rowid"), trip: String(g("trip", "tripname")).trim(), no: g("#", "no", "number"), name: String(g("name", "fullname", "account")).trim(), email: String(g("email")).trim().toLowerCase(),
         seniority: g("seniority"), apply: num(g("applytimes", "apply")), traveled: num(g("traveledtimes", "traveled")), rejected: num(g("rejectedtimes", "rejected")),
         status: String(g("status")).trim(), completed: g("completed") };
       const tw = tripWhen(o.trip, ""), w = tw.d ? tw : tripWhen(o.trip, o.completed); o.y = w.y; o.d = w.d;
@@ -3624,13 +3628,14 @@
     const k = o.email || o.name, rs = TRAVEL.filter(x => (x.email || x.name) === k);
     return Math.max(0, ...rs.map(x => x.traveled), rs.filter(x => x.done).length) + (o.st === "Waiting" && !o.done ? 1 : 0);
   }
-  function tvChip(o) {
+  function tvChip(o, adm) {
     const r = resByEmail(o.email), acc = (r && (r.account || r.name)) || o.name || o.email.split("@")[0];
     const who = r || { key: o.email, name: o.name || acc, photoSrc: "" };
-    const mark = o.st === "Rejected" ? '<i class="bi bi-x-circle-fill ic" style="color:#ef4444" data-tip="Visa Rejected"></i>'
+    let mark = o.st === "Rejected" ? '<i class="bi bi-x-circle-fill ic" style="color:#ef4444" data-tip="Visa Rejected"></i>'
       : o.done ? '<i class="bi bi-check-circle-fill ic" style="color:#22c55e" data-tip="Completed"></i>'
       : o.st === "Waiting" ? '<i class="bi bi-clock-fill ic" style="color:#f59e0b" data-tip="Waiting"></i>'
       : '<i class="bi bi-x-circle-fill ic" style="color:var(--muted)" data-tip="Cancelled - personal issue"></i>';
+    if (adm && isAdminUser() && o.rid && o.st === "Approved") mark = mark.replace('class="bi ', 'data-tg="' + o.rid + '" style="cursor:pointer" class="tv-tg bi ').replace(/data-tip="[^"]*"/, 'data-tip="Click to toggle completed"');
     const n = tvCount(o);
     return `<span class="tv-chip"><span class="tv-av">${rav(who, 24).replace(/ data-tip="[^"]*"/, "").replace(/ data-key="[^"]*"/, "")}${n ? `<b class="tv-bd">${n}</b>` : ""}</span>${esc(acc)}${mark}</span>`;
   }
@@ -3826,8 +3831,36 @@
         <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), hiIdx) : ""}</div>
         <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
       ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
-      <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt"><span>${esc(tvTitle(g.trip))}${g.trip === nextKey ? '<span class="nx-bdg">Next</span>' : ""}</span><small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
+      <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt"><span>${esc(tvTitle(g.trip))}${g.trip === nextKey ? '<span class="nx-bdg">Next</span>' : ""}</span><small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(x => tvChip(x, 1)).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
+    if (isAdminUser()) {
+      const vw = `<div class="tv-view"><button type="button" class="btn${trvView === "card" ? " primary" : ""}" data-vw="card"><i class="bi bi-grid-fill"></i>Card</button><button type="button" class="btn${trvView === "table" ? " primary" : ""}" data-vw="table"><i class="bi bi-table"></i>Table</button><span style="flex:1"></span><button type="button" class="btn" data-tadd="1"><i class="bi bi-plus-lg"></i>Add</button></div>`;
+      body.innerHTML = vw + body.innerHTML;
+      if (trvView === "table") { const k = body.innerHTML.lastIndexOf("<div><div class=\"tv-trip\">"), k2 = body.innerHTML.lastIndexOf("<div><div class=\"empty\">No records"), kk = Math.max(k, k2); if (kk > 0) body.innerHTML = body.innerHTML.slice(0, kk) + tvTable(list); }
+    }
   }
+  let trvView = "card";
+  function tvTable(list) {
+    const rows = list.slice().sort((a, b) => ((b.d || 0) - (a.d || 0)) || String(a.name).localeCompare(String(b.name)));
+    const stI = o => o.st === "Rejected" ? '<i class="bi bi-x-circle-fill" style="color:#ef4444"></i> Rejected' : o.st === "Approved" ? '<i class="bi bi-check-circle-fill" style="color:#22c55e"></i> Approved' : '<i class="bi bi-clock-fill" style="color:#f59e0b"></i> ' + esc(o.st);
+    const tr = rows.map(o => { const r = resByEmail(o.email), nm = (r && (r.account || r.name)) || o.name || o.email.split("@")[0], can = o.st === "Approved" && o.rid;
+      return `<tr><td><b>${esc(nm)}</b></td><td class="nw">${esc(tvTitle(o.trip))}</td><td class="nw">${stI(o)}</td><td class="c">${can ? `<button type="button" class="tv-tg ico-b" data-tg="${o.rid}" data-tip="Click to toggle completed"><i class="bi ${o.done ? "bi-check-circle-fill" : "bi-circle"}" style="color:${o.done ? "#22c55e" : "var(--muted)"}"></i></button>` : ""}</td><td class="c">${o.seniority !== "" && o.seniority !== undefined ? esc(o.seniority) : ""}</td><td class="c">${o.apply || ""}</td><td class="c">${o.traveled || ""}</td><td class="c">${o.rid ? `<button type="button" class="ico-b" data-ted="${o.rid}" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>` : ""}</td></tr>`; }).join("");
+    const done = new Set(TRAVEL.filter(o => o.done).map(o => String(o.email || "").toLowerCase()));
+    const nev = RESOURCES.filter(r => isCurrent(r) && !isLeftNow(r) && !done.has(String(r.email || "").toLowerCase())).map(r => { let n = numOf(r.seniority); if (n === null) { const ws = parseDate(r.workingStart); if (ws) n = (Date.now() - ws) / (365.25 * 864e5); } return { r, n: n === null ? -1 : n }; }).sort((a, b) => b.n - a.n);
+    return `<div class="tv-tw"><table class="adm-t tv-t"><thead><tr><th>Employee</th><th>Trip</th><th>Status</th><th class="c">Done</th><th class="c">Seniority</th><th class="c">Applied</th><th class="c">Traveled</th><th></th></tr></thead><tbody>${tr || '<tr><td colspan="8" class="empty">No records</td></tr>'}</tbody></table></div>
+      <div class="tv-nev"><h5>Never traveled <small>${nev.length} employees, by seniority</small></h5><div class="tv-chips">${nev.map(x => `<span class="tv-chip" style="padding-left:10px">${esc(x.r.account || x.r.name || x.r.email)}<b class="tv-yr">${x.n >= 0 ? x.n.toFixed(1) : "-"}</b></span>`).join("")}</div></div>`;
+  }
+  async function tvToggle(id) {
+    const o = TRAVEL.find(x => String(x.rid) === String(id)); if (!o || !isAdminUser()) return; const nv = !o.done; o.done = nv; o.completed = nv; renderTravel();
+    try { const l = await spListN("LIST_TRAVEL", "travel_visa"); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id + "/fields", { Completed: nv }); toast(nv ? "Marked completed" : "Marked not completed", true); try { renderBenefits(); } catch (_) {} }
+    catch (e) { o.done = !nv; o.completed = !nv; renderTravel(); errNote("tv toggle", e); toast("", false); }
+  }
+  async function tvAdmin(id) { if (!isAdminUser()) return; AM.l = "travel_visa"; $("admModal").classList.add("show"); await admLoad(); AM.edit = { id: id || null }; admRender(); }
+  $("travelModal").addEventListener("click", e => {
+    const t = e.target.closest("[data-tg]"); if (t) { tvToggle(t.dataset.tg); return; }
+    const v = e.target.closest("[data-vw]"); if (v) { trvView = v.dataset.vw; renderTravel(); return; }
+    const a = e.target.closest("[data-tadd]"); if (a) { tvAdmin(null); return; }
+    const d = e.target.closest("[data-ted]"); if (d) tvAdmin(d.dataset.ted);
+  });
   $("benGrid").addEventListener("click", e => {
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
