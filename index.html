@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v245)</title>
+<title>Leave Request Portal (v246)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1436,7 +1436,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v245";
+  const APP_VERSION = "v246";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1787,7 +1787,7 @@
   const edB = id => isAdminUser() ? `<span class="ed-b" role="button" tabindex="0" data-ed="${id}" data-tip="Edit data"><i class="bi bi-pencil-fill"></i></span>` : "";
   document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; admOpen(); }, true);
   const ADM_LISTS = [
-    { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"], ["DisplayType", "Display", "choice", 1, ["Row", "Card"]]] },
+    { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"], ["Card", "Card (tick to show as card)", "bool", 1]] },
     { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
     { id: "insurances", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
     { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
@@ -1888,7 +1888,7 @@
       invoice: iv.map(f => ({ name: f.Title, tax: f.TaxCode, address: f.Address, phone: f.Phone, email: f.Email })),
       milestones: fl.map(f => ({ note: f.Note, name: f.Title, sort: f.SortOrder, schedule: f.Schedule, group: f.GroupKey, icon: f.Icon })),
       trips: t.map(f => ({ RowId: f._rid, Trip: LST_D(f.Trip), No: f.No, Name: f._name, Email: f._mail, Seniority: f._sen, ApplyTimes: f._a, TraveledTimes: f._t, RejectedTimes: f._r, Status: f.Status, Completed: f.Completed })),
-      perks: pk.map(f => ({ perk: f.Title, amount: f.Amount, notes: f.Notes, url: f.Url, linkText: f.LinkText, icon: f.PerkIcon, displayType: f.DisplayType })),
+      perks: pk.map(f => ({ perk: f.Title, amount: f.Amount, notes: f.Notes, url: f.Url, linkText: f.LinkText, icon: f.PerkIcon, card: f.Card })),
       contacts: ct.map(f => ({ org: f.Title, role: f.Role, phone: f.Phone, email: f.Email, notes: f.Notes, url: f.Url, linkText: f.LinkText, logo: f.OrgLogo, icon: f.ContactIcon })),
       rentals: rn.map(f => ({ Year: LST_D(f.Year), Name: f.Title, Room: f.Room, Desks: f.Desks, Duration: f.DurationMonth, EndDate: LST_D(f.EndDate), RetailRate: f.RetailRate, Discount: f.Discount, MonthlyFee: f.MonthlyFee, PerDesk: f.MonthlyFeePerDesk, Deposit: f.Deposit, SetupFee: f.SetupFee, ConferenceCredit: f.ConferenceCredit, PrintCopyCredit: f.PrintCopyCredit, Current: f.Current, ExtraMembershipFee: f.ExtraMembershipFee, ExtraMembership: f.NumExtraMembership, MonthlyExtraMembershipFee: f.MonthlyExtraMembershipFee, LockerFee: f.LockerFee, MonthlyParkingFee: f.MonthlyParkingFee, MonthlyParkingSlot: f.MonthlyParkingSlot })),
       insurances: ins.map(f => ({ Year: f.Year, Category: f.Category, Item: f.Title, Coverage: f.Coverage, CesPays: f.CesPays, Value: f.Value, People: f.People, UnitPrice: f.UnitPrice, Notes: f.Notes, Icon: f.Icon, Contract: f.ContractLink }))
@@ -3802,7 +3802,7 @@
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
-  const normPerks = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { perk: pick(m, "perk", "perkbenefit"), display: pick(m, "displaytype", "display"), icon: pick(m, "icon", "perkicon"), amount: pick(m, "amount", "amountvalue", "value"), notes: pick(m, "notes", "notesdetails", "details"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink") }; });
+  const normPerks = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { perk: pick(m, "perk", "perkbenefit"), card: pick(m, "card"), icon: pick(m, "icon", "perkicon"), amount: pick(m, "amount", "amountvalue", "value"), notes: pick(m, "notes", "notesdetails", "details"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink") }; });
   const normContacts = arr => arr.filter(x => x && typeof x === "object").map(x => { const m = lowKeys(x); return { org: pick(m, "org", "organization"), role: pick(m, "role", "rolecontactperson", "contactperson"), phone: pick(m, "phone"), email: pick(m, "email"), notes: pick(m, "notes", "notesbutton"), url: safeUrl(pick(m, "url")), linkText: pick(m, "linktext", "texttodisplaylink"), logo: pick(m, "logo", "orglogo") || pick(m, ...Object.keys(m).filter(k => /logo/.test(k))), icon: pick(m, "icon", "contacticon") || pick(m, ...Object.keys(m).filter(k => /icon/.test(k))) }; });
   const benLink = (u, t) => safeUrl(u) ? `<a class="ben-a" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(t || u)}</a>` : "";
   function ensureBenefits(force, silent) {
@@ -3825,7 +3825,7 @@
       if (/referral/i.test(p.perk || "")) return;
       if (!p.perk && !p.amount) { foot.push(p); return; }
       const k = (p.perk || "").trim().toLowerCase(); let g = map.get(k);
-      if (!g) { g = { perk: p.perk, icon: "", amounts: [], lines: [], card: /^card$/i.test(String(p.display || "").trim()) }; map.set(k, g); order.push(g); }
+      if (!g) { g = { perk: p.perk, icon: "", amounts: [], lines: [], card: truthy(p.card) }; map.set(k, g); order.push(g); }
       if (p.icon && !g.icon) g.icon = p.icon;
       if (p.amount && !g.amounts.includes(p.amount)) g.amounts.push(p.amount);
       if (p.notes || p.url) g.lines.push(linkNote(p.notes, p.url, p.linkText));
