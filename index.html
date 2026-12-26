@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v294)</title>
+<title>Leave Request Portal (v295)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1110,6 +1110,7 @@
   #navLB { position:relative; overflow:hidden; } #navLB .nav-yr { animation:lbPulse 2s ease-out infinite; } @keyframes lbPulse { 0% { box-shadow:0 0 0 0 rgba(236,72,153,.65); } 70%, 100% { box-shadow:0 0 0 7px rgba(236,72,153,0); } } @media (prefers-reduced-motion:reduce) { #navLB .nav-yr { animation:none; } } .adm-tile .nav-yr { margin:0; }
   @media (min-width:901px) { #admBody .adm-t.t-holidays, #benBody .adm-t.t-holidays { table-layout:auto; min-width:1100px; } .adm-t.t-holidays th:nth-child(1) { min-width:320px; } .adm-t.t-holidays th:nth-child(2), .adm-t.t-holidays th:nth-child(3), .adm-t.t-holidays th:nth-child(4), .adm-t.t-holidays th:nth-child(5) { min-width:135px; } }
   .ts-nx { font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; padding:0 4px 0 8px; align-self:center; white-space:nowrap; border-left:2px solid var(--border); margin-left:4px; }
+  @media (min-width:901px) { #admBody .adm-t.t-looking_back, #benBody .adm-t.t-looking_back { table-layout:auto; } .adm-t.t-looking_back th:nth-child(1) { min-width:420px; } .adm-t.t-looking_back th:nth-child(2) { min-width:120px; } .adm-t.t-looking_back th:nth-child(3) { min-width:240px; } }
   .nav-yr { font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; margin-left:6px; color:#fff; background:#ec4899; line-height:1.5; }
   #dspOpen { background:color-mix(in srgb, #10b981 16%, transparent); color:#10b981; } #dspOpen i { color:#10b981; } #dspOpen:hover { background:color-mix(in srgb, #10b981 26%, transparent); }
   .wp-pop .wp-r { padding:2px 0 !important; font-size:12px !important; gap:8px; line-height:1.3; } .wp-pop .wp-r .wp-ic { width:18px !important; height:18px !important; } .wp-pop .wp-h { margin:8px 0 2px !important; font-size:13.5px !important; gap:4px; } .wp-pop .wp-h .wp-ic { width:30px !important; height:30px !important; } .wp-pop .wp-n { font-size:11.5px; margin-top:8px; } .wp-pop .wp-fb { font-size:16px; } .wp-pop .wp-top b { font-size:13.5px; }
@@ -1543,7 +1544,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v294";
+  const APP_VERSION = "v295";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1994,7 +1995,7 @@
     { id: "travel_visa", hide: true, key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
     { id: "referrals", key: "LIST_REFERRALS", name: "Referral", t: "Referrer (email)", p: "Referrer", opt: true, cols: [["Title", "Candidate", "text", 1], ["CandidateEmail", "Candidate email", "text"], ["Role", "Role", "choice", 1, ["BA/QA", "BA/PM", "QA Tester", "UAT Tester", "Developer", "Data Operation Analyst", "Help Desk", "Senior Linux Server Admin"]], ["Result", "Result", "choice", 1, ["Passed", "Passed Round 1", "Passed Round 2", "Passed Round 3", "Failed", "Failed Round 1", "Failed Round 2", "Declined", "Withdraw", "Quit", "-"]], ["OnboardDate", "Onboard date", "date", 1], ["BonusDate", "Bonus date (override)", "date"], ["BonusStatus", "Bonus status", "choice", 1, ["Paid-off", "Waiting", "-"]]] },
     { id: "notifications", key: "LIST_NOTIFICATIONS", name: "Notifications", t: "Title", cols: [["Message", "Message", "multi", 1], ["Type", "Type", "choice", 1, ["Info", "Warning", "Event", "Feature", "Banner"]], ["StartDate", "Start", "date", 1], ["EndDate", "End", "date", 1], ["Url", "Link URL", "text"]] },
-    { id: "looking_back", key: "LIST_LOOKING_BACK", name: "Looking back", t: "Title (bold part)", rl: "lb", cols: [["EventDate", "Date", "date", 1], ["Detail", "Detail", "multi", 1], ["Icon", "Icon (app_icons key or image URL)", "text", 1], ["Done", "Done", "bool", 1], ["People", "People (account/email per line)", "multi"], ["SubText", "Sub text", "text"], ["Media", "Media URLs (image / mp4 / YouTube, one per line)", "multi"], ["ReadMore", "Read more", "multi"], ["Url", "Link URL", "text"], ["LinkText", "Link text", "text"]] },
+    { id: "looking_back", key: "LIST_LOOKING_BACK", name: "Looking back", t: "Title (bold part)", rl: "lb", cols: [["EventDate", "Date", "date", 1], ["Detail", "Detail", "multi", 1], ["Icon", "Icon (app_icons key or image URL)", "text"], ["Done", "Done", "bool", 1], ["People", "People (account/email per line)", "multi"], ["SubText", "Sub text", "text"], ["Media", "Media URLs (image / mp4 / YouTube, one per line)", "multi"], ["ReadMore", "Read more", "multi"], ["Url", "Link URL", "text"], ["LinkText", "Link text", "text"]] },
     { id: "holidays", key: "LIST_HOLIDAYS", name: "Holidays & Events", t: "Name", rl: "hol", cols: [["Date", "Date", "date", 1], ["HolidayType", "Type", "choice", 1, ["Holiday", "Event", "Meeting", "Visitor"]], ["Location", "Location", "choice", 1, ["Vietnam", "US", "Global", "Japan", "India"]], ["Photo", "Photo (image URL)", "multi"], ["Description", "Description", "multi"], ["Note", "Note", "multi"], ["Reminder", "Reminder", "date", 1], ["Effect", "Effect", "multi"]] },
     { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi"], ["Phone", "Phone", "text"], ["Email", "Email", "text"]] },
     { id: "flows", ic: "Icon", key: "LIST_FLOWS", name: "Monthly Expense", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (image URL)", "text"]] },
