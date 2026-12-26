@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v238)</title>
+<title>Leave Request Portal (v239)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1118,7 +1118,7 @@
 
     <header class="top-header glass">
     <div class="hello">
-      <img data-ico="logo" class="ico" src="https://cdn-icons-png.flaticon.com/512/9267/9267412.png" alt="" onerror="this.style.display='none'">
+      <img data-ico="logo" class="ico" alt="" onerror="this.style.display='none'">
       <span class="hi" id="greetTxt">Hello, </span><span class="hey">Hi, </span><b id="helloName">User</b><span class="hi ex">!</span><span class="hey ex">!</span>
     </div>
     <div class="spacer"></div>
@@ -1145,7 +1145,7 @@
             <section class="glass panel p-bal" id="secBal">
         <div class="card-head">
           <div class="title-block">
-            <img data-ico="balance" class="ico" src="https://cdn-icons-png.flaticon.com/512/8968/8968525.png" alt="" onerror="this.style.visibility='hidden'">
+            <img data-ico="balance" class="ico" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
               <h2 class="ptitle">Current PTO Balance</h2>
               <p class="note">Last year PTO expires end of June (max 5 days rollover)</p>
@@ -1164,16 +1164,16 @@
             <div class="balrow used">
               <div class="hd"><span class="lbl">Used</span><span class="big" id="bUsed">-</span></div>
               <ul>
-                <li data-tip="Days of leave already taken"><img data-ico="taken" class="ico" src="https://cdn-icons-png.flaticon.com/512/17434/17434197.png" alt="" onerror="this.style.visibility='hidden'">Taken: <b id="bTaken">-</b></li>
-                <li data-tip="Days that expired unused"><img data-ico="expired" class="ico" src="https://cdn-icons-png.flaticon.com/512/5129/5129775.png" alt="" onerror="this.style.visibility='hidden'">Expired: <b id="bExp">-</b></li>
+                <li data-tip="Days of leave already taken"><img data-ico="taken" class="ico" alt="" onerror="this.style.visibility='hidden'">Taken: <b id="bTaken">-</b></li>
+                <li data-tip="Days that expired unused"><img data-ico="expired" class="ico" alt="" onerror="this.style.visibility='hidden'">Expired: <b id="bExp">-</b></li>
               </ul>
             </div>
             <div class="balrow avail">
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
                 <li data-tip="Annual leave quota for this year (base 12 days + seniority bonus)"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
-                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" src="https://cdn-icons-png.flaticon.com/512/560/560512.png" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
-                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" src="https://cdn-icons-png.flaticon.com/512/6360/6360061.png" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
+                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
+                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
               </ul>
             </div>
           </div>
@@ -1188,7 +1188,7 @@
             <section class="glass panel p-create" id="secCreate">
         <div class="card-head">
           <div class="title-block">
-            <img data-ico="create" class="ico" src="https://cdn-icons-png.flaticon.com/512/7887/7887095.png" alt="" onerror="this.style.visibility='hidden'">
+            <img data-ico="create" class="ico" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
               <h2 class="ptitle">Create New Request</h2>
               <p class="note">Please also log the record in the RETAIL-ALL Locator</p>
@@ -1223,7 +1223,7 @@
             <section class="glass panel p-hist" id="secHist">
         <div class="card-head card-head-inline">
           <div class="title-block">
-            <img data-ico="history" class="ico" src="https://cdn-icons-png.flaticon.com/512/2370/2370671.png" alt="" onerror="this.style.visibility='hidden'">
+            <img data-ico="history" class="ico" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
               <h2 class="ptitle">History <span class="count" id="hCount">( 0 )</span></h2>
               <p class="note">Current year and upcoming</p>
@@ -1252,7 +1252,7 @@
 
             <section class="glass panel span-all" id="secReq">
         <div class="phead">
-          <h2 class="ptitle"><img data-ico="requests" class="ico" src="https://cdn-icons-png.flaticon.com/512/13373/13373711.png" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
+          <h2 class="ptitle"><img data-ico="requests" class="ico" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
           <div class="filters"><div class="fgrp"><div class="dd compact" id="fType"></div><div class="langtog qtog" id="qType"><button type="button" data-v="PTO"><i class="bi bi-sun"></i>PTO only</button></div></div><div class="fgrp"><div class="dd compact" id="fStatus"></div><div class="langtog qtog" id="qStat"><button type="button" data-v="approved"><i class="bi bi-check-circle"></i><span class="lf">Approved only</span><span class="ls">Approved</span></button></div></div></div>
         </div>
         <div class="tablewrap"><table>
@@ -1290,7 +1290,7 @@
 
     <section id="view-cesbook" class="view-section res-boot">
     <div class="glass panel res-overview" style="margin-bottom:18px">
-      <img class="ovbg" alt="" loading="lazy" decoding="async" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/ces_bg.jpeg?raw=true" onload="this.classList.add('ld')" onerror="this.remove()">
+      <img class="ovbg" alt="" loading="lazy" decoding="async" data-ico="bg_ces" onload="this.classList.add('ld')" onerror="this.remove()">
       <div class="res-head">
         <h2 class="ptitle">Overview</h2>
         <div class="yrnav"><button type="button" class="yrbtn" id="yrPrev" aria-label="Previous year"><i class="bi bi-chevron-left"></i></button><div class="dd compact" id="resYear"></div><button type="button" class="yrbtn" id="yrNext" aria-label="Next year"><i class="bi bi-chevron-right"></i></button></div>
@@ -1381,7 +1381,7 @@
 <div class="modal-backdrop" id="travelModal" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
   <div class="modal-box tv-box">
     <div class="modal-hd">
-      <h3 id="tvTitle"><img data-ico="travel" class="ben-ic" alt="" src="https://cdn-icons-png.flaticon.com/512/870/870194.png"><span>Business Travel</span></h3>
+      <h3 id="tvTitle"><img data-ico="travel" class="ben-ic" alt=""><span>Business Travel</span></h3>
       <button type="button" class="modal-close" id="closeTravel" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="modal-body">
@@ -1426,7 +1426,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v238";
+  const APP_VERSION = "v239";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1979,7 +1979,7 @@
   $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
   let holLoc = "", holScroll = true, holView = "card", holYear = null, holType = "", holTblInit = false;
   const typeOk = x => !holType || (/holiday/i.test(x.h.type) && !isEventT(x.h.type));
-  let FLAG_VN = "https://cdn-icons-png.flaticon.com/512/323/323319.png", FLAG_US = "https://cdn-icons-png.flaticon.com/512/323/323310.png";
+  let FLAG_VN = "", FLAG_US = "";
   const flagKey = loc => /america|^us\b|usa|united states/i.test(String(loc || "")) ? "US" : "VN";
   const flagOf = loc => flagKey(loc) === "US" ? FLAG_US : FLAG_VN;
   const isoKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
@@ -2670,6 +2670,7 @@
     const M = {}; out.forEach(f => { const k = String(f.Title || "").trim().toLowerCase(), v0 = f.Url ?? f.URL ?? f.Link ?? f.Icon ?? f.IconUrl ?? f.Image ?? "", v = String(v0 && typeof v0 === "object" ? (v0.Url || v0.url || "") : v0).trim(); if (k && /^https:\/\//i.test(v)) M[k] = v; });
     if (!Object.keys(M).length) return;
     ICON_MAP = M;
+    setTimeout(() => { try { if (trvLoaded) renderBenefits(); } catch (_) {} }, 0);
     document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
     if (M.export_excel) { const b = $("tsExport"), i = b && b.querySelector("i.bi"); if (i) i.outerHTML = `<img class="ts-ex-ic" data-ico="export_excel" alt="" src="${esc(M.export_excel)}" onerror="this.style.display='none'">`; }
     if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
@@ -3738,13 +3739,13 @@
     const ref = [r.parkFee, r.exMonthly, r.exFee, r.locker, r.monthly].find(v => /\$/.test(v)) || r.parkFee || r.monthly, M = n => rentFmt(n, ref);
     const lines = [["🛵", "Parking" + (r.parkN ? ` (${esc(r.parkN)})` : ""), x.park], ["💳", "Extra Cards" + (r.exN ? ` (${esc(r.exN)})` : ""), x.exM], ["🔐", "Locker" + (r.lockerN ? ` (${esc(r.lockerN)})` : ""), x.lock]].filter(l => l[2] > 0);
     const tot = x.park + x.exM + x.lock;
-    return `<div class="ben-card bg static rent" id="rentCard"><img class="cbg" alt="" src="https://cdn-images.wework.com/images/86D813A6-F5BF-11EE-9080-0A82A7DE2B1D/86d813a6-f5bf-11ee-9080-0a82a7de2b1d_0.jpg?width=800" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic ic-inv" alt="" src="${IC_WE}" onerror="this.outerHTML='<i class=&quot;bi bi-building&quot;></i>'">Office Rental${edB("office_rental")}${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
+    return `<div class="ben-card bg static rent" id="rentCard"><img class="cbg" alt="" data-ico="bg_rental" src="${esc(icoSrc("bg_rental"))}" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic ic-inv" alt="" src="${IC_WE}" onerror="this.outerHTML='<i class=&quot;bi bi-building&quot;></i>'">Office Rental${edB("office_rental")}${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
       <div class="ins-c"><div class="amt">${esc(rentMoney(r.monthly))}<small style="font-size:13px;color:var(--muted);font-weight:600"> / month</small></div>
       <div class="sub" style="margin:0">${d.s || d.e ? esc(fd(d.s) + (d.s && d.e ? " - " : "") + fd(d.e)) : ""}${d.n ? ` (${d.n} ${d.n === 1 ? "month" : "months"})` : ""}</div>
       ${r.perDesk ? `<div class="sub" style="margin:0"><b style="color:var(--text)">${esc(rentMoney(r.perDesk))}</b> per desk</div>` : ""}</div>
       ${lines.length ? `<div class="rent-ex">${lines.map(l => `<div><span class="e">${l[0]}</span><span>${l[1]}:</span><b>${esc(M(l[2]))}</b></div>`).join("")}<div class="tt"><span>TOTAL EXTRA FEES:</span><b>${esc(M(tot))}</b></div></div>` : ""}</div>`;
   }
-  let IC_WE = "https://companieslogo.com/img/orig/WE-ab70196a.png?t=1720244494", IC_INS = "https://cdn-icons-png.flaticon.com/512/913/913441.png", IC_TRAVEL = "https://cdn-icons-png.flaticon.com/512/870/870194.png", IC_PERK = "https://github.com/coco-sg/leave-request-portal/blob/main/icon/giftbox.png?raw=true", IC_CONTACT = "https://cdn-icons-png.flaticon.com/512/999/999094.png";
+  let IC_WE = "", IC_INS = "", IC_TRAVEL = "", IC_PERK = "", IC_CONTACT = "";
   let PERKS = [], CONTACTS = [], perkLoaded = false, ctLoaded = false;
   const pick = (m, ...ks) => { for (const k of ks) if (m[k] !== undefined && m[k] !== null && String(m[k]).trim() !== "") return String(m[k]).trim(); return ""; };
   const lowKeys = x => { const m = {}; Object.keys(x).forEach(k => m[nk(k)] = x[k]); return m; };
@@ -3810,13 +3811,13 @@
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
       const doneRows = TRAVEL.filter(o => o.done), doneTrips = new Set(doneRows.map(o => o.trip)).size, doneEmp = new Set(doneRows.map(o => o.email || o.name)).size;
-      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel${edB("travel_visa")}<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4>
+      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" data-ico="bg_travel" src="${esc(icoSrc("bg_travel"))}" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel${edB("travel_visa")}<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4>
       <div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
-      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances${edB("insurances")}<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
+      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" data-ico="bg_insurance" src="${esc(icoSrc("bg_insurance"))}" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances${edB("insurances")}<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
     const perkH = `<div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits${edB("benefits")}</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
     const ctH = `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person${edB("contact_point")}</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
     h = adminH + `<div class="ben-col">${invHtml()}${ctH}</div><div class="ben-col">${recHtml()}${perkH}${icasHtml()}</div><div class="ben-col">${h.slice(adminH.length)}${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
@@ -4056,7 +4057,7 @@
       const bl = await spListN("LIST_RESOURCES_BANK", "resources_bank"), bn = String(p.bankName !== undefined ? p.bankName : r.bankName || "").trim(), ba = String(p.bankAccount !== undefined ? p.bankAccount : r.bankAccount || "").trim();
       const bf = { BankName: bn, AccountNumber: ba };
       if (r._bid) await tsG("PATCH", "/sites/" + bl.sid + "/lists/" + bl.lid + "/items/" + r._bid + "/fields", bf);
-      else { const em = String(r.email || "").toLowerCase(); const it = await tsG("POST", "/sites/" + bl.sid + "/lists/" + bl.lid + "/items", { fields: Object.assign({ Title: em, FullName: r.name || r.fullName || "" }, bf, bn ? { BankLogo: "https://github.com/tinsntp/CESBook/blob/main/bank%20" + bn.toLowerCase() + ".png?raw=true" } : {}) }); r._bid = it.id; }
+      else { const em = String(r.email || "").toLowerCase(); const it = await tsG("POST", "/sites/" + bl.sid + "/lists/" + bl.lid + "/items", { fields: Object.assign({ Title: em, FullName: r.name || r.fullName || "" }, bf, bn ? { BankLogo: await cfg("BANK_LOGO_URL").then(t => t.replace("{bank}", bn.toLowerCase())).catch(() => { LASTERR = ""; return ""; }) } : {}) }); r._bid = it.id; }
     }
   }
   async function ensureResources(force) {
