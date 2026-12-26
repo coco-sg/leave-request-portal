@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v259)</title>
+<title>Leave Request Portal (v260)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1058,6 +1058,11 @@
   @media (min-width: 681px) and (max-width: 1000px) { .ben-grid { display:block !important; column-count:2; column-gap:16px; } .ben-grid > .ben-col { display:contents !important; } .ben-grid > .ben-col > *, .ben-grid > .ben-card, .ben-grid > button { break-inside:avoid; margin-bottom:16px; display:flex; } .ben-grid > .ben-col > button.ben-card { display:flex; flex-direction:column; } }
 
   .big-tip { position:fixed; z-index:7000; display:none; max-width:min(340px, 86vw); background:var(--pop, #1f2937); color:var(--text); border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.55; font-weight:600; box-shadow:0 16px 48px rgba(0,0,0,.45); pointer-events:none; }
+  .ms-g .ms-gb[data-l] { display:none; } .ms-g[data-lang="vi"] .ms-gb[data-l="vi"], .ms-g[data-lang="en"] .ms-gb[data-l="en"] { display:block; }
+  .g-lt { margin-left:auto; display:inline-flex; background:var(--glass); border-radius:999px; padding:2px; } .g-lt button { border:0; background:transparent; color:var(--muted); font:inherit; font-size:11px; font-weight:800; padding:2px 10px; border-radius:999px; cursor:pointer; } .ms-g[data-lang="vi"] .g-lt [data-gl="vi"], .ms-g[data-lang="en"] .g-lt [data-gl="en"] { background:var(--accent); color:#111; }
+  .ben-card .dtl#msInfo { right:40px !important; cursor:help; }
+  a.lk { color:var(--accent); text-decoration:underline; text-underline-offset:2px; font-weight:700; }
+  .big-tip { white-space:pre-line; }
   .rf-sum { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; } .rf-sum > div { background:var(--input); border-radius:12px; padding:8px 10px; text-align:center; } .rf-sum span { display:block; font-size:11px; color:var(--muted); font-weight:700; } .rf-sum b { font-size:20px; }
   .rf-wrap { overflow:auto; } .rf-t { width:100%; border-collapse:collapse; font-size:12.5px; } .rf-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; } .rf-t td { padding:6px 8px; vertical-align:middle; } .rf-t .nw { white-space:nowrap; }
   .rf-b { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--input); white-space:nowrap; } .rf-b.ok { color:#14b8a6; } .rf-b.wt { color:#f59e0b; } .rf-b.bad { color:#ef4444; }
@@ -1479,7 +1484,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v259";
+  const APP_VERSION = "v260";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1544,7 +1549,13 @@
     const s = String(u || "").trim();
     return /^https?:\/\//i.test(s) ? s : "";
   };
-  const fmtMultiline = s => String(s ?? "").split(/<br\s*\/?>|\r?\n/i).map(line => esc(line)).join("<br>");
+  let CFGM = {}; /* portal_config cache, filled after first cfg() load - used by [text](@KEY) links */
+  const linkify = h => h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => { const url = u.charAt(0) === "@" ? (CFGM[u.slice(1)] || "") : u.replace(/&amp;/g, "&"); return /^https:\/\//i.test(url) ? `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t; });
+  const fmtMultiline = s => String(s ?? "").split(/<br\s*\/?>|\r?\n/i).map(line => linkify(esc(line))).join("<br>");
+  /* notes with [VI] / [EN] marker lines -> {vi, en}; no markers -> null */
+  const splitLang = n => { const out = {}; let cur = null, any = false; String(n || "").split(/\r?\n/).forEach(l => { const m = l.match(/^\s*\[(VI|EN)\]\s*$/i); if (m) { cur = m[1].toLowerCase(); out[cur] = []; any = true; } else if (cur) out[cur].push(l); }); if (!any) return null; Object.keys(out).forEach(k => { out[k] = out[k].join("\n").trim(); }); return out; };
+  const glang = () => { try { return localStorage.getItem("lrp-glang") === "en" ? "en" : "vi"; } catch (e) { return "vi"; } };
+  const langNote = (n, l) => { const o = splitLang(n); return o ? (o[l] || o.vi || o.en || "") : String(n || ""); };
   function firstTwoChars(raw) {
     const s = String(raw || "").trim();
     if (!s) return "?";
@@ -1769,7 +1780,7 @@
     const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.phone, INV.email].filter(Boolean).join("\n") : "";
     const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${row("bi-hash", INV && INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-telephone-fill", INV && INV.phone)}${row("bi-envelope-fill", INV && INV.email)}`;
     const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>`;
-    return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>' : ""}</h4>${inv}</div>`;
+    return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? (() => { const g = MILE.filter(x => /guide/i.test(x.group) && x.note).map(x => x.name + "\n" + langNote(x.note, glang()).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")).join("\n\n"); return (g ? `<span class="dtl" id="msInfo" data-big="${esc(g)}"><i class="bi bi-info-circle-fill"></i></span>` : "") + '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>'; })() : ""}</h4>${inv}</div>`;
   }
   function recHtml() {
     const rf = PERKS.find(p => /referral/i.test(p.perk || "")), parts = rf ? String(rf.amount || "").split("/") : [], amt = (parts[0] || "").trim(), per = parts.slice(1).join("/").trim();
@@ -1802,6 +1813,7 @@
     $("benBody").innerHTML = refInner(); $("benModal").classList.add("show");
     if (!refLoaded) { await loadReferrals(); if ($("benModal").classList.contains("show")) $("benBody").innerHTML = refInner(); }
   }
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-gl]"); if (b) { const l = b.dataset.gl; try { localStorage.setItem("lrp-glang", l); } catch (_) {} document.querySelectorAll(".ms-g").forEach(g => { g.dataset.lang = l; }); } });
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#refBtn")) { e.stopPropagation(); refOpen(); } }, true);
   document.addEventListener("input", e => { if (e.target && e.target.id === "refSearch") { refQ = e.target.value; const b = $("refRows"); if (b) b.innerHTML = refRows(); } });
   function bigTip(el) { let t = $("bigTip"); if (!t) { t = document.createElement("div"); t.id = "bigTip"; t.className = "big-tip"; document.body.appendChild(t); } t.textContent = el.dataset.big; t.style.display = "block"; const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + "px"; t.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : r.bottom + 10) + "px"; }
@@ -1820,7 +1832,7 @@
     const rows = order.map(g => node(g, days(g.s).includes(day) ? " now" : "", badges(g.s) || esc(g.s))).join("");
     const adhoc = adh.length ? node({ items: adh }, " adh", "<i>As needed</i>") : "";
     const notes = srt.filter(x => /\*/.test(x.name || "") && x.note).map(x => `<div class="ms-note">${fmtMultiline(String(x.note))}</div>`).join("");
-    return `<div class="ms" id="msCard">${noHead ? "" : `<h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Expense<span class="cnt">Day ${day}</span></h5>`}<div class="ms-sub">Key dates each month for expenses, timesheets and HR flows</div><div class="tl">${rows || '<div class="empty">No data</div>'}${adhoc}</div>${notes}${gd.length ? `<div class="ms-guides">${gd.map(x => `<div class="ms-g"><div class="ms-gh">${ic(x.icon) || '<i class="bi bi-receipt"></i>'}<b>${esc(x.name)}</b></div>${x.note ? `<div class="ms-gb">${fmtMultiline(String(x.note))}</div>` : ""}</div>`).join("")}</div>` : ""}</div>`;
+    return `<div class="ms" id="msCard">${noHead ? "" : `<h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Expense<span class="cnt">Day ${day}</span></h5>`}<div class="ms-sub">Key dates each month for expenses, timesheets and HR flows</div><div class="tl">${rows || '<div class="empty">No data</div>'}${adhoc}</div>${notes}${gd.length ? `<div class="ms-guides">${gd.map(x => { const o = splitLang(x.note); return `<div class="ms-g" data-lang="${glang()}"><div class="ms-gh">${ic(x.icon) || '<i class="bi bi-receipt"></i>'}<b>${esc(x.name)}</b>${o ? '<span class="g-lt"><button type="button" data-gl="vi">VI</button><button type="button" data-gl="en">EN</button></span>' : ""}</div>${x.note ? (o ? ["vi", "en"].filter(k => o[k]).map(k => `<div class="ms-gb" data-l="${k}">${fmtMultiline(o[k])}</div>`).join("") : `<div class="ms-gb">${fmtMultiline(String(x.note))}</div>`) : ""}</div>`; }).join("")}</div>` : ""}</div>`;
   }
   function icasHtml() {
     return `<div class="ben-card static icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}<div class="icas-mid"><span>Personal Assistance Service</span></div></div>
@@ -1976,7 +1988,7 @@
   });
   document.addEventListener("click", e => { const t = e.target.closest && e.target.closest(".adm-tile"); if (t) { AM.l = t.dataset.l; admLoad(); } });
   async function travelFromLists() {
-    cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
+    cfgP && cfgP.then(m => { CFGM = m; }).catch(() => {}); cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
     const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
       await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
       return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _rid: x.id, _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
