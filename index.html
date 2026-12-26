@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v257)</title>
+<title>Leave Request Portal (v258)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1048,7 +1048,7 @@
 
   .ins-tiles { margin-top:10px; } .ins-tiles .pk-ci { color:var(--accent); font-size:20px; }
   .ms-guides { display:flex; flex-direction:column; gap:10px; margin-top:16px; } .ms-g { background:var(--input); border-radius:14px; padding:10px 14px; } .ms-gh { display:flex; align-items:center; gap:8px; font-size:13.5px; } .ms-gh img { width:22px; height:22px; object-fit:contain; } .ms-gh i { color:var(--accent); } .ms-gb { margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.5; }
-  .set-pop { position:fixed; z-index:6000; width:248px; background:var(--pop); border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.4); padding:12px 14px; display:flex; flex-direction:column; gap:4px; } .set-pop h6 { margin:0 0 4px; font-size:13px; font-weight:800; } .set-r { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; font-size:13px; font-weight:700; } .set-r small { display:block; color:var(--muted); font-weight:600; font-size:11px; } .set-r > i { color:var(--accent); font-size:16px; } .set-r > span { flex:1; } .set-sw { position:relative; width:38px; height:22px; border-radius:999px; background:var(--input); flex:none; transition:background .15s; } .set-sw::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.4); } .set-r.on .set-sw { background:var(--accent); } .set-r.on .set-sw::after { transform:translateX(16px); } .set-v { margin-top:6px; padding-top:8px; font-size:11px; color:var(--muted); font-weight:700; text-align:center; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+  .set-pop { position:fixed; z-index:6000; width:248px; background:var(--pop); border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.4); padding:12px 14px; display:flex; flex-direction:column; gap:4px; } .set-pop h6 { margin:0 0 4px; font-size:13px; font-weight:800; } .set-r { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; font-size:13px; font-weight:700; } .set-r small { display:block; color:var(--muted); font-weight:600; font-size:11px; } .set-r > i { color:var(--accent); font-size:16px; } .set-r > span { flex:1; min-width:0; } .set-r > span.set-sw { flex:none; width:36px; height:20px; } .set-r > span.set-sw::after { width:14px; height:14px; } .set-r.on > span.set-sw::after { transform:translateX(16px); } .set-sw { position:relative; width:38px; height:22px; border-radius:999px; background:var(--input); flex:none; transition:background .15s; } .set-sw::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.4); } .set-r.on .set-sw { background:var(--accent); } .set-r.on .set-sw::after { transform:translateX(16px); } .set-v { margin-top:6px; padding-top:8px; font-size:11px; color:var(--muted); font-weight:700; text-align:center; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
   @media (max-width: 900px) {
     #admBody .adm-t, #admBody .adm-t tbody, #admBody .adm-t tr, #admBody .adm-t td, #benBody .adm-t, #benBody .adm-t tbody, #benBody .adm-t tr, #benBody .adm-t td { display:block; width:100%; box-sizing:border-box; } #admBody .adm-t thead, #benBody .adm-t thead { display:none; }
     #admBody .adm-t tr, #benBody .adm-t tr { background:var(--input); border-radius:14px; margin-bottom:10px; padding:8px 12px; } #admBody .adm-t td, #benBody .adm-t td { border:0; max-width:none; padding:4px 0; white-space:normal; } #admBody .adm-t td::before, #benBody .adm-t td::before { content:attr(data-label); display:block; font-size:11px; color:var(--muted); font-weight:700; margin-bottom:2px; }
@@ -1474,7 +1474,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v257";
+  const APP_VERSION = "v258";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
