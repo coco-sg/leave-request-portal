@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v262)</title>
+<title>Leave Request Portal (v263)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1065,6 +1065,10 @@
   a.lk { color:var(--accent); text-decoration:underline; text-underline-offset:2px; font-weight:700; }
   .big-tip { white-space:pre-line; }
   #benModal:has(#refRows) .modal-box { width:min(1100px, 100vw) !important; max-width:100vw; } .rf-bar { display:flex; gap:8px; margin:10px 0; flex-wrap:wrap; } .rf-bar > input { flex:1 1 220px; min-width:180px; } .rf-bar .dd { flex:0 1 190px; min-width:150px; } .rf-who { display:inline-flex; align-items:center; gap:6px; } .adm-t .rf-b { font-size:11px; }
+  #benModal:has(#refRows) .modal-body { min-height:560px; } #benModal:has(#refRows) .ddm { max-height:280px; overflow-y:auto; z-index:80; } .rf-bar .ctl, .rf-bar .ddbtn { height:32px !important; min-height:0 !important; padding-top:2px !important; padding-bottom:2px !important; font-size:12.5px; } .rf-bar .dd { flex:1 1 170px; min-width:160px; } #refWho { flex:1 1 220px; min-width:200px; } .rf-bar .ddl, .rf-bar .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .rf-ph { display:inline-grid; place-items:center; background:var(--input); color:var(--muted); border-radius:50%; width:22px; height:22px; font-size:12px; } .rf-gh td { padding-top:14px !important; font-weight:800; color:var(--accent); } .rf-gh i { margin-right:6px; } .rf-gh span { margin-left:8px; font-size:11px; color:var(--muted); font-weight:700; }
+  .rf-sum > div { padding:18px 10px !important; } .rf-sum b { font-size:28px !important; line-height:1.2; }
+  .p-create #note { flex:none !important; height:132px; } .p-create .actions { margin-top:auto; }
+  .rec-btn { padding:6px 12px !important; font-size:12.5px !important; } .rec-bonus { border:0 !important; }
   .rf-sum { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; } .rf-sum > div { background:var(--input); border-radius:12px; padding:8px 10px; text-align:center; } .rf-sum span { display:block; font-size:11px; color:var(--muted); font-weight:700; } .rf-sum b { font-size:20px; }
   .rf-wrap { overflow:auto; } .rf-t { width:100%; border-collapse:collapse; font-size:12.5px; } .rf-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; } .rf-t td { padding:6px 8px; vertical-align:middle; } .rf-t .nw { white-space:nowrap; }
   .rf-b { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--input); white-space:nowrap; } .rf-b.ok { color:#14b8a6; } .rf-b.wt { color:#f59e0b; } .rf-b.bad { color:#ef4444; }
@@ -1487,7 +1491,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v262";
+  const APP_VERSION = "v263";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1673,8 +1677,8 @@
     const lab = t => t.c ? t.c + " - " + t.n : t.n;
     function paint() {
       const t = items.find(x => x.v === val) || items[0];
-      { const bi = btn.querySelector("i"); bi.className = "bi " + t.i; bi.style.color = t.col || ""; } btn.querySelector(".ddl").textContent = lab(t);
-      menu.innerHTML = items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}"><i class="bi ${x.i}"${x.col ? ` style="color:${x.col}"` : ""}></i>${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.h || x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
+      { const bi = btn.querySelector("i"); bi.className = "bi " + t.i; bi.style.color = t.col || ""; bi.style.display = t.h ? "none" : ""; } { const dl = btn.querySelector(".ddl"); if (t.h) dl.innerHTML = t.h; else dl.textContent = lab(t); }
+      menu.innerHTML = items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}">${x.h ? "" : `<i class="bi ${x.i}"${x.col ? ` style="color:${x.col}"` : ""}></i>`}${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.h || x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
     }
     Object.defineProperty(el, "value", { configurable: true, get: () => val, set: v => { val = v; paint(); } });
     const close = () => { menu.classList.remove("show"); btn.classList.remove("open"); };
@@ -1793,7 +1797,7 @@
 </div>`;
   }
 
-  let REF = [], refLoaded = false, refF = { q: "", dur: "", st: "", who: "" };
+  let REF = [], refLoaded = false, refF = { q: "", dur: "", st: "Passed", who: "", grp: "year" };
   async function loadReferrals() { try { REF = (await listObjs("LIST_REFERRALS", "referrals")).map(f => ({ id: f.id, name: f.Title || "", email: f.CandidateEmail || "", role: f.Role || "", res: f.Result || "", onb: f.OnboardDate || "", ref: f.ReferrerName || "", bd: f.BonusDate || "", bs: f.BonusStatus || "" })); } catch (e) { REF = []; } refLoaded = true; }
   const refYear = r => r.onb ? String(r.onb).slice(0, 4) : "";
   const RES_STY = r => /^passed$/i.test(r) ? ["ok", "bi-check-circle-fill"] : /^passed/i.test(r) ? ["wt", "bi-hourglass-split"] : /^(failed|declined|withdraw|quit)/i.test(r) ? ["bad", "bi-x-circle-fill"] : ["", ""];
@@ -1805,7 +1809,13 @@
     const q = refF.q.trim().toLowerCase(), d = x => { const t = x ? new Date(x).getTime() : 0; return t || 0; };
     return REF.filter(r => (!q || (r.name + " " + r.ref + " " + r.role + " " + r.res).toLowerCase().includes(q)) && (!refF.dur || (refF.dur === "none" ? !r.onb : refF.dur === "12m" ? (r.onb && d(r.onb) >= Date.now() - 365 * 864e5) : refYear(r) === refF.dur)) && (!refF.st || (refF.st === "bonus-wait" ? r.bs === "Waiting" : refF.st === "bonus-paid" ? r.bs === "Paid-off" : r.res === refF.st)) && (!refF.who || r.ref === refF.who)).sort((a, b) => (d(b.onb) - d(a.onb)) || String(a.name).localeCompare(b.name));
   }
+  const refCand = r => { const a = r.email ? resByEmail(String(r.email).toLowerCase()) : null; return `<span class="rf-who">${a ? empAv(a) : '<span class="rav rf-ph" style="--s:22px"><i class="bi bi-person-fill"></i></span>'}<b>${esc(r.name)}</b></span>`; };
   function refRows() {
+    const rows = refFiltered(), tr = r => `<tr><td>${refCand(r)}</td><td>${esc(r.role)}</td><td>${refWho(r.ref)}</td><td>${resBadge(r.res)}</td><td class="nw">${r.onb ? esc(fmtDate(r.onb)) : ""}</td><td class="nw">${bonBadge(r.bs, r.bd)}</td></tr>`;
+    if (refF.grp === "year" && rows.length) { const g = new Map(); rows.forEach(r => { const y = refYear(r) || "No onboard date"; if (!g.has(y)) g.set(y, []); g.get(y).push(r); }); return [...g.entries()].map(([y, a]) => `<tr class="rf-gh"><td colspan="6"><i class="bi bi-calendar3"></i>${esc(y)}<span>${a.length}</span></td></tr>` + a.map(tr).join("")).join(""); }
+    return rows.map(r => `<tr><td>${refCand(r)}</td><td>${esc(r.role)}</td><td>${refWho(r.ref)}</td><td>${resBadge(r.res)}</td><td class="nw">${r.onb ? esc(fmtDate(r.onb)) : ""}</td><td class="nw">${bonBadge(r.bs, r.bd)}</td></tr>`).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No records</td></tr>';
+  }
+  function refRowsOld() {
     return refFiltered().map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.role)}</td><td>${refWho(r.ref)}</td><td>${resBadge(r.res)}</td><td class="nw">${r.onb ? esc(fmtDate(r.onb)) : ""}</td><td class="nw">${bonBadge(r.bs, r.bd)}</td></tr>`).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No records</td></tr>';
   }
   function refSum() {
@@ -1815,7 +1825,7 @@
   function refInner() {
     if (!refLoaded) return skel("lines", 5);
     return `<div class="rf-sum" id="refSum">${refSum()}</div>
-      <div class="rf-bar"><input class="ctl" id="refSearch" type="search" placeholder="Search candidate, referrer, role" autocomplete="off" value="${esc(refF.q)}"><div class="dd" id="refDur"></div><div class="dd" id="refSt"></div><div class="dd" id="refWho"></div></div>
+      <div class="rf-bar"><input class="ctl" id="refSearch" type="search" placeholder="Search candidate, referrer, role" autocomplete="off" value="${esc(refF.q)}"><div class="dd" id="refDur"></div><div class="dd" id="refSt"></div><div class="dd" id="refWho"></div><div class="dd" id="refGrp"></div></div>
       <div class="rf-wrap"><table class="rf-t"><thead><tr><th>Candidate</th><th>Role</th><th>Referrer</th><th>Result</th><th>Onboard</th><th>Bonus</th></tr></thead><tbody id="refRows">${refRows()}</tbody></table></div>`;
   }
   function refDDs() {
@@ -1824,14 +1834,16 @@
     const upd = () => { const b = $("refRows"); if (b) b.innerHTML = refRows(); const m = $("refSum"); if (m) m.innerHTML = refSum(); };
     makeDD("refDur", [{ v: "", n: "All time", i: "bi-calendar3" }, { v: "12m", n: "Last 12 months", i: "bi-calendar-range" }].concat(yrs.map(y => ({ v: y, n: y, i: "bi-calendar-check" })), [{ v: "none", n: "Not onboarded", i: "bi-calendar-x" }]), refF.dur); $("refDur").onchange = () => { refF.dur = $("refDur").value; upd(); };
     makeDD("refSt", [{ v: "", n: "All status", i: "bi-funnel" }].concat(res.map(x => ({ v: x, n: esc(x), i: RES_STY(x)[1] || "bi-tag", col: { ok: "#14b8a6", wt: "#f59e0b", bad: "#ef4444" }[RES_STY(x)[0]] })), [{ v: "bonus-wait", n: "Bonus waiting", i: "bi-clock-fill", col: "#f59e0b" }, { v: "bonus-paid", n: "Bonus paid", i: "bi-cash-coin", col: "#14b8a6" }]), refF.st); $("refSt").onchange = () => { refF.st = $("refSt").value; upd(); };
-    makeDD("refWho", [{ v: "", n: "All referrers", i: "bi-people" }].concat(who.map(x => ({ v: x, n: esc(x), h: refAv(x) + esc(x), i: "bi-person-fill" }))), refF.who); $("refWho").onchange = () => { refF.who = $("refWho").value; upd(); };
+    makeDD("refGrp", [{ v: "year", n: "Group by year", i: "bi-collection" }, { v: "", n: "No grouping", i: "bi-list-ul" }], refF.grp); $("refGrp").onchange = () => { refF.grp = $("refGrp").value; upd(); };
+    makeDD("refWho", [{ v: "", n: "All referrers", i: "bi-people" }].concat(who.map(x => ({ v: x, n: esc(x), h: `<span class="rf-who">${refAv(x)}${esc(x)}</span>`, i: "bi-person-fill" }))), refF.who); $("refWho").onchange = () => { refF.who = $("refWho").value; upd(); };
   }
   async function refOpen() {
-    panReset(); refF = { q: "", dur: "", st: "", who: "" };
+    panReset(); refF = { q: "", dur: "", st: "Passed", who: "", grp: "year" };
     const t = $("benTitle"); if (t) t.lastElementChild.innerHTML = '<i class="bi bi-clock-history" style="margin-right:8px;color:var(--accent)"></i>Referral history' + edB("referrals"); $("benIc").style.display = "none";
     $("benBody").innerHTML = refInner(); $("benModal").classList.add("show"); refDDs();
     if (!refLoaded) { await loadReferrals(); if ($("benModal").classList.contains("show") && $("refRows") === null) { $("benBody").innerHTML = refInner(); refDDs(); } }
   }
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-gl]"); if (b) { const l = b.dataset.gl; try { localStorage.setItem("lrp-glang", l); } catch (_) {} document.querySelectorAll(".ms-g").forEach(g => { g.dataset.lang = l; }); } });
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#refBtn")) { e.stopPropagation(); refOpen(); } }, true);
   document.addEventListener("input", e => { if (e.target && e.target.id === "refSearch") { refF.q = e.target.value; const b = $("refRows"); if (b) b.innerHTML = refRows(); const m = $("refSum"); if (m) m.innerHTML = refSum(); } });
   function bigTip(el) { let t = $("bigTip"); if (!t) { t = document.createElement("div"); t.id = "bigTip"; t.className = "big-tip"; document.body.appendChild(t); } t.textContent = el.dataset.big; t.style.display = "block"; const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + "px"; t.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : r.bottom + 10) + "px"; }
@@ -1906,7 +1918,7 @@
   });
   const edB = id => isAdminUser() ? `<span class="ed-b" role="button" tabindex="0" data-ed="${id}" data-tip="Edit data"><i class="bi bi-pencil-fill"></i></span>` : "";
   document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; if (ed.closest("#benModal")) { AM.snap = { t: $("benTitle").lastElementChild.innerHTML, b: $("benBody").innerHTML }; AM.host = null; AM.pane = "benBody"; AM.edit = null; AM.all = false; $("benModal").classList.add("pane-edit"); admLoad().then(() => { if (AM.rows.length && AM.pane) { AM.all = true; admRender(); } }); return; } admOpen(); }, true);
-  function panReset(back) { const was = AM.pane; AM.pane = null; AM.edit = null; AM.all = false; AM.del = null; $("benModal").classList.remove("pane-edit"); if (back && was) { if (AM.l === "flows") { $("benBody").innerHTML = mileInner(true); } else if (AM.l === "referrals") { refF = { q: "", dur: "", st: "", who: "" }; $("benBody").innerHTML = refInner(); refDDs(); (refLoaded ? Promise.resolve() : loadReferrals()).then(() => { if ($("benModal").classList.contains("show") && !AM.pane) { $("benBody").innerHTML = refInner(); refDDs(); } }); } else if (AM.snap) { $("benTitle").lastElementChild.innerHTML = AM.snap.t; $("benBody").innerHTML = AM.snap.b; } } }
+  function panReset(back) { const was = AM.pane; AM.pane = null; AM.edit = null; AM.all = false; AM.del = null; $("benModal").classList.remove("pane-edit"); if (back && was) { if (AM.l === "flows") { $("benBody").innerHTML = mileInner(true); } else if (AM.l === "referrals") { refF = { q: "", dur: "", st: "Passed", who: "", grp: "year" }; $("benBody").innerHTML = refInner(); refDDs(); (refLoaded ? Promise.resolve() : loadReferrals()).then(() => { if ($("benModal").classList.contains("show") && !AM.pane) { $("benBody").innerHTML = refInner(); refDDs(); } }); } else if (AM.snap) { $("benTitle").lastElementChild.innerHTML = AM.snap.t; $("benBody").innerHTML = AM.snap.b; } } }
   const ADM_LISTS = [
     { id: "benefits", ic: "PerkIcon", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["SortID", "Sort ID", "num", 1], ["Amount", "Amount", "text", 1], ["Card", "Card", "bool", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"]] },
     { id: "contact_point", ic: "ContactIcon", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
@@ -1930,13 +1942,13 @@
     const body = $(AM.pane || "admBody"); if (!body) return; const c = admCfg();
     const sel = '<div class="adm-fix">' + (AM.pane ? "" : `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>`) + `<div class="adm-bar">${AM.pane ? '<button type="button" class="btn" id="panBack"><i class="bi bi-arrow-left"></i>Back</button>' : `<b>${esc(c.name)}</b>`}<span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span>${AM.all ? `<button type="button" class="btn" id="admCancel"><i class="bi bi-x-lg"></i>Cancel</button><button type="button" class="btn primary" id="admSaveAll"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save all</button>` : `<button type="button" class="btn" id="admEditAll"${loading || !AM.rows.length ? " disabled" : ""}><i class="bi bi-pencil-fill"></i>Edit all</button><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button><button type="button" class="btn ico" id="admRefresh" data-tip="Refresh" aria-label="Refresh"${loading ? " disabled" : ""}><i class="bi bi-arrow-clockwise"></i></button>`}</div></div>`;
     const ed = AM.edit, all = AM.all, show = (ed || all) ? c.cols : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" }, isRef = c.id === "referrals", OPT_ST = { "Paid-off": ["bi-cash-coin", "#14b8a6"], Waiting: ["bi-clock-fill", "#f59e0b"], Passed: ["bi-check-circle-fill", "#14b8a6"], Failed: ["bi-x-circle-fill", "#ef4444"], Declined: ["bi-x-circle-fill", "#ef4444"], Withdraw: ["bi-x-circle-fill", "#ef4444"], Quit: ["bi-x-circle-fill", "#ef4444"] }, optSt = x => OPT_ST[x] || (/^passed/i.test(x) ? ["bi-hourglass-split", "#f59e0b"] : /^failed/i.test(x) ? ["bi-x-circle-fill", "#ef4444"] : null);
-    const cell = (f, ty, opts, v) => {
+    let RID = ""; const cell = (f, ty, opts, v) => {
       if (ty === "multi") return `<textarea class="ctl adm-in" data-f="${f}" rows="2">${esc(admVal(["", "", ty], v))}</textarea>`;
       if (ty === "bool") return `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`;
-      if (ty === "choice") return `<div class="dd adm-in adm-dd" id="admdd_${f}" data-f="${f}" data-v="${esc(v == null ? "" : v)}" data-o="${esc(JSON.stringify(opts || []))}"></div>`;
+      if (ty === "choice") return `<div class="dd adm-in adm-dd" id="admdd_${f}_${RID}" data-f="${f}" data-v="${esc(v == null ? "" : v)}" data-o="${esc(JSON.stringify(opts || []))}"></div>`;
       return `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`;
     };
-    const editRow = r => { const f = r ? r.f : {};
+    const editRow = r => { const f = r ? r.f : {}; RID = r ? r.id : "new";
       return `<tr class="ed" data-id="${r ? r.id : ""}"><td>${c.p && isRef ? `<div class="dd adm-in adm-emp" id="admdd_emp${r ? r.id : 'new'}" data-f="@${c.p}" data-v="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}"></div>` : c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a">${all ? "" : `<button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>`}</td></tr>`; };
     const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
     body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
