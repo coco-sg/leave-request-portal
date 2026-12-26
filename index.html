@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v269)</title>
+<title>Leave Request Portal (v270)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1098,6 +1098,10 @@
   .res-head .ov-grp { display:inline-flex; gap:8px; align-items:center; flex-wrap:nowrap; } .ov-lnk { text-decoration:none; display:inline-flex; align-items:center; gap:6px; } .ov-lnk[hidden] { display:none !important; } .ov-lnk i { color:var(--accent); }
   .res-head.ovl-2 .ov-grp { order:-1; } .res-head.ovl-3 { flex-wrap:wrap; } .res-head.ovl-3 .ov-grp { flex-basis:100%; order:5; margin-top:6px; }
   .wx { display:none; align-items:center; gap:6px; margin-left:10px; font-size:14px; font-weight:700; color:var(--muted); white-space:nowrap; } .wx i { color:var(--accent); font-size:17px; } @media (min-width:1001px) { .wx:not([hidden]) { display:inline-flex; } }
+  .inv .inv-mst { margin-left:auto; flex:none; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); white-space:nowrap; }
+  .ov-ic { width:16px; height:16px; object-fit:contain; } .ov-lnk:has(img.ov-ic[src]) .ov-fb, .ov-ic:not([src]) { display:none; }
+  .wp-i { position:absolute; top:0; right:0; width:30px; height:30px; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; font-size:17px; display:grid; place-items:center; } .wp-i:hover { color:var(--accent); }
+  .wp-h { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; font-weight:800; font-size:16px; margin:18px 0 6px; } .wp-h .wp-ic { width:44px; height:44px; } .wp-r { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); font-size:14px; } .wp-r .wp-ic { width:26px; height:26px; flex:none; object-fit:contain; } .wp-fb { color:var(--accent); font-size:20px; flex:none; } .wp-n { text-align:center; font-style:italic; color:var(--muted); margin-top:16px; font-size:13px; }
   .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
@@ -1211,7 +1215,7 @@
     <div class="grid">
             <section class="glass panel p-up" id="upc" hidden></section>
             <section class="glass panel p-bal" id="secBal">
-        <div class="card-head">
+        <div class="card-head" style="position:relative">
           <div class="title-block">
             <img data-ico="balance" class="ico" alt="" onerror="this.style.visibility='hidden'">
             <div class="title-text">
@@ -1219,6 +1223,7 @@
               <p class="note">Last year PTO expires end of June (max 5 days rollover)</p>
             </div>
           </div>
+          <button type="button" class="wp-i" id="openWP" data-tip="Working policies" aria-label="Working policies"><i class="bi bi-info-circle-fill"></i></button>
         </div>
         <div class="bal">
           <div class="donut">
@@ -1363,7 +1368,7 @@
         <h2 class="ptitle">Overview</h2>
         <div class="yrnav"><button type="button" class="yrbtn" id="yrPrev" aria-label="Previous year"><i class="bi bi-chevron-left"></i></button><div class="dd compact" id="resYear"></div><button type="button" class="yrbtn" id="yrNext" aria-label="Next year"><i class="bi bi-chevron-right"></i></button></div>
         <div class="spacer"></div>
-        <div class="ov-grp"><a class="btn ov-lnk" id="ovIe" target="_blank" rel="noopener noreferrer" hidden data-tip="Industry Experts"><i class="bi bi-mortarboard-fill"></i><span class="bt">Industry Experts</span></a><a class="btn ov-lnk" id="ovRa" target="_blank" rel="noopener noreferrer" hidden data-tip="Retail-All Team Space"><i class="bi bi-shop"></i><span class="bt">Retail-All Team Space</span></a><button class="btn" id="resRefresh" type="button" data-tip="Refresh"><i class="bi bi-arrow-clockwise"></i><span class="bt">Refresh</span></button></div>
+        <div class="ov-grp"><a class="btn ov-lnk" id="ovIe" target="_blank" rel="noopener noreferrer" hidden data-tip="Industry Experts"><i class="bi bi-mortarboard-fill ov-fb"></i><img class="ov-ic" data-ico="ov_industry_experts" alt="" onerror="this.remove()"><span class="bt">Industry Experts</span></a><a class="btn ov-lnk" id="ovRa" target="_blank" rel="noopener noreferrer" hidden data-tip="Retail-All Team Space"><i class="bi bi-shop ov-fb"></i><img class="ov-ic" data-ico="ov_retail_all" alt="" onerror="this.remove()"><span class="bt">Retail-All Team Space</span></a><button class="btn" id="resRefresh" type="button" data-tip="Refresh"><i class="bi bi-arrow-clockwise"></i><span class="bt">Refresh</span></button></div>
       </div>
       <div class="kpis" id="kpis"></div>
     </div>
@@ -1479,6 +1484,17 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="wpModal" role="dialog" aria-modal="true" aria-labelledby="wpTitle">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h3 id="wpTitle"><i class="bi bi-info-circle-fill" style="color:var(--accent)"></i><span>Working Policies</span><span id="wpEd"></span></h3>
+      <div style="display:flex;align-items:center;gap:8px"><div class="langtog" id="wpLang"><button type="button" data-l="en">EN</button><button type="button" data-l="vi">VI</button></div>
+      <button type="button" class="modal-close" id="closeWP" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+    </div>
+    <div class="modal-body" id="wpBody"></div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="holidayModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
   <div class="modal-box hol-box">
     <div class="modal-hd">
@@ -1503,7 +1519,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v269";
+  const APP_VERSION = "v270";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1798,7 +1814,7 @@
     const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span></span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
     const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.phone, INV.email].filter(Boolean).join("\n") : "";
-    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${row("bi-hash", INV && INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-telephone-fill", INV && INV.phone)}${row("bi-envelope-fill", INV && INV.email)}`;
+    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span>${INV && INV.tax ? `<span class="inv-mst" data-tip="Tax code (MST)">MST: ${esc(INV.tax)}</span>` : ""}</div>`, invL = `${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-telephone-fill", INV && INV.phone)}${row("bi-envelope-fill", INV && INV.email)}`;
     const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>`;
     return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? (() => { const g = MILE.filter(x => /guide/i.test(x.group) && x.note).map(x => x.name + "\n" + langNote(x.note, glang()).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")).join("\n\n"); return (g ? `<span class="dtl" id="msInfo" data-big="${esc(g)}"><i class="bi bi-info-circle-fill"></i></span>` : "") + '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>'; })() : ""}</h4>${inv}</div>`;
   }
@@ -2037,7 +2053,7 @@
     cfgP && cfgP.then(m => { CFGM = m; }).catch(() => {});
     [["LINK_INDUSTRY_EXPERTS", "ovIe"], ["LINK_RETAIL_ALL", "ovRa"]].forEach(([k, id]) => cfg(k).then(v => { if (/^https:\/\//i.test(v)) { const a = $(id); if (a) { a.href = v; a.hidden = false; } } }).catch(() => { LASTERR = ""; }));
     { let L = ""; try { const q = new URLSearchParams(location.search).get("ovl"); if (q) localStorage.setItem("lrp-ovl", q); L = localStorage.getItem("lrp-ovl") || "1"; } catch (_) {} const h = document.querySelector(".res-head"); if (h) h.classList.add("ovl-" + L); }
-    if (matchMedia("(min-width:1001px)").matches) Promise.all([cfg("WEATHER_LAT").catch(() => "10.78"), cfg("WEATHER_LON").catch(() => "106.70")]).then(([la, lo]) => { LASTERR = ""; const k = "lrp-wx"; let c = null; try { c = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (_) {} const show = w => { const el = $("wx"); if (!el || !w) return; const x = w.code, ic = x === 0 ? "bi-sun-fill" : x <= 2 ? "bi-cloud-sun-fill" : x === 3 ? "bi-cloud-fill" : x <= 48 ? "bi-cloud-fog2-fill" : x <= 57 ? "bi-cloud-drizzle-fill" : x <= 67 ? "bi-cloud-rain-fill" : x <= 77 ? "bi-cloud-snow-fill" : x <= 82 ? "bi-cloud-rain-heavy-fill" : "bi-cloud-lightning-rain-fill"; el.innerHTML = `<i class="bi ${ic}"></i>${Math.round(w.t)}\u00B0C`; el.hidden = false; }; if (c && Date.now() - c.at < 18e5) { show(c); return; } fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(la) + "&longitude=" + encodeURIComponent(lo) + "&current=temperature_2m,weather_code").then(r => r.json()).then(j => { const w = { t: j.current.temperature_2m, code: j.current.weather_code, at: Date.now() }; try { sessionStorage.setItem(k, JSON.stringify(w)); } catch (_) {} show(w); }).catch(() => {}); }); cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
+    if (matchMedia("(min-width:1001px)").matches) Promise.all([cfg("WEATHER_LAT").catch(() => ""), cfg("WEATHER_LON").catch(() => "")]).then(async ([la, lo]) => { LASTERR = ""; if (!la || !lo) { try { const g = await fetch("https://get.geojs.io/v1/ip/geo.json").then(r => r.json()); la = g.latitude; lo = g.longitude; } catch (_) { la = "10.78"; lo = "106.70"; } } const k = "lrp-wx"; let c = null; try { c = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (_) {} const show = w => { const el = $("wx"); if (!el || !w) return; const x = w.code, ic = x === 0 ? "bi-sun-fill" : x <= 2 ? "bi-cloud-sun-fill" : x === 3 ? "bi-cloud-fill" : x <= 48 ? "bi-cloud-fog2-fill" : x <= 57 ? "bi-cloud-drizzle-fill" : x <= 67 ? "bi-cloud-rain-fill" : x <= 77 ? "bi-cloud-snow-fill" : x <= 82 ? "bi-cloud-rain-heavy-fill" : "bi-cloud-lightning-rain-fill"; el.innerHTML = `<i class="bi ${ic}"></i>${Math.round(w.t)}\u00B0C`; el.hidden = false; }; if (c && Date.now() - c.at < 18e5) { show(c); return; } fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(la) + "&longitude=" + encodeURIComponent(lo) + "&current=temperature_2m,weather_code").then(r => r.json()).then(j => { const w = { t: j.current.temperature_2m, code: j.current.weather_code, at: Date.now() }; try { sessionStorage.setItem(k, JSON.stringify(w)); } catch (_) {} show(w); }).catch(() => {}); }); cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
     const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
       await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
       return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _rid: x.id, _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
@@ -2117,6 +2133,7 @@
     const moreBtn = hasPrio ? `<button type="button" class="btn pol-more" id="polToggle">${polShowAll ? "Show priority only" : "Show all (" + POLICY_ROWS.length + ")"}</button>` : "";
     const sections = [], map = new Map();
     for (const n of POLICY_NOTES) {
+      if (String(n.section).toLowerCase() === "working") continue;
       const key = n.section || "general";
       if (!map.has(key)) { const sec = { key, header: null, blocks: [] }; map.set(key, sec); sections.push(sec); }
       const sec = map.get(key), t = String(n.type || "");
@@ -2189,6 +2206,16 @@
     try { await loadPolicies(force); } catch (e) { errNote("1703", e); toast("", false, () => openPolicies(true)); }
     renderPoliciesModal();
   }
+  function renderWP() {
+    const box = $("wpBody"); if (!box) return; $("wpLang").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.l === polLang)); { const e = $("wpEd"); if (e) e.innerHTML = edB("policies_note"); }
+    if (!policiesLoaded) { box.innerHTML = polErr ? '<div class="empty">Something went wrong.</div>' : skel("lines", 6); return; }
+    const ns = POLICY_NOTES.filter(n => String(n.section).toLowerCase() === "working").sort((a, b) => a.sort - b.sort);
+    const ic = (u, fb) => safeUrl(u) ? `<img class="wp-ic" alt="" src="${esc(safeUrl(u))}" onerror="this.style.display='none'">` : fb;
+    box.innerHTML = ns.length ? ns.map(n => { const t = String(n.type || "").toLowerCase(); if (t === "wp_head") return `<div class="wp-h">${ic(n.icon, "")}<span>${esc(en(n.titleEn, n.titleVi))}</span></div>`; if (t === "wp_note") return `<div class="wp-n">${fmtMultiline(en(n.textEn, n.textVi))}</div>`; const tx = en(n.textEn, n.textVi), l = safeUrl(n.url); return `<div class="wp-r">${ic(n.icon, '<i class="bi bi-check2-circle wp-fb"></i>')}<span>${l ? `<a class="lk" href="${esc(l)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(tx)}</a>` : fmtMultiline(tx)}</span></div>`; }).join("") : '<div class="empty">No working policies yet</div>';
+  }
+  async function openWP() { $("wpModal").classList.add("show"); renderWP(); try { await loadPolicies(false); } catch (e) { errNote("wp", e); } renderWP(); }
+  $("openWP").onclick = openWP; $("closeWP").onclick = () => $("wpModal").classList.remove("show"); $("wpModal").onclick = e => { if (e.target === $("wpModal")) $("wpModal").classList.remove("show"); };
+  $("wpLang").onclick = e => { const b = e.target.closest("button[data-l]"); if (!b) return; polLang = b.dataset.l; renderWP(); if ($("policyModal").classList.contains("show")) renderPoliciesModal(); };
   $("openPolicies").onclick = () => openPolicies(false);
   $("closePolicies").onclick = () => $("policyModal").classList.remove("show");
   $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
@@ -4448,7 +4475,7 @@ function mpMenu(btn) {
     function contentItems() {
       const o = [];
       try { POLICY_ROWS.forEach(r => o.push({ g: "Policies", t: cut(r.nameVi || r.nameEn, 70), i: "bi-file-earmark-text", s: cut(allowedTxt(r.allowed), 24), h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } })); } catch (e) {}
-      try { POLICY_NOTES.forEach(r => { const t = r.titleVi || r.titleEn || r.textVi || r.textEn || r.col1Vi || r.col1En; if (t) o.push({ g: "Policies", t: cut(t, 70), i: "bi-info-circle", s: "", h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } }); }); } catch (e) {}
+      try { POLICY_NOTES.filter(r => String(r.section).toLowerCase() !== "working").forEach(r => { const t = r.titleVi || r.titleEn || r.textVi || r.textEn || r.col1Vi || r.col1En; if (t) o.push({ g: "Policies", t: cut(t, 70), i: "bi-info-circle", s: "", h: hayOf(r), f: () => { polShowAll = true; openPolicies(false); } }); }); } catch (e) {}
       try { HOLIDAYS.forEach(r => o.push({ g: "Holidays", t: cut(r.holiday, 70), i: "bi-calendar-event", s: cut(r.day, 24), h: hayOf(r), f: () => openHolidays(false) })); } catch (e) {}
       try { CONTACTS.forEach(r => o.push({ g: "Contacts", t: cut([r.org, r.role].filter(Boolean).join(" - "), 70), i: "bi-telephone-fill", s: cut(r.phone || r.email, 24), h: hayOf(r), f: () => goEl("benefits", "ctCard") })); } catch (e) {}
       try { PERKS.forEach(r => o.push({ g: "Perks", t: cut(r.perk, 70), i: "bi-gift-fill", s: cut(r.amount, 24), h: hayOf(r), f: () => goEl("benefits", "perkCard") })); } catch (e) {}
