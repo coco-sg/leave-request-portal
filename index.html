@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v287)</title>
+<title>Leave Request Portal (v288)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1109,6 +1109,7 @@
   .wp-r { padding:4px 0 !important; font-size:13.5px !important; gap:10px; line-height:1.35; } .wp-r .wp-ic { width:24px !important; height:24px !important; } .wp-h { margin:14px 0 4px !important; font-size:15.5px !important; } .wp-h .wp-ic { width:40px !important; height:40px !important; }
   #navLB { position:relative; overflow:hidden; } #navLB .nav-yr { animation:lbPulse 2s ease-out infinite; } @keyframes lbPulse { 0% { box-shadow:0 0 0 0 rgba(236,72,153,.65); } 70%, 100% { box-shadow:0 0 0 7px rgba(236,72,153,0); } } @media (prefers-reduced-motion:reduce) { #navLB .nav-yr { animation:none; } } .adm-tile .nav-yr { margin:0; }
   @media (min-width:901px) { #admBody .adm-t.t-holidays, #benBody .adm-t.t-holidays { table-layout:auto; min-width:1100px; } .adm-t.t-holidays th:nth-child(1) { min-width:320px; } .adm-t.t-holidays th:nth-child(2), .adm-t.t-holidays th:nth-child(3), .adm-t.t-holidays th:nth-child(4), .adm-t.t-holidays th:nth-child(5) { min-width:135px; } }
+  .ts-nx { font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; padding:0 4px 0 8px; align-self:center; white-space:nowrap; border-left:2px solid var(--border); margin-left:4px; }
   .nav-yr { font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; margin-left:6px; color:#fff; background:#ec4899; line-height:1.5; }
   #dspOpen { background:color-mix(in srgb, #10b981 16%, transparent); color:#10b981; } #dspOpen i { color:#10b981; } #dspOpen:hover { background:color-mix(in srgb, #10b981 26%, transparent); }
   .wp-pop .wp-r { padding:2px 0 !important; font-size:12px !important; gap:8px; line-height:1.3; } .wp-pop .wp-r .wp-ic { width:18px !important; height:18px !important; } .wp-pop .wp-h { margin:8px 0 2px !important; font-size:13.5px !important; gap:4px; } .wp-pop .wp-h .wp-ic { width:30px !important; height:30px !important; } .wp-pop .wp-n { font-size:11.5px; margin-top:8px; } .wp-pop .wp-fb { font-size:16px; } .wp-pop .wp-top b { font-size:13.5px; }
@@ -1541,7 +1542,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v287";
+  const APP_VERSION = "v288";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1764,7 +1765,7 @@
   function normalizeHolidays(raw) {
     const arr = Array.isArray(raw?.holidays) ? raw.holidays : (Array.isArray(raw) ? raw : []);
     HOLIDAYS = arr.filter(x => x && typeof x === "object").map(x => ({
-      holiday: x.holiday ?? x.Holiday ?? "", day: x.day ?? x.Date ?? "", type: x.type ?? x.Type ?? "", location: x.location ?? x.Location ?? "", photo: x.photo ?? x.Photo ?? "", fx: x.fx ?? x.Effect ?? ""
+      holiday: x.holiday ?? x.Holiday ?? "", day: x.day ?? x.Date ?? "", type: x.type ?? x.Type ?? "", location: x.location ?? x.Location ?? "", photo: x.photo ?? x.Photo ?? "", fx: x.fx ?? x.Effect ?? "", rem: x.rem ?? x.Reminder ?? ""
     }));
     try { setTimeout(holFxStart, 0); } catch (_) {}
     holidaysLoaded = true; holMapC = { n: -1, m: null };
@@ -2120,11 +2121,11 @@
     let cols = []; try { cols = (await tsG("GET", "/sites/" + st.id + "/lists/" + li.id + "/columns?$select=name,displayName&$top=200")).value || []; } catch (_) {}
     const nz = k => String(k || "").replace(/_x0020_/gi, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
     const pick = (res, dflt) => { for (const re of res) { const c = cols.find(x => re.test(nz(x.name))) || cols.find(x => re.test(nz(x.displayName))); if (c) return c.name; } return dflt; };
-    const M = { holiday: pick([/^holiday(name)?$/, /^name$/, /^title$/], "Title"), day: pick([/^(holiday)?date$/, /^day$/, /date/], "Date"), type: pick([/^(holiday)?type/, /^category/], "Type"), location: pick([/^location/, /^country/, /^region/], "Location"), photo: pick([/^(photo|image|picture)/], "Photo"), fx: pick([/^(effect|fx|animation)/], "Effect") };
+    const M = { holiday: pick([/^holiday(name)?$/, /^name$/, /^title$/], "Title"), day: pick([/^(holiday)?date$/, /^day$/, /date/], "Date"), type: pick([/^(holiday)?type/, /^category/], "Type"), location: pick([/^location/, /^country/, /^region/], "Location"), photo: pick([/^(photo|image|picture)/], "Photo"), fx: pick([/^(effect|fx|animation)/], "Effect"), rem: pick([/^reminder/], "Reminder") };
     const out = []; let url = "/sites/" + st.id + "/lists/" + li.id + "/items?$expand=fields&$top=999";
     for (let n = 0; url && n < 10; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
     const val = v => v && typeof v === "object" ? (v.Url || v.url || v.Value || v.value || "") : (v ?? "");
-    return out.map(f => ({ holiday: val(f[M.holiday]), day: String(val(f[M.day])).slice(0, 10), type: val(f[M.type]), location: val(f[M.location]), photo: val(f[M.photo]), fx: String(val(f[M.fx]) || "").trim() })).filter(x => x.day);
+    return out.map(f => ({ holiday: val(f[M.holiday]), day: String(val(f[M.day])).slice(0, 10), type: val(f[M.type]), location: val(f[M.location]), photo: val(f[M.photo]), fx: String(val(f[M.fx]) || "").trim(), rem: String(val(f[M.rem]) || "").slice(0, 10) })).filter(x => x.day);
   }
   async function holFetch(accessToken) {
     return { holidays: await holFromList() };
@@ -3661,7 +3662,9 @@
     const t0 = new Date(); t0.setHours(0, 0, 0, 0); const vm = TS.month, ms = new Date(vm.getFullYear(), vm.getMonth(), 1), me = new Date(vm.getFullYear(), vm.getMonth() + 1, 0), cur = t0 >= ms && t0 <= me, from = cur ? t0 : ms;
     const items = holItems().filter(x => x.d >= ms && x.d <= me && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")));
     const gs = groupEvents(items).filter(g => g.end >= from).slice(0, 4);
-    b.innerHTML = gs.map(g => { const x = g.x, ev = isEventT(x.h.type), nm = holName(x.h.holiday), rng = g.end > x.d ? " - " + fmtDM(g.end) : ""; return `<span class="ts-bi${ev ? " ev" : ""}" data-tip="${esc(nm + " \u00B7 " + sdm(x.d) + (g.end > x.d ? " - " + sdm(g.end) : ""))}"><b>${pad(x.d.getDate())}</b><i>${x.d.toLocaleDateString("en-US", { month: "short" })}</i><span>${esc(nm)}</span></span>`; }).join("");
+    const ns = new Date(vm.getFullYear(), vm.getMonth() + 1, 1), ne = new Date(vm.getFullYear(), vm.getMonth() + 2, 0), soon = cur && (me - t0) / 864e5 <= 10, nx = soon ? groupEvents(holItems().filter(x => x.d >= ns && x.d <= ne && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")))).slice(0, 3) : [];
+    const bi = (g, nxt) => { const x = g.x, ev = isEventT(x.h.type), nm = holName(x.h.holiday), rng = g.end > x.d ? " - " + fmtDM(g.end) : ""; return `<span class="ts-bi${ev ? " ev" : ""}" data-tip="${esc(nm + " \u00B7 " + sdm(x.d) + (g.end > x.d ? " - " + sdm(g.end) : ""))}"><b>${pad(x.d.getDate())}</b><i>${x.d.toLocaleDateString("en-US", { month: "short" })}</i><span>${esc(nm)}</span></span>`; };
+    b.innerHTML = gs.map(g => bi(g)).join("") + (nx.length ? `<span class="ts-nx">Next month</span>` + nx.map(g => bi(g)).join("") : "");
   }
   function tsHolMap() {
     const mp = new Map(); if (!holidaysLoaded) return mp;
@@ -4126,7 +4129,7 @@ function insWho(t) {
     NTF.admin.forEach(a => { if ((a.s && a.s > ymd) || (a.e && a.e < ymd)) return; const st = NTF_T[a.ty] || NTF_T.info; add({ k: "adm:" + a.id, g: "Announcements", ic: st[0], col: st[1], t: a.t, s: a.m, act: a.u ? () => window.open(safeUrl(a.u) || "#", "_blank", "noopener") : null, pri: 0 }); });
     try { if (LB.on) add({ k: "lb:" + new Date().getFullYear(), g: "What's new", ic: "bi-rewind-btn-fill", col: "#ec4899", t: "Looking back " + new Date().getFullYear() + " is ready", s: "See this year's highlights", act: () => { const b = document.querySelector('.nav-btn[data-nav="lookback"]'); if (b) b.click(); }, pri: 1 }); } catch (_) {}
     try { DSP.items.forEach(x => { if ((x.status === "Resolved" || x.status === "Rejected") && x.response && String(x.modified || "").slice(0, 10) >= lbYmd(new Date(t0.getTime() - 30 * 864e5))) add({ k: "dsp:" + x.created + ":" + x.status, g: "My requests", ic: x.status === "Resolved" ? "bi-check-circle-fill" : "bi-x-circle-fill", col: x.status === "Resolved" ? "#14b8a6" : "#ef4444", t: "HR " + (x.status === "Resolved" ? "resolved" : "rejected") + ": " + x.reason, s: x.response, act: () => dspOpenAs("dispute"), pri: 2 }); }); } catch (_) {}
-    try { holItems().forEach(x => { const n = days(x.d); if (n < 0 || n > 14) return; const h = x.h, ty = String(h.type || "Holiday"), st = ty === "Holiday" ? ["bi-stars", "#14b8a6"] : ty === "Visitor" ? ["bi-person-badge-fill", "#a78bfa"] : ty === "Meeting" ? ["bi-camera-video-fill", "#3b82f6"] : ["bi-calendar-event-fill", "#f59e0b"]; add({ k: "hol:" + h.holiday + ":" + lbYmd(x.d), g: "Coming up", ic: st[0], col: st[1], t: holName(h.holiday), s: when(n) + " - " + fmtDM(x.d), act: () => openHolidays(false), pri: 3, n }); }); } catch (_) {}
+    try { holItems().forEach(x => { const n = days(x.d), h = x.h, rem = h.rem ? parseDate(h.rem) : null, start = rem || new Date(x.d.getTime() - 14 * 864e5), off = !h.virtual && /holiday/i.test(h.type) && flagKey(h.location) === "VN" ? holSpan(h.holiday) : 0; if (n < 0 || t0 < start) return; const ty = String(h.type || "Holiday"), st = ty === "Holiday" ? ["bi-stars", "#14b8a6"] : ty === "Visitor" ? ["bi-person-badge-fill", "#a78bfa"] : ty === "Meeting" ? ["bi-camera-video-fill", "#3b82f6"] : ["bi-calendar-event-fill", "#f59e0b"]; add(off > 1 ? { k: "hol:" + h.holiday + ":" + lbYmd(x.d), g: "Plan ahead", ic: "bi-exclamation-triangle-fill", col: "#f59e0b", t: holName(h.holiday) + " - " + off + " days off", s: when(n) + " - " + fmtDM(x.d) + ". Plan your leave and submit PTO in time.", act: () => openHolidays(false), pri: 1, n } : { k: "hol:" + h.holiday + ":" + lbYmd(x.d), g: "Coming up", ic: st[0], col: st[1], t: holName(h.holiday), s: when(n) + " - " + fmtDM(x.d), act: () => openHolidays(false), pri: 3, n }); }); } catch (_) {}
     try { const PS = isPers(); (typeof RESOURCES !== "undefined" ? RESOURCES : []).forEach(p => { const nm = p.account || p.name || ""; if (p.off) { const n = days(p.off); if (n >= 0 && n <= 14) add({ k: "off:" + p.key + ":" + lbYmd(p.off), g: "Team", ic: "bi-box-arrow-right", col: "#f59e0b", t: nm + " last working day", s: when(n) + " - " + fmtDM(p.off), act: null, pri: 4, n }); }
       if (PS && p.birth) { const b = new Date(now.getFullYear(), p.birth.getMonth(), p.birth.getDate()), n = days(b); if (n >= 0 && n <= 7 && !(p.off && p.off < t0)) add({ k: "bd:" + p.key + ":" + now.getFullYear(), g: "Team", ic: "bi-cake2-fill", col: "#ec4899", t: nm + "'s birthday", s: when(n) + " - " + fmtDM(b), act: null, pri: 5, n }); }
       if (PS && p.on && !(p.off && p.off < t0)) { const a = new Date(now.getFullYear(), p.on.getMonth(), p.on.getDate()), n = days(a), yrs = now.getFullYear() - p.on.getFullYear(); if (n >= 0 && n <= 7 && yrs >= 1) add({ k: "an:" + p.key + ":" + now.getFullYear(), g: "Team", ic: "bi-award-fill", col: "#a78bfa", t: nm + " - " + yrs + (yrs === 1 ? " year" : " years") + " at CES", s: when(n) + " - " + fmtDM(a), act: null, pri: 6, n }); } }); } catch (_) {}
