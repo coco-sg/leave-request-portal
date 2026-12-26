@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v266)</title>
+<title>Leave Request Portal (v267)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1088,6 +1088,8 @@
   .ben-left { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-left > .ben-card { width:100%; box-sizing:border-box; }
   .inv .inv-n { font-weight:800; font-size:14px; line-height:1.3; } .inv .inv-r { display:flex; align-items:flex-start; gap:8px; font-size:13px; } .inv .inv-r > i { color:var(--accent); margin-top:2px; } .inv .inv-r > span { flex:1; min-width:0; overflow-wrap:anywhere; } .inv .inv-r .b { font-weight:800; font-size:15px; }
   .inv-cp { border:0; background:transparent; color:var(--muted); cursor:pointer; padding:0 2px; font-size:13px; } .inv-cp:hover { color:var(--accent); }
+  .tl-d i.on { background:var(--accent) !important; color:#111 !important; border-color:transparent !important; }
+  .pk-cards:not(.ins-tiles) { grid-template-columns:repeat(auto-fill, minmax(max(96px, calc((100% - 16px) / 3)), 1fr)) !important; }
   .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
@@ -1493,7 +1495,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v266";
+  const APP_VERSION = "v267";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1858,14 +1860,14 @@
     if (!mileLoaded) return "";
     const day = new Date().getDate(), ord = n => n + ["th", "st", "nd", "rd"][(n % 10 > 3 || Math.floor(n % 100 / 10) === 1) ? 0 : n % 10], days = s => [...String(s || "").matchAll(/(\d+)\s*(?:st|nd|rd|th)/gi)].map(m => +m[1]);
     const ic = v => { v = String(v || "").trim(); return /^https:\/\//i.test(v) ? `<img class="ms-ic" alt="" src="${esc(v)}" onerror="this.style.display='none'">` : ""; };
-    const badges = sch => { const d = days(sch); if (d.length) return d.map(n => `<i>${ord(n)}</i>`).join(""); const parts = String(sch || "").split("-").map(x => x.trim()).filter(Boolean); return parts.length ? parts.map(x => `<i>${esc(x)}</i>`).join("") : ""; };
+    const badges = sch => { const d = days(sch); if (d.length) return d.map(n => `<i${n === day ? ' class="on"' : ""}>${ord(n)}</i>`).join(""); const parts = String(sch || "").split("-").map(x => x.trim()).filter(Boolean); return parts.length ? parts.map(x => `<i>${esc(x)}</i>`).join("") : ""; };
     const srt = MILE.slice().sort((a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0)), mon = srt.filter(x => /monthly/i.test(x.group)), adh = srt.filter(x => !/monthly|guide/i.test(x.group)), gd = srt.filter(x => /guide/i.test(x.group));
     const order = [], map = new Map(); mon.forEach(x => { let g = map.get(x.schedule); if (!g) { g = { s: x.schedule, items: [] }; map.set(x.schedule, g); order.push(g); } g.items.push(x); });
-    const it = x => `<span class="ms-it${/expense/i.test(x.name) ? " ex" : ""}">${ic(x.icon)}${esc(x.name)}</span>`;
+    const it = x => `<span class="ms-it">${ic(x.icon)}${esc(x.name)}</span>`;
     const node = (g, cls, lab) => `<div class="tl-n${cls}"><span class="tl-dot"></span><div class="tl-d">${lab}${cls.includes("now") ? '<span class="nw">Now</span>' : ""}</div><div class="ms-its">${g.items.map(it).join("")}</div></div>`;
     const rows = order.map(g => node(g, days(g.s).includes(day) ? " now" : "", badges(g.s) || esc(g.s))).join("");
     const adhoc = adh.length ? node({ items: adh }, " adh", "<i>As needed</i>") : "";
-    const notes = srt.filter(x => /\*/.test(x.name || "") && x.note).map(x => `<div class="ms-note">${fmtMultiline(String(x.note))}</div>`).join("");
+    const notes = "";
     return `<div class="ms" id="msCard">${noHead ? "" : `<h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Expense<span class="cnt">Day ${day}</span></h5>`}<div class="ms-sub">Key dates each month for expenses, timesheets and HR flows</div><div class="tl">${rows || '<div class="empty">No data</div>'}${adhoc}</div>${notes}${gd.length ? `<div class="ms-guides">${gd.map(x => { const o = splitLang(x.note); return `<div class="ms-g" data-lang="${glang()}"><div class="ms-gh">${ic(x.icon) || '<i class="bi bi-receipt"></i>'}<b>${esc(x.name)}</b>${o ? '<span class="g-lt"><button type="button" data-gl="vi">VI</button><button type="button" data-gl="en">EN</button></span>' : ""}</div>${x.note ? (o ? ["vi", "en"].filter(k => o[k]).map(k => `<div class="ms-gb" data-l="${k}">${fmtMultiline(o[k])}</div>`).join("") : `<div class="ms-gb">${fmtMultiline(String(x.note))}</div>`) : ""}</div>`; }).join("")}</div>` : ""}</div>`;
   }
   function icasHtml() {
