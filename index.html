@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v228)</title>
+<title>Leave Request Portal (v230)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1002,6 +1002,11 @@
   .res-table { position:relative; top:auto; }
   /* v226 cards */
   .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
+  .ben-col { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-col > * { width:100%; box-sizing:border-box; } .ben-col > button.ben-card { display:block; text-align:left; }
+  .inv .inv-n { display:flex; align-items:center; gap:8px; } .inv .inv-logo { width:28px; height:28px; object-fit:contain; flex:none; } .inv .inv-r { flex-wrap:wrap; gap:6px 14px; } .inv .inv-i { display:inline-flex; align-items:flex-start; gap:6px; min-width:0; } .inv .inv-i > i { color:var(--accent); margin-top:2px; } .inv .inv-i.b { font-weight:800; font-size:15px; }
+  .inv .ms { margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px; } .ms-h { margin:0; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; } .ms-h .cnt { margin-left:auto; font-size:11px; color:var(--muted); font-weight:700; }
+  .rec-sr { height:20px; max-width:90px; object-fit:contain; }
+  .adm-tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:8px; margin-bottom:12px; } .adm-tile { display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 6px; border-radius:12px; border:1px solid var(--border); background:var(--input); color:inherit; cursor:pointer; font:inherit; font-size:12px; font-weight:700; text-align:center; } .adm-tile:hover { border-color:var(--accent); } .adm-tile.on { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, transparent); } .adm-tile .ben-ic { width:26px; height:26px; } .adm-tile > i { font-size:22px; line-height:26px; color:var(--accent); }
   .ben-left { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-left > .ben-card { width:100%; box-sizing:border-box; }
   .inv .inv-n { font-weight:800; font-size:14px; line-height:1.3; } .inv .inv-r { display:flex; align-items:flex-start; gap:8px; font-size:13px; } .inv .inv-r > i { color:var(--accent); margin-top:2px; } .inv .inv-r > span { flex:1; min-width:0; overflow-wrap:anywhere; } .inv .inv-r .b { font-weight:800; font-size:15px; }
   .inv-cp { border:0; background:transparent; color:var(--muted); cursor:pointer; padding:0 2px; font-size:13px; } .inv-cp:hover { color:var(--accent); }
@@ -1011,7 +1016,7 @@
   .rec-btn { display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; text-decoration:none; font-weight:800; font-size:13px; padding:10px 14px; border-radius:12px; background:var(--accent); color:#111; } .rec-btn:hover { filter:brightness(1.08); }
   .ms-list { display:flex; flex-direction:column; gap:6px; } .ms-row { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:12px; background:var(--input); border:1px solid transparent; }
   .ms-row.now { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); }
-  .ms-d { flex:none; width:104px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; } .ms-d i { font-style:normal; font-weight:800; font-size:12px; min-width:26px; text-align:center; padding:2px 6px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .ms-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
+  .ms-d { flex:none; width:156px; display:flex; flex-wrap:nowrap; white-space:nowrap; gap:4px; align-items:center; } .ms-d i { font-style:normal; font-weight:800; font-size:12px; min-width:26px; text-align:center; padding:2px 6px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .ms-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
   .ms-its { display:flex; flex-wrap:wrap; gap:6px; flex:1; min-width:0; } .ms-it { font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; background:var(--glass); border:1px solid var(--border); } .ms-it.ex { color:var(--accent); border-color:var(--accent); font-weight:800; }
   .ms-adhoc { display:flex; gap:10px; align-items:flex-start; padding-top:6px; border-top:1px dashed var(--border); } .ms-adhoc .k { flex:none; width:104px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:5px; }
   .ben-card.icas { gap:8px; align-items:flex-start; } .icas-logo { max-height:38px; max-width:160px; object-fit:contain; } .icas-fb { font-size:22px; font-weight:900; letter-spacing:-.02em; color:#2d6cb5; } .icas-fb small { display:block; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.08em; }
@@ -1021,6 +1026,7 @@
   .icas-r { display:flex; gap:10px; align-items:flex-start; padding:6px 0; } .icas-r b { font-weight:800; } .icas-r a, .icas-l a { color:inherit; text-decoration:none; } .icas-ok { color:#22c55e; font-size:20px; } .icas-ph-ic { flex:none; width:26px; height:26px; border-radius:50%; background:#ef4a62; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
   .icas-l { text-align:right; font-weight:800; padding:2px 0; } .icas-l a { color:#6b7280; } .icas-l span { font-weight:900; }
   .icas-app { display:flex; gap:14px; justify-content:flex-end; align-items:center; margin-top:8px; } .icas-hub { display:flex; flex-direction:column; gap:6px; align-items:flex-start; } .icas-img { max-width:110px; max-height:46px; object-fit:contain; } .icas-img.icas_qr { max-width:120px; max-height:120px; }
+  .icas-app.one { justify-content:center; } .icas-app.one .icas-img { max-width:100%; max-height:none; width:100%; height:auto; }
   .icas-ph { display:inline-flex; align-items:center; justify-content:center; min-width:84px; min-height:30px; padding:2px 8px; border:1px dashed #cbd5e1; border-radius:8px; font-size:11px; font-weight:700; color:#94a3b8; } .icas-qr .icas-ph { min-width:110px; min-height:110px; }
   .icas-pop.arr-r::after, .icas-pop.arr-l::after { content:""; position:absolute; top:calc(var(--ay, 40px) - 9px); width:18px; height:18px; background:#fff; transform:rotate(45deg); } .icas-pop.arr-r::after { right:-8px; } .icas-pop.arr-l::after { left:-8px; }
   .adm-box { width:min(980px, 100vw) !important; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
@@ -1399,7 +1405,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v228";
+  const APP_VERSION = "v230";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1665,25 +1671,22 @@
   /* v226: Recruitment, Monthly milestones (list "flows"), ICAS cards + admin list editor */
   let MILE = [], mileLoaded = false, ICON_MAP = {}, INV = null, invLoaded = false;
   function invHtml() {
-    if (!invLoaded) return trvLoaded ? "" : `<div class="ben-card static inv" id="invCard"><h4><i class="bi bi-receipt"></i>Invoice Information</h4>${skel("lines", 3)}</div>`;
-    if (!INV) return "";
+    const wait = !invLoaded && !mileLoaded;
+    if (wait && trvLoaded) return "";
     const cp = v => `<button type="button" class="inv-cp" data-copy="${esc(v)}" aria-label="Copy" data-tip="Copy"><i class="bi bi-clipboard"></i></button>`;
-    const row = (ic, v, b) => v ? `<div class="inv-r"><i class="bi ${ic}"></i><span${b ? ' class="b"' : ""}>${esc(v)}</span>${cp(v)}</div>` : "";
-    return `<div class="ben-card static inv" id="invCard"><h4><i class="bi bi-receipt"></i>Invoice Information</h4><div class="inv-n">${esc(INV.name || "")}</div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}${row("bi-telephone-fill", INV.phone)}${row("bi-envelope-fill", INV.email)}</div>`;
+    const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span>${cp(v)}</span>` : "";
+    const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
+    const inv = wait ? skel("lines", 3) : !INV ? "" : `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV.name || "")}</span></div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}<div class="inv-r">${it("bi-telephone-fill", INV.phone)}${it("bi-envelope-fill", INV.email)}</div>`;
+    return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information</h4>${inv}${mileInner()}</div>`;
   }
-  const CAREERS_URL = "https://careers.smartrecruiters.com/CustomizedEnergySolutions";
-  const icoSrc = k => ICON_MAP[k] || "";
-  const icoImg = (k, cls, fb) => { const u = icoSrc(k); return u ? `<img class="${cls}" data-ico="${k}" alt="" src="${esc(u)}" onerror="this.style.display='none'">` : fb; };
   function recHtml() {
     const rf = PERKS.find(p => /referral/i.test(p.perk || "")), parts = rf ? String(rf.amount || "").split("/") : [], amt = (parts[0] || "").trim(), per = parts.slice(1).join("/").trim();
-    return `<div class="ben-card static rec" id="recCard"><h4><i class="bi bi-people-fill"></i>Recruitment</h4>
-      <div class="sub" style="margin:0">Know someone great? Refer them and get rewarded.</div>
+    return `<div class="ben-card static rec" id="recCard"><h4>${icoImg("recruitment", "ben-ic", '<i class="bi bi-people-fill"></i>')}Recruitment</h4>
       ${amt ? `<div class="rec-bonus"><span class="k">Referral bonus</span><div class="v"><b>${esc(amt)}</b>${per ? `<small>/${esc(per)}</small>` : ""}</div>${rf.notes ? `<div class="pk-note">${fmtMultiline(rf.notes)}</div>` : ""}</div>` : (perkLoaded ? "" : skel("lines", 2))}
-      <a class="rec-btn" href="${CAREERS_URL}" target="_blank" rel="noopener noreferrer"><i class="bi bi-briefcase-fill"></i>Careers at Customized Energy Solutions<i class="bi bi-box-arrow-up-right"></i></a>
-      <div class="sub" style="margin:0">Check open positions on SmartRecruiters.</div></div>`;
+      <a class="rec-btn" href="${CAREERS_URL}" target="_blank" rel="noopener noreferrer">${icoImg("smartrecruiters", "rec-sr", '<i class="bi bi-briefcase-fill"></i>')}Careers at Customized Energy Solutions<i class="bi bi-box-arrow-up-right"></i></a></div>`;
   }
-  function mileHtml() {
-    if (!mileLoaded) return `<div class="ben-card static ms" id="msCard"><h4><i class="bi bi-calendar-check-fill"></i>Monthly Milestones</h4>${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}</div>`;
+  function mileInner() {
+    if (!mileLoaded) return "";
     const day = new Date().getDate(), days = s => [...String(s || "").matchAll(/(\d+)\s*(?:st|nd|rd|th)/gi)].map(m => +m[1]), ic = v => { v = String(v || "").trim(); return v && v.length <= 6 ? v : ""; };
     const srt = MILE.slice().sort((a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0)), mon = srt.filter(x => /monthly/i.test(x.group)), adh = srt.filter(x => !/monthly/i.test(x.group));
     const order = [], map = new Map(); mon.forEach(x => { let g = map.get(x.schedule); if (!g) { g = { s: x.schedule, items: [] }; map.set(x.schedule, g); order.push(g); } g.items.push(x); });
@@ -1691,11 +1694,11 @@
     const rows = order.map(g => { const d = days(g.s), now = d.includes(day); return `<div class="ms-row${now ? " now" : ""}"><div class="ms-d">${d.length ? d.map(n => `<i>${n}${["th", "st", "nd", "rd"][(n % 10 > 3 || Math.floor(n % 100 / 10) === 1) ? 0 : n % 10]}</i>`).join("") : esc(g.s)}${now ? '<span class="nw">Now</span>' : ""}</div><div class="ms-its">${g.items.map(it).join("")}</div></div>`; }).join("");
     const notes = srt.filter(x => /\*/.test(x.name || "") && x.note).map(x => `<div class="ms-note">${fmtMultiline(String(x.note))}</div>`).join("");
     const adhoc = adh.length ? `<div class="ms-adhoc"><span class="k">As needed</span><div class="ms-its">${adh.map(it).join("")}</div></div>` : "";
-    return `<div class="ben-card static ms" id="msCard"><h4><i class="bi bi-calendar-check-fill"></i>Monthly Milestones<span class="cnt">Day ${day}</span></h4><div class="sub" style="margin:0">Key dates each month for expenses, timesheets and HR flows</div><div class="ms-list">${rows || '<div class="empty">No data</div>'}</div>${adhoc}${notes}</div>`;
+    return `<div class="ms" id="msCard"><h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Milestones<span class="cnt">Day ${day}</span></h5><div class="sub" style="margin:0">Key dates each month for expenses, timesheets and HR flows</div><div class="ms-list">${rows || '<div class="empty">No data</div>'}</div>${adhoc}${notes}</div>`;
   }
   function icasHtml() {
     return `<button type="button" class="ben-card icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}</div>
-      <div class="icas-mid"><span class="icas-pi">${icoImg("icas_pas", "icas-pas", '<i class="bi bi-headset"></i>')}</span><span>Personal Assistance Service</span></div>
+      <div class="icas-mid"><span class="icas-pi"><i class="bi bi-headset"></i></span><span>Personal Assistance Service</span></div>
       <div class="icas-tag">Call. Anytime. Whatever the reason</div></button>`;
   }
   function icasClose() { const p = $("icasPop"); if (p) p.remove(); }
@@ -1708,7 +1711,7 @@
       <div class="icas-r"><span class="icas-ph-ic"><i class="bi bi-telephone-fill"></i></span><b><a href="tel:18001798">1800.1798</a><br><a href="tel:+84903079805">+84.903.079.805</a></b></div>
       <div class="icas-l">Access the website: <a href="https://app.icas.health" target="_blank" rel="noopener noreferrer">https://app.icas.health</a></div>
       <div class="icas-l">Your company code: <span>CES</span></div>
-      <div class="icas-app"><div class="icas-hub">${ph("icas_hub", "Hub")}${ph("icas_gplay", "Google Play")}${ph("icas_appstore", "App Store")}</div><div class="icas-qr">${ph("icas_qr", "QR")}</div></div>`;
+      <div class="icas-app one">${icoImg("icas_pas", "icas-img icas_pas", '<span class="icas-ph">App download image (icas_pas)</span>')}</div>`;
     document.body.appendChild(p);
     const r = anchor.getBoundingClientRect(), W = Math.min(390, innerWidth - 24), H = p.offsetHeight; p.style.width = W + "px";
     let left = r.left - W - 14, side = "r"; if (left < 12) { left = r.right + 14; side = "l"; } if (left + W > innerWidth - 12) { left = Math.max(12, (innerWidth - W) / 2); side = ""; }
@@ -1738,9 +1741,12 @@
   const admCfg = () => ADM_LISTS.find(x => x.id === AM.l) || ADM_LISTS[0];
   const admVal = (c, v) => { if (v === undefined || v === null) return ""; if (c[2] === "date") return String(v).slice(0, 10); return String(v); };
   async function admLoad() { const c = admCfg(); AM.rows = []; AM.edit = null; AM.del = null; admRender(true); try { const l = await spListN(c.key, c.id); AM.rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)); AM.mail = {}; if (c.p) { const ids = [...new Set(AM.rows.map(r => r.f[c.p + "LookupId"]).filter(Boolean))]; await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); AM.mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } })); } } catch (e) { errNote("adm", e); toast("", false); } admRender(); }
+  const admIcon = id => { const im = u => `<img class="ben-ic" alt="" src="${esc(u)}" onerror="this.outerHTML='<i class=&quot;bi bi-card-list&quot;></i>'">`, bi = c => `<i class="bi ${c}"></i>`;
+    return ({ benefits: () => im(IC_PERK), contact_point: () => im(IC_CONTACT), insurances: () => im(IC_INS), office_rental: () => im(IC_WE), travel_visa: () => im(IC_TRAVEL),
+      invoice_info: () => icoImg("invoice", "ben-ic", bi("bi-receipt")), flows: () => icoImg("milestones", "ben-ic", bi("bi-calendar-check-fill")), policies: () => bi("bi-file-earmark-text"), policies_note: () => bi("bi-journal-text") }[id] || (() => bi("bi-card-list")))(); };
   function admRender(loading) {
     const body = $("admBody"); if (!body) return; const c = admCfg();
-    const sel = `<div class="adm-bar"><select class="ctl" id="admSel" aria-label="List">${ADM_LISTS.map(x => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
+    const sel = `<div class="adm-tiles">${ADM_LISTS.map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div><div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
     if (AM.edit) {
       const cur = AM.edit.id ? (AM.rows.find(r => String(r.id) === String(AM.edit.id)) || {}).f || {} : {};
       const fld = (f, lb, ty, opts) => { const v = cur[f]; let i; if (ty === "multi") i = `<textarea class="ctl adm-in" data-f="${f}" rows="3">${esc(admVal(["", "", ty], v))}</textarea>`; else if (ty === "bool") i = `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`; else if (ty === "choice") i = `<select class="ctl adm-in" data-f="${f}"><option value=""></option>${(opts || []).map(o => `<option${String(v) === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`; else i = `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`; return `<label class="adm-f${ty === "multi" ? " w" : ""}${ty === "bool" ? " b" : ""}"><span>${esc(lb)}</span>${i}</label>`; };
@@ -1782,7 +1788,7 @@
     const b = e.target.closest("button[data-a]"); if (b) { const id = b.closest("tr").dataset.id;
       if (b.dataset.a === "edit") { AM.edit = { id }; AM.del = null; admRender(); } else if (b.dataset.a === "del") { AM.del = id; admRender(); setTimeout(() => { if (AM.del === id) { AM.del = null; if (!AM.edit) admRender(); } }, 4000); } else if (b.dataset.a === "del2") { admDelete(id); } }
   });
-  document.addEventListener("change", e => { if (e.target && e.target.id === "admSel") { AM.l = e.target.value; admLoad(); } });
+  document.addEventListener("click", e => { const t = e.target.closest && e.target.closest(".adm-tile"); if (t) { AM.l = t.dataset.l; admLoad(); } });
   async function travelFromLists() {
     const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
       await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
@@ -3769,10 +3775,11 @@
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
       return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
-    h = adminH + `<div class="ben-left">${invHtml()}${h.slice(adminH.length)}</div>` + `<div class="ben-right">${recHtml()}<div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
-    h += `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>${insHtml}${rentLoaded ? rentCard() : ""}${icasHtml()}${mileHtml()}</div>`;
+    const perkH = `<div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
+    const ctH = `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
+    h = adminH + `<div class="ben-left">${invHtml()}${h.slice(adminH.length)}</div><div class="ben-right"><div class="ben-col">${recHtml()}${perkH}${insHtml}</div><div class="ben-col">${ctH}${rentLoaded ? rentCard() : ""}${icasHtml()}</div></div>`;
     box.innerHTML = h;
-    const NAVS = [["tvCard", "bi-airplane-fill", "Travel"], ["recCard", "bi-people-fill", "Recruit"], ["perkCard", "bi-gift-fill", "Perks"], ["ctCard", "bi-telephone-fill", "Contact"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"], ["msCard", "bi-calendar-check-fill", "Monthly"]].filter(x => $(x[0]));
+    const NAVS = [["invCard", "bi-receipt", "Invoice"], ["tvCard", "bi-airplane-fill", "Travel"], ["recCard", "bi-people-fill", "Recruit"], ["perkCard", "bi-gift-fill", "Perks"], ["insCard", "bi-shield-check", "Insurance"], ["ctCard", "bi-telephone-fill", "Contact"], ["rentCard", "bi-building", "Office"]].filter(x => $(x[0]));
     const nv = $("benNav"); if (nv) { nv.hidden = NAVS.length < 2; nv.innerHTML = NAVS.map(x => `<button type="button" data-go="${x[0]}" aria-label="${x[2]}" data-tip="${x[2]}" data-sm="1"><i class="bi ${x[1]}"></i><span>${x[2]}</span></button>`).join(""); benNavSpy(); }
   }
   function benNavTop() { const hd = document.querySelector(".top-header"), r = hd ? hd.getBoundingClientRect() : null; return (r ? r.bottom : 70) + 6; }
