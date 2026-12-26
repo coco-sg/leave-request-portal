@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v243)</title>
+<title>Leave Request Portal (v244)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1437,7 +1437,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v243";
+  const APP_VERSION = "v244";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1798,17 +1798,17 @@
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"], ["IsNew", "New (show NEW badge)", "bool"]] },
     { id: "policies_note", hide: true, key: "LIST_POLICIES_NOTE", name: "Policy notes", t: "Key (section-order)", rl: "pol", cols: [["SectionId", "Section", "text", 1], ["SortOrder", "Sort order", "num", 1], ["BlockType", "Block type", "text", 1], ["TitleVI", "Title (VI)", "text"], ["TitleEN", "Title (EN)", "text"], ["Col1VI", "Col 1 (VI)", "text"], ["Col1EN", "Col 1 (EN)", "text"], ["Col2VI", "Col 2 (VI)", "text"], ["Col2EN", "Col 2 (EN)", "text"], ["TextVI", "Text (VI)", "multi"], ["TextEN", "Text (EN)", "multi"], ["Url", "Link URL", "multi"], ["Tone", "Tone", "text"], ["IconUrl", "Icon URL", "multi"]] }
   ];
-  const AM = { l: null, rows: [], mail: {}, edit: null, busy: false, del: null };
+  const AM = { l: null, rows: [], mail: {}, all: false, edit: null, busy: false, del: null };
   const admCfg = () => ADM_LISTS.find(x => x.id === AM.l) || ADM_LISTS[0];
   const admVal = (c, v) => { if (v === undefined || v === null) return ""; if (c[2] === "date") return String(v).slice(0, 10); return String(v); };
-  async function admLoad() { const c = admCfg(); AM.rows = []; AM.edit = null; AM.del = null; admRender(true); try { const l = await spListN(c.key, c.id); AM.rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)); AM.mail = {}; if (c.p) { const ids = [...new Set(AM.rows.map(r => r.f[c.p + "LookupId"]).filter(Boolean))]; await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); AM.mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } })); } } catch (e) { errNote("adm", e); toast("", false); } admRender(); }
+  async function admLoad() { const c = admCfg(); AM.rows = []; AM.edit = null; AM.all = false; AM.del = null; admRender(true); try { const l = await spListN(c.key, c.id); AM.rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)); AM.mail = {}; if (c.p) { const ids = [...new Set(AM.rows.map(r => r.f[c.p + "LookupId"]).filter(Boolean))]; await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); AM.mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } })); } } catch (e) { errNote("adm", e); toast("", false); } admRender(); }
   const admIcon = id => { const im = u => `<img class="ben-ic" alt="" src="${esc(u)}" onerror="this.outerHTML='<i class=&quot;bi bi-card-list&quot;></i>'">`, bi = c => `<i class="bi ${c}"></i>`;
     return ({ benefits: () => im(IC_PERK), contact_point: () => im(IC_CONTACT), insurances: () => im(IC_INS), office_rental: () => im(IC_WE), travel_visa: () => im(IC_TRAVEL),
       invoice_info: () => icoImg("invoice", "ben-ic", bi("bi-receipt")), flows: () => icoImg("milestones", "ben-ic", bi("bi-calendar-check-fill")), policies: () => bi("bi-file-earmark-text"), policies_note: () => bi("bi-journal-text") }[id] || (() => bi("bi-card-list")))(); };
   function admRender(loading) {
     const body = $("admBody"); if (!body) return; const c = admCfg();
-    const sel = `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div><div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button></div>`;
-    const ed = AM.edit, show = ed ? c.cols : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" };
+    const sel = `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div><div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span>${AM.all ? `<button type="button" class="btn" id="admCancel"><i class="bi bi-x-lg"></i>Cancel</button><button type="button" class="btn primary" id="admSaveAll"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save all</button>` : `<button type="button" class="btn" id="admEditAll"${loading || !AM.rows.length ? " disabled" : ""}><i class="bi bi-pencil-square"></i>Edit all</button><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button>`}</div>`;
+    const ed = AM.edit, all = AM.all, show = (ed || all) ? c.cols : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" };
     const cell = (f, ty, opts, v) => {
       if (ty === "multi") return `<textarea class="ctl adm-in" data-f="${f}" rows="2">${esc(admVal(["", "", ty], v))}</textarea>`;
       if (ty === "bool") return `<input type="checkbox" class="adm-in" data-f="${f}"${v === true || /^(true|yes|1)$/i.test(String(v)) ? " checked" : ""}>`;
@@ -1816,8 +1816,8 @@
       return `<input class="ctl adm-in" data-f="${f}" type="${ty === "date" ? "date" : ty === "num" ? "number" : "text"}"${ty === "num" ? ' step="any"' : ""} value="${esc(admVal(["", "", ty], v))}">`;
     };
     const editRow = r => { const f = r ? r.f : {};
-      return `<tr class="ed"><td>${c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button></td></tr>`; };
-    const tr = AM.rows.map(r => ed && String(ed.id) === String(r.id) ? editRow(r) : `<tr data-id="${r.id}"><td><b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+      return `<tr class="ed" data-id="${r ? r.id : ""}"><td>${c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a">${all ? "" : `<button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>`}</td></tr>`; };
+    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td><b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
     body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
     body.querySelectorAll(".adm-dd").forEach(el => { const o = JSON.parse(el.dataset.o || "[]"); makeDD(el.id, [{ v: "", n: "-", i: "bi-dash-lg" }].concat(o.map(x => ({ v: x, n: esc(x), i: ICO[x] || "bi-tag" }))), el.dataset.v || ""); });
   }
@@ -1836,6 +1836,24 @@
       AM.busy = false; toast("Saved", true); admReload(c); await admLoad();
     } catch (e) { AM.busy = false; errNote("adm save", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); admRender(); }
   }
+  async function admSaveAll() {
+    if (!isAdminUser() || AM.busy) return; const c = admCfg(); let n = 0;
+    const norm = (ty, v) => ty === "bool" ? !!v : ty === "num" ? (v === null || v === undefined || v === "" ? "" : Number(v)) : ty === "date" ? String(v || "").slice(0, 10) : String(v ?? "").trim();
+    AM.busy = true; admRender();
+    try {
+      const l = await spListN(c.key, c.id);
+      for (const tr of document.querySelectorAll("#admBody tr.ed")) {
+        const row = AM.rows.find(r => String(r.id) === tr.dataset.id); if (!row) continue; const f = {}; let changed = false;
+        tr.querySelectorAll(".adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
+          if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
+        if (c.p) { const em = String(f["@" + c.p] || "").toLowerCase(); delete f["@" + c.p]; if (em !== String(AM.mail[row.f[c.p + "LookupId"]] || "").toLowerCase()) { if (em) { f[c.p + "LookupId"] = await resUserId(l.sid, em); changed = true; } } }
+        Object.keys(f).forEach(k => { if (k === c.p + "LookupId") return; const col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text"; if (norm(ty, f[k]) !== norm(ty, row.f[k])) changed = true; });
+        if (!changed) continue;
+        await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + row.id + "/fields", f); n++;
+      }
+      AM.busy = false; AM.all = false; toast(n ? n + " row" + (n > 1 ? "s" : "") + " saved" : "No changes", true); if (n) admReload(c); await admLoad();
+    } catch (e) { AM.busy = false; errNote("adm save all", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); admRender(); }
+  }
   async function admDelete(id) {
     if (!isAdminUser()) return; const c = admCfg();
     try { const l = await spListN(c.key, c.id); await tsG("DELETE", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id); toast("Deleted", true); admReload(c); await admLoad(); }
@@ -1846,8 +1864,10 @@
     if (e.target.closest("#admManage")) { admOpen(); return; }
     if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); try { if ($("travelModal").classList.contains("show")) renderTravel(); } catch (_) {} return; }
     if (!e.target.closest("#admModal")) return;
+    if (e.target.closest("#admEditAll")) { AM.edit = null; AM.all = true; admRender(); return; }
+    if (e.target.closest("#admSaveAll")) { admSaveAll(); return; }
     if (e.target.closest("#admAdd")) { AM.edit = { id: null }; admRender(); return; }
-    if (e.target.closest("#admCancel")) { AM.edit = null; admRender(); return; }
+    if (e.target.closest("#admCancel")) { AM.edit = null; AM.all = false; admRender(); return; }
     if (e.target.closest("#admSave")) { admSave(); return; }
     const b = e.target.closest("button[data-a]"); if (b) { const id = b.closest("tr").dataset.id;
       if (b.dataset.a === "edit") { AM.edit = { id }; AM.del = null; admRender(); } else if (b.dataset.a === "del") { AM.del = id; admRender(); setTimeout(() => { if (AM.del === id) { AM.del = null; if (!AM.edit) admRender(); } }, 4000); } else if (b.dataset.a === "del2") { admDelete(id); } }
