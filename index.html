@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v235)</title>
+<title>Leave Request Portal (v237)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1004,7 +1004,18 @@
   .ben-admin { grid-column:1 / -1; display:flex; justify-content:flex-end; margin-bottom:-4px; }
   .tv-ok, .tv-ap { color:#14b8a6 !important; } .tv-rj { color:#ef4444 !important; } .tv-wt { color:#f59e0b !important; } .tv-no { color:var(--muted) !important; } .tv-bar { display:flex; gap:8px; align-items:center; } .tv-bar .btn.ico { width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
   #travelModal .tv-box { width:min(1180px, 100vw) !important; }
+  @media (min-width: 800px) { #travelModal .tv-visa2 { flex-direction:row !important; align-items:center; gap:18px !important; padding:10px 16px !important; } #travelModal .tv-visa2 .tv-cnt { flex:none; width:380px; } #travelModal .tv-visa2 b { font-size:28px; } #travelModal .tv-visa2 .vc { flex:1 !important; width:auto !important; height:84px !important; } #travelModal .tv-visa2 .vs { flex-direction:column !important; gap:2px !important; margin:0 !important; } }
+  .tv-trips { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:0 22px; } #tvBody { gap:8px !important; }
   .tv-tbl .vc, .tv-tbl .vs { display:none; } .tv-tbl .tv-cnt { margin:0; } .tv-tbl .tv-visa2 { padding:8px 12px !important; gap:6px; } .tv-tw { max-height:34vh; } .tv-t { font-size:12px; } .tv-t th, .tv-t td { padding:4px 8px; } .tv-nev .tv-chips { gap:4px; } .tv-nev .tv-chip { font-size:11.5px; }
+  .ms-sub { font-size:13px; color:var(--muted); margin:0 0 10px; line-height:1.4; } .ms-h { font-size:15px !important; }
+  .tl { position:relative; padding-left:20px; display:flex; flex-direction:column; } .tl::before { content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--border); border-radius:2px; }
+  .tl-n { position:relative; padding:0 0 14px; display:flex; flex-direction:column; gap:6px; } .tl-n:last-child { padding-bottom:0; }
+  .tl-dot { position:absolute; left:-20px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--pop); border:3px solid var(--muted); box-sizing:border-box; } .tl-n.now .tl-dot { border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); } .tl-n.adh .tl-dot { border-style:dashed; }
+  .tl-d { display:flex; gap:4px; align-items:center; flex-wrap:wrap; } .tl-d i { font-style:normal; font-weight:800; font-size:12px; padding:2px 8px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .tl-n.now .tl-d i { border-color:var(--accent); } .tl-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
+  .ms-ic { width:16px; height:16px; object-fit:contain; flex:none; }
+  .new-b { margin-left:6px; font-size:10px; font-weight:900; letter-spacing:.04em; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; vertical-align:middle; }
+  .ed-b { margin-left:8px; font-size:11px; color:var(--muted); cursor:pointer; padding:2px 6px; border-radius:8px; opacity:.75; } .ed-b:hover { color:var(--accent); opacity:1; background:var(--glass); }
+  .ts-ex-ic { width:18px; height:18px; object-fit:contain; }
   #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:46vh; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
   .tv-nev h5 { margin:6px 0; font-size:13px; font-weight:800; } .tv-nev h5 small { font-weight:600; color:var(--muted); margin-left:6px; } .tv-yr { margin-left:6px; font-size:11px; color:var(--accent); }
   .ben-col { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-col > * { width:100%; box-sizing:border-box; } .ben-col > button.ben-card { display:block; text-align:left; }
@@ -1104,7 +1115,7 @@
     <header class="top-header glass">
     <div class="hello">
       <img data-ico="logo" class="ico" src="https://cdn-icons-png.flaticon.com/512/9267/9267412.png" alt="" onerror="this.style.display='none'">
-      <span class="hi">Hello, </span><span class="hey">Hey, </span><b id="helloName">User</b><span class="hi ex">!</span><span class="hey ex">!</span>
+      <span class="hi" id="greetTxt">Hello, </span><span class="hey">Hi, </span><b id="helloName">User</b><span class="hi ex">!</span><span class="hey ex">!</span>
     </div>
     <div class="spacer"></div>
     <nav class="nav-group" aria-label="Portal sections">
@@ -1113,6 +1124,7 @@
       <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-people-fill"></i><span>Team Space</span></button>
       <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Associate Care</span></button>
     </nav>
+    <button class="iconbtn" id="fbBtn" type="button" title="Feedback" aria-label="Feedback"><i class="bi bi-chat-heart"></i></button>
     <button class="iconbtn" id="srchBtn" type="button" title="Search" aria-label="Search"><i class="bi bi-search"></i></button>
     <button class="iconbtn" id="themeBtn" title="Dark / Light"><i class="bi bi-sun"></i></button>
     <div class="srch-box" id="srchBox" hidden>
@@ -1165,7 +1177,7 @@
         <div class="bal-footer">
           <button type="button" class="policy-btn" id="openPolicies"><i class="bi bi-file-earmark-text"></i><span>Policies</span></button>
           <button type="button" class="policy-btn" id="openHolidays"><i class="bi bi-calendar-event"></i><span class="hf">Holidays &amp; Events</span><span class="hs">Holidays</span><span class="nbadge" id="holBadge" hidden></span></button>
-          <button type="button" class="policy-btn" id="dspOpen" data-tip="Report a balance issue or send feedback"><i class="bi bi-flag"></i><span>Feedback</span><b class="dsp-b" id="dspBadge" hidden></b></button>
+          <button type="button" class="policy-btn" id="dspOpen" data-tip="Report a leave balance issue"><i class="bi bi-flag"></i><span>Dispute</span><b class="dsp-b" id="dspBadge" hidden></b></button>
         </div>
       </section>
 
@@ -1410,7 +1422,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v235";
+  const APP_VERSION = "v237";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1576,8 +1588,8 @@
     const lab = t => t.c ? t.c + " - " + t.n : t.n;
     function paint() {
       const t = items.find(x => x.v === val) || items[0];
-      btn.querySelector("i").className = "bi " + t.i; btn.querySelector(".ddl").textContent = lab(t);
-      menu.innerHTML = items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}"><i class="bi ${x.i}"></i>${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
+      { const bi = btn.querySelector("i"); bi.className = "bi " + t.i; bi.style.color = t.col || ""; } btn.querySelector(".ddl").textContent = lab(t);
+      menu.innerHTML = items.map(x => `<div class="ddi ${x.v === val ? "sel" : ""}" data-v="${x.v}"><i class="bi ${x.i}"${x.col ? ` style="color:${x.col}"` : ""}></i>${x.c ? `<span class="code">${x.c}</span>` : ""}<span class="nm" ${x.c ? "" : 'style="color:var(--text)"'}>${x.n}</span>${x.v === val ? '<i class="bi bi-check2 ck"></i>' : ""}</div>`).join("");
     }
     Object.defineProperty(el, "value", { get: () => val, set: v => { val = v; paint(); } });
     const close = () => { menu.classList.remove("show"); btn.classList.remove("open"); };
@@ -1588,7 +1600,7 @@
   }
   makeDD("type", ITEMS_TYPE, "PTO"); makeDD("fType", ITEMS_FTYPE, ""); makeDD("fStatus", ITEMS_STATUS, "");
   const ITEMS_DSP = [["Used / taken days", "bi-calendar2-x"], ["Available days", "bi-wallet2"], ["Rollover from last year", "bi-arrow-repeat"], ["Expired days", "bi-hourglass-split"], ["Portal bug or error", "bi-bug"], ["Suggestion", "bi-lightbulb"], ["Question", "bi-question-circle"], ["Other", "bi-three-dots"]].map(x => ({ v: x[0], n: x[0], i: x[1] }));
-  makeDD("dspReason", ITEMS_DSP, ITEMS_DSP[0].v);
+  const DSP_ITEMS = { dispute: ITEMS_DSP.slice(0, 4), feedback: ITEMS_DSP.slice(4) };
   let POLICY_ROWS = [], POLICY_NOTES = [], HOLIDAYS = [], polShowAll = false;
   let policiesLoaded = false, holidaysLoaded = false, polReq = null, holReq = null, polErr = "", holErr = "";
   const truthy = v => v === true || /^(1|true|yes|y)$/i.test(String(v ?? "").trim());
@@ -1598,7 +1610,7 @@
   function normalizePolicies(raw) {
     const pol = Array.isArray(raw?.policies) ? raw.policies : [], nts = Array.isArray(raw?.policies_note) ? raw.policies_note : (Array.isArray(raw?.notes) ? raw.notes : []);
     POLICY_ROWS = pol.filter(x => x && typeof x === "object").map(x => ({
-      sort: Number(x.sort) || 0, nameVi: x.nameVi ?? "", nameEn: x.nameEn ?? "", allowed: x.allowed ?? "", emphasis: truthy(x.emphasis), group: x.group ?? "", priority: truthy(x.priority ?? x.Priority ?? x.prio ?? "")
+      sort: Number(x.sort) || 0, nameVi: x.nameVi ?? "", nameEn: x.nameEn ?? "", allowed: x.allowed ?? "", emphasis: truthy(x.emphasis), isNew: truthy(x.isNew), group: x.group ?? "", priority: truthy(x.priority ?? x.Priority ?? x.prio ?? "")
     })).sort((a, b) => a.sort - b.sort);
     POLICY_NOTES = nts.filter(x => x && typeof x === "object").map(x => ({
       section: x.section ?? "", sort: Number(x.sort) || 0, type: x.type ?? "", titleVi: x.titleVi ?? "", titleEn: x.titleEn ?? "",
@@ -1669,7 +1681,7 @@
   async function policiesFromLists() {
     const [p, n] = await Promise.all([listObjs("LIST_POLICIES", "policies"), listObjs("LIST_POLICIES_NOTE", "policies_note")]);
     return {
-      policies: p.map(f => ({ sort: f.SortOrder, nameVi: f.NameVI, nameEn: f.Title, allowed: f.Allowed, emphasis: f.Emphasis, group: f.GroupKey, priority: f.Priority })),
+      policies: p.map(f => ({ isNew: f.IsNew, sort: f.SortOrder, nameVi: f.NameVI, nameEn: f.Title, allowed: f.Allowed, emphasis: f.Emphasis, group: f.GroupKey, priority: f.Priority })),
       policies_note: n.map(f => ({ section: f.SectionId, sort: f.SortOrder, type: f.BlockType, titleVi: f.TitleVI, titleEn: f.TitleEN, col1Vi: f.Col1VI, col1En: f.Col1EN, col2Vi: f.Col2VI, col2En: f.Col2EN, textVi: f.TextVI, textEn: f.TextEN, url: f.Url, tone: f.Tone, icon: f.IconUrl }))
     };
   }
@@ -1685,24 +1697,27 @@
     const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span>${cp(v)}</span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
     const inv = wait ? skel("lines", 3) : !INV ? "" : `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV.name || "")}</span></div>${row("bi-hash", INV.tax ? "MST: " + INV.tax : "", 1)}${row("bi-geo-alt-fill", INV.address)}<div class="inv-r">${it("bi-telephone-fill", INV.phone)}${it("bi-envelope-fill", INV.email)}</div>`;
-    return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${mileLoaded ? '<span class="dtl" id="msBtn" data-tip="Monthly Milestones"><i class="bi bi-calendar-check-fill"></i></span>' : ""}</h4>${inv}</div>`;
+    return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${edB("invoice_info")}${mileLoaded ? '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>' : ""}</h4>${inv}</div>`;
   }
   function recHtml() {
     const rf = PERKS.find(p => /referral/i.test(p.perk || "")), parts = rf ? String(rf.amount || "").split("/") : [], amt = (parts[0] || "").trim(), per = parts.slice(1).join("/").trim();
-    return `<div class="ben-card static rec" id="recCard"><h4>${icoImg("recruitment", "ben-ic", '<i class="bi bi-people-fill"></i>')}Recruitment</h4>
+    return `<div class="ben-card static rec" id="recCard"><h4>${icoImg("recruitment", "ben-ic", '<i class="bi bi-people-fill"></i>')}Recruitment${edB("benefits")}</h4>
       ${amt ? `<div class="rec-bonus"><span class="k">Referral bonus</span><div class="v"><b>${esc(amt)}</b>${per ? `<small>/${esc(per)}</small>` : ""}</div>${rf.notes ? `<div class="pk-note">${fmtMultiline(rf.notes)}</div>` : ""}</div>` : (perkLoaded ? "" : skel("lines", 2))}
       <a class="rec-btn" href="${CAREERS_URL}" target="_blank" rel="noopener noreferrer">${icoImg("smartrecruiters", "rec-sr", '<i class="bi bi-briefcase-fill"></i>')}Careers at Customized Energy Solutions<i class="bi bi-box-arrow-up-right"></i></a></div>`;
   }
   function mileInner(noHead) {
     if (!mileLoaded) return "";
-    const day = new Date().getDate(), days = s => [...String(s || "").matchAll(/(\d+)\s*(?:st|nd|rd|th)/gi)].map(m => +m[1]), ic = v => { v = String(v || "").trim(); return v && v.length <= 6 ? v : ""; };
+    const day = new Date().getDate(), ord = n => n + ["th", "st", "nd", "rd"][(n % 10 > 3 || Math.floor(n % 100 / 10) === 1) ? 0 : n % 10], days = s => [...String(s || "").matchAll(/(\d+)\s*(?:st|nd|rd|th)/gi)].map(m => +m[1]);
+    const ic = v => { v = String(v || "").trim(); return /^https:\/\//i.test(v) ? `<img class="ms-ic" alt="" src="${esc(v)}" onerror="this.style.display='none'">` : ""; };
+    const badges = sch => { const d = days(sch); if (d.length) return d.map(n => `<i>${ord(n)}</i>`).join(""); const parts = String(sch || "").split("-").map(x => x.trim()).filter(Boolean); return parts.length ? parts.map(x => `<i>${esc(x)}</i>`).join("") : ""; };
     const srt = MILE.slice().sort((a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0)), mon = srt.filter(x => /monthly/i.test(x.group)), adh = srt.filter(x => !/monthly/i.test(x.group));
     const order = [], map = new Map(); mon.forEach(x => { let g = map.get(x.schedule); if (!g) { g = { s: x.schedule, items: [] }; map.set(x.schedule, g); order.push(g); } g.items.push(x); });
-    const it = x => `<span class="ms-it${/expense/i.test(x.name) ? " ex" : ""}">${ic(x.icon) ? `<span class="e">${esc(ic(x.icon))}</span>` : ""}${esc(x.name)}</span>`;
-    const rows = order.map(g => { const d = days(g.s), now = d.includes(day); return `<div class="ms-row${now ? " now" : ""}"><div class="ms-d">${d.length ? d.map(n => `<i>${n}${["th", "st", "nd", "rd"][(n % 10 > 3 || Math.floor(n % 100 / 10) === 1) ? 0 : n % 10]}</i>`).join("") : esc(g.s)}${now ? '<span class="nw">Now</span>' : ""}</div><div class="ms-its">${g.items.map(it).join("")}</div></div>`; }).join("");
+    const it = x => `<span class="ms-it${/expense/i.test(x.name) ? " ex" : ""}">${ic(x.icon)}${esc(x.name)}</span>`;
+    const node = (g, cls, lab) => `<div class="tl-n${cls}"><span class="tl-dot"></span><div class="tl-d">${lab}${cls.includes("now") ? '<span class="nw">Now</span>' : ""}</div><div class="ms-its">${g.items.map(it).join("")}</div></div>`;
+    const rows = order.map(g => node(g, days(g.s).includes(day) ? " now" : "", badges(g.s) || esc(g.s))).join("");
+    const adhoc = adh.length ? node({ items: adh }, " adh", "<i>As needed</i>") : "";
     const notes = srt.filter(x => /\*/.test(x.name || "") && x.note).map(x => `<div class="ms-note">${fmtMultiline(String(x.note))}</div>`).join("");
-    const adhoc = adh.length ? `<div class="ms-adhoc"><span class="k">As needed</span><div class="ms-its">${adh.map(it).join("")}</div></div>` : "";
-    return `<div class="ms" id="msCard">${noHead ? "" : `<h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Milestones<span class="cnt">Day ${day}</span></h5>`}<div class="sub" style="margin:0">Key dates each month for expenses, timesheets and HR flows</div><div class="ms-list">${rows || '<div class="empty">No data</div>'}</div>${adhoc}${notes}</div>`;
+    return `<div class="ms" id="msCard">${noHead ? "" : `<h5 class="ms-h">${icoImg("milestones", "ben-ic", '<i class="bi bi-calendar-check-fill"></i>')}Monthly Expense<span class="cnt">Day ${day}</span></h5>`}<div class="ms-sub">Key dates each month for expenses, timesheets and HR flows</div><div class="tl">${rows || '<div class="empty">No data</div>'}${adhoc}</div>${notes}</div>`;
   }
   function icasHtml() {
     return `<button type="button" class="ben-card icas" id="icasCard"><div class="icas-top">${icoImg("icas_logo", "icas-logo", '<b class="icas-fb">ICAS<small>World</small></b>')}</div>
@@ -1721,10 +1736,13 @@
       <div class="icas-l">Your company code: <span>CES</span></div>
       <div class="icas-app one">${icoImg("icas_pas", "icas-img icas_pas", '<span class="icas-ph">App download image (icas_pas)</span>')}</div>`;
     document.body.appendChild(p);
-    const r = anchor.getBoundingClientRect(), W = Math.min(390, innerWidth - 24), H = p.offsetHeight; p.style.width = W + "px";
-    let left = r.left - W - 14, side = "r"; if (left < 12) { left = r.right + 14; side = "l"; } if (left + W > innerWidth - 12) { left = Math.max(12, (innerWidth - W) / 2); side = ""; }
-    const top = Math.max(12, Math.min(r.top + r.height / 2 - 60, innerHeight - H - 12)); p.style.left = left + "px"; p.style.top = top + "px";
-    if (side) { p.classList.add("arr-" + side); p.style.setProperty("--ay", Math.max(18, Math.min(H - 18, r.top + r.height / 2 - top)) + "px"); }
+    const place = () => {
+      const r = anchor.getBoundingClientRect(), W = Math.min(390, innerWidth - 24); p.style.width = W + "px"; const H = p.offsetHeight;
+      let left = r.left - W - 14, side = "r"; if (left < 12) { left = r.right + 14; side = "l"; } if (left + W > innerWidth - 12) { left = Math.max(12, (innerWidth - W) / 2); side = ""; }
+      const top = Math.max(12, Math.min(r.top + r.height / 2 - 60, innerHeight - H - 12)); p.style.left = left + "px"; p.style.top = top + "px"; p.classList.remove("arr-r", "arr-l");
+      if (side) { p.classList.add("arr-" + side); p.style.setProperty("--ay", Math.max(18, Math.min(H - 18, r.top + r.height / 2 - top)) + "px"); }
+    };
+    place(); p.querySelectorAll("img").forEach(im => { im.addEventListener("load", place); });
   }
   document.addEventListener("click", e => {
     const c = e.target.closest("#icasCard"); if (c) { const open = $("icasPop"); if (open) icasClose(); else icasOpen(c); return; }
@@ -1734,6 +1752,8 @@
   window.addEventListener("scroll", icasClose, { passive: true }); window.addEventListener("resize", icasClose);
 
   /* admin: add / edit / delete rows of the information lists (ADMINS group) */
+  const edB = id => isAdminUser() ? `<span class="ed-b" role="button" tabindex="0" data-ed="${id}" data-tip="Edit data"><i class="bi bi-pencil-fill"></i></span>` : "";
+  document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; admOpen(); }, true);
   const ADM_LISTS = [
     { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"]] },
     { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
@@ -1741,8 +1761,8 @@
     { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
     { id: "travel_visa", hide: true, key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
     { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice Information", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi"], ["Phone", "Phone", "text"], ["Email", "Email", "text"]] },
-    { id: "flows", key: "LIST_FLOWS", name: "Monthly Milestones", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (emoji)", "text"]] },
-    { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"]] },
+    { id: "flows", key: "LIST_FLOWS", name: "Monthly Expense", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (image URL)", "text"]] },
+    { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"], ["IsNew", "New (show NEW badge)", "bool"]] },
     { id: "policies_note", key: "LIST_POLICIES_NOTE", name: "Policy notes", t: "Key (section-order)", rl: "pol", cols: [["SectionId", "Section", "text", 1], ["SortOrder", "Sort order", "num", 1], ["BlockType", "Block type", "text", 1], ["TitleVI", "Title (VI)", "text"], ["TitleEN", "Title (EN)", "text"], ["Col1VI", "Col 1 (VI)", "text"], ["Col1EN", "Col 1 (EN)", "text"], ["Col2VI", "Col 2 (VI)", "text"], ["Col2EN", "Col 2 (EN)", "text"], ["TextVI", "Text (VI)", "multi"], ["TextEN", "Text (EN)", "multi"], ["Url", "Link URL", "multi"], ["Tone", "Tone", "text"], ["IconUrl", "Icon URL", "multi"]] }
   ];
   const AM = { l: null, rows: [], mail: {}, edit: null, busy: false, del: null };
@@ -1873,7 +1893,7 @@
     let polNo = 0;
     const rowsHtml = shown.length
       ? shown.map((r) => { const sub = isSubR(r); if (!sub) polNo++; const c = polType(r), ic = c ? `<i class="bi ${typeOf(c).i} pol-ic"></i>` : '<i class="bi bi-calendar-check pol-ic"></i>';
-          return `<tr class="${r.emphasis ? "emph" : ""} ${sub ? "pol-subrow" : ""} pol-click" data-nm="${esc(en(r.nameEn, r.nameVi))}"><td class="nw pol-no">${sub ? "" : polNo}</td><td>${sub ? "" : ic}${esc(en(r.nameEn, r.nameVi))}</td><td class="nw"><b>${esc(allowedTxt(r.allowed))}</b></td></tr>`; }).join("")
+          return `<tr class="${r.emphasis ? "emph" : ""} ${sub ? "pol-subrow" : ""} pol-click" data-nm="${esc(en(r.nameEn, r.nameVi))}"><td class="nw pol-no">${sub ? "" : polNo}</td><td>${sub ? "" : ic}${esc(en(r.nameEn, r.nameVi))}${r.isNew ? '<span class="new-b">NEW</span>' : ""}</td><td class="nw"><b>${esc(allowedTxt(r.allowed))}</b></td></tr>`; }).join("")
       : '<tr><td colspan="3" class="empty">No policy rows</td></tr>';
     const moreBtn = hasPrio ? `<button type="button" class="btn pol-more" id="polToggle">${polShowAll ? "Show priority only" : "Show all (" + POLICY_ROWS.length + ")"}</button>` : "";
     const sections = [], map = new Map();
@@ -2118,7 +2138,11 @@
   $("dspTabs").onclick = e => { const b = e.target.closest("button[data-t]"); if (b) dspTab(b.dataset.t); };
   $("dspList").onclick = e => { const r = e.target.closest("tr.r"); if (r) r.classList.toggle("open"); };
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
-  $("dspOpen").onclick = () => { dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = ITEMS_DSP[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true); };
+  function dspOpenAs(mode) {
+    const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
+    dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
+  }
+  $("dspOpen").onclick = () => dspOpenAs("dispute"); $("fbBtn").onclick = () => dspOpenAs("feedback");
   $("dspCancel").onclick = dspClose; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
   $("dspSend").onclick = async () => {
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
@@ -2573,7 +2597,7 @@
   function setUser(name, email) {
     const n = name || (email ? email.split("@")[0].replace(/\./g, " ") : "");
     if (!n) return;
-    $("helloName").textContent = n.replace(/\b\w/g, c => c.toUpperCase());
+    $("helloName").textContent = n.replace(/\b\w/g, c => c.toUpperCase()); { const h = new Date().getHours(), g = $("greetTxt"); if (g) g.textContent = (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", "; }
   }
   async function getMsal() {
     await loadMsal();
@@ -2643,6 +2667,7 @@
     if (!Object.keys(M).length) return;
     ICON_MAP = M;
     document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
+    if (M.export_excel) { const b = $("tsExport"), i = b && b.querySelector("i.bi"); if (i) i.outerHTML = `<img class="ts-ex-ic" data-ico="export_excel" alt="" src="${esc(M.export_excel)}" onerror="this.style.display='none'">`; }
     if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
     try { renderAll(); } catch (_) {}
   }
@@ -3380,7 +3405,7 @@
   function tsFltSync() {
     const by = new Map(), role = TS.view === "role", el = $("tsFlt"); tsRows(true).forEach(o => by.set(o.g, (by.get(o.g) || 0) + 1));
     TS_FLT.length = 0; TS_FLT.push({ v: "", n: role ? "All roles" : "All groups", i: role ? "bi-person-badge" : "bi-people" });
-    by.forEach((n, g) => TS_FLT.push({ v: encodeURIComponent(g), n: esc(gn(g)) + " (" + n + ")", i: role ? "bi-person-badge-fill" : "bi-people-fill" }));
+    by.forEach((n, g) => TS_FLT.push({ v: encodeURIComponent(g), n: esc(gn(g)) + " (" + n + ")", i: role ? "bi-person-badge-fill" : "bi-people-fill", col: role ? "" : teamHex(g) }));
     if (!TS_FLT.some(x => x.v === TS.flt)) TS.flt = "";
     el.value = TS.flt;
   }
@@ -3709,7 +3734,7 @@
     const ref = [r.parkFee, r.exMonthly, r.exFee, r.locker, r.monthly].find(v => /\$/.test(v)) || r.parkFee || r.monthly, M = n => rentFmt(n, ref);
     const lines = [["🛵", "Parking" + (r.parkN ? ` (${esc(r.parkN)})` : ""), x.park], ["💳", "Extra Cards" + (r.exN ? ` (${esc(r.exN)})` : ""), x.exM], ["🔐", "Locker" + (r.lockerN ? ` (${esc(r.lockerN)})` : ""), x.lock]].filter(l => l[2] > 0);
     const tot = x.park + x.exM + x.lock;
-    return `<div class="ben-card bg static rent" id="rentCard"><img class="cbg" alt="" src="https://cdn-images.wework.com/images/86D813A6-F5BF-11EE-9080-0A82A7DE2B1D/86d813a6-f5bf-11ee-9080-0a82a7de2b1d_0.jpg?width=800" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic ic-inv" alt="" src="${IC_WE}" onerror="this.outerHTML='<i class=&quot;bi bi-building&quot;></i>'">Office Rental${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
+    return `<div class="ben-card bg static rent" id="rentCard"><img class="cbg" alt="" src="https://cdn-images.wework.com/images/86D813A6-F5BF-11EE-9080-0A82A7DE2B1D/86d813a6-f5bf-11ee-9080-0a82a7de2b1d_0.jpg?width=800" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic ic-inv" alt="" src="${IC_WE}" onerror="this.outerHTML='<i class=&quot;bi bi-building&quot;></i>'">Office Rental${edB("office_rental")}${r.name || r.room ? `<span class="cnt">${esc([r.name, r.room].filter(Boolean).join(" · "))}</span>` : ""}</h4>
       <div class="ins-c"><div class="amt">${esc(rentMoney(r.monthly))}<small style="font-size:13px;color:var(--muted);font-weight:600"> / month</small></div>
       <div class="sub" style="margin:0">${d.s || d.e ? esc(fd(d.s) + (d.s && d.e ? " - " : "") + fd(d.e)) : ""}${d.n ? ` (${d.n} ${d.n === 1 ? "month" : "months"})` : ""}</div>
       ${r.perDesk ? `<div class="sub" style="margin:0"><b style="color:var(--text)">${esc(rentMoney(r.perDesk))}</b> per desk</div>` : ""}</div>
@@ -3778,15 +3803,15 @@
     else {
       const up = tvUpcoming(), gs = tvGroups(up), ppl = new Set(up.map(o => o.email || o.name)).size, show = gs.slice(0, 3);
       const doneRows = TRAVEL.filter(o => o.done), doneTrips = new Set(doneRows.map(o => o.trip)).size, doneEmp = new Set(doneRows.map(o => o.email || o.name)).size;
-      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4>
+      h += `<button type="button" class="ben-card bg" id="tvCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/us%20flag%20bg%20v2.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_TRAVEL}">Business Travel${edB("travel_visa")}<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4>
       <div class="sub">Next 12 months</div>
       <div>${show.length ? show.map(g => `<div class="tv-trip"><div class="tt">${esc(tvTitle(g.trip))}<small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(tvChip).join("")}</div></div>`).join("") : '<div class="empty">No upcoming trips</div>'}
       ${gs.length > show.length ? `<div class="sub" style="margin:4px 0 0">+${gs.length - show.length} more trips</div>` : ""}</div></button>`;
     }
     const insHtml = insLoaded ? (() => { const sm = insSummary();
-      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
-    const perkH = `<div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
-    const ctH = `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
+      return `<button type="button" class="ben-card bg ins" id="insCard"><img class="cbg" alt="" src="https://github.com/coco-sg/leave-request-portal/blob/main/icon/dbv.png?raw=true" onload="this.classList.add('ld')" onerror="this.remove()"><h4><img class="ben-ic" alt="" src="${IC_INS}">Premium Insurances${edB("insurances")}<span class="dtl" data-tip="Detail"><i class="bi bi-arrows-angle-expand"></i></span></h4><div class="ins-c">${sm.amt ? `<div class="amt">${esc(sm.amt)} <small>${symHtml(sm.rest)}</small></div>` : ""}<div class="cnts"><span><i class="bi bi-person-fill"></i> <b>${sm.emp}</b> employees</span><span><i class="bi bi-people-fill"></i> <b>${sm.dep}</b> dependents</span></div>${sm.who ? `<div class="ins-who">${esc(sm.who).replace(/\s+(?=\d+\.\s)/g, "<br>")}</div>` : ""}</div></button>`; })() : "";
+    const perkH = `<div class="ben-card static" id="perkCard"><h4><img class="ben-ic" alt="" src="${IC_PERK}">Perks &amp; Benefits${edB("benefits")}</h4>${perkLoaded ? perksHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
+    const ctH = `<div class="ben-card static" id="ctCard"><h4><img class="ben-ic" alt="" src="${IC_CONTACT}">Contact Person${edB("contact_point")}</h4>${ctLoaded ? contactsHtml() : `${trvLoaded ? '<div class="sub">No data</div>' : skel("lines", 3)}`}</div>`;
     h = adminH + `<div class="ben-col">${invHtml()}${ctH}</div><div class="ben-col">${recHtml()}${perkH}${icasHtml()}</div><div class="ben-col">${h.slice(adminH.length)}${insHtml}${rentLoaded ? rentCard() : ""}</div>`;
     box.innerHTML = h;
     const NAVS = [["invCard", "bi-receipt", "Invoice"], ["ctCard", "bi-telephone-fill", "Contact"], ["recCard", "bi-people-fill", "Recruit"], ["perkCard", "bi-gift-fill", "Perks"], ["tvCard", "bi-airplane-fill", "Travel"], ["insCard", "bi-shield-check", "Insurance"], ["rentCard", "bi-building", "Office"]].filter(x => $(x[0]));
@@ -3837,12 +3862,12 @@
         <div class="vc">${ys.length ? tvArea(ys.map(rate), ys.map(String), hiIdx) : ""}</div>
         <div class="vs"><span><i class="bi bi-check-circle-fill" style="color:#22c55e"></i>${A} approved</span><span><i class="bi bi-x-circle-fill" style="color:#ef4444"></i>${R} rejected</span><span><i class="bi bi-clock-fill" style="color:#f59e0b"></i>${W} waiting</span></div></div>
       ${q ? "" : `<div class="tv-pager"><button type="button" class="nv" data-pp="${trvPg - 1}" ${trvPg > 0 ? "" : "disabled"} aria-label="Newer"><i class="bi bi-chevron-left"></i></button>${shown.map((pr, i) => `<button type="button" class="tv-year${trvSel === trvPg * 2 + i ? " on" : ""}" data-ps="${trvPg * 2 + i}">${pl(pr)}</button>`).join("")}<button type="button" class="nv" data-pp="${trvPg + 1}" ${(trvPg + 1) * 2 < pairs.length ? "" : "disabled"} aria-label="Older"><i class="bi bi-chevron-right"></i></button><button type="button" class="tv-year${trvSel === -1 ? " on" : ""}" data-ps="-1">All years</button></div>`}
-      <div>${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt"><span>${esc(tvTitle(g.trip))}${g.trip === nextKey ? '<span class="nx-bdg">Next</span>' : ""}</span><small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(x => tvChip(x, 1)).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
+      <div class="tv-trips">${gs.length ? gs.map(g => `<div class="tv-trip"><div class="tt"><span>${esc(tvTitle(g.trip))}${g.trip === nextKey ? '<span class="nx-bdg">Next</span>' : ""}</span><small>${g.list.length} ${g.list.length === 1 ? "person" : "people"}</small></div><div class="tv-chips">${g.list.map(x => tvChip(x, 1)).join("")}</div></div>`).join("") : '<div class="empty">No records</div>'}</div>`;
     if (isAdminUser()) {
       const vw = `<button type="button" class="btn ico${trvView === "card" ? " primary" : ""}" data-vw="card" data-tip="Card view" aria-label="Card view"><i class="bi bi-grid-fill"></i></button><button type="button" class="btn ico${trvView === "table" ? " primary" : ""}" data-vw="table" data-tip="Table view" aria-label="Table view"><i class="bi bi-table"></i></button><button type="button" class="btn ico" data-tadd="1" data-tip="Add" aria-label="Add"><i class="bi bi-plus-lg"></i></button>`;
       const tt = $("tvTools"); if (tt) tt.innerHTML = vw;
       body.classList.toggle("tv-tbl", trvView === "table");
-      if (trvView === "table") { const k = body.innerHTML.lastIndexOf("<div><div class=\"tv-trip\">"), k2 = body.innerHTML.lastIndexOf("<div><div class=\"empty\">No records"), kk = Math.max(k, k2); if (kk > 0) body.innerHTML = body.innerHTML.slice(0, kk) + tvTable(list); }
+      if (trvView === "table") { const kk = body.innerHTML.indexOf("<div class=\"tv-trips\">"); if (kk > 0) body.innerHTML = body.innerHTML.slice(0, kk) + tvTable(list); }
     }
   }
   let trvView = "card";
@@ -3871,7 +3896,7 @@
   $("benGrid").addEventListener("click", e => {
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
-    if (e.target.closest("#msBtn")) { $("benTitle").lastElementChild.textContent = "Monthly Milestones"; $("benIc").style.display = "none"; $("benBody").innerHTML = mileInner(true); $("benModal").classList.add("show"); return; }
+    if (e.target.closest("#msBtn")) { $("benTitle").lastElementChild.textContent = "Monthly Expense"; $("benIc").style.display = "none"; $("benBody").innerHTML = edB("flows") + mileInner(true); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Premium Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
