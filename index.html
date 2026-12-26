@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v248)</title>
+<title>Leave Request Portal (v249)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1450,7 +1450,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v248";
+  const APP_VERSION = "v249";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1804,7 +1804,7 @@
   const edB = id => isAdminUser() ? `<span class="ed-b" role="button" tabindex="0" data-ed="${id}" data-tip="Edit data"><i class="bi bi-pencil-fill"></i></span>` : "";
   document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; admOpen(); }, true);
   const ADM_LISTS = [
-    { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"], ["Card", "Card (tick to show as card)", "bool", 1]] },
+    { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Card", "Card", "bool", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"]] },
     { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
     { id: "insurances", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
     { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
