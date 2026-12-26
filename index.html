@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v242)</title>
+<title>Leave Request Portal (v243)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1023,6 +1023,8 @@
   #travelModal .modal-box { max-height:68vh; display:flex; flex-direction:column; } #travelModal .modal-body { overflow:auto; flex:1; min-height:0; } #travelModal .tv-trip { padding:5px 0; } #travelModal .tv-tw { max-height:24vh; }
   .icas-d { display:flex; flex-direction:column; gap:5px; font-size:11.5px; line-height:1.4; color:var(--muted); width:100%; } .icas-d a { color:var(--text); font-weight:700; text-decoration:none; } .icas-d .cd { color:var(--text); font-weight:800; } .icas-d .icas-img { width:100%; height:auto; max-width:100%; max-height:none; border-radius:10px; }
   .adm-t td .ctl { min-width:90px; padding:4px 6px; font-size:12px; height:auto; } .adm-t td textarea.ctl { min-width:170px; } .adm-t td .dd { min-width:100px; } .adm-t td .ddbtn { padding:4px 8px; font-size:12px; height:auto; } .adm-t tr.ed td { background:color-mix(in srgb, var(--accent) 9%, transparent); vertical-align:middle; }
+  .rec-btn.sm { margin-left:auto; padding:4px 10px; font-size:12px; border-radius:999px; gap:6px; white-space:nowrap; } .rec-btn.sm .rec-sr { height:16px; }
+  .pk-cards { grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)) !important; gap:6px !important; } .pk-card { padding:10px 6px !important; } .pk-ct { font-size:11px !important; } .pk-ca { font-size:11.5px !important; white-space:nowrap; } .pk-hov { font-size:10.5px !important; }
   #admModal { z-index:2000; } .tv-view { display:flex; gap:6px; align-items:center; } .tv-tw { overflow:auto; max-height:46vh; } .tv-t .c { text-align:center; } .tv-t .nw { white-space:nowrap; } .ico-b { border:0; background:transparent; color:inherit; cursor:pointer; font-size:15px; padding:2px 4px; } .ico-b:hover, .tv-tg:hover { filter:brightness(1.3); }
   .tv-nev h5 { margin:6px 0; font-size:13px; font-weight:800; } .tv-nev h5 small { font-weight:600; color:var(--muted); margin-left:6px; } .tv-yr { margin-left:6px; font-size:11px; color:var(--accent); }
   .ben-col { display:flex; flex-direction:column; gap:16px; min-width:0; } .ben-col > * { width:100%; box-sizing:border-box; } .ben-col > button.ben-card { display:block; text-align:left; }
@@ -1338,9 +1340,9 @@
   <div class="modal-box cn-box dsp-box">
     <div class="cn-ic"><i class="bi bi-flag-fill"></i></div>
     <h3 id="dspTitle">Feedback to HR</h3>
-    <div class="seg dsp-tabs" id="dspTabs"><button type="button" class="on" data-t="new"><i class="bi bi-pencil-square"></i>New feedback</button><button type="button" data-t="mine"><i class="bi bi-clock-history"></i>My feedback<span class="dsp-cnt" id="dspCnt"></span></button></div>
+    <div class="seg dsp-tabs" id="dspTabs"><button type="button" class="on" data-t="new"><i class="bi bi-pencil-square"></i>New feedback</button><button type="button" data-t="mine"><i class="bi bi-clock-history"></i><span id="dspMineLbl">My disputes</span><span class="dsp-cnt" id="dspCnt"></span></button></div>
     <div id="dspNew">
-    <p class="cn-note" style="margin-top:10px">Report a balance issue, a problem with the portal, or share an idea. We will review it.</p>
+    <p class="cn-note" style="margin-top:10px" id="dspNote">Report a leave balance issue. HR will review it.</p>
     <div class="dsp-f"><label for="dspReason">Topic</label><div class="dd" id="dspReason"></div></div>
     <div class="dsp-f"><label for="dspMsg">Details</label><textarea class="ctl" id="dspMsg" maxlength="1000" placeholder="e.g. I took 2 days in March but the balance shows 3, or: the Submit button does nothing"></textarea></div>
     <div class="cn-act"><button type="button" class="btn" id="dspCancel">Cancel</button><button type="button" class="btn primary" id="dspSend"><i class="bi bi-send"></i>Send</button></div>
@@ -1435,7 +1437,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v242";
+  const APP_VERSION = "v243";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1714,9 +1716,9 @@
   }
   function recHtml() {
     const rf = PERKS.find(p => /referral/i.test(p.perk || "")), parts = rf ? String(rf.amount || "").split("/") : [], amt = (parts[0] || "").trim(), per = parts.slice(1).join("/").trim();
-    return `<div class="ben-card static rec" id="recCard"><h4>${icoImg("recruitment", "ben-ic", '<i class="bi bi-people-fill"></i>')}Recruitment${edB("benefits")}</h4>
+    return `<div class="ben-card static rec" id="recCard"><h4>${icoImg("recruitment", "ben-ic", '<i class="bi bi-people-fill"></i>')}Recruitment${edB("benefits")}<a class="rec-btn sm" href="${CAREERS_URL}" target="_blank" rel="noopener noreferrer" data-tip="Careers at Customized Energy Solutions">${icoImg("smartrecruiters", "rec-sr", '<i class="bi bi-briefcase-fill"></i>')}Careers<i class="bi bi-box-arrow-up-right"></i></a></h4>
       ${amt ? `<div class="rec-bonus"><span class="k">Referral bonus</span><div class="v"><b>${esc(amt)}</b>${per ? `<small>/${esc(per)}</small>` : ""}</div>${rf.notes ? `<div class="pk-note">${fmtMultiline(rf.notes)}</div>` : ""}</div>` : (perkLoaded ? "" : skel("lines", 2))}
-      <a class="rec-btn" href="${CAREERS_URL}" target="_blank" rel="noopener noreferrer">${icoImg("smartrecruiters", "rec-sr", '<i class="bi bi-briefcase-fill"></i>')}Careers at Customized Energy Solutions<i class="bi bi-box-arrow-up-right"></i></a></div>`;
+</div>`;
   }
   function mileInner(noHead) {
     if (!mileLoaded) return "";
@@ -2149,14 +2151,16 @@
   const DSP = { items: [], loaded: false, err: false, busy: false };
   const DSP_ST = { "Open": ["bi-hourglass-split", "open"], "In review": ["bi-search", "review"], "Resolved": ["bi-check-circle-fill", "done"], "Rejected": ["bi-x-circle-fill", "rej"] };
   const wdFmt = s => { const d = parseDate(s); return d ? fmtDate(s) + " (" + d.toLocaleDateString("en-US", { weekday: "short" }) + ")" : "-"; };
-  function dspBadge() { const n = DSP.items.filter(x => x.status === "Open" || x.status === "In review").length, b = $("dspBadge"); if (b) { b.hidden = !n; b.textContent = n; } const c = $("dspCnt"); if (c) c.textContent = DSP.items.length ? DSP.items.length : ""; }
+  DSP.mode = "dispute";
+  const dspOf = m => DSP.items.filter(x => (DSP_ITEMS[m] || []).some(i => i.v === x.reason));
+  function dspBadge() { const n = dspOf("dispute").filter(x => x.status === "Open" || x.status === "In review").length, b = $("dspBadge"); if (b) { b.hidden = !n; b.textContent = n; } const c = $("dspCnt"), k = dspOf(DSP.mode).length; if (c) c.textContent = k ? k : ""; }
   function dspRender() {
     const el = $("dspList"); if (!el) return;
     if (DSP.busy && !DSP.loaded) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-arrow-repeat spin"></i>Loading...</div>'; return; }
     if (DSP.err) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-exclamation-circle"></i>Something went wrong. Please press Refresh.' + errSub() + '</div>'; return; }
-    if (!DSP.items.length) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-inbox"></i>No feedback yet.</div>'; return; }
+    const mine = dspOf(DSP.mode); if (!mine.length) { el.innerHTML = `<div class="dsp-empty"><i class="bi bi-inbox"></i>No ${DSP.mode === "dispute" ? "disputes" : "feedback"} yet.</div>`; return; }
     const chip = st => { const m = DSP_ST[st] || DSP_ST.Open; return `<span class="dsp-st ${m[1]}"><i class="bi ${m[0]}"></i>${esc(st || "Open")}</span>`; };
-    el.innerHTML = '<table class="dsp-tbl"><thead><tr><th>Submitted</th><th>Reason</th><th>Details</th><th>Status</th><th>HR response</th><th>Updated</th></tr></thead><tbody>' + DSP.items.map(x => `<tr class="r"><td class="nw" data-l="Submitted">${wdFmt(x.created)}</td><td data-l="Reason">${esc(x.reason)}</td><td data-l="Details"><div class="dsp-d">${esc(x.details)}</div></td><td data-l="Status">${chip(x.status)}</td><td data-l="HR response"><div class="dsp-d">${x.response ? esc(x.response) : '<span class="mut">Waiting for HR</span>'}</div></td><td class="nw" data-l="Updated">${x.status === "Open" ? '<span class="mut">-</span>' : wdFmt(x.resolvedOn || x.modified)}</td></tr>`).join("") + "</tbody></table>";
+    el.innerHTML = '<table class="dsp-tbl"><thead><tr><th>Submitted</th><th>Reason</th><th>Details</th><th>Status</th><th>HR response</th><th>Updated</th></tr></thead><tbody>' + mine.map(x => `<tr class="r"><td class="nw" data-l="Submitted">${wdFmt(x.created)}</td><td data-l="Reason">${esc(x.reason)}</td><td data-l="Details"><div class="dsp-d">${esc(x.details)}</div></td><td data-l="Status">${chip(x.status)}</td><td data-l="HR response"><div class="dsp-d">${x.response ? esc(x.response) : '<span class="mut">Waiting for HR</span>'}</div></td><td class="nw" data-l="Updated">${x.status === "Open" ? '<span class="mut">-</span>' : wdFmt(x.resolvedOn || x.modified)}</td></tr>`).join("") + "</tbody></table>";
   }
   async function dspLoad(silent) {
     if (DSP.busy) return; DSP.busy = true; if (!silent) { DSP.err = false; dspRender(); }
@@ -2173,7 +2177,7 @@
   $("dspList").onclick = e => { const r = e.target.closest("tr.r"); if (r) r.classList.toggle("open"); };
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
   function dspOpenAs(mode) {
-    const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
+    DSP.mode = mode; const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
     dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
   $("dspOpen").onclick = () => dspOpenAs("dispute"); $("fbBtn").onclick = () => dspOpenAs("feedback");
