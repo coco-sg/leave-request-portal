@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v281)</title>
+<title>Leave Request Portal (v282)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1537,7 +1537,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v281";
+  const APP_VERSION = "v282";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2258,17 +2258,19 @@
   const isoKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   /* new members starting within the next 7 days appear as virtual "Event" rows (from Resources.Onboard) */
   const onbItems = () => { if (typeof RESOURCES === "undefined" || !RESOURCES.length) return []; const t0 = new Date(); t0.setHours(0, 0, 0, 0); const t1 = new Date(t0); t1.setDate(t1.getDate() + 7); return RESOURCES.filter(r => r.on && !(r.off && r.off < t0)).map(r => ({ r, d: new Date(r.on.getFullYear(), r.on.getMonth(), r.on.getDate()) })).filter(x => x.d >= t0 && x.d <= t1).map(x => ({ h: { holiday: "Welcome " + (x.r.account || x.r.name) + " onboard", day: "", type: "Event", location: "Vietnam", photo: "", fx: "", virtual: true }, d: x.d })); };
+  const persItems = () => { if (typeof RESOURCES === "undefined" || !RESOURCES.length) return []; const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), out = [], mk = (nm, d, who) => out.push({ h: { holiday: nm, day: "", type: "Event", location: "Vietnam", photo: "", fx: "", virtual: true, personal: true, who }, d });
+    RESOURCES.forEach(r => { if (r.off && r.off < t0) return; const nm = r.account || r.name || ""; [now.getFullYear(), now.getFullYear() + 1].forEach(y => { if (r.birth) { const d = new Date(y, r.birth.getMonth(), r.birth.getDate()); if (d >= t0 && d - t0 <= 7 * 864e5) mk(nm + "'s birthday", d, r); } if (r.on && y > r.on.getFullYear()) { const d = new Date(y, r.on.getMonth(), r.on.getDate()), n = y - r.on.getFullYear(); if (d >= t0 && d - t0 <= 7 * 864e5) mk(nm + " - " + n + (n === 1 ? " year" : " years") + " at CES", d, r); } }); }); return out; };
   const holItems = () => { const cy = new Date().getFullYear(); return HOLIDAYS.map(h => ({ h, d: parseDate(h.day) })).filter(x => x.d && x.d.getFullYear() >= cy).concat(onbItems()).sort((a, b) => a.d - b.d); };
   function renderUpcoming() {
     const box = $("upc"); if (!box) return; if (!holidaysLoaded) { box.hidden = true; return; }
     const t0 = new Date(); t0.setHours(0, 0, 0, 0); const m0 = t0.getFullYear() * 12 + t0.getMonth();
-    const items = holItems().filter(x => { const m = x.d.getFullYear() * 12 + x.d.getMonth(); return m >= m0 && m <= m0 + 1 && !wkndOnly(x) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")); });
+    const items = holItems().concat(persItems()).filter(x => { const m = x.d.getFullYear() * 12 + x.d.getMonth(); return m >= m0 && m <= m0 + 1 && (x.h.personal || !wkndOnly(x)) && (isEventT(x.h.type) || (/holiday/i.test(x.h.type) && flagKey(x.h.location) === "VN")); }).sort((a, b) => a.d - b.d);
     const gs = groupEvents(items).filter(g => g.end >= t0);
     if (!gs.length) { box.hidden = true; return; }
     const mn = d => d.toLocaleDateString("en-US", { month: "short" });
     box.innerHTML = `<div class="upc-l">` + gs.map(g => { const x = g.x, ev = isEventT(x.h.type), rng = g.end > x.d, n = holSpan(x.h.holiday);
       const u = imgSrc(x.h.photo);
-      return `<div class="upc-r">${u ? `<img class="ubg" alt="" loading="lazy" decoding="async" src="${esc(u)}" onload="this.classList.add('ld')" onerror="this.remove()">` : ""}<span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${esc(holName(x.h.holiday))}${x.h.location ? `<img class="fl" alt="" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span></div>`; }).join("") + "</div>";
+      return `<div class="upc-r">${u ? `<img class="ubg" alt="" loading="lazy" decoding="async" src="${esc(u)}" onload="this.classList.add('ld')" onerror="this.remove()">` : ""}<span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${x.h.who ? rav(x.h.who, 18) + " " : ""}${esc(holName(x.h.holiday))}${x.h.personal ? "" : x.h.location ? `<img class="fl" alt="" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span></div>`; }).join("") + "</div>";
     box.hidden = false;
   }
   function updateHolBadge() {
