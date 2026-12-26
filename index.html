@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v272)</title>
+<title>Leave Request Portal (v273)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1098,11 +1098,11 @@
   .res-head .ov-grp { display:inline-flex; gap:8px; align-items:center; flex-wrap:nowrap; } .ov-lnk { text-decoration:none; display:inline-flex; align-items:center; gap:6px; } .ov-lnk[hidden] { display:none !important; } .ov-lnk i { color:var(--accent); }
   .res-head.ovl-2 .ov-grp { order:-1; } .res-head.ovl-3 { flex-wrap:wrap; } .res-head.ovl-3 .ov-grp { flex-basis:100%; order:5; margin-top:6px; }
   .wx { display:none; align-items:center; gap:6px; margin-left:10px; font-size:14px; font-weight:700; color:var(--muted); white-space:nowrap; } .wx i { color:var(--accent); font-size:17px; } @media (min-width:1001px) { .wx:not([hidden]) { display:inline-flex; } }
-  .inv .inv-mst { display:inline-flex; align-items:center; gap:4px; flex:none; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); white-space:nowrap; }
+  .inv .inv-r > .inv-mst { display:inline-flex; align-items:center; gap:5px; flex:0 0 auto !important; width:auto !important; align-self:flex-start; font-size:13.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); white-space:nowrap; }
   .ov-ic { width:16px; height:16px; object-fit:contain; } .ov-lnk:has(img.ov-ic[src]) .ov-fb, .ov-ic:not([src]) { display:none; }
-  .wp-i { position:absolute; top:0; right:0; width:30px; height:30px; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; font-size:17px; display:grid; place-items:center; } .wp-i:hover { color:var(--accent); }
+  .wp-i { position:absolute; top:14px; right:14px; z-index:3; width:30px; height:30px; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; font-size:17px; display:grid; place-items:center; } .wp-i:hover { color:var(--accent); }
   .wp-h { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; font-weight:800; font-size:16px; margin:18px 0 6px; } .wp-h .wp-ic { width:44px; height:44px; } .wp-r { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); font-size:14px; } .wp-r .wp-ic { width:26px; height:26px; flex:none; object-fit:contain; } .wp-fb { color:var(--accent); font-size:20px; flex:none; } .wp-n { text-align:center; font-style:italic; color:var(--muted); margin-top:16px; font-size:13px; }
-  .wp-i { top:12px !important; right:12px !important; } .big-tip { max-width:min(420px, 88vw) !important; text-align:left; }
+  .wp-pop { position:fixed; z-index:7000; width:min(440px, 92vw); overflow:auto; background:#fff; color:#111; border-radius:16px; padding:10px 16px 14px; box-shadow:0 18px 56px rgba(0,0,0,.45); } .wp-pop[hidden] { display:none; } .wp-pop * { color:#111; } .wp-pop .wp-fb { color:#0d9488; } .wp-pop .wp-n { color:#555; } .wp-pop a.lk { color:#0d9488; } .wp-pop .wp-r { border-bottom-color:#e5e7eb; } .wp-pop .ed-b { color:#111 !important; opacity:.6; } .wp-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1px solid #e5e7eb; } .wp-top b { display:inline-flex; align-items:center; gap:8px; font-size:15px; } .wp-pop .langtog { background:#f1f5f9; } .wp-pop .langtog button { color:#555; } .wp-pop .langtog button.on { background:#14b8a6; color:#fff; } .wp-pop .langtog button.on * { color:#fff; } .wp-sc { overflow:visible; } .big-tip { max-width:min(420px, 88vw) !important; text-align:left; }
   #wpModal .modal-hd { justify-content:center; position:relative; } #wpModal .modal-hd h3 { margin:0 auto; } #wpModal .modal-hd > div { position:static; } #wpModal #closeWP { position:absolute; right:14px; top:50%; transform:translateY(-50%); } #wpModal #wpLang { position:absolute; left:14px; top:50%; transform:translateY(-50%); }
   .wp-r { padding:4px 0 !important; font-size:13.5px !important; gap:10px; line-height:1.35; } .wp-r .wp-ic { width:24px !important; height:24px !important; } .wp-h { margin:14px 0 4px !important; font-size:15.5px !important; } .wp-h .wp-ic { width:40px !important; height:40px !important; }
   .ed-b { font-size:15px !important; padding:4px 8px !important; } .ed-b i { font-size:15px; }
@@ -1220,6 +1220,7 @@
     <div class="grid">
             <section class="glass panel p-up" id="upc" hidden></section>
             <section class="glass panel p-bal" id="secBal" style="position:relative">
+        <button type="button" class="wp-i" id="openWP" aria-label="Working policies"><i class="bi bi-info-circle-fill"></i></button>
         <div class="card-head">
           <div class="title-block">
             <img data-ico="balance" class="ico" alt="" onerror="this.style.visibility='hidden'">
@@ -1228,7 +1229,6 @@
               <p class="note">Last year PTO expires end of June (max 5 days rollover)</p>
             </div>
           </div>
-          <button type="button" class="wp-i" id="openWP" data-tip="Working policies" aria-label="Working policies"><i class="bi bi-info-circle-fill"></i></button>
         </div>
         <div class="bal">
           <div class="donut">
@@ -1489,16 +1489,7 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="wpModal" role="dialog" aria-modal="true" aria-labelledby="wpTitle">
-  <div class="modal-box">
-    <div class="modal-hd">
-      <h3 id="wpTitle"><i class="bi bi-info-circle-fill" style="color:var(--accent)"></i><span>Working Policies</span><span id="wpEd"></span></h3>
-      <div style="display:flex;align-items:center;gap:8px"><div class="langtog" id="wpLang"><button type="button" data-l="en">EN</button><button type="button" data-l="vi">VI</button></div>
-      <button type="button" class="modal-close" id="closeWP" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
-    </div>
-    <div class="modal-body" id="wpBody"></div>
-  </div>
-</div>
+<div class="wp-pop" id="wpPop" hidden></div>
 
 <div class="modal-backdrop" id="holidayModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
   <div class="modal-box hol-box">
@@ -1524,7 +1515,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v272";
+  const APP_VERSION = "v273";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2211,18 +2202,24 @@
     try { await loadPolicies(force); } catch (e) { errNote("1703", e); toast("", false, () => openPolicies(true)); }
     renderPoliciesModal();
   }
-  function renderWP() {
-    const box = $("wpBody"); if (!box) return; $("wpLang").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.l === polLang)); { const e = $("wpEd"); if (e) e.innerHTML = edB("policies_note"); }
-    if (!policiesLoaded) { box.innerHTML = polErr ? '<div class="empty">Something went wrong.</div>' : skel("lines", 6); return; }
+  function wpHtml() {
+    const ed = typeof edB === "function" ? edB("policies_note") : "";
+    const head = `<div class="wp-top"><b><i class="bi bi-info-circle-fill"></i>Working Policies${ed}</b><div class="langtog" id="wpLang"><button type="button" data-l="en"${polLang === "en" ? ' class="on"' : ""}>EN</button><button type="button" data-l="vi"${polLang === "vi" ? ' class="on"' : ""}>VI</button></div></div>`;
+    if (!policiesLoaded) return head + (polErr ? '<div class="empty">Something went wrong.</div>' : skel("lines", 4));
     const ns = POLICY_NOTES.filter(n => String(n.section).toLowerCase() === "working").sort((a, b) => a.sort - b.sort);
     const ic = (u, fb) => { const v = /^https:\/\//i.test(String(u || "")) ? safeUrl(u) : (u ? icoSrc(String(u).trim()) : ""); return v ? `<img class="wp-ic" alt="" src="${esc(v)}" onerror="this.style.display='none'">` : fb; };
-    box.innerHTML = ns.length ? ns.map(n => { const t = String(n.type || "").toLowerCase(); if (t === "wp_head") return `<div class="wp-h">${ic(n.icon, "")}<span>${esc(en(n.titleEn, n.titleVi))}</span></div>`; if (t === "wp_note") return `<div class="wp-n">${fmtMultiline(en(n.textEn, n.textVi))}</div>`; const tx = en(n.textEn, n.textVi), l = safeUrl(n.url); return `<div class="wp-r">${ic(n.icon, '<i class="bi bi-check2-circle wp-fb"></i>')}<span>${l ? `<a class="lk" href="${esc(l)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(tx)}</a>` : fmtMultiline(tx)}</span></div>`; }).join("") : '<div class="empty">No working policies yet</div>';
+    return head + `<div class="wp-sc">` + (ns.length ? ns.map(n => { const t = String(n.type || "").toLowerCase(); if (t === "wp_head") return `<div class="wp-h">${ic(n.icon, "")}<span>${esc(en(n.titleEn, n.titleVi))}</span></div>`; if (t === "wp_note") return `<div class="wp-n">${fmtMultiline(en(n.textEn, n.textVi))}</div>`; const tx = en(n.textEn, n.textVi), l = safeUrl(n.url); return `<div class="wp-r">${ic(n.icon, '<i class="bi bi-check2-circle wp-fb"></i>')}<span>${l ? `<a class="lk" href="${esc(l)}" target="_blank" rel="noopener noreferrer">${fmtMultiline(tx)}</a>` : fmtMultiline(tx)}</span></div>`; }).join("") : '<div class="empty">No working policies yet</div>') + `</div>`;
   }
-  async function openWP() { $("wpModal").classList.add("show"); renderWP(); try { await loadPolicies(false); } catch (e) { errNote("wp", e); } renderWP(); }
-  const wpPlain = () => POLICY_NOTES.filter(n => String(n.section).toLowerCase() === "working").sort((a, b) => a.sort - b.sort).map(n => { const t = String(n.type || "").toLowerCase(), x = en(n.titleEn, n.titleVi) || en(n.textEn, n.textVi); return t === "wp_head" ? "\n" + x.toUpperCase() : t === "wp_note" ? "\n" + x : "\u2022 " + x; }).join("\n").trim();
-  document.addEventListener("mouseover", e => { const b = e.target.closest && e.target.closest("#openWP"); if (!b || b.dataset.busy) return; if (policiesLoaded) { b.dataset.big = wpPlain(); return; } b.dataset.busy = "1"; loadPolicies(false).then(() => { b.dataset.big = wpPlain(); delete b.dataset.busy; if (b.matches(":hover")) bigTip(b); }).catch(() => { delete b.dataset.busy; }); }, true);
-  $("openWP").onclick = openWP; $("closeWP").onclick = () => $("wpModal").classList.remove("show"); $("wpModal").onclick = e => { if (e.target === $("wpModal")) $("wpModal").classList.remove("show"); };
-  $("wpLang").onclick = e => { const b = e.target.closest("button[data-l]"); if (!b) return; polLang = b.dataset.l; renderWP(); if ($("policyModal").classList.contains("show")) renderPoliciesModal(); };
+  let wpHide = 0, wpPin = false;
+  function wpPlace() { const b = $("openWP"), p = $("wpPop"); if (!b || !p || p.hidden) return; const r = b.getBoundingClientRect(), w = p.offsetWidth; p.style.left = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)) + "px"; p.style.top = (r.bottom + 8) + "px"; p.style.maxHeight = Math.max(200, innerHeight - r.bottom - 24) + "px"; }
+  async function wpShow() { clearTimeout(wpHide); const p = $("wpPop"); if (!p) return; p.innerHTML = wpHtml(); p.hidden = false; wpPlace(); if (!policiesLoaded) { try { await loadPolicies(false); } catch (e) { errNote("wp", e); } if (!p.hidden) { p.innerHTML = wpHtml(); wpPlace(); } } }
+  const wpClose = () => { const p = $("wpPop"); if (p) p.hidden = true; wpPin = false; };
+  const wpLater = () => { clearTimeout(wpHide); if (!wpPin) wpHide = setTimeout(wpClose, 250); };
+  $("openWP").onmouseenter = wpShow; $("openWP").onmouseleave = wpLater; $("wpPop").onmouseenter = () => clearTimeout(wpHide); $("wpPop").onmouseleave = wpLater;
+  $("openWP").onclick = e => { e.stopPropagation(); if (!$("wpPop").hidden && wpPin) wpClose(); else { wpPin = true; wpShow(); } };
+  $("wpPop").onclick = e => { const b = e.target.closest("button[data-l]"); if (b) { polLang = b.dataset.l; $("wpPop").innerHTML = wpHtml(); wpPlace(); if ($("policyModal").classList.contains("show")) renderPoliciesModal(); } e.stopPropagation(); wpPin = true; };
+  document.addEventListener("click", e => { if (!e.target.closest("#wpPop, #openWP")) wpClose(); });
+  addEventListener("scroll", wpClose, true); addEventListener("resize", wpClose);
   $("openPolicies").onclick = () => openPolicies(false);
   $("closePolicies").onclick = () => $("policyModal").classList.remove("show");
   $("policyModal").onclick = e => { if (e.target === $("policyModal")) $("policyModal").classList.remove("show"); };
