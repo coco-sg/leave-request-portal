@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v249)</title>
+<title>Leave Request Portal (v250)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1008,9 +1008,9 @@
   .tv-tbl .vc, .tv-tbl .vs { display:none; } .tv-tbl .tv-cnt { margin:0; } .tv-tbl .tv-visa2 { padding:8px 12px !important; gap:6px; } .tv-t { font-size:12px; } .tv-t th, .tv-t td { padding:4px 8px; } .tv-nev .tv-chips { gap:4px; } .tv-nev .tv-chip { font-size:11.5px; }
   .ms-sub { font-size:13px; color:var(--muted); margin:0 0 10px; line-height:1.4; } .ms-h { font-size:15px !important; }
   .tl { position:relative; padding-left:20px; display:flex; flex-direction:column; } .tl::before { content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:var(--border); border-radius:2px; }
-  .tl-n { position:relative; padding:0 0 14px; display:grid; grid-template-columns:104px minmax(0, 1fr); gap:10px; align-items:start; } .tl-n:last-child { padding-bottom:0; }
+  .tl-n { position:relative; padding:0 0 14px; display:grid; grid-template-columns:172px minmax(0, 1fr); gap:10px; align-items:start; } .tl-n:last-child { padding-bottom:0; }
   .tl-dot { position:absolute; left:-20px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--pop); border:3px solid var(--muted); box-sizing:border-box; } .tl-n.now .tl-dot { border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); } .tl-n.adh .tl-dot { border-style:dashed; }
-  .tl-d { display:flex; gap:4px; align-items:center; flex-wrap:wrap; } .tl-d i { font-style:normal; font-weight:800; font-size:12px; padding:2px 8px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .tl-n.now .tl-d i { border-color:var(--accent); } .tl-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
+  .tl-d { display:flex; gap:4px; align-items:center; flex-wrap:nowrap; white-space:nowrap; } .tl-d i { font-style:normal; font-weight:800; font-size:12px; padding:2px 8px; border-radius:8px; background:var(--glass); border:1px solid var(--border); } .tl-n.now .tl-d i { border-color:var(--accent); } .tl-d .nw { font-size:10px; font-weight:900; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; }
   .ms-ic { width:16px; height:16px; object-fit:contain; flex:none; }
   .new-b { margin-left:6px; font-size:10px; font-weight:900; letter-spacing:.04em; color:#111; background:var(--accent); border-radius:999px; padding:1px 7px; vertical-align:middle; }
   .ed-b { margin-left:8px; font-size:11px; color:var(--text); cursor:pointer; padding:2px 6px; border-radius:8px; opacity:.3; transition:opacity .15s; } .ed-b:hover { color:var(--text); opacity:.95; background:var(--glass); }
@@ -1064,7 +1064,7 @@
   .icas-app.one { justify-content:center; } .icas-app.one .icas-img { max-width:100%; max-height:none; width:100%; height:auto; }
   .icas-ph { display:inline-flex; align-items:center; justify-content:center; min-width:84px; min-height:30px; padding:2px 8px; border:1px dashed #cbd5e1; border-radius:8px; font-size:11px; font-weight:700; color:#94a3b8; } .icas-qr .icas-ph { min-width:110px; min-height:110px; }
   .icas-pop.arr-r::after, .icas-pop.arr-l::after { content:""; position:absolute; top:calc(var(--ay, 40px) - 9px); width:18px; height:18px; background:#fff; transform:rotate(45deg); } .icas-pop.arr-r::after { right:-8px; } .icas-pop.arr-l::after { left:-8px; }
-  .adm-box { width:min(980px, 100vw) !important; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
+  .adm-box { width:min(1280px, 100vw) !important; } #benModal.pane-edit .modal-box { width:min(1100px, 100vw) !important; max-width:100vw; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
   .adm-wrap { overflow:auto; max-height:60vh; } .adm-t { width:100%; border-collapse:collapse; font-size:12.5px; } .adm-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; position:sticky; top:0; background:var(--pop); } .adm-t td { padding:6px 8px; border-top:1px solid var(--border); vertical-align:top; max-width:260px; overflow:hidden; text-overflow:ellipsis; } .adm-a { white-space:nowrap; text-align:right; } .adm-a .btn.ico { height:28px; padding:0 9px; gap:5px; } .adm-a .btn.danger { background:#ef4444; color:#fff; border-color:#ef4444; }
   .adm-form h5 { margin:0 0 10px; font-size:14px; } .adm-g { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px 14px; } .adm-f { display:flex; flex-direction:column; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted); } .adm-f.w { grid-column:1 / -1; } .adm-f.b { flex-direction:row; align-items:center; gap:8px; } .adm-f .ctl { width:100%; font-weight:500; color:var(--text); } .adm-act { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
   @media (max-width: 560px) { .ms-row, .ms-adhoc { flex-direction:column; gap:6px; } .ms-d, .ms-adhoc .k { width:auto; } }
@@ -1450,7 +1450,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v249";
+  const APP_VERSION = "v250";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1802,7 +1802,8 @@
     if ($("zoomModal").classList.contains("show") && (e.target.closest("#zoomModal"))) { $("zoomModal").classList.remove("show"); return; }
   });
   const edB = id => isAdminUser() ? `<span class="ed-b" role="button" tabindex="0" data-ed="${id}" data-tip="Edit data"><i class="bi bi-pencil-fill"></i></span>` : "";
-  document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; admOpen(); }, true);
+  document.addEventListener("click", e => { const ed = e.target.closest && e.target.closest("[data-ed]"); if (!ed) return; e.stopPropagation(); e.preventDefault(); if (!isAdminUser()) return; AM.l = ed.dataset.ed; if (ed.closest("#benModal")) { AM.host = null; AM.pane = "benBody"; AM.edit = null; AM.all = false; $("benModal").classList.add("pane-edit"); admLoad(); return; } admOpen(); }, true);
+  function panReset(back) { const was = AM.pane; AM.pane = null; AM.edit = null; AM.all = false; AM.del = null; $("benModal").classList.remove("pane-edit"); if (back && was && AM.l === "flows") $("benBody").innerHTML = mileInner(true); }
   const ADM_LISTS = [
     { id: "benefits", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["Amount", "Amount", "text", 1], ["Card", "Card", "bool", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"]] },
     { id: "contact_point", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
@@ -1814,7 +1815,7 @@
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"], ["IsNew", "New (show NEW badge)", "bool"]] },
     { id: "policies_note", hide: true, key: "LIST_POLICIES_NOTE", name: "Policy notes", t: "Key (section-order)", rl: "pol", cols: [["SectionId", "Section", "text", 1], ["SortOrder", "Sort order", "num", 1], ["BlockType", "Block type", "text", 1], ["TitleVI", "Title (VI)", "text"], ["TitleEN", "Title (EN)", "text"], ["Col1VI", "Col 1 (VI)", "text"], ["Col1EN", "Col 1 (EN)", "text"], ["Col2VI", "Col 2 (VI)", "text"], ["Col2EN", "Col 2 (EN)", "text"], ["TextVI", "Text (VI)", "multi"], ["TextEN", "Text (EN)", "multi"], ["Url", "Link URL", "multi"], ["Tone", "Tone", "text"], ["IconUrl", "Icon URL", "multi"]] }
   ];
-  const AM = { l: null, rows: [], mail: {}, all: false, edit: null, busy: false, del: null };
+  const AM = { pane: null, host: null, l: null, rows: [], mail: {}, all: false, edit: null, busy: false, del: null };
   const admCfg = () => ADM_LISTS.find(x => x.id === AM.l) || ADM_LISTS[0];
   const admVal = (c, v) => { if (v === undefined || v === null) return ""; if (c[2] === "date") return String(v).slice(0, 10); return String(v); };
   async function admLoad() { const c = admCfg(); AM.rows = []; AM.edit = null; AM.all = false; AM.del = null; admRender(true); try { const l = await spListN(c.key, c.id); AM.rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)); AM.mail = {}; if (c.p) { const ids = [...new Set(AM.rows.map(r => r.f[c.p + "LookupId"]).filter(Boolean))]; await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); AM.mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } })); } } catch (e) { errNote("adm", e); toast("", false); } admRender(); }
@@ -1822,8 +1823,8 @@
     return ({ benefits: () => im(IC_PERK), contact_point: () => im(IC_CONTACT), insurances: () => im(IC_INS), office_rental: () => im(IC_WE), travel_visa: () => im(IC_TRAVEL),
       invoice_info: () => icoImg("invoice", "ben-ic", bi("bi-receipt")), flows: () => icoImg("milestones", "ben-ic", bi("bi-calendar-check-fill")), policies: () => bi("bi-file-earmark-text"), policies_note: () => bi("bi-journal-text") }[id] || (() => bi("bi-card-list")))(); };
   function admRender(loading) {
-    const body = $("admBody"); if (!body) return; const c = admCfg();
-    const sel = `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div><div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span>${AM.all ? `<button type="button" class="btn" id="admCancel"><i class="bi bi-x-lg"></i>Cancel</button><button type="button" class="btn primary" id="admSaveAll"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save all</button>` : `<button type="button" class="btn" id="admEditAll"${loading || !AM.rows.length ? " disabled" : ""}><i class="bi bi-pencil-square"></i>Edit all</button><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button>`}</div>`;
+    const body = $(AM.pane || "admBody"); if (!body) return; const c = admCfg();
+    const sel = AM.pane ? `<button type="button" class="btn" id="panBack" style="align-self:flex-start;margin-bottom:10px"><i class="bi bi-arrow-left"></i>Back</button>` : `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>` + `<div class="adm-bar"><b>${esc(c.name)}</b><span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span>${AM.all ? `<button type="button" class="btn" id="admCancel"><i class="bi bi-x-lg"></i>Cancel</button><button type="button" class="btn primary" id="admSaveAll"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save all</button>` : `<button type="button" class="btn" id="admEditAll"${loading || !AM.rows.length ? " disabled" : ""}><i class="bi bi-pencil-square"></i>Edit all</button><button type="button" class="btn primary" id="admAdd"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button>`}</div>`;
     const ed = AM.edit, all = AM.all, show = (ed || all) ? c.cols : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" };
     const cell = (f, ty, opts, v) => {
       if (ty === "multi") return `<textarea class="ctl adm-in" data-f="${f}" rows="2">${esc(admVal(["", "", ty], v))}</textarea>`;
@@ -1833,7 +1834,7 @@
     };
     const editRow = r => { const f = r ? r.f : {};
       return `<tr class="ed" data-id="${r ? r.id : ""}"><td>${c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a">${all ? "" : `<button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>`}</td></tr>`; };
-    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td><b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${esc(x[2] === "bool" ? (r.f[x[0]] ? "Yes" : "") : admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td><b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b></td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" disabled${r.f[x[0]] ? " checked" : ""}>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
     body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
     body.querySelectorAll(".adm-dd").forEach(el => { const o = JSON.parse(el.dataset.o || "[]"); makeDD(el.id, [{ v: "", n: "-", i: "bi-dash-lg" }].concat(o.map(x => ({ v: x, n: esc(x), i: ICO[x] || "bi-tag" }))), el.dataset.v || ""); });
   }
@@ -1841,7 +1842,7 @@
   const admBusy = () => { if (AM.host) { const b = $("tvfSave"); if (b) b.disabled = AM.busy; } else admRender(); };
   async function admSave() {
     if (!isAdminUser() || AM.busy) return; const c = admCfg(), f = {}; let bad = "";
-    document.querySelectorAll("#" + (AM.host || "admBody") + " .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
+    document.querySelectorAll("#" + (AM.host || AM.pane || "admBody") + " .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
       if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
     if (c.p) { if (!f["@" + c.p]) bad = c.t; } else if (!f.Title) bad = c.t; if (bad) { toast("Please fill in: " + bad, false); return; }
     AM.busy = true; admBusy();
@@ -1859,7 +1860,7 @@
     AM.busy = true; admRender();
     try {
       const l = await spListN(c.key, c.id);
-      for (const tr of document.querySelectorAll("#admBody tr.ed")) {
+      for (const tr of document.querySelectorAll("#" + (AM.pane || "admBody") + " tr.ed")) {
         const row = AM.rows.find(r => String(r.id) === tr.dataset.id); if (!row) continue; const f = {}; let changed = false;
         tr.querySelectorAll(".adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
           if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
@@ -1876,11 +1877,12 @@
     try { const l = await spListN(c.key, c.id); await tsG("DELETE", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + id); toast("Deleted", true); admReload(c); if (AM.host) { tvFormClose(); return; } await admLoad(); }
     catch (e) { errNote("adm del", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); AM.del = null; if (!AM.host) admRender(); }
   }
-  function admOpen() { if (!isAdminUser()) return; AM.host = null; AM.l = AM.l || ADM_LISTS[0].id; $("admModal").classList.add("show"); admLoad(); }
+  function admOpen() { if (!isAdminUser()) return; AM.host = null; AM.pane = null; AM.l = AM.l || ADM_LISTS[0].id; $("admModal").classList.add("show"); admLoad(); }
   document.addEventListener("click", e => {
     if (e.target.closest("#admManage")) { admOpen(); return; }
     if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); try { if ($("travelModal").classList.contains("show")) renderTravel(); } catch (_) {} return; }
-    if (!e.target.closest("#admModal")) return;
+    if (e.target.closest("#panBack")) { panReset(true); return; }
+    if (!e.target.closest("#admModal") && !(AM.pane && e.target.closest("#" + AM.pane))) return;
     if (e.target.closest("#admEditAll")) { AM.edit = null; AM.all = true; admRender(); return; }
     if (e.target.closest("#admSaveAll")) { admSaveAll(); return; }
     if (e.target.closest("#admAdd")) { AM.edit = { id: null }; admRender(); return; }
@@ -3844,6 +3846,7 @@
       if (!p.perk && !p.amount) { foot.push(p); return; }
       const k = (p.perk || "").trim().toLowerCase(); let g = map.get(k);
       if (!g) { g = { perk: p.perk, icon: "", amounts: [], lines: [], card: truthy(p.card) }; map.set(k, g); order.push(g); }
+      if (truthy(p.card)) g.card = true;
       if (p.icon && !g.icon) g.icon = p.icon;
       if (p.amount && !g.amounts.includes(p.amount)) g.amounts.push(p.amount);
       if (p.notes || p.url) g.lines.push(linkNote(p.notes, p.url, p.linkText));
@@ -3993,12 +3996,12 @@
   $("benGrid").addEventListener("click", e => {
     const cp = e.target.closest("[data-copy]");
     if (cp) { e.stopPropagation(); try { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("Copied", true)); } catch (_) {} return; }
-    if (e.target.closest("#msBtn")) { $("benTitle").lastElementChild.innerHTML = "Monthly Expense" + edB("flows"); $("benIc").style.display = "none"; $("benBody").innerHTML = mileInner(true); $("benModal").classList.add("show"); return; }
+    if (e.target.closest("#msBtn")) { panReset(); $("benTitle").lastElementChild.innerHTML = "Monthly Expense" + edB("flows"); $("benIc").style.display = "none"; $("benBody").innerHTML = mileInner(true); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#insCard")) { $("benTitle").lastElementChild.textContent = "Premium Insurances"; $("benIc").style.display = "none"; $("benBody").innerHTML = insPanel(); $("benModal").classList.add("show"); return; }
     if (e.target.closest("#tvCard")) { $("travelModal").classList.add("show"); renderTravel(); }
   });
-  $("closeBen").onclick = () => $("benModal").classList.remove("show");
-  $("benModal").onclick = e => { if (e.target === $("benModal")) $("benModal").classList.remove("show"); };
+  $("closeBen").onclick = () => { panReset(); $("benModal").classList.remove("show"); };
+  $("benModal").onclick = e => { if (e.target === $("benModal")) { panReset(); $("benModal").classList.remove("show"); } };
   $("closeTravel").onclick = () => $("travelModal").classList.remove("show");
   $("travelModal").onclick = e => { if (e.target === $("travelModal")) $("travelModal").classList.remove("show"); const ps = e.target.closest("[data-ps]"); if (ps) { trvSel = +ps.dataset.ps; renderTravel(); } const pp = e.target.closest("[data-pp]"); if (pp && !pp.disabled) { trvPg = +pp.dataset.pp; renderTravel(); } };
   $("tvSearch").oninput = e => { trvQ = e.target.value; renderTravel(); };
