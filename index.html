@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v271)</title>
+<title>Leave Request Portal (v272)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1098,7 +1098,7 @@
   .res-head .ov-grp { display:inline-flex; gap:8px; align-items:center; flex-wrap:nowrap; } .ov-lnk { text-decoration:none; display:inline-flex; align-items:center; gap:6px; } .ov-lnk[hidden] { display:none !important; } .ov-lnk i { color:var(--accent); }
   .res-head.ovl-2 .ov-grp { order:-1; } .res-head.ovl-3 { flex-wrap:wrap; } .res-head.ovl-3 .ov-grp { flex-basis:100%; order:5; margin-top:6px; }
   .wx { display:none; align-items:center; gap:6px; margin-left:10px; font-size:14px; font-weight:700; color:var(--muted); white-space:nowrap; } .wx i { color:var(--accent); font-size:17px; } @media (min-width:1001px) { .wx:not([hidden]) { display:inline-flex; } }
-  .inv .inv-mst { margin-left:auto; flex:none; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); white-space:nowrap; }
+  .inv .inv-mst { display:inline-flex; align-items:center; gap:4px; flex:none; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); white-space:nowrap; }
   .ov-ic { width:16px; height:16px; object-fit:contain; } .ov-lnk:has(img.ov-ic[src]) .ov-fb, .ov-ic:not([src]) { display:none; }
   .wp-i { position:absolute; top:0; right:0; width:30px; height:30px; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; font-size:17px; display:grid; place-items:center; } .wp-i:hover { color:var(--accent); }
   .wp-h { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; font-weight:800; font-size:16px; margin:18px 0 6px; } .wp-h .wp-ic { width:44px; height:44px; } .wp-r { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); font-size:14px; } .wp-r .wp-ic { width:26px; height:26px; flex:none; object-fit:contain; } .wp-fb { color:var(--accent); font-size:20px; flex:none; } .wp-n { text-align:center; font-style:italic; color:var(--muted); margin-top:16px; font-size:13px; }
@@ -1106,6 +1106,7 @@
   #wpModal .modal-hd { justify-content:center; position:relative; } #wpModal .modal-hd h3 { margin:0 auto; } #wpModal .modal-hd > div { position:static; } #wpModal #closeWP { position:absolute; right:14px; top:50%; transform:translateY(-50%); } #wpModal #wpLang { position:absolute; left:14px; top:50%; transform:translateY(-50%); }
   .wp-r { padding:4px 0 !important; font-size:13.5px !important; gap:10px; line-height:1.35; } .wp-r .wp-ic { width:24px !important; height:24px !important; } .wp-h { margin:14px 0 4px !important; font-size:15.5px !important; } .wp-h .wp-ic { width:40px !important; height:40px !important; }
   .ed-b { font-size:15px !important; padding:4px 8px !important; } .ed-b i { font-size:15px; }
+  .inv .inv-n .inv-logo, .inv-n .inv-logo { width:40px !important; height:40px !important; }
   .ms-note { font-size:12px; color:var(--muted); line-height:1.4; margin-top:6px; }
   .rec-bonus { border-radius:14px; padding:10px 14px; background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); } .rec-bonus .k { font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .rec-bonus .v { display:flex; align-items:baseline; gap:6px; } .rec-bonus .v b { font-size:30px; line-height:1.15; font-weight:900; color:var(--accent); } .rec-bonus .v small { font-size:13px; font-weight:700; color:var(--muted); }
@@ -1523,7 +1524,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v271";
+  const APP_VERSION = "v272";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1818,7 +1819,7 @@
     const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span></span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
     const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.phone, INV.email].filter(Boolean).join("\n") : "";
-    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span>${INV && INV.tax ? `<span class="inv-mst" data-tip="Tax code (MST)">MST: ${esc(INV.tax)}</span>` : ""}</div>`, invL = `${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-telephone-fill", INV && INV.phone)}${row("bi-envelope-fill", INV && INV.email)}`;
+    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${INV && INV.tax ? `<div class="inv-r"><span class="inv-mst" data-tip="Tax code (MST)"><i class="bi bi-hash"></i>MST: ${esc(INV.tax)}</span></div>` : ""}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-telephone-fill", INV && INV.phone)}${row("bi-envelope-fill", INV && INV.email)}`;
     const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>`;
     return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? (() => { const g = MILE.filter(x => /guide/i.test(x.group) && x.note).map(x => x.name + "\n" + langNote(x.note, glang()).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")).join("\n\n"); return (g ? `<span class="dtl" id="msInfo" data-big="${esc(g)}"><i class="bi bi-info-circle-fill"></i></span>` : "") + '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>'; })() : ""}</h4>${inv}</div>`;
   }
