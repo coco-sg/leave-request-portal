@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v267)</title>
+<title>Leave Request Portal (v268)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1495,7 +1495,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v267";
+  const APP_VERSION = "v268";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1860,7 +1860,7 @@
     if (!mileLoaded) return "";
     const day = new Date().getDate(), ord = n => n + ["th", "st", "nd", "rd"][(n % 10 > 3 || Math.floor(n % 100 / 10) === 1) ? 0 : n % 10], days = s => [...String(s || "").matchAll(/(\d+)\s*(?:st|nd|rd|th)/gi)].map(m => +m[1]);
     const ic = v => { v = String(v || "").trim(); return /^https:\/\//i.test(v) ? `<img class="ms-ic" alt="" src="${esc(v)}" onerror="this.style.display='none'">` : ""; };
-    const badges = sch => { const d = days(sch); if (d.length) return d.map(n => `<i${n === day ? ' class="on"' : ""}>${ord(n)}</i>`).join(""); const parts = String(sch || "").split("-").map(x => x.trim()).filter(Boolean); return parts.length ? parts.map(x => `<i>${esc(x)}</i>`).join("") : ""; };
+    const badges = sch => { const d = days(sch); if (d.length) { const now = new Date(), hs = holSet(), fw = d.find(n => { const dt = new Date(now.getFullYear(), now.getMonth(), n); return dt.getMonth() === now.getMonth() && dt.getDay() !== 0 && dt.getDay() !== 6 && !hs.has(ymd(dt)); }); return d.map(n => `<i${n === fw ? ' class="on" data-tip="First working day - HR processes"' : ""}>${ord(n)}</i>`).join(""); } const parts = String(sch || "").split("-").map(x => x.trim()).filter(Boolean); return parts.length ? parts.map(x => `<i>${esc(x)}</i>`).join("") : ""; };
     const srt = MILE.slice().sort((a, b) => (Number(a.sort) || 0) - (Number(b.sort) || 0)), mon = srt.filter(x => /monthly/i.test(x.group)), adh = srt.filter(x => !/monthly|guide/i.test(x.group)), gd = srt.filter(x => /guide/i.test(x.group));
     const order = [], map = new Map(); mon.forEach(x => { let g = map.get(x.schedule); if (!g) { g = { s: x.schedule, items: [] }; map.set(x.schedule, g); order.push(g); } g.items.push(x); });
     const it = x => `<span class="ms-it">${ic(x.icon)}${esc(x.name)}</span>`;
