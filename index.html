@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v279)</title>
+<title>Leave Request Portal (v280)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1105,6 +1105,9 @@
   .wp-pop { position:fixed; z-index:7000; width:min(440px, 92vw); overflow-y:auto; overscroll-behavior:contain; background:var(--pop); color:var(--text); border-radius:16px; padding:10px 16px 14px; box-shadow:0 18px 56px rgba(0,0,0,.45); } .wp-pop[hidden] { display:none; } .wp-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1px solid var(--border); position:sticky; top:-10px; background:var(--pop); z-index:1; padding-top:10px; margin-top:-10px; } .wp-top b { display:inline-flex; align-items:center; gap:8px; font-size:15px; } .wp-top b i.bi-info-circle-fill { color:var(--accent); } .wp-sc { overflow:visible; }
   #wpModal .modal-hd { justify-content:center; position:relative; } #wpModal .modal-hd h3 { margin:0 auto; } #wpModal .modal-hd > div { position:static; } #wpModal #closeWP { position:absolute; right:14px; top:50%; transform:translateY(-50%); } #wpModal #wpLang { position:absolute; left:14px; top:50%; transform:translateY(-50%); }
   .wp-r { padding:4px 0 !important; font-size:13.5px !important; gap:10px; line-height:1.35; } .wp-r .wp-ic { width:24px !important; height:24px !important; } .wp-h { margin:14px 0 4px !important; font-size:15.5px !important; } .wp-h .wp-ic { width:40px !important; height:40px !important; }
+  .nav-yr { font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; margin-left:6px; color:#fff; background:#ec4899; line-height:1.5; }
+  #dspOpen { background:color-mix(in srgb, #ec4899 16%, transparent); color:#ec4899; } #dspOpen i { color:#ec4899; } #dspOpen:hover { background:color-mix(in srgb, #ec4899 26%, transparent); }
+  .wp-pop .wp-r { padding:2px 0 !important; font-size:12px !important; gap:8px; line-height:1.3; } .wp-pop .wp-r .wp-ic { width:18px !important; height:18px !important; } .wp-pop .wp-h { margin:8px 0 2px !important; font-size:13.5px !important; gap:4px; } .wp-pop .wp-h .wp-ic { width:30px !important; height:30px !important; } .wp-pop .wp-n { font-size:11.5px; margin-top:8px; } .wp-pop .wp-fb { font-size:16px; } .wp-pop .wp-top b { font-size:13.5px; }
   .ed-b { font-size:15px !important; padding:4px 8px !important; } .ed-b i { font-size:15px; }
   .inv .inv-n .inv-logo, .inv-n .inv-logo { width:40px !important; height:40px !important; }
   .lb-wrap { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 620px); gap:18px; max-width:1240px; margin:0 auto; align-items:start; } .lb-side { min-height:320px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--muted); font-size:13px; position:sticky; top:12px; } .lb-side i { font-size:34px; opacity:.6; } .lb-panel { min-width:0; } .lb-b { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:800; padding:1px 8px; border-radius:999px; line-height:1.6; } .lb-av { display:inline-flex; } @media (max-width:1100px) { .lb-wrap { grid-template-columns:minmax(0, 1fr); max-width:900px; } .lb-side { display:none; } } .lb-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; } .lb-draft { font-size:12px; font-weight:800; color:#f59e0b; background:var(--input); border-radius:999px; padding:3px 10px; display:inline-flex; gap:6px; align-items:center; } .lb-draft[hidden] { display:none; }
@@ -1213,7 +1216,7 @@
       <button type="button" class="nav-btn" data-nav="timesheet"><i class="bi bi-clock-history"></i><span>Timesheet</span></button>
       <button type="button" class="nav-btn" data-nav="cesbook"><i class="bi bi-people-fill"></i><span>Team Space</span></button>
       <button type="button" class="nav-btn" data-nav="benefits"><i class="bi bi-gift"></i><span>Associate Care</span></button>
-      <button type="button" class="nav-btn" data-nav="lookback" id="navLB" hidden><i class="bi bi-rewind-btn-fill"></i><span>Looking back</span></button>
+      <button type="button" class="nav-btn" data-nav="lookback" id="navLB" hidden><span>Looking back</span><b class="nav-yr" id="navLBy"></b></button>
     </nav>
     <button class="iconbtn" id="fbBtn" type="button" title="Feedback" aria-label="Feedback"><i class="bi bi-chat-dots"></i></button>
     <button class="iconbtn" id="srchBtn" type="button" title="Search" aria-label="Search"><i class="bi bi-search"></i></button>
@@ -1530,7 +1533,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v279";
+  const APP_VERSION = "v280";
   const APP_BUILD = "2026-12-26k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -4046,7 +4049,7 @@ function insWho(t) {
   /* ---- Looking back (feature flag FEATURE_LOOKING_BACK in portal_config: on / off; admins always see it) ---- */
   const LB = { rows: [], loaded: false, busy: false, year: "", on: false, err: "" };
   const lbMon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function lbGate() { const b = $("navLB"); if (!b) return; const adm = isAdminUser(); b.hidden = !(LB.on || adm); const d = $("lbDraft"); if (d) d.hidden = LB.on; }
+  function lbGate() { const b = $("navLB"); if (!b) return; const adm = isAdminUser(); b.hidden = !(LB.on || adm); const d = $("lbDraft"); if (d) d.hidden = LB.on; const y = $("navLBy"); if (y) y.textContent = LB.year || String(new Date().getFullYear()); }
   [1, 2500, 7000].forEach(t => setTimeout(() => { cfg("FEATURE_LOOKING_BACK").then(v => { LB.on = /^(on|true|1|yes)$/i.test(String(v).trim()); lbGate(); }).catch(() => { LASTERR = ""; lbGate(); }); }, t));
   async function lbLoad(force) { if (LB.busy || (LB.loaded && !force)) return; LB.busy = true; LB.err = ""; try { LB.rows = (await listObjs("LIST_LOOKING_BACK", "looking_back")).map(f => ({ id: f.id, title: f.Title || "", detail: f.Detail || "", date: String(f.EventDate || "").slice(0, 10), icon: f.Icon || "", done: f.Done === true, people: String(f.People || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean), sub: f.SubText || "", media: String(f.Media || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean), more: f.ReadMore || "", url: f.Url || "", lt: f.LinkText || "" })).filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.date)); LB.loaded = true; } catch (e) { LB.err = "load"; errNote("lookback", e); } LB.busy = false; }
   const lbPerson = k => { const q = String(k).toLowerCase(), L = typeof RESOURCES !== "undefined" ? RESOURCES : []; return L.find(r => (r.email && String(r.email).toLowerCase() === q) || String(r.account || "").toLowerCase() === q || String(r.name || "").toLowerCase() === q); };
@@ -4070,6 +4073,7 @@ function insWho(t) {
     if (!LB.loaded) { box.innerHTML = LB.err ? '<div class="empty">Something went wrong.</div>' : skel("lines", 6); return; }
     const ALL = LB.rows.concat(lbAuto()), yrs = [...new Set(ALL.map(r => r.date.slice(0, 4)))].sort().reverse();
     if (!LB.year || !yrs.includes(LB.year)) LB.year = yrs.includes(String(new Date().getFullYear())) ? String(new Date().getFullYear()) : (yrs[0] || "");
+    { const y = $("navLBy"); if (y && LB.year) y.textContent = LB.year; }
     if (yrs.length) { makeDD("lbYear", yrs.map(y => ({ v: y, n: y, i: "bi-calendar3" })), LB.year); $("lbYear").onchange = () => { LB.year = $("lbYear").value; lbRender(); }; $("lbYear").style.display = ""; } else $("lbYear").style.display = "none";
     $("lbSub").textContent = LB.year ? "Let\u2019s see what the highlights are this year " + LB.year + "!" : "Highlights of the year";
     const rows = ALL.filter(r => r.date.slice(0, 4) === LB.year).sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
