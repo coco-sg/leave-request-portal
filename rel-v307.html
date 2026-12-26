@@ -755,7 +755,6 @@
   .ts-ttl { display:flex; gap:12px; align-items:center; min-width:0; flex:1 1 320px; } .ts-ttl > i { font-size:28px; color: var(--accent); } .ts-ttl h2 { margin:0; font-size:20px; font-weight:800; } .ts-ttl .sub { font-size:12.5px; color: var(--muted); margin-top:2px; }
   .ts-ctl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .ts-nav { display:inline-flex; align-items:center; gap:2px; background: var(--input); border-radius:12px; padding:3px; font-weight:800; font-size:13.5px; } .ts-nav span { min-width:120px; text-align:center; } .ts-nav button { border:0; background:none; color: var(--text); width:30px; height:30px; border-radius:9px; cursor:pointer; } .ts-nav button:hover { background: var(--glass-strong); }
-  .ts-btn[hidden] { display:none !important; }
   .ts-btn { border:0; background: var(--input); color: var(--text); font:inherit; font-weight:700; font-size:13px; height:36px; padding:0 14px; border-radius:12px; cursor:pointer; } .ts-btn.ico { width:36px; padding:0; } .ts-btn:hover { background: var(--glass-strong); }
   .ts-q { border:0; background: var(--input); color: var(--text); font:inherit; font-size:13px; height:36px; padding:0 12px; border-radius:12px; width:150px; min-width:0; outline:none; }
   .ts-chip { font-size:12px; font-weight:700; color: var(--muted); min-width:74px; } .ts-chip.err { color: var(--bad); cursor:pointer; } .ts-chip.ok { color: var(--ok); }
@@ -1390,7 +1389,7 @@
         <div class="ts-ctl">
           <div class="ts-nav"><button type="button" id="tsPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button><button type="button" class="ts-mo" id="tsMonth" aria-label="Pick month"></button><button type="button" id="tsNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button></div>
           <button type="button" class="ts-btn" id="tsToday">Today</button>
-          <button type="button" class="ts-btn ico" id="tsRefresh" aria-label="Refresh" data-tip="Refresh"><i class="bi bi-arrow-clockwise"></i></button><button type="button" class="ts-btn ico" id="tsPdf" hidden aria-label="Export PDF" data-tip="Export PDF"><i class="bi bi-file-earmark-pdf-fill"></i></button><button type="button" class="ts-btn ico" id="tsMail" hidden aria-label="Email report" data-tip="Email report to HR"><i class="bi bi-envelope-paper-fill"></i></button>
+          <button type="button" class="ts-btn ico" id="tsRefresh" aria-label="Refresh" data-tip="Refresh"><i class="bi bi-arrow-clockwise"></i></button>
           <input class="ts-q" id="tsQ" type="search" placeholder="Search..." autocomplete="off">
         </div>
       </div>
@@ -1561,7 +1560,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v306";
+  const APP_VERSION = "v307";
   const APP_BUILD = "2026-12-27a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3851,7 +3850,6 @@
   function tsRender() {
     const box = $("tsWrap"); if (!box) return;
     try { tsSummary(); } catch (e) { console.warn("ts summary", e); }
-    try { tsAdminGate(); } catch (_) {}
     const m = TS.month; $("tsMonth").textContent = m.toLocaleDateString("en-US", { month: "long", year: "numeric" });
     $("tsLegend").innerHTML = TS_ST.map(([n, ic, t]) => `<span><i class="ts-dot st-${n}">${ic ? `<i class="bi ${ic}" style="font-size:9px"></i>` : t}</i>${n === "Office" ? '<b class="lg-t">In office</b>' : ""}</span>`).join("") + '<span><i class="ts-dot st-hol"><i class="bi bi-stars" style="font-size:10px;line-height:1"></i></i><b class="lg-t">Holiday</b></span>';
     if (TS.err && !TS.loaded) { box.innerHTML = `<div class="empty"><span style="white-space:pre-wrap;word-break:break-word">${esc(TS.err)}</span><div style="margin-top:10px"><button type="button" class="ts-btn" id="tsRetry">Retry</button></div></div>`; return; }
@@ -3942,89 +3940,6 @@
     clearInterval(TS.timer); TS.timer = setInterval(() => { if (!$("view-timesheet").classList.contains("active") || document.hidden || TS.run.size || TS.want.size) return; tsLoad(true); }, 25000);
   }
   tsInit(); tsRender();
-
-  /* ---- v306: Timesheet PDF export + monthly email to HR. Config (portal_config): TS_REPORT_TO = comma separated emails, TS_REPORT_AUTO = on (an admin opening the portal sends last month's report once), TS_REPORT_LAST = last month sent (yyyy-mm, written by the portal) ---- */
-  const TSX = { busy: false, armed: 0 };
-  function tsAdminGate() { const a = isAdminUser(); ["tsPdf", "tsMail"].forEach(id => { const b = $(id); if (b) b.hidden = !a; }); }
-  const tsLib = (url, test) => new Promise((ok, no) => { if (test()) return ok(); const j = document.createElement("script"); j.src = url; j.onload = () => (test() ? ok() : no(new Error("lib"))); j.onerror = () => no(new Error("Could not load " + url)); document.head.appendChild(j); });
-  async function tsLibs() { await tsLib("https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js", () => window.htmlToImage); await tsLib("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js", () => window.jspdf); }
-  const tsWait = async (f, ms) => { for (let t = 0; t < ms; t += 150) { if (f()) return true; await new Promise(r => setTimeout(r, 150)); } return false; };
-  async function tsBuildPdf(month) {
-    await tsLibs();
-    const keep = { m: TS.month, v: TS.view, f: TS.flt, q: TS.q }, swap = month && ymd(month) !== ymd(TS.month);
-    try {
-      TS.view = "group"; TS.flt = ""; TS.q = "";
-      if (swap) { TS.month = month; TS.teamOk = false; TS.loaded = false; tsLoad(); await tsWait(() => TS.loaded && TS.teamOk && TS.teamMk === ymd(TS.month), 20000); }
-      else { TS.teamOk = true; }
-      if (!(await tsWait(() => resLoaded && TS.loaded, 20000))) throw new Error("Timesheet data not ready");
-      tsRender();
-      const tb = $("tsWrap").querySelector(".ts-tbl"); if (!tb) throw new Error("No timesheet table");
-      const host = document.createElement("div"); host.setAttribute("data-theme", "light");
-      host.style.cssText = "position:fixed;left:-30000px;top:0;width:max-content;padding:18px 20px;background:#fff;color:#111827;font-family:inherit";
-      const ttl = TS.month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      host.innerHTML = `<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px"><b style="font-size:18px">Office Days - ${esc(ttl)}</b><span style="font-size:11px;color:#6b7280">Generated ${esc(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }))}</span></div>`;
-      const cl = tb.cloneNode(true); cl.querySelectorAll("tr.me").forEach(r => r.classList.remove("me")); cl.querySelectorAll(".today").forEach(r => r.classList.remove("today")); cl.querySelectorAll("[data-tip]").forEach(r => r.removeAttribute("data-tip"));
-      const lg = document.createElement("div"); lg.style.cssText = "display:flex;gap:14px;align-items:center;margin-top:10px;font-size:11px;color:#6b7280"; lg.innerHTML = $("tsLegend").innerHTML;
-      host.appendChild(cl); host.appendChild(lg); document.body.appendChild(host);
-      let url; try { url = await window.htmlToImage.toJpeg(host, { quality: 0.92, pixelRatio: 2, backgroundColor: "#ffffff", imagePlaceholder: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" }); } finally { host.remove(); }
-      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("render")); i.src = url; });
-      const land = img.width / img.height > 1.1, pdf = new window.jspdf.jsPDF({ orientation: land ? "l" : "p", unit: "mm", format: "a4" }), pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), mg = 8, sc = (pw - 2 * mg) / img.width, sliceH = Math.floor((ph - 2 * mg) / sc);
-      for (let y = 0, n = 0; y < img.height; y += sliceH, n++) { const h = Math.min(sliceH, img.height - y), c = document.createElement("canvas"); c.width = img.width; c.height = h; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, h); x.drawImage(img, 0, y, img.width, h, 0, 0, img.width, h); if (n) pdf.addPage(); pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", mg, mg, img.width * sc, h * sc); }
-      return { pdf, name: "Timesheet_" + ymd(TS.month).slice(0, 7) + ".pdf", title: ttl, mk: ymd(TS.month).slice(0, 7), people: tsRows(true).length };
-    } finally { if (swap || keep.v !== TS.view) { TS.month = keep.m; TS.view = keep.v; TS.flt = keep.f; TS.q = keep.q; tsLoad(true); } else { TS.flt = keep.f; TS.q = keep.q; tsRender(); } }
-  }
-  async function getMailToken(interactive) {
-    await teamsReady; const app = await getMsal(), sc = ["Mail.Send"]; let token = null;
-    if (inTeams) {
-      try { token = (await app.ssoSilent({ scopes: sc, loginHint })).accessToken; } catch (_) {}
-      if (!token && interactive) token = await microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint) + "&scopes=" + encodeURIComponent(sc.join(",")), width: 600, height: 535 });
-    } else {
-      const acc = app.getAllAccounts()[0];
-      try { if (acc) token = (await app.acquireTokenSilent({ scopes: sc, account: acc })).accessToken; } catch (_) {}
-      if (!token && interactive) token = (await app.loginPopup({ scopes: sc })).accessToken;
-    }
-    if (!token) throw new Error("Mail permission needed");
-    return token;
-  }
-  async function tsSendMail(rep, to, interactive) {
-    const tok = await getMailToken(interactive), b64 = rep.pdf.output("datauristring").split(",")[1];
-    const body = { message: { subject: "Timesheet - " + rep.title, body: { contentType: "HTML", content: `<p>Hi,</p><p>Please find attached the Office Days timesheet for <b>${esc(rep.title)}</b> (${rep.people} associates).</p><p>This report is sent automatically by the Leave Request Portal.</p>` }, toRecipients: to.map(a => ({ emailAddress: { address: a } })), attachments: [{ "@odata.type": "#microsoft.graph.fileAttachment", name: rep.name, contentType: "application/pdf", contentBytes: b64 }] }, saveToSentItems: true };
-    const r = await fetch("https://graph.microsoft.com/v1.0/me/sendMail", { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error("sendMail " + r.status + " " + (await r.text()).slice(0, 160));
-  }
-  const tsCfgTo = async () => { try { return String(await cfg("TS_REPORT_TO")).split(/[,;\s]+/).filter(x => /@/.test(x)); } catch (_) { LASTERR = ""; return []; } };
-  const tsPrevMonth = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() - 1, 1); };
-  async function tsExportRun(mode) {
-    if (TSX.busy) return; TSX.busy = true; const b = $(mode === "mail" ? "tsMail" : "tsPdf"); if (b) b.disabled = true;
-    try {
-      toast("Building the timesheet PDF...", true);
-      const rep = await tsBuildPdf(null);
-      if (mode === "mail") { const to = await tsCfgTo(); if (!to.length) throw new Error("Set portal_config TS_REPORT_TO first"); await tsSendMail(rep, to, true); toast("Sent " + rep.title + " to " + to.join(", "), true); }
-      else { rep.pdf.save(rep.name); toast("PDF saved", true); }
-    } catch (e) { console.warn("ts export", e); toast("Export failed: " + String((e && e.message) || e).slice(0, 140)); }
-    TSX.busy = false; if (b) b.disabled = false;
-  }
-  document.addEventListener("click", e => {
-    if (e.target.closest("#tsPdf")) { tsExportRun("pdf"); return; }
-    if (e.target.closest("#tsMail")) { if (Date.now() - TSX.armed > 6000) { TSX.armed = Date.now(); tsCfgTo().then(to => toast(to.length ? "Click again to email " + TS.month.toLocaleDateString("en-US", { month: "long", year: "numeric" }) + " to " + to.join(", ") : "Set portal_config TS_REPORT_TO first", !!to.length)); return; } TSX.armed = 0; tsExportRun("mail"); }
-  });
-  /* automatic monthly send: the first admin who opens the portal in a new month sends last month's report once (needs TS_REPORT_AUTO=on and TS_REPORT_TO) */
-  async function tsAutoReport(n) {
-    try {
-      if (!isAdminUser()) { if (n < 4) setTimeout(() => tsAutoReport(n + 1), 4000); return; }
-      let on = ""; try { on = await cfg("TS_REPORT_AUTO"); } catch (_) { LASTERR = ""; } if (!/^(on|true|1|yes)$/i.test(String(on).trim())) return;
-      const pm = tsPrevMonth(), mk = ymd(pm).slice(0, 7); let last = ""; try { last = await cfg("TS_REPORT_LAST"); } catch (_) { LASTERR = ""; }
-      if (last >= mk) return; const to = await tsCfgTo(); if (!to.length) return;
-      try { if (sessionStorage.getItem("lrp-tsrep") === mk) return; sessionStorage.setItem("lrp-tsrep", mk); } catch (_) {}
-      if (TSX.busy) return; TSX.busy = true;
-      try { await getMailToken(false); } catch (_) { TSX.busy = false; toast("Last month's timesheet is ready to send: open Office Days and press the mail button"); return; }
-      await cfgSet("TS_REPORT_LAST", mk);
-      try { const rep = await tsBuildPdf(pm); await tsSendMail(rep, to, false); toast("Sent " + rep.title + " timesheet to HR", true); }
-      catch (e) { console.warn("ts auto report", e); try { await cfgSet("TS_REPORT_LAST", last || "0"); } catch (_) {} toast("Monthly timesheet email failed: " + String((e && e.message) || e).slice(0, 120)); }
-      TSX.busy = false;
-    } catch (e) { console.warn("ts auto", e); TSX.busy = false; }
-  }
-  setTimeout(() => tsAutoReport(0), 9000);
   let TRAVEL = [], trvLoaded = false, trvErr = "", trvReq = null, trvTab = "hist", trvYear = null, trvQ = "";
   const MON = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
   const nk = x => String(x).toLowerCase().replace(/[^a-z0-9#]/g, "");
@@ -4205,12 +4120,11 @@ function insWho(t) {
     location.replace(u + location.search + location.hash);
   }
   setTimeout(() => pubGate(0), 1500);
-  async function pubSave(v) { await cfgSet("PUBLIC_VERSION", v); PUB.v = v; }
-  async function cfgSet(key, v) {
+  async function pubSave(v) {
     const base = "/sites/" + TS_HOST + ":" + TS_SITE + ":/lists/" + encodeURIComponent(CFG_LIST) + "/items";
-    const j = await tsG("GET", base + "?$expand=fields($select=Title,Value)&$top=200"), it = (j.value || []).find(x => x.fields && String(x.fields.Title).trim() === key);
-    if (it) await tsG("PATCH", base + "/" + it.id + "/fields", { Value: v }); else await tsG("POST", base, { fields: { Title: key, Value: v } });
-    cfgP = null;
+    const j = await tsG("GET", base + "?$expand=fields($select=Title,Value)&$top=200"), it = (j.value || []).find(x => x.fields && String(x.fields.Title).trim() === "PUBLIC_VERSION");
+    if (it) await tsG("PATCH", base + "/" + it.id + "/fields", { Value: v }); else await tsG("POST", base, { fields: { Title: "PUBLIC_VERSION", Value: v } });
+    cfgP = null; PUB.v = v;
   }
   async function pubFill(p) {
     const row = p.querySelector("#pubRow"); if (!row) return;
