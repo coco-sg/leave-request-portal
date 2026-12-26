@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leave Request Portal (v304)</title>
+<title>Leave Request Portal (v305)</title>
 <script>
   (function () { var q = new URLSearchParams(location.search).get("theme");
     if (q) document.documentElement.setAttribute("data-theme", q === "default" ? "light" : (q === "dark" || q === "contrast") ? "dark" : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")); })();
@@ -1119,7 +1119,7 @@
   @media (max-width:900px) { #admBody .adm-wrap, #benBody .adm-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; } .adm-t:not(.ed-on) { min-width:620px; font-size:12px; } .adm-t:not(.ed-on) th { position:static; padding:6px 8px; white-space:nowrap; } .adm-t:not(.ed-on) td { padding:7px 8px; vertical-align:top; max-width:240px; overflow-wrap:anywhere; } .adm-t:not(.ed-on) td:first-child, .adm-t:not(.ed-on) th:first-child { position:sticky; left:0; background:var(--pop); z-index:2; min-width:210px; max-width:260px; } .adm-t:not(.ed-on) .adm-a .btn { height:26px !important; width:26px; font-size:0; } .adm-t:not(.ed-on) .adm-a .btn i { font-size:11px; } .adm-t:not(.ed-on) .adm-a { white-space:nowrap; width:auto; }  }
   .adm-sub { display:none; } #admSubDD .ben-ic { width:20px; height:20px; } #admSubDD .ddbtn { width:100%; }
   @media (max-width: 1100px) and (orientation: portrait), (max-width: 760px) { .adm-sub { display:none !important; } .adm-tiles { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:3px; padding:3px; margin-bottom:10px; border-radius:12px; background:var(--pop); scrollbar-width:none; -webkit-overflow-scrolling:touch; } .adm-tiles::-webkit-scrollbar { display:none; } .adm-tile { flex:none; min-width:46px; height:40px; flex-direction:column; justify-content:center; padding:0 8px; gap:3px; border:0 !important; border-radius:10px; background:transparent !important; color:color-mix(in srgb, var(--text) 45%, transparent); font-size:9.5px; font-weight:700; line-height:1.1; } .adm-tile span { display:none; } .adm-tiles { flex:none !important; min-height:46px; height:46px; box-sizing:border-box; align-items:center; } .adm-tile { flex:none !important; } .adm-tile .ben-ic, .adm-tile > i { width:22px; height:22px; font-size:19px; } .adm-tile .nav-yr { font-size:9px; padding:0; width:18px; height:18px; border-radius:50%; display:inline-grid; place-items:center; } .adm-tile.on { color:var(--text); background:color-mix(in srgb, var(--accent) 20%, transparent) !important; } #admBody .adm-fix, #benBody .adm-fix { position:sticky; top:-18px; z-index:20; background:var(--pop); margin-top:-18px; padding:18px 0 6px; box-shadow:0 6px 8px -6px rgba(0,0,0,.5); } #admModal .modal-hd { padding-top:13px !important; padding-bottom:13px !important; min-height:0; } #admModal .modal-hd h3 { font-size:17px; } #admModal .modal-close { width:38px; height:38px; font-size:16px; } #ntfBtn { margin-right:8px; } }
-  /* v304 */
+  /* v305 */
   #navLB { overflow:visible; } @media (max-width:760px) { #navLB { padding:0 6px !important; min-width:36px; justify-content:center; } #navLB .nav-yr { margin:0; width:22px; height:22px; padding:0; border-radius:50%; display:inline-grid; place-items:center; font-size:10px; white-space:nowrap; } }
   #dspModal .cn-ic { background:color-mix(in srgb, var(--accent) 20%, transparent) !important; color:var(--accent) !important; } #dspModal .cn-ic i { color:var(--accent) !important; }
   @media (max-width:700px) { .dsp-tbl tr { display:grid !important; grid-template-columns:1fr auto; grid-template-areas:"s st" "r r" "d d" "h u"; gap:2px 10px; padding:8px 2px; } .dsp-tbl td { padding:2px 8px !important; min-width:0; } .dsp-tbl td:nth-child(1) { grid-area:s; } .dsp-tbl td:nth-child(2) { grid-area:r; } .dsp-tbl td:nth-child(3) { grid-area:d; } .dsp-tbl td:nth-child(4) { grid-area:st; text-align:right; } .dsp-tbl td:nth-child(5) { grid-area:h; } .dsp-tbl td:nth-child(6) { grid-area:u; text-align:right; } .dsp-tbl td:nth-child(4)::before, .dsp-tbl td:nth-child(6)::before { text-align:right; } .dsp-tbl td { font-size:12.5px; } }
@@ -1560,8 +1560,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v304";
-  const APP_BUILD = "2026-12-26k";
+  const APP_VERSION = "v305";
+  const APP_BUILD = "2026-12-27a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1730,8 +1730,8 @@
     e.stopPropagation(); const old = $("setPop"); if (old) { old.remove(); return; }
     const p = document.createElement("div"), r = $("themeBtn").getBoundingClientRect();
     p.id = "setPop"; p.className = "set-pop"; p.style.cssText = `top:${r.bottom + 8}px;right:${Math.max(8, innerWidth - r.right)}px`;
-    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div><div class="set-v">Version ${APP_VERSION}</div>`;
-    document.body.appendChild(p); setPaint();
+    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><select id="pubSel" class="ctl" style="width:auto;max-width:130px"></select></div>` : ""}<div class="set-v">Version ${APP_VERSION}</div>`;
+    document.body.appendChild(p); setPaint(); if (isAdminUser()) pubFill(p);
   };
   document.addEventListener("click", e => {
     const r = e.target.closest && e.target.closest("#setPop [data-set]");
@@ -4106,6 +4106,37 @@ function insWho(t) {
   function lbYr() { const y = $("navLBy"), v = String((typeof LB !== "undefined" && LB.year) || new Date().getFullYear()); if (y) y.innerHTML = `<em class="y4">${v}</em><em class="y2">${v.slice(2)}</em>`; }
   function lbGate() { const b = $("navLB"); if (!b) return; const adm = isAdminUser(); b.hidden = !(LB.on || adm); const d = $("lbDraft"); if (d) d.hidden = LB.on; lbYr(); }
   [1, 2500, 7000].forEach(t => setTimeout(() => { cfg("FEATURE_LOOKING_BACK").then(v => { LB.on = /^(on|true|1|yes)$/i.test(String(v).trim()); lbGate(); }).catch(() => { LASTERR = ""; lbGate(); }); }, t));
+
+  /* ---- v305: public version. Every release is kept as rel-vNNN.html (listed in releases.json). portal_config PUBLIC_VERSION (latest / vNNN) decides what non-admins get; admins always run the newest index.html ---- */
+  const PUB = { v: "", list: [], on: false };
+  const pubIsIndex = () => !/\/rel-v\d+\.html$/i.test(location.pathname);
+  async function pubList() { try { const r = await fetch(baseUrl() + "releases.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); PUB.list = Array.isArray(j) ? j : (j.releases || []); } } catch (_) {} return PUB.list; }
+  async function pubGate(n) {
+    try { cfgP = null; PUB.v = String(await cfg("PUBLIC_VERSION")).trim(); } catch (_) { LASTERR = ""; PUB.v = ""; }
+    const em = String((typeof me !== "undefined" && me.email) || loginHint || ""); if (!em && n < 4) return setTimeout(() => pubGate(n + 1), 3000);
+    if (isAdminUser() || !pubIsIndex() || !/^v\d+$/i.test(PUB.v) || PUB.v.toLowerCase() === APP_VERSION.toLowerCase()) return;
+    const u = baseUrl() + "rel-" + PUB.v.toLowerCase() + ".html";
+    try { const r = await fetch(u, { method: "HEAD", cache: "no-store" }); if (!r.ok) return; } catch (_) { return; }
+    location.replace(u + location.search + location.hash);
+  }
+  setTimeout(() => pubGate(0), 1500);
+  async function pubSave(v) {
+    const base = "/sites/" + TS_HOST + ":" + TS_SITE + ":/lists/" + encodeURIComponent(CFG_LIST) + "/items";
+    const j = await tsG("GET", base + "?$expand=fields($select=Title,Value)&$top=200"), it = (j.value || []).find(x => x.fields && String(x.fields.Title).trim() === "PUBLIC_VERSION");
+    if (it) await tsG("PATCH", base + "/" + it.id + "/fields", { Value: v }); else await tsG("POST", base, { fields: { Title: "PUBLIC_VERSION", Value: v } });
+    cfgP = null; PUB.v = v;
+  }
+  async function pubFill(p) {
+    const row = p.querySelector("#pubRow"); if (!row) return;
+    const list = await pubList(); try { cfgP = null; PUB.v = String(await cfg("PUBLIC_VERSION")).trim(); } catch (_) { LASTERR = ""; PUB.v = ""; }
+    const cur = /^v\d+$/i.test(PUB.v) ? PUB.v.toLowerCase() : "latest";
+    row.querySelector("select").innerHTML = '<option value="latest">Latest (everyone)</option>' + list.map(x => `<option value="${esc(x)}">${esc(x)}${x === APP_VERSION ? " (this build)" : ""}</option>`).join("");
+    row.querySelector("select").value = cur; row.querySelector("small").textContent = cur === "latest" ? "Everyone runs the newest build" : "Users run " + cur + ". You run " + APP_VERSION;
+  }
+  document.addEventListener("change", async e => {
+    const sel = e.target.closest && e.target.closest("#pubSel"); if (!sel) return;
+    sel.disabled = true; try { await pubSave(sel.value); toast("Public version: " + sel.value, true); } catch (err) { toast("Could not save public version"); } sel.disabled = false; pubFill($("setPop"));
+  });
   async function lbLoad(force) { if (LB.busy || (LB.loaded && !force)) return; LB.busy = true; LB.err = ""; try { LB.rows = (await listObjs("LIST_LOOKING_BACK", "looking_back")).map(f => ({ id: f.id, title: f.Title || "", detail: f.Detail || "", date: String(f.EventDate || "").slice(0, 10), icon: f.Icon || "", done: f.Done === true, people: String(f.People || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean), sub: f.SubText || "", media: String(f.Media || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean), more: f.ReadMore || "", url: f.Url || "", lt: f.LinkText || "" })).filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.date)); LB.loaded = true; } catch (e) { LB.err = "load"; errNote("lookback", e); } LB.busy = false; }
   const lbPerson = k => { const q = String(k).toLowerCase(), L = typeof RESOURCES !== "undefined" ? RESOURCES : []; return L.find(r => (r.email && String(r.email).toLowerCase() === q) || String(r.account || "").toLowerCase() === q || String(r.name || "").toLowerCase() === q); };
   const lbIco = v => { v = String(v || "").trim(); if (!v) return ""; const u = /^https:\/\//i.test(v) ? safeUrl(v) : icoSrc(v); return u ? `<img class="lb-ic" alt="" src="${esc(u)}" onerror="this.style.visibility='hidden'">` : ""; };
