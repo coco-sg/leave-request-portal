@@ -1579,7 +1579,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v320";
+  const APP_VERSION = "v321";
   const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3897,7 +3897,7 @@
     if (TS.meSc !== sk && window.matchMedia("(max-width: 1100px)").matches) { const tr = box.querySelector("tr.me"); if (tr) { TS.meSc = sk; box.scrollTop = Math.max(0, tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + tr.offsetHeight / 2); } }
   }
   let tsMenuKey = "";
-  const TS_LEAD_EXTRA = ["vinh.tran@ces-ltd.com"];
+  const TS_LEAD_EXTRA = [];
   const tsMeRes = () => RESOURCES.find(isMeRes) || null;
   const tsIsLead = () => { const m = tsMeRes(); return !!m && (/micro.?team.?lead/i.test(m.title || "") || TS_LEAD_EXTRA.includes(String(m.email || "").toLowerCase())); };
   const tsLeadOf = r => { const m = tsMeRes(); return !!(r && m && tsIsLead() && String(r[RES_GROUP_FIELD] || "").trim() && String(r[RES_GROUP_FIELD]).trim() === String(m[RES_GROUP_FIELD] || "").trim()); };
