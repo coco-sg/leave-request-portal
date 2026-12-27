@@ -1579,7 +1579,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.11";
+  const APP_VERSION = "v1.12";
   const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3669,7 +3669,7 @@
     const m = TS.month, a = new Date(m.getFullYear(), m.getMonth(), 0), b = new Date(m.getFullYear(), m.getMonth() + 1, 1), out = new Map();
     if (TS_DEMO) { TS.demo.forEach((v, k) => { const d = k.split("|")[1]; if (d >= ymd(a) && d <= ymd(b)) out.set(k, Object.assign({}, v)); }); return out; }
     await tsIds();
-    let url = "/sites/" + TS.sid + "/lists/" + TS.lid + "/items?$expand=fields($select=Title,Status,Note,Key,Date)&$filter=" + encodeURIComponent("fields/Date ge '" + ymd(a) + "T00:00:00Z' and fields/Date le '" + ymd(b) + "T00:00:00Z'") + "&$top=999";
+    let url = "/sites/" + TS.sid + "/lists/" + TS.lid + "/items?$expand=fields($select=Title,Status,Note,Key,Date)&$filter=" + encodeURIComponent("fields/Date ge '" + ymd(a) + "T00:00:00Z' and fields/Date le '" + ymd(b) + "T23:59:59Z'") + "&$top=999";
     for (let n = 0; url && n < 10; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => { const [k, v] = tsFromItem(it); out.set(k, v); }); url = j["@odata.nextLink"] || ""; }
     return out;
   }
@@ -3689,7 +3689,7 @@
     if (TS_DEMO) { await new Promise(r => setTimeout(r, 350)); const v = { id: (cur && cur.id) || "d" + Date.now() + Math.random(), status: want.status, note: want.note || "" }; TS.demo.set(key, v); TS.cells.set(key, Object.assign({}, v)); return; }
     await tsIds();
     if (cur) { await tsG("PATCH", "/sites/" + TS.sid + "/lists/" + TS.lid + "/items/" + cur.id + "/fields", { Status: want.status, Note: want.note || "" }); TS.cells.set(key, { id: cur.id, status: want.status, note: want.note || "" }); return; }
-    const fields = { Title: email, Date: d + "T00:00:00Z", Status: want.status, Key: key }; if (want.note) fields.Note = want.note;
+    const fields = { Title: email, Date: d + "T12:00:00Z", Status: want.status, Key: key }; if (want.note) fields.Note = want.note;
     try { const it = await tsG("POST", "/sites/" + TS.sid + "/lists/" + TS.lid + "/items", { fields }); TS.cells.set(key, { id: it.id, status: want.status, note: want.note || "" }); }
     catch (e) { if (e.status === 409 || /unique|already/i.test(e.message || "")) { const m = await tsFetchMonth(); const ex = m.get(key); if (ex) { TS.cells.set(key, ex); await tsPersist(key, ex, want); return; } } throw e; }
   }
@@ -3831,7 +3831,7 @@
   async function tsExportRun(fromK, toK) {
     const [fy, fm] = fromK.split("-").map(Number), [ty, tm] = toK.split("-").map(Number), a = new Date(fy, fm - 1, 1), b = new Date(ty, tm, 0), cells = new Map();
     if (TS_DEMO) TS.demo.forEach((v, k) => { const d = k.split("|")[1]; if (d >= ymd(a) && d <= ymd(b)) cells.set(k, v); });
-    else { await tsIds(); let url = "/sites/" + TS.sid + "/lists/" + TS.lid + "/items?$expand=fields($select=Title,Status,Note,Key,Date)&$filter=" + encodeURIComponent("fields/Date ge '" + ymd(a) + "T00:00:00Z' and fields/Date le '" + ymd(b) + "T00:00:00Z'") + "&$top=999";
+    else { await tsIds(); let url = "/sites/" + TS.sid + "/lists/" + TS.lid + "/items?$expand=fields($select=Title,Status,Note,Key,Date)&$filter=" + encodeURIComponent("fields/Date ge '" + ymd(a) + "T00:00:00Z' and fields/Date le '" + ymd(b) + "T23:59:59Z'") + "&$top=999";
       for (let n = 0; url && n < 60; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => { const [k, v] = tsFromItem(it); cells.set(k, v); }); url = j["@odata.nextLink"] || ""; } }
     const tlv = {};
     try { const arr = await tsTeamLeaves(a, b), by = {};
