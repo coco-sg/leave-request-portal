@@ -1579,7 +1579,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.16";
+  const APP_VERSION = "v1.17";
   const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -4160,12 +4160,12 @@ function insWho(t) {
 
   /* ---- v305: public version. Every release is kept as rel-vNNN.html (listed in releases.json). portal_config PUBLIC_VERSION (latest / vNNN) decides what non-admins get; admins always run the newest index.html ---- */
   const PUB = { v: "", list: [], on: false };
-  const pubIsIndex = () => !/\/rel-v\d+\.html$/i.test(location.pathname);
+  const pubIsIndex = () => !/\/rel-v\d+(?:\.\d+)*\.html$/i.test(location.pathname);
   async function pubList() { try { const r = await fetch(baseUrl() + "releases.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); PUB.list = Array.isArray(j) ? j : (j.releases || []); } } catch (_) {} return PUB.list; }
   async function pubGate(n) {
     try { cfgP = null; PUB.v = String(await cfg("PUBLIC_VERSION")).trim(); } catch (_) { LASTERR = ""; PUB.v = ""; }
     const em = String((typeof me !== "undefined" && me.email) || loginHint || ""); if (!em && n < 4) return setTimeout(() => pubGate(n + 1), 3000);
-    if (isAdminUser() || !pubIsIndex() || !/^v\d+$/i.test(PUB.v) || PUB.v.toLowerCase() === APP_VERSION.toLowerCase()) return;
+    if (isAdminUser() || !pubIsIndex() || !/^v\d+(?:\.\d+)*$/i.test(PUB.v) || PUB.v.toLowerCase() === APP_VERSION.toLowerCase()) return;
     const u = baseUrl() + "rel-" + PUB.v.toLowerCase() + ".html";
     try { const r = await fetch(u, { method: "HEAD", cache: "no-store" }); if (!r.ok) return; } catch (_) { return; }
     location.replace(u + location.search + location.hash);
@@ -4180,7 +4180,7 @@ function insWho(t) {
   async function pubFill(p) {
     const row = p && p.querySelector("#pubRow"); if (!row) return;
     const list = await pubList(); try { cfgP = null; PUB.v = String(await cfg("PUBLIC_VERSION")).trim(); } catch (_) { LASTERR = ""; PUB.v = ""; }
-    const cur = /^v\d+$/i.test(PUB.v) ? PUB.v.toLowerCase() : "latest";
+    const cur = /^v\d+(?:\.\d+)*$/i.test(PUB.v) ? PUB.v.toLowerCase() : "latest";
     if (!row.isConnected || !row.querySelector("small")) return;
     const its = [{ v: "latest", n: "Latest (everyone)", i: "bi-rocket-takeoff-fill" }].concat(list.map(x => ({ v: x, n: x + (x === APP_VERSION ? " (this build)" : ""), i: "bi-tag-fill" })));
     makeDD("pubSel", its, cur); row.querySelector("small").textContent = cur === "latest" ? "Everyone runs the newest build" : "Users run " + cur + ". You run " + APP_VERSION;
