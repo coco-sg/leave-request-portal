@@ -1565,7 +1565,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v313";
+  const APP_VERSION = "v314";
   const APP_BUILD = "2026-12-27a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -4133,12 +4133,13 @@ function insWho(t) {
     cfgP = null; PUB.v = v;
   }
   async function pubFill(p) {
-    const row = p.querySelector("#pubRow"); if (!row) return;
+    const row = p && p.querySelector("#pubRow"); if (!row) return;
     const list = await pubList(); try { cfgP = null; PUB.v = String(await cfg("PUBLIC_VERSION")).trim(); } catch (_) { LASTERR = ""; PUB.v = ""; }
     const cur = /^v\d+$/i.test(PUB.v) ? PUB.v.toLowerCase() : "latest";
+    if (!row.isConnected || !row.querySelector("small")) return;
     const its = [{ v: "latest", n: "Latest (everyone)", i: "bi-rocket-takeoff-fill" }].concat(list.map(x => ({ v: x, n: x + (x === APP_VERSION ? " (this build)" : ""), i: "bi-tag-fill" })));
     makeDD("pubSel", its, cur); row.querySelector("small").textContent = cur === "latest" ? "Everyone runs the newest build" : "Users run " + cur + ". You run " + APP_VERSION;
-    const dd = row.querySelector("#pubSel"); dd.onchange = async () => { const v = dd.value; dd.style.pointerEvents = "none"; try { await pubSave(v); toast("Public version: " + v, true); } catch (err) { toast("Could not save public version"); } dd.style.pointerEvents = ""; pubFill($("setPop")); };
+    const dd = row.querySelector("#pubSel"); dd.onchange = async () => { const v = dd.value; dd.style.pointerEvents = "none"; try { await pubSave(v); toast("Public version: " + v, true); } catch (err) { toast("Could not save public version"); } dd.style.pointerEvents = ""; const sp = $("setPop"); if (sp) pubFill(sp); };
   }
   async function lbLoad(force) { if (LB.busy || (LB.loaded && !force)) return; LB.busy = true; LB.err = ""; try { LB.rows = (await listObjs("LIST_LOOKING_BACK", "looking_back")).map(f => ({ id: f.id, title: f.Title || "", detail: f.Detail || "", date: String(f.EventDate || "").slice(0, 10), icon: f.Icon || "", done: f.Done === true, people: String(f.People || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean), sub: f.SubText || "", media: String(f.Media || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean), more: f.ReadMore || "", url: f.Url || "", lt: f.LinkText || "" })).filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.date)); LB.loaded = true; } catch (e) { LB.err = "load"; errNote("lookback", e); } LB.busy = false; }
   const lbPerson = k => { const q = String(k).toLowerCase(), L = typeof RESOURCES !== "undefined" ? RESOURCES : []; return L.find(r => (r.email && String(r.email).toLowerCase() === q) || String(r.account || "").toLowerCase() === q || String(r.name || "").toLowerCase() === q); };
