@@ -1464,6 +1464,15 @@
     <div class="cn-act"><button type="button" class="btn" id="cnKeep">Keep it</button><button type="button" class="btn danger" id="cnYes"><i class="bi bi-x-circle"></i>Yes, cancel request</button></div>
   </div>
 </div>
+<div class="modal-backdrop" id="tsCfModal" role="alertdialog" aria-modal="true" aria-labelledby="tsCfTitle">
+  <div class="modal-box cn-box">
+    <div class="cn-ic"><i class="bi bi-exclamation-triangle-fill"></i></div>
+    <h3 id="tsCfTitle">Edit someone else's timesheet?</h3>
+    <div class="cn-sum" id="tsCfSum"></div>
+    <p class="cn-note">This row belongs to another associate. Only continue if you mean to change it.</p>
+    <div class="cn-act"><button type="button" class="btn" id="tsCfNo">Cancel</button><button type="button" class="btn danger" id="tsCfYes"><i class="bi bi-pencil-fill"></i>Yes, edit</button></div>
+  </div>
+</div>
 <div class="modal-backdrop" id="dspModal" role="dialog" aria-modal="true" aria-labelledby="dspTitle">
   <div class="modal-box cn-box dsp-box">
     <div class="cn-ic"><i class="bi bi-flag-fill"></i></div>
@@ -1570,7 +1579,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v318";
+  const APP_VERSION = "v319";
   const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3888,7 +3897,18 @@
     if (TS.meSc !== sk && window.matchMedia("(max-width: 1100px)").matches) { const tr = box.querySelector("tr.me"); if (tr) { TS.meSc = sk; box.scrollTop = Math.max(0, tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + tr.offsetHeight / 2); } }
   }
   let tsMenuKey = "";
-  function tsOpenMenu(td) {
+  function tsGuard(key, fn) {
+    const [email, d] = String(key).split("|"), r = RESOURCES.find(x => String(x.email || x.key || "").toLowerCase() === email);
+    if (r && isMeRes(r)) { fn(); return; }
+    if (!isAdminUser()) { toast("You can only edit your own row"); return; }
+    const nm = (r && (r.account || r.name)) || email, dt = new Date(d + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    $("tsCfSum").innerHTML = `<b>${esc(nm)}</b> · ${esc(dt)}`;
+    const md = $("tsCfModal"), close = () => { md.classList.remove("show"); };
+    $("tsCfNo").onclick = close; $("tsCfYes").onclick = () => { close(); fn(); }; md.onclick = e => { if (e.target === md) close(); };
+    md.classList.add("show");
+  }
+  function tsOpenMenu(td) { tsGuard(td.dataset.k, () => tsOpenMenu0(td)); }
+  function tsOpenMenu0(td) {
     const key = td.dataset.k, v = tsShown(key), menu = $("tsMenu"), [email, d] = key.split("|"), r = RESOURCES.find(x => String(x.email || x.key || "").toLowerCase() === email);
     const dw = new Date(d + "T00:00:00").getDay(), canLeave = !!(r && isMeRes(r)) && dw !== 0 && dw !== 6 && !tsHolMap().has(d);
     tsMenuKey = key;
@@ -3917,7 +3937,7 @@
       const td = e.target.closest("td.c"); if (!td) return;
       if (lpFired) { lpFired = false; return; }
       if (td.dataset.lv) { toast("This day comes from an approved leave request"); return; }
-      const k = td.dataset.k, v = tsShown(k); tsCloseMenu(); tsSet(k, v ? null : { status: "Office", note: "" });
+      const k = td.dataset.k; tsCloseMenu(); tsGuard(k, () => { const v = tsShown(k); tsSet(k, v ? null : { status: "Office", note: "" }); });
     });
     wrap.addEventListener("contextmenu", e => { const td = e.target.closest("td.c"); if (!td) return; e.preventDefault(); if (!td.dataset.lv) tsOpenMenu(td); });
     wrap.addEventListener("touchstart", e => { const td = e.target.closest("td.c"); if (!td) return; lpFired = false; clearTimeout(lp); lp = setTimeout(() => { lpFired = true; if (!td.dataset.lv) tsOpenMenu(td); }, 450); }, { passive: true });
