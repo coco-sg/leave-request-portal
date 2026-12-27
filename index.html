@@ -1054,7 +1054,7 @@
 
   .ins-tiles { margin-top:10px; } .ins-tiles .pk-ci { color:var(--accent); font-size:20px; }
   .ms-guides { display:flex; flex-direction:column; gap:10px; margin-top:16px; } .ms-g { background:var(--input); border-radius:14px; padding:10px 14px; } .ms-gh { display:flex; align-items:center; gap:8px; font-size:13.5px; } .ms-gh img { width:22px; height:22px; object-fit:contain; } .ms-gh i { color:var(--accent); } .ms-gb { margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.5; }
-  .set-pop { position:fixed; z-index:6000; width:330px; max-width:94vw; background:var(--pop); border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.4); padding:12px 14px; display:flex; flex-direction:column; gap:4px; } .set-pop h6 { margin:0 0 4px; font-size:13px; font-weight:800; } .set-r { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; font-size:13px; font-weight:700; } .set-r small { display:block; color:var(--muted); font-weight:600; font-size:11px; } .set-r > i { color:var(--accent); font-size:16px; } .set-r > span { flex:1; min-width:0; } .set-r > span.set-sw { flex:none; width:36px; height:20px; } .set-r > span.set-sw::after { width:14px; height:14px; } .set-r.on > span.set-sw::after { transform:translateX(16px); } .set-sw { position:relative; width:38px; height:22px; border-radius:999px; background:var(--input); flex:none; transition:background .15s; } .set-sw::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.4); } .set-r.on .set-sw { background:var(--accent); } .set-r.on .set-sw::after { transform:translateX(16px); } .set-v { margin-top:6px; padding-top:8px; font-size:11px; color:var(--muted); font-weight:700; text-align:center; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+  .set-pop { position:fixed; z-index:6000; width:420px; max-width:94vw; background:var(--pop); border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.4); padding:12px 14px; display:flex; flex-direction:column; gap:4px; } .set-pop h6 { margin:0 0 4px; font-size:13px; font-weight:800; } .set-r { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; font-size:13px; font-weight:700; } .set-r small { display:block; color:var(--muted); font-weight:600; font-size:11px; } .set-r > i { color:var(--accent); font-size:16px; } .set-r > span { flex:1; min-width:0; } .set-r > span.set-sw { flex:none; width:36px; height:20px; } .set-r > span.set-sw::after { width:14px; height:14px; } .set-r.on > span.set-sw::after { transform:translateX(16px); } .set-sw { position:relative; width:38px; height:22px; border-radius:999px; background:var(--input); flex:none; transition:background .15s; } .set-sw::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.4); } .set-r.on .set-sw { background:var(--accent); } .set-r.on .set-sw::after { transform:translateX(16px); } .set-v { margin-top:6px; padding-top:8px; font-size:11px; color:var(--muted); font-weight:700; text-align:center; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
   @media (max-width: 900px) {
     #admBody .adm-t.ed-on, #admBody .adm-t.ed-on tbody, #admBody .adm-t.ed-on tr, #admBody .adm-t.ed-on td, #benBody .adm-t.ed-on, #benBody .adm-t.ed-on tbody, #benBody .adm-t.ed-on tr, #benBody .adm-t.ed-on td { display:block; width:100%; box-sizing:border-box; } #admBody .adm-t.ed-on thead, #benBody .adm-t.ed-on thead { display:none; }
     #admBody .adm-t.ed-on tr, #benBody .adm-t.ed-on tr { background:var(--input); border-radius:14px; margin-bottom:10px; padding:8px 12px; } #admBody .adm-t.ed-on td, #benBody .adm-t.ed-on td { border:0; max-width:none; padding:4px 0; white-space:normal; } #admBody .adm-t.ed-on td::before, #benBody .adm-t.ed-on td::before { content:attr(data-label); display:block; font-size:11px; color:var(--muted); font-weight:700; margin-bottom:2px; }
@@ -1579,7 +1579,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.13";
+  const APP_VERSION = "v1.14";
   const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3918,7 +3918,7 @@
     tsMenuKey = key;
     menu.innerHTML = `<div class="h">${esc((r && (r.account || r.name)) || email)} · ${esc(new Date(d + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}</div>` +
       `<button type="button" class="o ${v && v.status === "Office" ? "on" : ""}" data-st="Office"><i class="ts-dot st-Office"><i class="bi bi-check-lg" style="font-size:9px"></i></i>Office</button>` +
-      (isAdminUser() ? `<button type="button" class="o ${v && v.status === "WFH" ? "on" : ""}" data-st="WFH"><i class="ts-dot st-WFH">WFH</i>Work from home</button>` : "") +
+      (dw !== 0 && dw !== 6 && !tsHolMap().has(d) ? `<button type="button" class="o" data-act="wfh"><i class="ts-dot st-WFH">WFH</i>Work from home (no approval)</button>` : "") +
       (canLeave ? `<button type="button" class="o" data-act="leave"><i class="bi bi-calendar-plus" style="color:var(--accent);font-size:15px"></i>Request leave...</button>` : "") +
       `<input id="tsNote" type="text" maxlength="120" placeholder="Note (optional)" value="${esc((v && v.note) || "")}"><button type="button" class="o" data-st="" style="margin-top:4px"><i class="bi bi-x-circle" style="color:var(--muted)"></i>Clear</button>`;
     menu.hidden = false; const rc = td.getBoundingClientRect(), w = 236, h = menu.offsetHeight;
@@ -3926,6 +3926,18 @@
   }
   const tsCloseMenu = () => { $("tsMenu").hidden = true; tsMenuKey = ""; };
   function tsNoteCommit() { if (!tsMenuKey) return; const v = tsShown(tsMenuKey), note = ($("tsNote") || {}).value || ""; if (!v && !note.trim()) return; if (v && (v.note || "") === note.trim()) return; tsSet(tsMenuKey, { status: v ? v.status : "Office", note: note.trim() }); }
+  /* WFH: written straight into pto_requests as Approved (no approval flow, does not count to the PTO balance) */
+  async function tsCreateWfh(key) {
+    const [email, d] = key.split("|"), r = RESOURCES.find(x => String(x.email || x.key || "").toLowerCase() === email);
+    tsChip("", "Saving WFH...");
+    try {
+      await ptoIds(); const m = await ptoMap("req"), x = parseDate(d), now = new Date().toISOString().slice(0, 19) + "Z";
+      const vals = { Title: email, EmployeeName: (r && (r.name || r.account)) || email, LeaveType: await ptoChoice("WFH"), StartDate: d + "T12:00:00Z", EndDate: d + "T12:00:00Z", CalDays: 1, WorkDays: 1, FirstHalfDays: x.getMonth() <= 5 ? 1 : 0, Reason: "WFH set on Timesheet by " + ((me && me.email) || ""), Status: "Approved", Year: x.getFullYear(), CountsToBalance: false, Source: "Manual", Approver: (me && me.email) || "", DecidedOn: now }, fields = {};
+      Object.keys(vals).forEach(k => { if (m[k]) fields[m[k]] = vals[k]; else if (k === "Title") fields.Title = vals[k]; });
+      await tsG("POST", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items", { fields });
+      await tsLoadTeam(); tsChip("ok", "WFH saved");
+    } catch (e) { errNote("3025", e); console.warn("wfh save", e); tsChip("err", "WFH save failed"); }
+  }
   function tsRequestLeave(d) {
     const btn = document.querySelector('.nav-btn[data-nav="leave"]'); if (btn) btn.click();
     try { createPick.set(d, d); } catch (_) {}
@@ -3949,6 +3961,7 @@
     ["touchend", "touchmove", "touchcancel"].forEach(t => wrap.addEventListener(t, () => clearTimeout(lp), { passive: true }));
     wrap.addEventListener("scroll", () => clearTimeout(lp), { passive: true });
     $("tsMenu").addEventListener("click", e => { const b = e.target.closest("button.o"); if (!b || !tsMenuKey) return;
+      if (b.dataset.act === "wfh") { const k = tsMenuKey; tsCloseMenu(); tsCreateWfh(k); return; }
       if (b.dataset.act === "leave") { const d = tsMenuKey.split("|")[1]; tsCloseMenu(); tsRequestLeave(d); return; }
       const st = b.dataset.st, note = ($("tsNote").value || "").trim(), k = tsMenuKey; tsCloseMenu(); tsSet(k, st ? { status: st, note } : null); });
     $("tsMenu").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "tsNote") { tsNoteCommit(); tsCloseMenu(); } });
