@@ -1235,7 +1235,7 @@
   #view-timesheet .ts-wrap { height:calc(100dvh - var(--hdr-h, 60px) - 150px); max-height:none !important; min-height:260px; }
   @media (max-width: 760px) { #view-timesheet .ts-wrap { height:calc(100dvh - var(--hdr-h, 60px) - 235px); } }
 
-  @media (min-width:901px) { #admBody .adm-t:not(.ed-on), #benBody .adm-t:not(.ed-on) { table-layout:auto; width:100%; min-width:0; font-size:12px; } #admBody .adm-t:not(.ed-on) th, #admBody .adm-t:not(.ed-on) td, #benBody .adm-t:not(.ed-on) th, #benBody .adm-t:not(.ed-on) td { white-space:nowrap; width:1%; min-width:0; max-width:none; overflow:visible; text-overflow:clip; padding:4px 10px; vertical-align:middle; } #admBody .adm-t:not(.ed-on) th:first-child, #admBody .adm-t:not(.ed-on) td:first-child, #benBody .adm-t:not(.ed-on) th:first-child, #benBody .adm-t:not(.ed-on) td:first-child { width:auto; min-width:260px; } #admBody .adm-t:not(.ed-on) td:first-child > b { vertical-align:middle; } #admBody .adm-t:not(.ed-on) .adm-a, #benBody .adm-t:not(.ed-on) .adm-a { width:1%; } #admBody .adm-wrap, #benBody .adm-wrap { overflow-x:auto; } #admBody .adm-t:not(.ed-on) .adm-a .btn.ico { height:24px; } #admBody .adm-t:not(.ed-on) td .adm-ico, #admBody .adm-t:not(.ed-on) td .ben-ic { width:20px; height:20px; } }
+  @media (min-width:901px) { #admBody .adm-t:not(.ed-on), #benBody .adm-t:not(.ed-on) { table-layout:auto; width:100%; min-width:0; font-size:12px; } #admBody .adm-t:not(.ed-on) th, #admBody .adm-t:not(.ed-on) td, #benBody .adm-t:not(.ed-on) th, #benBody .adm-t:not(.ed-on) td { white-space:nowrap; width:1%; min-width:0; max-width:none; overflow:visible; text-overflow:clip; padding:4px 10px; vertical-align:middle; } #admBody .adm-t:not(.ed-on) th:first-child, #admBody .adm-t:not(.ed-on) td:first-child, #benBody .adm-t:not(.ed-on) th:first-child, #benBody .adm-t:not(.ed-on) td:first-child { width:auto; min-width:260px; } #admBody .adm-t:not(.ed-on) td:first-child > b { vertical-align:middle; } #admBody .adm-t:not(.ed-on) .adm-a, #benBody .adm-t:not(.ed-on) .adm-a { width:1%; } #admBody .adm-wrap, #benBody .adm-wrap { overflow-x:auto; } #admBody .adm-t:not(.ed-on) th, #benBody .adm-t:not(.ed-on) th { position:static; top:auto; } #admBody .adm-t:not(.ed-on) .adm-a .btn.ico { height:24px; } #admBody .adm-t:not(.ed-on) td .adm-ico, #admBody .adm-t:not(.ed-on) td .ben-ic { width:20px; height:20px; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1570,7 +1570,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v317";
+  const APP_VERSION = "v318";
   const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
