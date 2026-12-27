@@ -1579,7 +1579,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.12";
+  const APP_VERSION = "v1.13";
   const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -3918,6 +3918,7 @@
     tsMenuKey = key;
     menu.innerHTML = `<div class="h">${esc((r && (r.account || r.name)) || email)} · ${esc(new Date(d + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}</div>` +
       `<button type="button" class="o ${v && v.status === "Office" ? "on" : ""}" data-st="Office"><i class="ts-dot st-Office"><i class="bi bi-check-lg" style="font-size:9px"></i></i>Office</button>` +
+      (isAdminUser() ? `<button type="button" class="o ${v && v.status === "WFH" ? "on" : ""}" data-st="WFH"><i class="ts-dot st-WFH">WFH</i>Work from home</button>` : "") +
       (canLeave ? `<button type="button" class="o" data-act="leave"><i class="bi bi-calendar-plus" style="color:var(--accent);font-size:15px"></i>Request leave...</button>` : "") +
       `<input id="tsNote" type="text" maxlength="120" placeholder="Note (optional)" value="${esc((v && v.note) || "")}"><button type="button" class="o" data-st="" style="margin-top:4px"><i class="bi bi-x-circle" style="color:var(--muted)"></i>Clear</button>`;
     menu.hidden = false; const rc = td.getBoundingClientRect(), w = 236, h = menu.offsetHeight;
