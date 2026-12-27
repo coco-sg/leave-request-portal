@@ -802,6 +802,9 @@
   .ts-tbl td.c .m { width:22px; height:22px !important; min-width:0; padding:0; box-sizing:border-box; white-space:nowrap; font-size:8px; border-radius:7px; } .ts-tbl td.c, .ts-tbl thead th { min-width:36px; }
   .ts-tbl .nm { width:150px; min-width:150px !important; max-width:150px !important; box-sizing:border-box; } .ts-tbl .rl { position:sticky; left:150px; z-index:2; background: var(--pop); text-align:left; width:96px; min-width:96px; max-width:96px; padding:0 6px; font-size:11px; font-weight:700; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow: 1px 0 0 var(--border); box-sizing:border-box; } .ts-tbl thead .rl { z-index:4; } .ts-tbl tfoot .rl { z-index:4; bottom:0; }
   .ts-tbl tbody tr:hover .rl { background: color-mix(in srgb, var(--accent) 7%, var(--pop)); }
+  /* mobile webview (Teams) sometimes fails to repaint sticky name/role cells -> blank names; give them their own compositing layer */
+  .ts-tbl .nm, .ts-tbl .rl, .ts-tbl tr.gh th { transform:translateZ(0); -webkit-transform:translateZ(0); backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .ts-tbl td.c { transform:translateZ(0); }
   .ts-tbl tr.gh th { position:sticky; left:0; z-index:2; text-align:left; background: color-mix(in srgb, var(--accent) 10%, var(--pop)); font-size:12px; font-weight:800; padding:0 10px; height:26px; white-space:nowrap; border-bottom:1px solid var(--border); } .ts-tbl tr.gh th small { color: var(--muted); font-weight:700; margin-left:6px; } .ts-tbl tr.gh td { background: color-mix(in srgb, var(--accent) 10%, var(--pop)); border-bottom:1px solid var(--border); padding:0; }
   @media (max-width: 1100px) { .ts-ctl { width:100%; flex-wrap:nowrap; } .ts-btn, .ts-btn.ico { height:36px; flex:none; } .ts-q { flex:1 1 120px; width:auto; min-width:100px; } .ts-nav { flex:none; } }
   @media (max-width: 760px) { .ts-tbl .nm { width:104px; min-width:104px !important; max-width:104px !important; } .ts-tbl .rl { left:104px; width:72px; min-width:72px; max-width:72px; padding:0 4px; font-size:10.5px; } .ts-tbl tr.gh th { padding:0 6px; } }
@@ -1567,8 +1570,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v316";
-  const APP_BUILD = "2026-12-27a";
+  const APP_VERSION = "v317";
+  const APP_BUILD = "2026-12-27b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
