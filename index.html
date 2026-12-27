@@ -772,7 +772,7 @@
   .ts-tbl tr.me th, .ts-tbl tr.me td, .ts-tbl tr.me .rl { background-color: color-mix(in srgb, var(--accent) 14%, var(--pop)); } .ts-tbl tr.me td.c.wk { background-color: color-mix(in srgb, var(--accent) 9%, var(--pop)); } .ts-tbl tr.me td.today { background-color: color-mix(in srgb, var(--accent) 24%, var(--pop)); }
   .ts-nmi { display:flex; align-items:center; gap:8px; height:34px; } .ts-nmi span.t { overflow:hidden; text-overflow:ellipsis; }
   .ts-tbl td.c { height:34px; min-width:32px; cursor:pointer; border-bottom:1px solid color-mix(in srgb, var(--border) 50%, transparent); position:relative; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
-  .ts-tbl td.c .m { display:grid; place-items:center; width:24px; height:24px; aspect-ratio:1/1; margin:auto; border-radius:8px; font-size:9.5px; font-weight:800; color:#fff; }
+  .ts-tbl td.c .m { display:grid; place-items:center; width:24px; height:24px; margin:auto; border-radius:8px; font-size:9.5px; font-weight:800; color:#fff; }
   .ts-tbl td.c:hover .m:empty { background: color-mix(in srgb, var(--text) 12%, transparent); }
   .ts-tbl td.c.has-note::after { content:""; position:absolute; top:3px; right:4px; border:3px solid transparent; border-top-color: var(--text); border-right-color: var(--text); opacity:.7; }
   .ts-tbl td.c.pend { opacity:.6; }
@@ -798,8 +798,8 @@
   .sm-bars { display:flex; gap:20px; align-items:flex-start; margin-top:14px; flex-wrap:wrap; } .sm-leg { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; min-width:128px; } .sm-leg span { display:flex; align-items:center; gap:7px; } .sm-leg i { width:12px; height:12px; border-radius:3px; display:inline-block; }
   .sm-bar { flex:1 1 300px; min-width:220px; display:flex; flex-direction:column; gap:7px; } .sm-bar .r { display:flex; align-items:center; gap:8px; height:28px; } .sm-bar .r .fill { min-width:0; } .sm-bar .r > b { width:14px; text-align:center; font-size:12px; color: var(--muted); } .sm-bar .segs { min-width:0; display:flex; align-items:stretch; height:24px; max-height:24px; border-radius:6px; overflow:hidden; background: color-mix(in srgb, var(--muted) 8%, transparent); } .sm-bar .segs span { display:grid; place-items:center; font-size:11px; font-weight:800; min-width:0; overflow:hidden; } .sm-bar .r > em { font-style:normal; font-weight:800; font-size:12px; min-width:30px; }
   .ts-lgrow { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; } .ts-lgrow .ts-legend { margin-bottom:0; } .ts-lgrow .ts-chip { text-align:right; white-space:nowrap; min-width:0; }
-  .ts-dot { width:16px !important; min-width:16px; height:16px !important; padding:0; box-sizing:border-box; border-radius:5px; font-size:9px !important; line-height:1; white-space:nowrap; }
-  .ts-tbl td.c .m { width:22px; height:22px !important; min-width:0; padding:0; box-sizing:border-box; white-space:nowrap; font-size:8px; border-radius:7px; } .ts-tbl td.c, .ts-tbl thead th { min-width:36px; }
+  .ts-dot { width:auto !important; min-width:16px; height:16px !important; padding:0 4px; box-sizing:border-box; border-radius:5px; font-size:9px !important; line-height:1; white-space:nowrap; }
+  .ts-tbl td.c .m { width:26px; height:20px !important; min-width:0; padding:0; box-sizing:border-box; white-space:nowrap; font-size:9px; border-radius:7px; } .ts-tbl td.c, .ts-tbl thead th { min-width:36px; }
   .ts-tbl .nm { width:150px; min-width:150px !important; max-width:150px !important; box-sizing:border-box; } .ts-tbl .rl { position:sticky; left:150px; z-index:2; background: var(--pop); text-align:left; width:96px; min-width:96px; max-width:96px; padding:0 6px; font-size:11px; font-weight:700; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow: 1px 0 0 var(--border); box-sizing:border-box; } .ts-tbl thead .rl { z-index:4; } .ts-tbl tfoot .rl { z-index:4; bottom:0; }
   .ts-tbl tbody tr:hover .rl { background: color-mix(in srgb, var(--accent) 7%, var(--pop)); }
   .ts-tbl tr.gh th { position:sticky; left:0; z-index:2; text-align:left; background: color-mix(in srgb, var(--accent) 10%, var(--pop)); font-size:12px; font-weight:800; padding:0 10px; height:26px; white-space:nowrap; border-bottom:1px solid var(--border); } .ts-tbl tr.gh th small { color: var(--muted); font-weight:700; margin-left:6px; } .ts-tbl tr.gh td { background: color-mix(in srgb, var(--accent) 10%, var(--pop)); border-bottom:1px solid var(--border); padding:0; }
@@ -1226,6 +1226,9 @@
   .durnote.warn { color:#b45309; } .durnote .ovw { font-weight:700; color:#d97706; } .durnote .ovw i { margin-right:3px; }
   #secReq .tablewrap { max-height:min(64vh, 680px); overflow:auto; } #secReq .tablewrap thead th { position:sticky; top:0; z-index:6; background: var(--pop); }
   .msg-body .cn-by { font-size:11.5px; opacity:.65; font-style:italic; }
+  .ts-dot.st-Office, .ts-dot.st-hol { width:16px !important; padding:0 !important; } .ts-legend .ts-dot { width:auto; min-width:16px; padding:0 4px; }
+  /* v312: taller table area */
+  #view-timesheet .ts-panel { height:calc(100dvh - var(--hdr-h, 60px) - 8px) !important; padding-top:12px; padding-bottom:8px; } #view-timesheet .ts-head { margin-bottom:8px; } #view-timesheet .ts-lgrow { margin-bottom:6px; }
   /* v311: freeze filters + table header - panel fits the viewport, only the table body scrolls */
   #view-timesheet .ts-panel { display:flex; flex-direction:column; height:calc(100dvh - var(--hdr-h, 60px) - 24px); min-height:420px; }
   #view-timesheet .ts-panel > * { flex:none; } #view-timesheet .ts-panel > .ts-wrap { flex:1 1 auto; min-height:0; max-height:none !important; }
@@ -1563,7 +1566,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v311";
+  const APP_VERSION = "v312";
   const APP_BUILD = "2026-12-27a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
