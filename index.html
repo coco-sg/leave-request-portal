@@ -1625,8 +1625,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.41";
-  const APP_BUILD = "2026-12-28k";
+  const APP_VERSION = "v1.42";
+  const APP_BUILD = "2026-12-28l";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -3068,15 +3068,22 @@
     return msalApp;
   }
   const jwtExp = t => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (_) { return Date.now() + 3e5; } };
-  async function getToken() {
-    if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token;
+  /* one sign-in popup at a time: concurrent requests used to open 2 popups that cancelled each other (stuck on Loading on tablets) */
+  let authQ = Promise.resolve(); const inter = fn => { const p = authQ.then(fn, fn); authQ = p.catch(() => {}); return p; };
+  let tokP = null, sitesP = null;
+  function getToken() {
+    if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return Promise.resolve(cached.token);
+    if (!tokP) tokP = getToken0().finally(() => { tokP = null; });
+    return tokP;
+  }
+  async function getToken0() {
     await teamsReady;
     const app = await getMsal();
     let token = null;
     if (inTeams) {
       try { token = (await app.ssoSilent({ scopes:SCOPES, loginHint })).accessToken; } catch (e) { console.warn("ssoSilent fail", e); }
-      if (!token) token = await microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint), width:600, height:535 });
-    } else token = (await app.loginPopup({ scopes:SCOPES })).accessToken;
+      if (!token) token = await inter(async () => { if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token; try { return (await app.ssoSilent({ scopes:SCOPES, loginHint })).accessToken; } catch (_) {} return microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint), width:600, height:535 }); });
+    } else token = await inter(async () => { if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token; const a0 = app.getAllAccounts()[0]; if (a0) { try { return (await app.acquireTokenSilent({ scopes:SCOPES, account: a0 })).accessToken; } catch (_) {} } return (await app.loginPopup({ scopes:SCOPES })).accessToken; });
     cached = { token, exp: jwtExp(token) };
     fetchMe(token);
     return token;
@@ -3746,17 +3753,21 @@
   const p2 = n => String(n).padStart(2, "0"), ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
   const tsKey = (email, d) => String(email).toLowerCase() + "|" + d;
   let sitesTok = { token: null, exp: 0 };
-  async function getSitesToken() {
-    if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return sitesTok.token;
+  function getSitesToken() {
+    if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return Promise.resolve(sitesTok.token);
+    if (!sitesP) sitesP = getSitesToken0().finally(() => { sitesP = null; });
+    return sitesP;
+  }
+  async function getSitesToken0() {
     await teamsReady;
     const app = await getMsal(); let token = null;
     if (inTeams) {
       try { token = (await app.ssoSilent({ scopes: TS_SCOPES, loginHint })).accessToken; } catch (e) { console.warn("ssoSilent(sites) fail", e); }
-      if (!token) token = await microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint) + "&scopes=" + encodeURIComponent(TS_SCOPES.join(",")), width: 600, height: 535 });
+      if (!token) token = await inter(async () => { if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return sitesTok.token; try { return (await app.ssoSilent({ scopes: TS_SCOPES, loginHint })).accessToken; } catch (_) {} return microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint) + "&scopes=" + encodeURIComponent(TS_SCOPES.join(",")), width: 600, height: 535 }); });
     } else {
       const acc = app.getAllAccounts()[0];
       try { if (acc) token = (await app.acquireTokenSilent({ scopes: TS_SCOPES, account: acc })).accessToken; } catch (_) {}
-      if (!token) token = (await app.loginPopup({ scopes: TS_SCOPES })).accessToken;
+      if (!token) token = await inter(async () => { if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return sitesTok.token; const a1 = app.getAllAccounts()[0]; if (a1) { try { return (await app.acquireTokenSilent({ scopes: TS_SCOPES, account: a1 })).accessToken; } catch (_) {} } return (await app.loginPopup({ scopes: TS_SCOPES })).accessToken; });
     }
     sitesTok = { token, exp: jwtExp(token) }; return token;
   }
