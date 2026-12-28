@@ -1617,8 +1617,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.32";
-  const APP_BUILD = "2026-12-28b";
+  const APP_VERSION = "v1.33";
+  const APP_BUILD = "2026-12-28c";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2091,7 +2091,7 @@
       rows.forEach(r => { const td = r.children[ci]; if (!td) return; const o = td.style.cssText, c0 = td.className; td.style.cssText = "white-space:nowrap;width:1px;max-width:none;overflow:visible"; td.classList.remove("aw-c"); m = Math.max(m, td.scrollWidth + 20); td.style.cssText = o; td.className = c0; });
       w = Math.round(Math.min(360, Math.max(64, m)));
     }
-    th.style.width = w + "px"; th.style.minWidth = w + "px"; th.style.maxWidth = w + "px"; th.classList.add("aw-on");
+    t.style.width = "auto"; th.style.width = w + "px"; th.style.minWidth = w + "px"; th.style.maxWidth = w + "px"; th.classList.add("aw-on");
     rows.forEach(r => { const td = r.children[ci]; if (td) { td.style.width = w + "px"; td.style.maxWidth = w + "px"; td.classList.add("aw-c"); if (!td.title && td.textContent.trim().length > 20) td.title = td.textContent.trim(); } });
     const b = th.querySelector(".adm-aw"); if (b) b.classList.add("on");
     return w;
@@ -2394,7 +2394,7 @@
     const mn = d => d.toLocaleDateString("en-US", { month: "short" });
     box.innerHTML = `<div class="upc-l">` + gs.map(g => { const x = g.x, ev = isEventT(x.h.type), rng = g.end > x.d, n = holSpan(x.h);
       const u = imgSrc(x.h.photo);
-      return `<div class="upc-r">${u ? `<img class="ubg" alt="" loading="lazy" decoding="async" src="${esc(u)}" onload="this.classList.add('ld')" onerror="this.remove()">` : ""}<span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${esc(holName(x.h.holiday))}${x.h.location ? `<img class="fl" alt="" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev && n > 1 ? n + " days off" : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span></div>`; }).join("") + ["bd", "an"].map(k => { const L = pers.filter(x => x.h.kind === k).sort((a, b) => a.d - b.d); if (!L.length) return ""; const ic = k === "bd" ? ["bi-cake2-fill", "#ec4899"] : ["bi-award-fill", "#a78bfa"], tag = `<i class="bi ${ic[0]} upc-pi" style="color:${ic[1]}"></i>`;
+      return `<div class="upc-r">${u ? `<img class="ubg" alt="" loading="lazy" decoding="async" src="${esc(u)}" onload="this.classList.add('ld')" onerror="this.remove()">` : ""}<span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${esc(holName(x.h.holiday))}${x.h.location ? `<img class="fl" alt="" data-tip="${esc(x.h.location)}" src="${flagOf(x.h.location)}" onerror="this.remove()">` : ""}<small>${rng ? fmtDM(x.d) + " - " + fmtDM(g.end) : (!ev ? x.d.toLocaleDateString("en-US", { weekday: "long" }) + " \u00b7 " + n + (n === 1 ? " day off" : " days off") : x.d.toLocaleDateString("en-US", { weekday: "long" }))}</small></span></div>`; }).join("") + ["bd", "an"].map(k => { const L = pers.filter(x => x.h.kind === k).sort((a, b) => a.d - b.d); if (!L.length) return ""; const ic = k === "bd" ? ["bi-cake2-fill", "#ec4899"] : ["bi-award-fill", "#a78bfa"], tag = `<i class="bi ${ic[0]} upc-pi" style="color:${ic[1]}"></i>`;
         if (false) return L.map(x => `<div class="upc-r upc-p"><span class="upc-d"><b>${pad(x.d.getDate())}</b>${mn(x.d)}</span><span class="upc-n">${rav(x.h.who, 18)} ${esc(x.h.holiday)} ${tag}<small>${x.d.toLocaleDateString("en-US", { weekday: "long" })}</small></span></div>`).join("");
         UPG.push({ L, k }); const lab = k === "bd" ? L.length + (L.length === 1 ? " birthday" : " birthdays") : L.length + (L.length === 1 ? " work anniversary" : " work anniversaries");
         return `<div class="upc-r upc-p" data-grp="${UPG.length - 1}"><span class="upc-st">${L.slice(0, 3).map(x => rav(x.h.who, 24)).join("")}</span><span class="upc-n">${lab} ${tag}<small>${fmtDM(L[0].d)}${L.length > 1 ? " - " + fmtDM(L[L.length - 1].d) : ""}</small></span></div>`; }).join("") + "</div>";
