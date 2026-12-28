@@ -121,7 +121,7 @@
   .ptitle .ico { width:28px; height:28px; object-fit:contain; flex:none; }
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
-  .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; margin-left:.3em; }
+  .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; margin-left:.4em; } .balrow li b + .xt { margin-left:.5em; }
   .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
   .bal-footer { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1616,7 +1616,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.30";
+  const APP_VERSION = "v1.31";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2814,12 +2814,12 @@
   function balLabels() {
     const b = window.__bal; if (!b || !$("bRolY")) return;
     const Y = new Date().getFullYear(), py = Y - 1, soon = Number(b.expiresSoon) || 0, now = new Date();
-    if (ROLCAP.y !== py) { ROLCAP.y = py; ROLCAP.d = null; cfg("ROLLOVER_CAP_DATE_" + py).then(v => { const d = parseDate(String(v).trim().slice(0, 10)); ROLCAP.d = d && !isNaN(d) ? d : null; balLabels(); }).catch(() => { LASTERR = ""; }); }
-    const def = now.getMonth() < 6 ? new Date(Y, 5, 30) : new Date(Y, 11, 31), by = ROLCAP.d || def;
+    if (ROLCAP.y !== Y) { ROLCAP.y = Y; ROLCAP.d = null; cfg("ROLLOVER_CAP_DATE_" + Y).then(v => { const d = parseDate(String(v).trim().slice(0, 10)); ROLCAP.d = d && !isNaN(d) ? d : null; balLabels(); }).catch(() => { LASTERR = ""; }); }
+    const def = now.getMonth() < 6 ? new Date(Y, 5, 30) : new Date(Y, 11, 31), ext = ROLCAP.d && now.getMonth() >= 6 ? ROLCAP.d : null, by = ext || def;
     $("bSoonBy").textContent = soon > 0 ? "by " + balFmtD(by) : ""; $("bRolY").textContent = "from " + py;
     const li1 = $("bLast").closest("li"), li2 = $("bSoon").closest("li");
     li1.dataset.tip = "Unused PTO days carried over from " + py;
-    li2.dataset.tip = ROLCAP.d ? "Days from the " + py + " rollover expire on " + balFmtD(ROLCAP.d) + " (portal config ROLLOVER_CAP_DATE_" + py + ")" : "Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year. Next date: " + balFmtD(def);
+    li2.dataset.tip = ext ? "Days above the 5-day rollover limit are extended and expire on " + balFmtD(ext) + " instead of " + balFmtD(def) + " (portal config ROLLOVER_CAP_DATE_" + Y + ")" : "Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year. Next date: " + balFmtD(def);
     balFit();
   }
   { let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { try { balFit(); } catch (_) {} }, 150); }); }
