@@ -1054,6 +1054,21 @@
 
   .ins-tiles { margin-top:10px; } .ins-tiles .pk-ci { color:var(--accent); font-size:20px; }
   .ms-guides { display:flex; flex-direction:column; gap:10px; margin-top:16px; } .ms-g { background:var(--input); border-radius:14px; padding:10px 14px; } .ms-gh { display:flex; align-items:center; gap:8px; font-size:13.5px; } .ms-gh img { width:22px; height:22px; object-fit:contain; } .ms-gh i { color:var(--accent); } .ms-gb { margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.5; }
+
+  /* v1.18: first-time welcome + "Getting started" checklist */
+  .gs-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .gs-bd.show { display:flex; }
+  .gs-box { width:min(580px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:22px 22px 18px; animation:cnIn .22s ease both; }
+  .gs-hd { display:flex; align-items:flex-start; gap:12px; } .gs-hd h3 { margin:0; font-size:19px; font-weight:800; line-height:1.25; } .gs-hd p { margin:4px 0 0; font-size:12.5px; color:var(--muted); }
+  .gs-lg { margin-left:auto; display:flex; gap:2px; padding:3px; border-radius:999px; background:var(--input); flex:none; } .gs-lg button { all:unset; cursor:pointer; font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; color:var(--muted); } .gs-lg button.on { background:var(--accent); color:#111; }
+  .gs-new { margin:14px 0 4px; padding:12px 14px; border-radius:14px; background:color-mix(in srgb, #f59e0b 16%, transparent); display:flex; flex-direction:column; gap:8px; } .gs-new div { display:flex; gap:10px; font-size:13px; line-height:1.4; } .gs-new i { color:#f59e0b; font-size:15px; margin-top:1px; flex:none; } .gs-new b { font-weight:800; }
+  .gs-sec { margin:14px 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .gs-it { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:14px; background:var(--input); margin-bottom:6px; cursor:pointer; text-align:left; width:100%; color:var(--text); font:inherit; transition:transform .12s, background .12s; } .gs-it:hover { transform:translateY(-1px); background:var(--glass-strong); }
+  .gs-it .ic { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:16px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); flex:none; } .gs-it .tx { flex:1; min-width:0; } .gs-it b { display:block; font-size:13.5px; font-weight:800; } .gs-it small { display:block; font-size:12px; color:var(--muted); margin-top:1px; }
+  .gs-it .go { color:var(--muted); font-size:14px; flex:none; } .gs-it.done .ic { background:color-mix(in srgb, var(--ok,#16a06a) 22%, transparent); color:var(--ok,#16a06a); } .gs-it.done b { opacity:.65; }
+  .gs-ft { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; } .gs-btn { all:unset; cursor:pointer; padding:9px 16px; border-radius:12px; font-size:13px; font-weight:800; background:var(--input); color:var(--text); } .gs-btn.pri { background:var(--accent); color:#111; }
+  #gsCard { position:relative; } #gsCard .gs-top { display:flex; align-items:center; gap:10px; margin-bottom:8px; } #gsCard .gs-top b { font-size:14px; font-weight:800; } #gsCard .gs-pg { margin-left:auto; font-size:12px; color:var(--muted); font-weight:700; } #gsCard .gs-x { all:unset; cursor:pointer; color:var(--muted); font-size:14px; padding:4px 6px; border-radius:8px; } #gsCard .gs-x:hover { background:var(--input); }
+  #gsCard .gs-bar { height:6px; border-radius:99px; background:var(--track); margin-bottom:10px; overflow:hidden; } #gsCard .gs-bar i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .3s; }
+  #gsCard .gs-warn { font-size:12.5px; line-height:1.4; padding:9px 11px; border-radius:12px; background:color-mix(in srgb, #f59e0b 16%, transparent); margin-bottom:8px; } #gsCard .gs-warn b { font-weight:800; }
   .set-pop { position:fixed; z-index:6000; width:420px; max-width:94vw; background:var(--pop); border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.4); padding:12px 14px; display:flex; flex-direction:column; gap:4px; } .set-pop h6 { margin:0 0 4px; font-size:13px; font-weight:800; } .set-r { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; font-size:13px; font-weight:700; } .set-r small { display:block; color:var(--muted); font-weight:600; font-size:11px; } .set-r > i { color:var(--accent); font-size:16px; } .set-r > span { flex:1; min-width:0; } .set-r > span.set-sw { flex:none; width:36px; height:20px; } .set-r > span.set-sw::after { width:14px; height:14px; } .set-r.on > span.set-sw::after { transform:translateX(16px); } .set-sw { position:relative; width:38px; height:22px; border-radius:999px; background:var(--input); flex:none; transition:background .15s; } .set-sw::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.4); } .set-r.on .set-sw { background:var(--accent); } .set-r.on .set-sw::after { transform:translateX(16px); } .set-v { margin-top:6px; padding-top:8px; font-size:11px; color:var(--muted); font-weight:700; text-align:center; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
   @media (max-width: 900px) {
     #admBody .adm-t.ed-on, #admBody .adm-t.ed-on tbody, #admBody .adm-t.ed-on tr, #admBody .adm-t.ed-on td, #benBody .adm-t.ed-on, #benBody .adm-t.ed-on tbody, #benBody .adm-t.ed-on tr, #benBody .adm-t.ed-on td { display:block; width:100%; box-sizing:border-box; } #admBody .adm-t.ed-on thead, #benBody .adm-t.ed-on thead { display:none; }
@@ -1579,8 +1594,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.17";
-  const APP_BUILD = "2026-12-27b";
+  const APP_VERSION = "v1.18";
+  const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1749,7 +1764,7 @@
     e.stopPropagation(); const old = $("setPop"); if (old) { old.remove(); return; }
     const p = document.createElement("div"), r = $("themeBtn").getBoundingClientRect();
     p.id = "setPop"; p.className = "set-pop"; p.style.cssText = `top:${r.bottom + 8}px;right:${Math.max(8, innerWidth - r.right)}px`;
-    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<div class="set-v">Version ${APP_VERSION}</div>`;
+    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-v">Version ${APP_VERSION}</div>`;
     document.body.appendChild(p); setPaint(); if (isAdminUser()) pubFill(p);
   };
   document.addEventListener("click", e => {
@@ -4776,6 +4791,63 @@ function mpMenu(btn) {
     lv.addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if (!b) return; const c = $(b.dataset.go); if (!c) return; const y = c.getBoundingClientRect().top + window.scrollY - lv.getBoundingClientRect().bottom - 12; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); });
     window.addEventListener("scroll", lvSpy, { passive: true }); window.addEventListener("resize", lvSpy); lvSpy();
   })();
+  /* ---- v1.18: first-time welcome (popup) + "Getting started" checklist on the home page ---- */
+  (function () {
+    const T = {
+      en: { t: "Welcome to the new Leave Request Portal", s: "A quick tour of what matters most. It takes a minute.", imp: "Important changes",
+        n1: "<b>Timesheet replaces CESBook.</b> From now on, record your daily Office / WFH here.", n2: "<b>The SharePoint Dashboard is no longer supported.</b> Use this portal instead.", n3: "<b>More than the old app.</b> It only let you submit leave and view history. You can now also cancel approved requests.",
+        st: "Get started", prog: "Getting started", hide: "Hide", later: "Maybe later", done: "Got it", all: "All set! You know the essentials.",
+        items: [["bal", "bi-wallet2", "Check your leave balance", "See what you have left, what is used and what expires."], ["create", "bi-plus-circle-fill", "Submit a leave request", "PTO, sick leave and more. Your approver is notified automatically."], ["hist", "bi-clock-history", "Review history and cancel a request", "Every request is listed with its status. Approved ones can be cancelled here."], ["ts", "bi-calendar2-week", "Fill in your Timesheet", "Mark Office / WFH each day. Your approved leave and holidays appear automatically."], ["ntf", "bi-bell-fill", "Open Notifications", "Holidays (with days off), announcements and updates for you."]] },
+      vi: { t: "Chào mừng đến Leave Request Portal mới", s: "Điểm qua nhanh những điều quan trọng nhất, chỉ mất một phút.", imp: "Thay đổi quan trọng",
+        n1: "<b>Timesheet thay thế CESBook.</b> Từ nay hãy ghi nhận Office / WFH hằng ngày tại đây.", n2: "<b>Dashboard SharePoint hiện tại không còn được hỗ trợ.</b> Vui lòng dùng portal này.", n3: "<b>Nhiều hơn app cũ.</b> App cũ chỉ gửi đơn và xem lịch sử. Giờ bạn còn có thể huỷ đơn đã duyệt.",
+        st: "Bắt đầu nhanh", prog: "Bắt đầu nhanh", hide: "Ẩn", later: "Để sau", done: "Đã hiểu", all: "Xong rồi! Bạn đã nắm các tính năng chính.",
+        items: [["bal", "bi-wallet2", "Xem số ngày phép còn lại", "Còn bao nhiêu, đã dùng bao nhiêu và khi nào hết hạn."], ["create", "bi-plus-circle-fill", "Gửi đơn nghỉ", "PTO, nghỉ ốm và các loại khác. Người duyệt được báo tự động."], ["hist", "bi-clock-history", "Xem lịch sử và huỷ đơn", "Mọi đơn đều có trạng thái. Đơn đã duyệt có thể huỷ tại đây."], ["ts", "bi-calendar2-week", "Điền Timesheet", "Đánh dấu Office / WFH mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["ntf", "bi-bell-fill", "Mở Thông báo", "Ngày lễ (kèm số ngày nghỉ), thông báo và cập nhật dành cho bạn."]] }
+    };
+    const G = { lang: (typeof glang === "function" && glang() === "en") ? "en" : "vi", st: { done: {}, seen: false, hidden: false }, key: "" };
+    const nk = () => "lrp-gs1:" + String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
+    const load = () => { G.key = nk(); try { const j = JSON.parse(localStorage.getItem(G.key) || "null"); if (j) G.st = Object.assign({ done: {}, seen: false, hidden: false }, j); } catch (_) {} };
+    const save = () => { try { localStorage.setItem(G.key, JSON.stringify(G.st)); } catch (_) {} };
+    const L = () => T[G.lang];
+    const nDone = () => L().items.filter(i => G.st.done[i[0]]).length;
+    const lgHtml = () => `<span class="gs-lg"><button type="button" data-gsl="en" class="${G.lang === "en" ? "on" : ""}">EN</button><button type="button" data-gsl="vi" class="${G.lang === "vi" ? "on" : ""}">VI</button></span>`;
+    const itemsHtml = () => L().items.map(i => `<button type="button" class="gs-it ${G.st.done[i[0]] ? "done" : ""}" data-gsi="${i[0]}"><span class="ic"><i class="bi ${G.st.done[i[0]] ? "bi-check-lg" : i[1]}"></i></span><span class="tx"><b>${i[2]}</b><small>${i[3]}</small></span><i class="bi bi-chevron-right go"></i></button>`).join("");
+    function paintModal() {
+      const m = $("gsModal"); if (!m) return; const t = L();
+      m.querySelector(".gs-box").innerHTML = `<div class="gs-hd"><div><h3>${t.t}</h3><p>${t.s}</p></div>${lgHtml()}</div><div class="gs-new"><div><i class="bi bi-megaphone-fill"></i><span style="flex:1">${t.n1}</span></div><div><i class="bi bi-exclamation-triangle-fill"></i><span style="flex:1">${t.n2}</span></div><div><i class="bi bi-stars"></i><span style="flex:1">${t.n3}</span></div></div><div class="gs-sec">${t.st}</div>${itemsHtml()}<div class="gs-ft"><button type="button" class="gs-btn" data-gsa="later">${t.later}</button><button type="button" class="gs-btn pri" data-gsa="done">${t.done}</button></div>`;
+    }
+    function paintCard() {
+      let c = $("gsCard"); const ref = $("upc");
+      if (G.st.hidden || !ref) { if (c) c.remove(); return; }
+      if (!c) { c = document.createElement("section"); c.id = "gsCard"; c.className = "glass panel"; ref.parentNode.insertBefore(c, ref); }
+      const t = L(), n = nDone(), tot = t.items.length;
+      c.innerHTML = `<div class="gs-top"><i class="bi bi-rocket-takeoff-fill" style="color:var(--accent)"></i><b>${t.prog}</b><span class="gs-pg">${n}/${tot}</span><button type="button" class="gs-x" data-gsa="hide" title="${t.hide}" aria-label="${t.hide}"><i class="bi bi-x-lg"></i></button></div><div class="gs-bar"><i style="width:${Math.round(n / tot * 100)}%"></i></div><div class="gs-warn"><i class="bi bi-exclamation-triangle-fill" style="color:#f59e0b"></i> ${t.n1}<br>${t.n2}</div>${n === tot ? `<div class="gs-warn" style="background:color-mix(in srgb,var(--ok,#16a06a) 18%,transparent)">${t.all}</div>` : ""}${itemsHtml()}`;
+    }
+    function openModal() { let m = $("gsModal"); if (!m) { m = document.createElement("div"); m.id = "gsModal"; m.className = "gs-bd"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.innerHTML = '<div class="gs-box"></div>'; document.body.appendChild(m); } paintModal(); m.classList.add("show"); G.st.seen = true; save(); }
+    function closeModal() { const m = $("gsModal"); if (m) m.classList.remove("show"); }
+    function nav(t) { const b = document.querySelector('.nav-btn[data-nav="' + t + '"]'); if (b) b.click(); }
+    function scrollTo(id) { let n = 0; const go = () => { const el = $(id); if (!el) { if (++n < 20) setTimeout(go, 150); return; } const hd = document.querySelector(".top-header"); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (hd ? hd.getBoundingClientRect().height : 60) - 8, behavior: "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); }; go(); }
+    function act(id) {
+      G.st.done[id] = true; save(); closeModal();
+      if (id === "bal") { nav("leave"); scrollTo("secBal"); } else if (id === "create") { nav("leave"); scrollTo("secCreate"); } else if (id === "hist") { nav("leave"); scrollTo("secHist"); } else if (id === "ts") { nav("timesheet"); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (id === "ntf") { const b = $("ntfBtn"); if (b) b.click(); }
+      paintCard();
+    }
+    document.addEventListener("click", e => {
+      const t = e.target; if (!t.closest) return;
+      const it = t.closest("[data-gsi]"); if (it) { act(it.dataset.gsi); return; }
+      const lg = t.closest("[data-gsl]"); if (lg) { G.lang = lg.dataset.gsl; try { localStorage.setItem("lrp-glang", G.lang); } catch (_) {} paintModal(); paintCard(); return; }
+      const a = t.closest("[data-gsa]"); if (a) { const v = a.dataset.gsa; if (v === "hide") { G.st.hidden = true; save(); paintCard(); } else { closeModal(); } return; }
+      const o = t.closest("#setPop [data-gs]"); if (o) { const sp = $("setPop"); if (sp) sp.remove(); G.st.hidden = false; save(); paintCard(); openModal(); return; }
+      const m = $("gsModal"); if (m && t === m) closeModal();
+    }, true);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    let tries = 0;
+    (function init() {
+      const em = String((typeof me !== "undefined" && me.email) || loginHint || ""), ready = !!$("upc") && !!em;
+      if (!ready && ++tries < 14) return setTimeout(init, 1500);
+      load(); paintCard(); if (!G.st.seen) setTimeout(openModal, 600);
+    })();
+  })();
+
 </script>
 </body>
 </html>
