@@ -1610,7 +1610,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.28";
+  const APP_VERSION = "v1.29";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2533,14 +2533,14 @@
     DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
   $("dspOpen").onclick = () => dspOpenAs("dispute");
-  $("dspCancel").onclick = dspClose; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
+  $("dspCancel").onclick = () => { if (DSP.editId) { DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; dspTab("mine"); } else dspClose(); }; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
   $("dspSend").onclick = async () => {
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
     const b = $("dspSend"); b.disabled = true; b.classList.add("busy");
     const g = id => ($(id) ? $(id).textContent.trim() : ""), reason = $("dspReason").value;
     try {
       const balance = { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") }, l = await spList("LIST_PTO_DISPUTES");
-      if (DSP.editId) { await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + DSP.editId + "/fields", { Reason: reason, Details: msg }); DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspClose(); toast("Your request was updated", true); dspLoad(true); return; }
+      if (DSP.editId) { await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + DSP.editId + "/fields", { Reason: reason, Details: msg }); DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; b.disabled = false; b.classList.remove("busy"); toast("Your request was updated", true); await dspLoad(true); dspTab("mine"); return; }
       const details = msg + (reason === "Portal bug or error" ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (LASTERR ? " | last error: " + LASTERR.slice(0, 300) : "") + "]" : "");
       await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: { Title: String(me.email || "").toLowerCase(), Reason: reason, Details: details, Balance: JSON.stringify(balance), Status: "Open" } });
       dspClose(); toast("Thanks, your feedback was sent to HR", true); confetti(); dspLoad(true);
