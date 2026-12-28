@@ -1594,7 +1594,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.18";
+  const APP_VERSION = "v1.19";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -4794,14 +4794,14 @@ function mpMenu(btn) {
   /* ---- v1.18: first-time welcome (popup) + "Getting started" checklist on the home page ---- */
   (function () {
     const T = {
-      en: { t: "Welcome to the new Leave Request Portal", s: "A quick tour of what matters most. It takes a minute.", imp: "Important changes",
-        n1: "<b>Timesheet replaces CESBook.</b> From now on, record your daily Office / WFH here.", n2: "<b>The SharePoint Dashboard is no longer supported.</b> Use this portal instead.", n3: "<b>More than the old app.</b> It only let you submit leave and view history. You can now also cancel approved requests.",
+      en: { t: "Welcome to the new Leave Request Portal", s: "A quick tour of what matters most. It takes a minute.",
+        n1: "<b>Timesheet replaces CESBook.</b> From now on, please check in on Timesheet every day.", n2: "<b>The SharePoint Dashboard is replaced by the Associate Care tab.</b> Perks and benefits now live there.", n3: "<b>More than the old app.</b> It only let you submit leave and view history. You can now also cancel approved requests.",
         st: "Get started", prog: "Getting started", hide: "Hide", later: "Maybe later", done: "Got it", all: "All set! You know the essentials.",
-        items: [["bal", "bi-wallet2", "Check your leave balance", "See what you have left, what is used and what expires."], ["create", "bi-plus-circle-fill", "Submit a leave request", "PTO, sick leave and more. Your approver is notified automatically."], ["hist", "bi-clock-history", "Review history and cancel a request", "Every request is listed with its status. Approved ones can be cancelled here."], ["ts", "bi-calendar2-week", "Fill in your Timesheet", "Mark Office / WFH each day. Your approved leave and holidays appear automatically."], ["ntf", "bi-bell-fill", "Open Notifications", "Holidays (with days off), announcements and updates for you."]] },
-      vi: { t: "Chào mừng đến Leave Request Portal mới", s: "Điểm qua nhanh những điều quan trọng nhất, chỉ mất một phút.", imp: "Thay đổi quan trọng",
-        n1: "<b>Timesheet thay thế CESBook.</b> Từ nay hãy ghi nhận Office / WFH hằng ngày tại đây.", n2: "<b>Dashboard SharePoint hiện tại không còn được hỗ trợ.</b> Vui lòng dùng portal này.", n3: "<b>Nhiều hơn app cũ.</b> App cũ chỉ gửi đơn và xem lịch sử. Giờ bạn còn có thể huỷ đơn đã duyệt.",
+        items: [["leave", "bi-send-fill", "Leave: balance, requests and history", "Check your balance, submit leave, and review or cancel requests."], ["ts", "bi-calendar2-check", "Timesheet: check in", "Check in every day. Your approved leave and holidays appear automatically."], ["care", "bi-gift", "Associate Care", "Perks and benefits, replacing the old SharePoint Dashboard."], ["team", "bi-people-fill", "Team Space", "Directory, org chart and teams by group, role or location."], ["ntf", "bi-bell-fill", "Notifications", "Holidays (with days off), announcements and updates for you."]] },
+      vi: { t: "Chào mừng đến Leave Request Portal mới", s: "Điểm qua nhanh những điều quan trọng nhất, chỉ mất một phút.",
+        n1: "<b>Timesheet thay thế CESBook.</b> Từ nay vui lòng check in trên Timesheet mỗi ngày.", n2: "<b>Dashboard SharePoint được thay bằng tab Associate Care.</b> Các quyền lợi và phúc lợi nằm ở đó.", n3: "<b>Nhiều hơn app cũ.</b> App cũ chỉ gửi đơn và xem lịch sử. Giờ bạn còn có thể huỷ đơn đã duyệt.",
         st: "Bắt đầu nhanh", prog: "Bắt đầu nhanh", hide: "Ẩn", later: "Để sau", done: "Đã hiểu", all: "Xong rồi! Bạn đã nắm các tính năng chính.",
-        items: [["bal", "bi-wallet2", "Xem số ngày phép còn lại", "Còn bao nhiêu, đã dùng bao nhiêu và khi nào hết hạn."], ["create", "bi-plus-circle-fill", "Gửi đơn nghỉ", "PTO, nghỉ ốm và các loại khác. Người duyệt được báo tự động."], ["hist", "bi-clock-history", "Xem lịch sử và huỷ đơn", "Mọi đơn đều có trạng thái. Đơn đã duyệt có thể huỷ tại đây."], ["ts", "bi-calendar2-week", "Điền Timesheet", "Đánh dấu Office / WFH mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["ntf", "bi-bell-fill", "Mở Thông báo", "Ngày lễ (kèm số ngày nghỉ), thông báo và cập nhật dành cho bạn."]] }
+        items: [["leave", "bi-send-fill", "Nghỉ phép: số dư, gửi đơn và lịch sử", "Xem số ngày còn lại, gửi đơn, xem và huỷ đơn."], ["ts", "bi-calendar2-check", "Timesheet: check in", "Check in mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["care", "bi-gift", "Associate Care", "Quyền lợi và phúc lợi, thay cho Dashboard SharePoint cũ."], ["team", "bi-people-fill", "Team Space", "Danh bạ, sơ đồ tổ chức, xem theo nhóm, vai trò hoặc địa điểm."], ["ntf", "bi-bell-fill", "Thông báo", "Ngày lễ (kèm số ngày nghỉ), thông báo và cập nhật dành cho bạn."]] }
     };
     const G = { lang: (typeof glang === "function" && glang() === "en") ? "en" : "vi", st: { done: {}, seen: false, hidden: false }, key: "" };
     const nk = () => "lrp-gs1:" + String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
@@ -4828,7 +4828,7 @@ function mpMenu(btn) {
     function scrollTo(id) { let n = 0; const go = () => { const el = $(id); if (!el) { if (++n < 20) setTimeout(go, 150); return; } const hd = document.querySelector(".top-header"); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (hd ? hd.getBoundingClientRect().height : 60) - 8, behavior: "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); }; go(); }
     function act(id) {
       G.st.done[id] = true; save(); closeModal();
-      if (id === "bal") { nav("leave"); scrollTo("secBal"); } else if (id === "create") { nav("leave"); scrollTo("secCreate"); } else if (id === "hist") { nav("leave"); scrollTo("secHist"); } else if (id === "ts") { nav("timesheet"); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (id === "ntf") { const b = $("ntfBtn"); if (b) b.click(); }
+      if (id === "leave") { nav("leave"); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (id === "ts") { nav("timesheet"); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (id === "care") { nav("benefits"); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (id === "team") { nav("cesbook"); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (id === "ntf") { setTimeout(() => { const b = $("ntfBtn"); if (b) b.click(); }, 350); }
       paintCard();
     }
     document.addEventListener("click", e => {
