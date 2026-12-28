@@ -1280,6 +1280,7 @@
   .gs-pin .mn { position:absolute; left:74px; top:136px; width:150px; background:#fff; color:#111; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.45); padding:5px; font-size:12px; font-weight:700; } .gs-pin .mn div { padding:6px 8px; border-radius:7px; display:flex; align-items:center; gap:7px; color:#555; } .gs-pin .mn div.pn { background:color-mix(in srgb, var(--accent) 30%, #fff); color:#111; } .gs-pin .mn div.pn i { color:#c2410c; } .gs-pin .cur { position:absolute; left:46px; top:152px; font-size:20px; color:#fff; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)); transform:rotate(-20deg); }
   .gs-pin .body { flex:1; padding:40px 16px 12px; display:flex; flex-direction:column; gap:8px; } .gs-pin .body i.l { display:block; height:10px; border-radius:6px; background:#3d3e5a; } .gs-pin-cap { font-size:11px; color:var(--muted); text-align:center; margin-bottom:8px; } .gs-steps { margin:0 0 4px; padding-left:20px; font-size:13px; line-height:1.55; } .gs-steps b { font-weight:800; }
   .set-pop .ntf-fb { margin:8px 0 2px; width:100%; box-sizing:border-box; }
+  html.lite .ubg, html.lite .hbg { display:none !important; }
 </style>
 </head>
 <body class="loading boot">
@@ -1623,8 +1624,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.38";
-  const APP_BUILD = "2026-12-28h";
+  const APP_VERSION = "v1.39";
+  const APP_BUILD = "2026-12-28i";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1787,18 +1788,19 @@
   })();
   const toggleTheme = () => { userChoseTheme = true; applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", !QP_THEME && !inTeams); };
   const isLite = () => { try { return localStorage.getItem("lrp-lite") === "1"; } catch (_) { return false; } };
+  const liteSync = () => { try { document.documentElement.classList.toggle("lite", isLite()); } catch (_) {} }; liteSync();
   const isPers = () => { try { return localStorage.getItem("lrp-pers") !== "0"; } catch (_) { return true; } };
   function setPaint() { const p = $("setPop"); if (!p) return; p.querySelector('[data-set="theme"]').classList.toggle("on", document.documentElement.getAttribute("data-theme") === "dark"); p.querySelector('[data-set="lite"]').classList.toggle("on", isLite()); p.querySelector('[data-set="pers"]').classList.toggle("on", isPers()); }
   $("themeBtn").onclick = e => {
     e.stopPropagation(); try { ntfClose(); } catch (_) {} const old = $("setPop"); if (old) { old.remove(); return; }
     const p = document.createElement("div"), r = $("themeBtn").getBoundingClientRect();
     p.id = "setPop"; p.className = "set-pop"; p.style.cssText = `top:${r.bottom + 8}px;right:${Math.max(8, innerWidth - r.right)}px`;
-    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-r" data-rl="1"><i class="bi bi-arrow-clockwise"></i><span>Reload app<small>Fetch the latest version of the portal</small></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<button type="button" class="ntf-fb" data-fb="1"><i class="bi bi-chat-dots"></i>Send feedback to HR</button><div class="set-v">Version ${APP_VERSION}</div>`;
+    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects or backgrounds</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-r" data-rl="1"><i class="bi bi-arrow-clockwise"></i><span>Reload app<small>Fetch the latest version of the portal</small></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<button type="button" class="ntf-fb" data-fb="1"><i class="bi bi-chat-dots"></i>Send feedback to HR</button><div class="set-v">Version ${APP_VERSION}</div>`;
     document.body.appendChild(p); setPaint(); if (isAdminUser()) pubFill(p);
   };
   document.addEventListener("click", e => {
     const r = e.target.closest && e.target.closest("#setPop [data-set]");
-    if (r) { if (r.dataset.set === "theme") toggleTheme(); else if (r.dataset.set === "pers") { try { localStorage.setItem("lrp-pers", isPers() ? "0" : "1"); } catch (_) {} try { updateHolBadge(); ntfCount(); } catch (_) {} } else { try { localStorage.setItem("lrp-lite", isLite() ? "0" : "1"); } catch (_) {} try { holFxStart(); } catch (_) {} } setPaint(); return; }
+    if (r) { if (r.dataset.set === "theme") toggleTheme(); else if (r.dataset.set === "pers") { try { localStorage.setItem("lrp-pers", isPers() ? "0" : "1"); } catch (_) {} try { updateHolBadge(); ntfCount(); } catch (_) {} } else { try { localStorage.setItem("lrp-lite", isLite() ? "0" : "1"); } catch (_) {} liteSync(); try { holFxStart(); } catch (_) {} } setPaint(); return; }
     if ($("setPop") && !e.target.closest("#setPop")) $("setPop").remove();
   });
   const ITEMS_TYPE = TYPES.map(t => ({ v:t.c, c:t.c, n:t.n, i:t.i }));
