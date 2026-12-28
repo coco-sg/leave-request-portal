@@ -1595,7 +1595,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.24";
+  const APP_VERSION = "v1.25";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -4844,7 +4844,7 @@ function mpMenu(btn) {
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
     (function admBadge(n) {
       const h = $("helloName"); let adm = false; try { adm = typeof isAdminUser === "function" && isAdminUser(); } catch (_) {}
-      if (adm && h && !document.getElementById("admBdg")) { const b = document.createElement("i"); b.id = "admBdg"; b.className = "bi bi-shield-fill-check adm-bdg"; b.setAttribute("data-tip", "Admin"); b.setAttribute("aria-label", "Admin"); const ex = h.parentNode.querySelector(".hi.ex"); (ex || h).insertAdjacentElement("afterend", b); return; }
+      if (adm && h && !document.getElementById("admBdg")) { const b = document.createElement("i"); b.id = "admBdg"; b.className = "bi bi-shield-fill-check adm-bdg"; b.setAttribute("data-tip", "Admin"); b.setAttribute("aria-label", "Admin"); h.insertAdjacentElement("afterend", b); return; }
       if (!adm && (n || 0) < 40) setTimeout(() => admBadge((n || 0) + 1), 1500);
     })(0);
     let tries = 0;
