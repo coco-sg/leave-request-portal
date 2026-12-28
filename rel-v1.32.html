@@ -121,6 +121,7 @@
   .ptitle .ico { width:28px; height:28px; object-fit:contain; flex:none; }
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
+  .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; margin-left:.4em; } .balrow li b + .xt { margin-left:.5em; }
   .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
   .bal-footer { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1055,7 +1056,27 @@
   .ins-tiles { margin-top:10px; } .ins-tiles .pk-ci { color:var(--accent); font-size:20px; }
   .ms-guides { display:flex; flex-direction:column; gap:10px; margin-top:16px; } .ms-g { background:var(--input); border-radius:14px; padding:10px 14px; } .ms-gh { display:flex; align-items:center; gap:8px; font-size:13.5px; } .ms-gh img { width:22px; height:22px; object-fit:contain; } .ms-gh i { color:var(--accent); } .ms-gb { margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.5; }
 
-  .adm-bdg { display:inline-flex; align-items:center; gap:4px; margin-left:8px; padding:2px 9px 2px 7px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.03em; background:color-mix(in srgb, var(--accent) 24%, transparent); color:var(--accent); vertical-align:middle; } .adm-bdg i { font-size:11px; }
+  .adm-bdg { margin-left:6px; font-size:15px; color:var(--accent); vertical-align:middle; }
+  .dsp-ac { text-align:right; white-space:nowrap; } .dsp-act { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:4px; padding:5px 8px; margin-left:3px; border-radius:9px; font-size:12px; font-weight:800; background:var(--input); color:var(--text); } .dsp-act:hover { background:var(--glass-strong); } .dsp-act.dng i { color:#ef4444; } .dsp-act.arm { background:#ef4444; color:#fff; } .dsp-act.arm i { color:#fff; } .dsp-act[disabled] { opacity:.5; }
+  /* v1.30: Manage data - compact bar buttons, auto width, check cells */
+  #admBody .adm-bar .btn, #benBody .adm-bar .btn { height:28px !important; min-height:0 !important; padding:0 10px !important; font-size:12px !important; gap:5px !important; border-radius:9px !important; } #admBody .adm-bar .btn.ico, #benBody .adm-bar .btn.ico { width:28px; padding:0 !important; } #admBody .adm-bar .btn i, #benBody .adm-bar .btn i { font-size:12px; }
+  .adm-t th { position:relative; } .adm-aw { all:unset; cursor:pointer; position:absolute; right:2px; top:50%; transform:translateY(-50%); width:20px; height:20px; border-radius:6px; display:none; align-items:center; justify-content:center; color:var(--muted); font-size:12px; } .adm-t th:hover .adm-aw, .adm-aw.on { display:inline-flex; } .adm-aw:hover { background:var(--input); color:var(--text); } .adm-aw.on { color:var(--accent); }
+  .adm-t td.aw-c { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } @media (max-width:900px) { .adm-aw { display:none !important; } }
+  .adm-ck { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:6px; background:var(--input); color:transparent; font-size:12px; vertical-align:middle; } .adm-ck.on { background:#14b8a6; color:#fff; }
+  .adm-t input[type=checkbox][data-live], .adm-t input[type=checkbox].adm-in { appearance:none; -webkit-appearance:none; width:18px; height:18px; border-radius:6px; background:var(--input); cursor:pointer; margin:0; vertical-align:middle; display:inline-grid; place-items:center; } .adm-t input[type=checkbox][data-live]:checked, .adm-t input[type=checkbox].adm-in:checked { background:#14b8a6; } .adm-t input[type=checkbox][data-live]:checked::after, .adm-t input[type=checkbox].adm-in:checked::after { content:"\2713"; color:#fff; font-size:12px; font-weight:800; line-height:1; }
+  /* v1.26: admin export of Team Space resources with column picker */
+  .rx-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .rx-bd.show { display:flex; }
+  .rx-box { width:min(720px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:20px 22px 18px; animation:cnIn .22s ease both; }
+  .rx-hd { display:flex; align-items:center; gap:10px; } .rx-hd h3 { margin:0; font-size:18px; font-weight:800; } .rx-hd .t { color:var(--accent); font-size:20px; display:inline-flex; } .rx-hd .t img, .rx-open img, .rx-btn img { width:18px; height:18px; object-fit:contain; } .rx-x { all:unset; cursor:pointer; margin-left:auto; padding:6px 8px; border-radius:10px; color:var(--muted); } .rx-x:hover { background:var(--input); }
+  .rx-sec { margin:14px 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; } .rx-sec .sp { flex:1; } .rx-lnk { all:unset; cursor:pointer; font-size:11px; font-weight:800; color:var(--accent); text-transform:none; letter-spacing:0; }
+  .rx-area { display:flex; flex-wrap:wrap; gap:6px; padding:10px; border-radius:14px; background:var(--input); min-height:46px; align-content:flex-start; }
+  .rx-chip { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; font-size:12.5px; font-weight:700; background:var(--glass); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,.18); transition:transform .12s, background .12s; } .rx-chip:hover { transform:translateY(-1px); background:var(--glass-strong); } .rx-chip i { font-size:12px; color:var(--accent); }
+  .rx-chip.sel { background:color-mix(in srgb, var(--accent) 22%, transparent); } .rx-chip.sel i { color:var(--muted); } .rx-chip .mv { opacity:.55; padding:0 2px; } .rx-chip .mv:hover { opacity:1; }
+  .rx-empty { font-size:12.5px; color:var(--muted); padding:6px 4px; }
+  .rx-seg { display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:var(--input); } .rx-seg button { all:unset; cursor:pointer; font-size:12px; font-weight:800; padding:6px 13px; border-radius:999px; color:var(--muted); } .rx-seg button.on { background:var(--accent); color:#111; }
+  .rx-ft { display:flex; align-items:center; gap:8px; margin-top:16px; } .rx-ft small { color:var(--muted); font-size:12px; flex:1; }
+  .rx-btn { all:unset; cursor:pointer; padding:9px 16px; border-radius:12px; font-size:13px; font-weight:800; background:var(--input); color:var(--text); display:inline-flex; align-items:center; gap:7px; } .rx-btn.pri { background:var(--accent); color:#111; } .rx-btn[disabled] { opacity:.45; pointer-events:none; }
+  .rx-open { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:800; background:var(--glass); color:var(--text); box-shadow:0 1px 6px rgba(0,0,0,.2); flex:none; } .rx-open i { color:var(--accent); } .rx-open:hover { background:var(--glass-strong); }
   /* v1.18: first-time welcome + "Getting started" checklist */
   .gs-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .gs-bd.show { display:flex; }
   .gs-box { width:min(580px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:22px 22px 18px; animation:cnIn .22s ease both; }
@@ -1067,7 +1088,7 @@
   .gs-it .ic { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:16px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); flex:none; } .gs-it .tx { flex:1; min-width:0; } .gs-it b { display:block; font-size:13.5px; font-weight:800; } .gs-it small { display:block; font-size:12px; color:var(--muted); margin-top:1px; }
   .gs-it .go { color:var(--muted); font-size:14px; flex:none; } .gs-it.done .ic { background:color-mix(in srgb, var(--ok,#16a06a) 22%, transparent); color:var(--ok,#16a06a); } .gs-it.done b { opacity:.65; }
   .gs-ft { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; } .gs-btn { all:unset; cursor:pointer; padding:9px 16px; border-radius:12px; font-size:13px; font-weight:800; background:var(--input); color:var(--text); } .gs-btn.pri { background:var(--accent); color:#111; }
-  #gsCard { position:relative; } #gsCard .gs-top { display:flex; align-items:center; gap:10px; margin-bottom:8px; } #gsCard .gs-top b { font-size:14px; font-weight:800; } #gsCard .gs-pg { margin-left:auto; font-size:12px; color:var(--muted); font-weight:700; } #gsCard .gs-x { all:unset; cursor:pointer; color:var(--muted); font-size:14px; padding:4px 6px; border-radius:8px; } #gsCard .gs-x:hover { background:var(--input); }
+  #gsCard { position:relative; box-sizing:border-box; margin-bottom:14px; } #gsCard .gs-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:6px 8px; } #gsCard .gs-list .gs-it { margin-bottom:0; } .gs-it { border:0 !important; outline:0; } #gsCard .gs-top { display:flex; align-items:center; gap:10px; margin-bottom:8px; } #gsCard .gs-top b { font-size:14px; font-weight:800; } #gsCard .gs-pg { margin-left:auto; font-size:12px; color:var(--muted); font-weight:700; } #gsCard .gs-x { all:unset; cursor:pointer; color:var(--muted); font-size:14px; padding:4px 6px; border-radius:8px; } #gsCard .gs-x:hover { background:var(--input); }
   #gsCard .gs-bar { height:6px; border-radius:99px; background:var(--track); margin-bottom:10px; overflow:hidden; } #gsCard .gs-bar i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .3s; }
   #gsCard .gs-warn { font-size:12.5px; line-height:1.4; padding:9px 11px; border-radius:12px; background:color-mix(in srgb, #f59e0b 16%, transparent); margin-bottom:8px; } #gsCard .gs-warn b { font-weight:800; }
   .set-pop { position:fixed; z-index:6000; width:420px; max-width:94vw; background:var(--pop); border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.4); padding:12px 14px; display:flex; flex-direction:column; gap:4px; } .set-pop h6 { margin:0 0 4px; font-size:13px; font-weight:800; } .set-r { display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer; font-size:13px; font-weight:700; } .set-r small { display:block; color:var(--muted); font-weight:600; font-size:11px; } .set-r > i { color:var(--accent); font-size:16px; } .set-r > span { flex:1; min-width:0; } .set-r > span.set-sw { flex:none; width:36px; height:20px; } .set-r > span.set-sw::after { width:14px; height:14px; } .set-r.on > span.set-sw::after { transform:translateX(16px); } .set-sw { position:relative; width:38px; height:22px; border-radius:999px; background:var(--input); flex:none; transition:background .15s; } .set-sw::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.4); } .set-r.on .set-sw { background:var(--accent); } .set-r.on .set-sw::after { transform:translateX(16px); } .set-v { margin-top:6px; padding-top:8px; font-size:11px; color:var(--muted); font-weight:700; text-align:center; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
@@ -1183,7 +1204,7 @@
   .icas-app.one { justify-content:center; } .icas-app.one .icas-img { max-width:100%; max-height:none; width:100%; height:auto; }
   .icas-ph { display:inline-flex; align-items:center; justify-content:center; min-width:84px; min-height:30px; padding:2px 8px; border:1px dashed #cbd5e1; border-radius:8px; font-size:11px; font-weight:700; color:#94a3b8; } .icas-qr .icas-ph { min-width:110px; min-height:110px; }
   .icas-pop.arr-r::after, .icas-pop.arr-l::after { content:""; position:absolute; top:calc(var(--ay, 40px) - 9px); width:18px; height:18px; background:#fff; transform:rotate(45deg); } .icas-pop.arr-r::after { right:-8px; } .icas-pop.arr-l::after { left:-8px; }
-  .adm-box { width:min(1280px, 100vw) !important; } #benModal.pane-edit .modal-box { width:min(1100px, 100vw) !important; max-width:100vw; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
+  .adm-box { width:min(1480px, 100vw) !important; } #benModal.pane-edit .modal-box { width:min(1100px, 100vw) !important; max-width:100vw; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
   .adm-wrap { overflow:visible; } .adm-fix { position:sticky; top:-18px; z-index:5; background:var(--pop); padding:18px 0 6px; margin-top:-18px; } #benBody .adm-fix { top:-18px; } .adm-t { width:100%; border-collapse:collapse; font-size:12.5px; } .adm-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; position:sticky; top:var(--fh, 0px); background:var(--pop); z-index:4; } .adm-t td { padding:6px 8px; border-top:1px solid var(--border); vertical-align:top; max-width:260px; overflow:hidden; text-overflow:ellipsis; } .adm-a { white-space:nowrap; text-align:right; } .adm-a .btn.ico { height:28px; padding:0 9px; gap:5px; } .adm-a .btn.danger { background:#ef4444; color:#fff; border-color:#ef4444; }
   .adm-form h5 { margin:0 0 10px; font-size:14px; } .adm-g { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px 14px; } .adm-f { display:flex; flex-direction:column; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted); } .adm-f.w { grid-column:1 / -1; } .adm-f.b { flex-direction:row; align-items:center; gap:8px; } .adm-f .ctl { width:100%; font-weight:500; color:var(--text); } .adm-act { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
   @media (max-width: 560px) { .ms-row, .ms-adhoc { flex-direction:column; gap:6px; } .ms-d, .ms-adhoc .k { width:auto; } }
@@ -1252,6 +1273,7 @@
   @media (max-width: 760px) { #view-timesheet .ts-wrap { height:calc(100dvh - var(--hdr-h, 60px) - 235px); } }
 
   @media (min-width:901px) { #admBody .adm-t:not(.ed-on), #benBody .adm-t:not(.ed-on) { table-layout:auto; width:100%; min-width:0; font-size:12px; } #admBody .adm-t:not(.ed-on) th, #admBody .adm-t:not(.ed-on) td, #benBody .adm-t:not(.ed-on) th, #benBody .adm-t:not(.ed-on) td { white-space:nowrap; width:1%; min-width:0; max-width:none; overflow:visible; text-overflow:clip; padding:4px 10px; vertical-align:middle; } #admBody .adm-t:not(.ed-on) th:first-child, #admBody .adm-t:not(.ed-on) td:first-child, #benBody .adm-t:not(.ed-on) th:first-child, #benBody .adm-t:not(.ed-on) td:first-child { width:auto; min-width:260px; } #admBody .adm-t:not(.ed-on) td:first-child > b { vertical-align:middle; } #admBody .adm-t:not(.ed-on) .adm-a, #benBody .adm-t:not(.ed-on) .adm-a { width:1%; } #admBody .adm-wrap, #benBody .adm-wrap { overflow-x:auto; } #admBody .adm-t th, #benBody .adm-t th { position:static; top:auto; } #admBody .adm-t:not(.ed-on) .adm-a .btn.ico { height:24px; } #admBody .adm-t:not(.ed-on) td .adm-ico, #admBody .adm-t:not(.ed-on) td .ben-ic { width:20px; height:20px; } }
+  @media (min-width:901px) { #admBody .adm-t:not(.ed-on) td.aw-c, #benBody .adm-t:not(.ed-on) td.aw-c { overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap !important; } #admBody .adm-t:not(.ed-on) th.aw-on, #benBody .adm-t:not(.ed-on) th.aw-on { overflow:hidden; text-overflow:ellipsis; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1316,8 +1338,8 @@
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
                 <li data-tip="Annual leave quota for this year (base 12 days + seniority bonus)"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
-                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
-                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
+                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover<span class="xt" id="bRolY"></span>: <b id="bLast">-</b></li>
+                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b><span class="xt" id="bSoonBy"></span></li>
               </ul>
             </div>
           </div>
@@ -1595,8 +1617,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.21";
-  const APP_BUILD = "2026-12-28a";
+  const APP_VERSION = "v1.32";
+  const APP_BUILD = "2026-12-28b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1762,10 +1784,10 @@
   const isPers = () => { try { return localStorage.getItem("lrp-pers") !== "0"; } catch (_) { return true; } };
   function setPaint() { const p = $("setPop"); if (!p) return; p.querySelector('[data-set="theme"]').classList.toggle("on", document.documentElement.getAttribute("data-theme") === "dark"); p.querySelector('[data-set="lite"]').classList.toggle("on", isLite()); p.querySelector('[data-set="pers"]').classList.toggle("on", isPers()); }
   $("themeBtn").onclick = e => {
-    e.stopPropagation(); const old = $("setPop"); if (old) { old.remove(); return; }
+    e.stopPropagation(); try { ntfClose(); } catch (_) {} const old = $("setPop"); if (old) { old.remove(); return; }
     const p = document.createElement("div"), r = $("themeBtn").getBoundingClientRect();
     p.id = "setPop"; p.className = "set-pop"; p.style.cssText = `top:${r.bottom + 8}px;right:${Math.max(8, innerWidth - r.right)}px`;
-    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-v">Version ${APP_VERSION}</div>`;
+    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<div class="set-r" data-fb="1"><i class="bi bi-chat-dots"></i><span>Send feedback to HR<small>Report a problem or share an idea</small></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-v">Version ${APP_VERSION}</div>`;
     document.body.appendChild(p); setPaint(); if (isAdminUser()) pubFill(p);
   };
   document.addEventListener("click", e => {
@@ -2041,14 +2063,14 @@
   const ADM_LISTS = [
     { id: "benefits", ic: "PerkIcon", key: "LIST_BENEFITS", name: "Perks & Benefits", t: "Perk / Benefit", rl: "trv", cols: [["SortID", "Sort ID", "num", 1], ["Amount", "Amount", "text", 1], ["Card", "Card", "bool", 1], ["Notes", "Notes", "multi", 1], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["PerkIcon", "Icon URL", "multi"]] },
     { id: "contact_point", ic: "ContactIcon", key: "LIST_CONTACTS", name: "Contact Person", t: "Organization", rl: "trv", cols: [["Role", "Role / contact", "text", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Notes", "Notes / button", "multi"], ["Url", "Link URL", "multi"], ["LinkText", "Link text", "text"], ["OrgLogo", "Org logo URL", "multi"], ["ContactIcon", "Contact icon URL", "multi"]] },
-    { id: "insurances", ic: "Icon", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text"], ["CesPays", "CES pays", "text"], ["Value", "Value", "text", 1], ["People", "People", "multi"], ["UnitPrice", "Unit price", "text"], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
-    { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text"], ["DurationMonth", "Duration (months)", "text"], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text"], ["MonthlyFeePerDesk", "Monthly fee per desk", "text"], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"]] },
+    { id: "insurances", ic: "Icon", key: "LIST_INSURANCES", name: "Insurances", t: "Item / insured person", rl: "trv", cols: [["Year", "Year", "text", 1], ["Category", "Category", "text", 1], ["Coverage", "Coverage", "text", 1], ["CesPays", "CES pays", "text", 1], ["Value", "Value", "text", 1], ["People", "People", "multi", 1], ["UnitPrice", "Unit price", "text", 1], ["Notes", "Notes", "multi"], ["Icon", "Icon URL", "multi"], ["ContractLink", "Contract link", "multi"]] },
+    { id: "office_rental", key: "LIST_RENTAL", name: "Office Rental", t: "Name", rl: "trv", cols: [["Year", "Start date", "date", 1], ["Room", "Room", "text", 1], ["Desks", "# of desks", "text", 1], ["DurationMonth", "Duration (months)", "text", 1], ["EndDate", "End date", "date", 1], ["RetailRate", "Retail rate", "text"], ["Discount", "Discount", "text"], ["MonthlyFee", "Monthly fee", "text", 1], ["MonthlyFeePerDesk", "Monthly fee per desk", "text", 1], ["Deposit", "Deposit", "text"], ["SetupFee", "Setup fee", "text"], ["ConferenceCredit", "Conference credit", "text"], ["PrintCopyCredit", "Print & copy credit", "text"], ["Current", "Current (Yes/No)", "text", 1], ["ExtraMembershipFee", "Extra membership fee", "text"], ["NumExtraMembership", "# extra memberships", "text"], ["MonthlyExtraMembershipFee", "Monthly extra membership fee", "text"], ["LockerFee", "Locker fee", "text"], ["MonthlyParkingFee", "Monthly parking fee", "text"], ["MonthlyParkingSlot", "Parking slots", "text"], ["MonthlyExtraParkingFee", "Monthly extra parking fee", "text"], ["@TotalExtra", "Total extra", "calc", 1]] },
     { id: "travel_visa", hide: true, key: "LIST_TRAVEL", name: "Business Travel", t: "Employee", p: "Employee", rl: "trv", cols: [["Trip", "Trip (month)", "date", 1], ["No", "#", "num"], ["Status", "Status", "choice", 1, ["\uD83D\uDD5CWAITING", "\u2705 APPROVED", "\u274C REJECTED", "-"]], ["Completed", "Completed", "bool", 1]] },
     { id: "referrals", key: "LIST_REFERRALS", name: "Referral", t: "Referrer (email)", p: "Referrer", opt: true, cols: [["Title", "Candidate", "text", 1], ["CandidateEmail", "Candidate email", "text"], ["Role", "Role", "choice", 1, ["BA/QA", "BA/PM", "QA Tester", "UAT Tester", "Developer", "Data Operation Analyst", "Help Desk", "Senior Linux Server Admin"]], ["Result", "Result", "choice", 1, ["Passed", "Passed Round 1", "Passed Round 2", "Passed Round 3", "Failed", "Failed Round 1", "Failed Round 2", "Declined", "Withdraw", "Quit", "-"]], ["OnboardDate", "Onboard date", "date", 1], ["BonusDate", "Bonus date (override)", "date"], ["BonusStatus", "Bonus status", "choice", 1, ["Paid-off", "Waiting", "-"]]] },
     { id: "notifications", key: "LIST_NOTIFICATIONS", name: "Notifications", t: "Title", cols: [["Message", "Message", "multi", 1], ["Type", "Type", "choice", 1, ["Info", "Warning", "Event", "Feature", "Banner"]], ["StartDate", "Start", "date", 1], ["EndDate", "End", "date", 1], ["Url", "Link URL", "text"]] },
     { id: "looking_back", key: "LIST_LOOKING_BACK", name: "Looking back", t: "Title (bold part)", rl: "lb", cols: [["EventDate", "Date", "date", 1], ["Detail", "Detail", "multi", 1], ["Icon", "Icon (app_icons key or image URL)", "text"], ["Done", "Done", "bool", 1], ["People", "People (account/email per line)", "multi"], ["SubText", "Sub text", "text"], ["Media", "Media URLs (image / mp4 / YouTube, one per line)", "multi"], ["ReadMore", "Read more", "multi"], ["Url", "Link URL", "text"], ["LinkText", "Link text", "text"]] },
     { id: "holidays", key: "LIST_HOLIDAYS", name: "Holidays & Events", t: "Name", rl: "hol", cols: [["Date", "Date", "date", 1], ["HolidayType", "Type", "choice", 1, ["Holiday", "Event", "Meeting", "Visitor"]], ["Location", "Location", "choice", 1, ["Vietnam", "US", "Global", "Japan", "India"]], ["Photo", "Photo (image URL)", "multi"], ["Description", "Description", "multi"], ["Note", "Note", "multi"], ["DaysOff", "Days off", "num", 1], ["Reminder", "Reminder", "date", 1], ["Effect", "Effect", "multi"]] },
-    { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi"], ["Phone", "Phone", "text"], ["Email", "Email", "text"]] },
+    { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1]] },
     { id: "flows", ic: "Icon", key: "LIST_FLOWS", name: "Monthly Expense", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (image URL)", "text"]] },
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"], ["IsNew", "New", "bool"]] },
     { id: "policies_note", hide: true, key: "LIST_POLICIES_NOTE", name: "Policy notes", t: "Key (section-order)", rl: "pol", cols: [["SectionId", "Section", "text", 1], ["SortOrder", "Sort order", "num", 1], ["BlockType", "Block type", "text", 1], ["TitleVI", "Title (VI)", "text"], ["TitleEN", "Title (EN)", "text"], ["Col1VI", "Col 1 (VI)", "text"], ["Col1EN", "Col 1 (EN)", "text"], ["Col2VI", "Col 2 (VI)", "text"], ["Col2EN", "Col 2 (EN)", "text"], ["TextVI", "Text (VI)", "multi"], ["TextEN", "Text (EN)", "multi"], ["Url", "Link URL", "multi"], ["Tone", "Tone", "text"], ["IconUrl", "Icon URL", "multi"]] }
@@ -2060,11 +2082,36 @@
   const admIcon = id => { const im = u => `<img class="ben-ic" alt="" src="${esc(u)}" onerror="this.outerHTML='<i class=&quot;bi bi-card-list&quot;></i>'">`, bi = c => `<i class="bi ${c}"></i>`;
     return ({ benefits: () => im(IC_PERK), contact_point: () => im(IC_CONTACT), insurances: () => im(IC_INS), office_rental: () => im(IC_WE), travel_visa: () => im(IC_TRAVEL),
       invoice_info: () => icoImg("invoice", "ben-ic", bi("bi-receipt")), flows: () => icoImg("milestones", "ben-ic", bi("bi-calendar-check-fill")), policies: () => icoImg("policies", "ben-ic", bi("bi-file-earmark-text")), referrals: () => icoImg("referral", "ben-ic", bi("bi-people-fill")), holidays: () => icoImg("holiday_events", "ben-ic", bi("bi-calendar-event-fill")), looking_back: () => `<b class="nav-yr">${esc(String((typeof LB !== "undefined" && LB.year) || new Date().getFullYear()))}</b>`, policies_note: () => bi("bi-journal-text"), notifications: () => bi("bi-bell-fill") }[id] || (() => bi("bi-card-list")))(); };
+  /* auto width: click the icon in a column header to fit it to its content (max 360px, longer text is cut with ...); click again to reset */
+  function admAutoW(body, ci, w, quiet) {
+    const t = body.querySelector(".adm-t"); if (!t) return; const th = t.querySelectorAll("thead th")[ci]; if (!th) return;
+    const rows = [...t.querySelectorAll("tbody tr")].filter(r => !r.querySelector("td.empty"));
+    if (w === undefined) {
+      let m = th.firstChild ? th.firstChild.textContent.length * 8 + 34 : 60;
+      rows.forEach(r => { const td = r.children[ci]; if (!td) return; const o = td.style.cssText, c0 = td.className; td.style.cssText = "white-space:nowrap;width:1px;max-width:none;overflow:visible"; td.classList.remove("aw-c"); m = Math.max(m, td.scrollWidth + 20); td.style.cssText = o; td.className = c0; });
+      w = Math.round(Math.min(360, Math.max(64, m)));
+    }
+    th.style.width = w + "px"; th.style.minWidth = w + "px"; th.style.maxWidth = w + "px"; th.classList.add("aw-on");
+    rows.forEach(r => { const td = r.children[ci]; if (td) { td.style.width = w + "px"; td.style.maxWidth = w + "px"; td.classList.add("aw-c"); if (!td.title && td.textContent.trim().length > 20) td.title = td.textContent.trim(); } });
+    const b = th.querySelector(".adm-aw"); if (b) b.classList.add("on");
+    return w;
+  }
+  function admAutoToggle(btn) {
+    const th = btn.closest("th"), ci = [...th.parentNode.children].indexOf(th), body = $(AM.pane || "admBody"), c = admCfg();
+    AM.cw = AM.cw || {}; AM.cw[c.id] = AM.cw[c.id] || {};
+    if (AM.cw[c.id][ci]) { delete AM.cw[c.id][ci]; admRender(); return; }
+    const w = admAutoW(body, ci); if (w) AM.cw[c.id][ci] = w;
+  }
+  /* default column widths (px, index 0 = first column) for lists whose first column is too long; auto-width button still overrides */
+  const DCW = { contact_point: { 0: 170 }, insurances: { 0: 170, 6: 220 }, referrals: { 0: 160 }, notifications: { 0: 200 }, looking_back: { 0: 230 }, holidays: { 0: 200 }, flows: { 0: 180 }, policies: { 0: 230 }, invoice_info: { 3: 300 } };
+  /* Office rental: total of the extra fee columns (membership + monthly extra membership + monthly extra parking) */
+  const EX_F = ["ExtraMembershipFee", "MonthlyExtraMembershipFee", "MonthlyExtraParkingFee"], exNum = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isNaN(n) ? 0 : n; };
+  const exTot = f => { const t = EX_F.reduce((a, k) => a + exNum(f[k]), 0); return t ? `<b data-tip="Extra membership fee + Monthly extra membership fee + Monthly extra parking fee">${esc(t.toLocaleString("en-US", { maximumFractionDigits: 2 }))}</b>` : "-"; };
   function admRender(loading) {
     try { if (AM.l === "looking_back" && typeof RESOURCES !== "undefined" && !RESOURCES.length && !AM.rsq && typeof ensureResources === "function") { AM.rsq = 1; Promise.resolve(ensureResources(false)).then(() => admRender()).catch(() => {}); } } catch (_) {}
     const body = $(AM.pane || "admBody"); if (!body) return; const c = admCfg();
     const sel = '<div class="adm-fix">' + (AM.pane ? "" : '<div class="adm-sub"><div class="dd" id="admSubDD"></div></div>') + (AM.pane ? "" : `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}" aria-label="${esc(x.name)}" data-tip="${esc(x.name)}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>`) + `<div class="adm-bar">${AM.pane ? '<button type="button" class="btn" id="panBack" aria-label="Back"><i class="bi bi-arrow-left"></i>Back</button>' : `<b>${esc(c.name)}</b>`}<span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span>${AM.all ? `<button type="button" class="btn" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i>Cancel</button><button type="button" class="btn primary" id="admSaveAll" aria-label="Save all"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save all</button>` : `<button type="button" class="btn" id="admEditAll" aria-label="Edit all"${loading || !AM.rows.length ? " disabled" : ""}><i class="bi bi-pencil-fill"></i>Edit all</button><button type="button" class="btn primary" id="admAdd" aria-label="Add"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button><button type="button" class="btn ico" id="admRefresh" data-tip="Refresh" aria-label="Refresh"${loading ? " disabled" : ""}><i class="bi bi-arrow-clockwise"></i></button>`}</div></div>`;
-    const ed = AM.edit, all = AM.all, show = (ed || all) ? c.cols : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" }, isRef = c.id === "referrals", OPT_ST = { "Paid-off": ["bi-cash-coin", "#14b8a6"], Waiting: ["bi-clock-fill", "#f59e0b"], Passed: ["bi-check-circle-fill", "#14b8a6"], Failed: ["bi-x-circle-fill", "#ef4444"], Declined: ["bi-x-circle-fill", "#ef4444"], Withdraw: ["bi-x-circle-fill", "#ef4444"], Quit: ["bi-x-circle-fill", "#ef4444"] }, optSt = x => OPT_ST[x] || (/^passed/i.test(x) ? ["bi-hourglass-split", "#f59e0b"] : /^failed/i.test(x) ? ["bi-x-circle-fill", "#ef4444"] : null);
+    const ed = AM.edit, all = AM.all, show = (ed || all) ? c.cols.filter(x => x[2] !== "calc") : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" }, isRef = c.id === "referrals", OPT_ST = { "Paid-off": ["bi-cash-coin", "#14b8a6"], Waiting: ["bi-clock-fill", "#f59e0b"], Passed: ["bi-check-circle-fill", "#14b8a6"], Failed: ["bi-x-circle-fill", "#ef4444"], Declined: ["bi-x-circle-fill", "#ef4444"], Withdraw: ["bi-x-circle-fill", "#ef4444"], Quit: ["bi-x-circle-fill", "#ef4444"] }, optSt = x => OPT_ST[x] || (/^passed/i.test(x) ? ["bi-hourglass-split", "#f59e0b"] : /^failed/i.test(x) ? ["bi-x-circle-fill", "#ef4444"] : null);
     const CHST = { Type: { Info: ["bi-info-circle-fill", "#3b82f6"], Warning: ["bi-exclamation-triangle-fill", "#f59e0b"], Event: ["bi-calendar-event-fill", "#14b8a6"], Feature: ["bi-stars", "#a78bfa"], Banner: ["bi-megaphone-fill", "#ec4899"] }, HolidayType: { Holiday: ["bi-stars", "#14b8a6"], Event: ["bi-calendar-event-fill", "#f59e0b"], Meeting: ["bi-camera-video-fill", "#3b82f6"], Visitor: ["bi-person-badge-fill", "#a78bfa"] }, Location: { Vietnam: ["bi-geo-alt-fill", "#ef4444"], US: ["bi-geo-alt-fill", "#3b82f6"], Global: ["bi-globe2", "#14b8a6"], Japan: ["bi-geo-alt-fill", "#f472b6"], India: ["bi-geo-alt-fill", "#f59e0b"] } }, chSt = (f, x) => ((c.id === "holidays" || c.id === "notifications") && CHST[f] && CHST[f][x]) || null, locIc = x => { const k = { Vietnam: "flag_vn", US: "flag_us" }[x], st = (CHST.Location || {})[x] || ["bi-geo-alt-fill", "#9ca3af"], fb = `<i class="bi ${st[0]}" style="color:${st[1]}"></i>`; return k ? icoImg(k, "fl", fb).replace("<img ", '<img style="width:16px;height:16px;object-fit:contain;vertical-align:-3px" ') : fb; }, chBadge = (f, v) => { const st = chSt(f, v); if (v && f === "Location" && c.id === "holidays") return `<span class="rf-b" style="color:var(--text);background:var(--input)">${locIc(v)}${esc(v)}</span>`; return v ? (st ? `<span class="rf-b" style="color:${st[1]};background:color-mix(in srgb, ${st[1]} 14%, transparent)"><i class="bi ${st[0]}"></i>${esc(v)}</span>` : esc(v)) : ""; };
     let RID = ""; const cell = (f, ty, opts, v) => {
       if (ty === "multi") return `<textarea class="ctl adm-in" data-f="${f}" rows="2">${esc(admVal(["", "", ty], v))}</textarea>`;
@@ -2074,9 +2121,12 @@
     };
     const editRow = r => { const f = r ? r.f : {}; RID = r ? r.id : "new";
       return `<tr class="ed" data-id="${r ? r.id : ""}"><td>${c.p && isRef ? `<div class="dd adm-in adm-emp" id="admdd_emp${r ? r.id : 'new'}" data-f="@${c.p}" data-v="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}"></div>` : c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a">${all ? "" : `<button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>`}</td></tr>`; };
-    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : c.id === "looking_back" ? (() => { const w = lbWho(r.f); return w.av + `<b>${esc(admVal(["", "", "text"], r.f.Title))}</b>` + w.bd; })() : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : (c.id === "holidays" || c.id === "notifications") && CHST[x[0]] ? chBadge(x[0], r.f[x[0]]) : c.id === "holidays" && x[2] === "date" && r.f[x[0]] ? `<span class="nw"><i class="bi bi-calendar3" style="color:var(--muted);margin-right:6px"></i>${esc(admVal(x, r.f[x[0]]))}</span>` : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
-    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t t-${c.id}${ed || all ? " ed-on" : ""}"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
+    const BL = {}; show.forEach(x => { if (x[2] === "bool") return; const vs = AM.rows.map(r => r.f[x[0]]).filter(v => v !== null && v !== undefined && String(v).trim() !== ""); BL[x[0]] = vs.length > 0 && vs.every(v => v === true || v === false || /^(true|false|yes|no)$/i.test(String(v).trim())); });
+    const isOn = v => v === true || /^(true|yes)$/i.test(String(v).trim());
+    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : c.id === "looking_back" ? (() => { const w = lbWho(r.f); return w.av + `<b>${esc(admVal(["", "", "text"], r.f.Title))}</b>` + w.bd; })() : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : BL[x[0]] ? `<span class="adm-ck${isOn(r.f[x[0]]) ? " on" : ""}" data-tip="${esc(String(r.f[x[0]] === undefined || r.f[x[0]] === null ? "" : r.f[x[0]]))}"><i class="bi bi-check-lg"></i></span>` : (c.id === "holidays" || c.id === "notifications") && CHST[x[0]] ? chBadge(x[0], r.f[x[0]]) : c.id === "holidays" && x[2] === "date" && r.f[x[0]] ? `<span class="nw"><i class="bi bi-calendar3" style="color:var(--muted);margin-right:6px"></i>${esc(admVal(x, r.f[x[0]]))}</span>` : x[2] === "calc" ? exTot(r.f) : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t t-${c.id}${ed || all ? " ed-on" : ""}"><thead><tr><th>${esc(c.t)}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>${show.map(x => `<th>${esc(x[1])}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
     { const hs = [...body.querySelectorAll(".adm-t thead th")].map(t => t.textContent.trim()); body.querySelectorAll(".adm-t tbody tr").forEach(tr => [...tr.children].forEach((td, k) => { td.setAttribute("data-label", hs[k] || ""); if (k > 0 && !td.classList.contains("adm-a") && (td.textContent.trim().length > 26 || td.querySelector("textarea"))) td.classList.add("lgc"); })); }
+    if (!ed && !all) { const W = Object.assign({}, DCW[c.id] || {}, (AM.cw || {})[c.id] || {}); Object.keys(W).forEach(k => admAutoW(body, Number(k), W[k], true)); }
     { const tl = body.querySelector(".adm-tiles"), on = tl && tl.querySelector(".adm-tile.on"); if (tl && on && tl.scrollWidth > tl.clientWidth) tl.scrollLeft = Math.max(0, on.offsetLeft - (tl.clientWidth - on.offsetWidth) / 2); }
     { const sd = body.querySelector("#admSubDD"); if (sd) { makeDD("admSubDD", ADM_LISTS.filter(x => !x.hide).map(x => ({ v: x.id, n: esc(x.name), h: admIcon(x.id) + " " + esc(x.name) })), c.id); sd.onchange = () => { AM.l = sd.value; admLoad(); }; } }
     { const fx = body.querySelector(".adm-fix"); if (fx) body.style.setProperty("--fh", (fx.offsetHeight - 18) + "px"); }
@@ -2128,6 +2178,7 @@
     if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); try { if ($("travelModal").classList.contains("show")) renderTravel(); } catch (_) {} return; }
     if (e.target.closest("#panBack")) { panReset(true); return; }
     if (!e.target.closest("#admModal") && !(AM.pane && e.target.closest("#" + AM.pane))) return;
+    { const aw = e.target.closest(".adm-aw"); if (aw) { e.stopPropagation(); admAutoToggle(aw); return; } }
     if (e.target.closest("#admRefresh")) { admLoad(); return; }
     if (e.target.closest("#admEditAll")) { AM.edit = null; AM.all = true; admRender(); return; }
     if (e.target.closest("#admSaveAll")) { admSaveAll(); return; }
@@ -2475,7 +2526,7 @@
   const dspClose = () => $("dspModal").classList.remove("show");
   /* Dispute tracking: SharePoint list "pto_disputes" (Title=email, Reason, Details, Balance, Status, Response, ResolvedOn) */
   const DSP = { items: [], loaded: false, err: false, busy: false };
-  const DSP_ST = { "Open": ["bi-hourglass-split", "open"], "In review": ["bi-search", "review"], "Resolved": ["bi-check-circle-fill", "done"], "Rejected": ["bi-x-circle-fill", "rej"] };
+  const DSP_ST = { "Open": ["bi-hourglass-split", "open"], "In review": ["bi-search", "review"], "Resolved": ["bi-check-circle-fill", "done"], "Rejected": ["bi-x-circle-fill", "rej"], "Cancelled": ["bi-slash-circle-fill", "rej"] };
   const wdFmt = s => { const d = parseDate(s); return d ? fmtDate(s) + " (" + d.toLocaleDateString("en-US", { weekday: "short" }) + ")" : "-"; };
   DSP.mode = "dispute";
   const dspOf = m => DSP.items.filter(x => (DSP_ITEMS[m] || []).some(i => i.v === x.reason));
@@ -2486,34 +2537,46 @@
     if (DSP.err) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-exclamation-circle"></i>Something went wrong. Please press Refresh.' + errSub() + '</div>'; return; }
     const mine = dspOf(DSP.mode); if (!mine.length) { el.innerHTML = `<div class="dsp-empty"><i class="bi bi-inbox"></i>No ${DSP.mode === "dispute" ? "disputes" : "feedback"} yet.</div>`; return; }
     const chip = st => { const m = DSP_ST[st] || DSP_ST.Open; return `<span class="dsp-st ${m[1]}"><i class="bi ${m[0]}"></i>${esc(st || "Open")}</span>`; };
-    el.innerHTML = '<table class="dsp-tbl"><thead><tr><th>Submitted</th><th>Reason</th><th>Details</th><th>Status</th><th>HR response</th><th>Updated</th></tr></thead><tbody>' + mine.map(x => `<tr class="r"><td class="nw" data-l="Submitted">${wdFmt(x.created)}</td><td data-l="Reason">${esc(x.reason)}</td><td data-l="Details"><div class="dsp-d">${esc(x.details)}</div></td><td data-l="Status">${chip(x.status)}</td><td data-l="HR response"><div class="dsp-d">${x.response ? esc(x.response) : '<span class="mut">Waiting for HR</span>'}</div></td><td class="nw" data-l="Updated">${x.status === "Open" ? '<span class="mut">-</span>' : wdFmt(x.resolvedOn || x.modified)}</td></tr>`).join("") + "</tbody></table>";
+    el.innerHTML = '<table class="dsp-tbl"><thead><tr><th>Submitted</th><th>Reason</th><th>Details</th><th>Status</th><th>HR response</th><th>Updated</th><th></th></tr></thead><tbody>' + mine.map(x => `<tr class="r"><td class="nw" data-l="Submitted">${wdFmt(x.created)}</td><td data-l="Reason">${esc(x.reason)}</td><td data-l="Details"><div class="dsp-d">${esc(x.details)}</div></td><td data-l="Status">${chip(x.status)}</td><td data-l="HR response"><div class="dsp-d">${x.response ? esc(x.response) : '<span class="mut">Waiting for HR</span>'}</div></td><td class="nw" data-l="Updated">${x.status === "Open" ? '<span class="mut">-</span>' : wdFmt(x.resolvedOn || x.modified)}</td><td class="nw dsp-ac" data-l="">${x.status === "Open" && x.id ? `<button type="button" class="dsp-act" data-dedit="${esc(x.id)}" data-tip="Edit"><i class="bi bi-pencil-fill"></i></button><button type="button" class="dsp-act dng" data-dcan="${esc(x.id)}" data-tip="Cancel request"><i class="bi bi-x-circle-fill"></i></button>` : ""}</td></tr>`).join("") + "</tbody></table>";
   }
   async function dspLoad(silent) {
     if (DSP.busy) return; DSP.busy = true; if (!silent) { DSP.err = false; dspRender(); }
     try {
       const l = await spList("LIST_PTO_DISPUTES"), em = String(me.email || "").toLowerCase().replace(/'/g, "''");
       const j = await tsG("GET", "/sites/" + l.sid + "/lists/" + l.lid + "/items?$expand=fields($select=Title,Reason,Details,Status,Response,ResolvedOn)&$top=100&$filter=" + encodeURIComponent("fields/Title eq '" + em + "'"));
-      DSP.items = (j.value || []).map(it => { const f = it.fields || {}; return { created: it.createdDateTime, modified: it.lastModifiedDateTime, reason: f.Reason || "", details: f.Details || "", status: f.Status || "Open", response: f.Response || "", resolvedOn: f.ResolvedOn || "" }; }).sort((a, b) => String(b.created).localeCompare(String(a.created)));
+      DSP.items = (j.value || []).map(it => { const f = it.fields || {}; return { id: it.id, created: it.createdDateTime, modified: it.lastModifiedDateTime, reason: f.Reason || "", details: f.Details || "", status: f.Status || "Open", response: f.Response || "", resolvedOn: f.ResolvedOn || "" }; }).sort((a, b) => String(b.created).localeCompare(String(a.created)));
       DSP.loaded = true; DSP.err = false;
     } catch (e) { console.warn("pto_disputes load", e); DSP.err = true; }
     DSP.busy = false; dspBadge(); dspRender();
   }
   const dspTab = t => { $("dspTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); $("dspNew").hidden = t !== "new"; $("dspMine").hidden = t !== "mine"; if (t === "mine") { dspRender(); dspLoad(false); } };
   $("dspTabs").onclick = e => { const b = e.target.closest("button[data-t]"); if (b) dspTab(b.dataset.t); };
-  $("dspList").onclick = e => { const r = e.target.closest("tr.r"); if (r) r.classList.toggle("open"); };
+  $("dspList").onclick = async e => {
+    const ed = e.target.closest("[data-dedit]"), cn = e.target.closest("[data-dcan]");
+    if (ed) { const x = DSP.items.find(i => String(i.id) === ed.dataset.dedit); if (!x || x.status !== "Open") return; DSP.editId = x.id; dspTab("new"); $("dspReason").value = x.reason; $("dspMsg").value = x.details; $("dspMsg").classList.remove("invalid"); $("dspSend").innerHTML = '<i class="bi bi-check2"></i>Save changes'; return; }
+    if (cn) {
+      if (cn.dataset.arm !== "1") { cn.dataset.arm = "1"; cn.classList.add("arm"); cn.innerHTML = '<i class="bi bi-x-circle-fill"></i>Sure?'; setTimeout(() => { if (cn.isConnected) { cn.dataset.arm = ""; cn.classList.remove("arm"); cn.innerHTML = '<i class="bi bi-x-circle-fill"></i>'; } }, 3500); return; }
+      cn.disabled = true;
+      try { const l = await spList("LIST_PTO_DISPUTES"); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + cn.dataset.dcan + "/fields", { Status: "Cancelled" }); toast("Request cancelled", true); await dspLoad(true); }
+      catch (er) { errNote("1887", er); cn.disabled = false; toast("", false); }
+      return;
+    }
+    const r = e.target.closest("tr.r"); if (r) r.classList.toggle("open");
+  };
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
   function dspOpenAs(mode) {
     DSP.mode = mode; $("dspModal").classList.toggle("fb", mode === "feedback"); const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
-    dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
+    DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
   $("dspOpen").onclick = () => dspOpenAs("dispute");
-  $("dspCancel").onclick = dspClose; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
+  $("dspCancel").onclick = () => { if (DSP.editId) { DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; dspTab("mine"); } else dspClose(); }; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
   $("dspSend").onclick = async () => {
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
     const b = $("dspSend"); b.disabled = true; b.classList.add("busy");
     const g = id => ($(id) ? $(id).textContent.trim() : ""), reason = $("dspReason").value;
     try {
       const balance = { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") }, l = await spList("LIST_PTO_DISPUTES");
+      if (DSP.editId) { await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + DSP.editId + "/fields", { Reason: reason, Details: msg }); DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; b.disabled = false; b.classList.remove("busy"); toast("Your request was updated", true); await dspLoad(true); dspTab("mine"); return; }
       const details = msg + (reason === "Portal bug or error" ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (LASTERR ? " | last error: " + LASTERR.slice(0, 300) : "") + "]" : "");
       await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: { Title: String(me.email || "").toLowerCase(), Reason: reason, Details: details, Balance: JSON.stringify(balance), Status: "Open" } });
       dspClose(); toast("Thanks, your feedback was sent to HR", true); confetti(); dspLoad(true);
@@ -2744,8 +2807,28 @@
     aa.dataset.tip = "Available: " + avail + (avail === 1 ? " day" : " days") + " (" + (100 - pct) + "%)";
     $("pctNum").textContent = pct + "%";
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
-    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b; try { createPick.repaint(); } catch (_) {}
+    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b; try { createPick.repaint(); } catch (_) {} try { balLabels(); } catch (_) {}
   }
+  /* Rollover / Expires soon: year + date. Date comes from portal_config ROLLOVER_CAP_DATE_<year-1> when present, otherwise the default rule. Extra text is dropped (hover only) when it would wrap. */
+  const ROLCAP = { y: 0, d: null };
+  const balFmtD = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  function balFit() {
+    const ul = document.querySelector(".balrow.avail ul"); if (!ul) return; ul.classList.remove("nox");
+    const lis = [...ul.children], base = Math.min(...lis.map(l => l.getBoundingClientRect().height).filter(h => h > 0));
+    if (lis.some(l => l.scrollWidth > l.clientWidth + 1 || (isFinite(base) && l.getBoundingClientRect().height > base + 6))) ul.classList.add("nox");
+  }
+  function balLabels() {
+    const b = window.__bal; if (!b || !$("bRolY")) return;
+    const Y = new Date().getFullYear(), py = Y - 1, soon = Number(b.expiresSoon) || 0, now = new Date();
+    if (ROLCAP.y !== Y) { ROLCAP.y = Y; ROLCAP.d = null; cfg("ROLLOVER_CAP_DATE_" + Y).then(v => { const d = parseDate(String(v).trim().slice(0, 10)); ROLCAP.d = d && !isNaN(d) ? d : null; balLabels(); }).catch(() => { LASTERR = ""; }); }
+    const def = now.getMonth() < 6 ? new Date(Y, 5, 30) : new Date(Y, 11, 31), ext = ROLCAP.d && now.getMonth() >= 6 ? ROLCAP.d : null, by = ext || def;
+    $("bSoonBy").textContent = soon > 0 ? "by " + balFmtD(by) : ""; $("bRolY").textContent = "from " + py;
+    const li1 = $("bLast").closest("li"), li2 = $("bSoon").closest("li");
+    li1.dataset.tip = "Unused PTO days carried over from " + py;
+    li2.dataset.tip = ext ? "Days above the 5-day rollover limit are extended and expire on " + balFmtD(ext) + " instead of " + balFmtD(def) + "" : "Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year. Next date: " + balFmtD(def);
+    balFit();
+  }
+  { let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { try { balFit(); } catch (_) {} }, 150); }); }
   let reqLimit = 15;
   function renderLegend() {
     $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === selectedHistoryType ? "sel" : ""}" data-c="${t.c}" data-tip="${esc(t.c + " - " + t.n)}"><i class="bi ${t.i}"></i><b>${t.c}</b></div>`).join("");
@@ -3037,6 +3120,7 @@
     setTimeout(() => { try { if (trvLoaded) renderBenefits(); } catch (_) {} }, 0);
     document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
     if (M.export_excel) { const b = $("tsExport"), i = b && b.querySelector("i.bi"); if (i) i.outerHTML = `<img class="ts-ex-ic" data-ico="export_excel" alt="" src="${esc(M.export_excel)}" onerror="this.style.display='none'">`; }
+    try { window.__rxIcon && window.__rxIcon(); } catch (_) {}
     if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
     try { renderAll(); } catch (_) {}
   }
@@ -3830,7 +3914,7 @@
   const xe = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
   const colL = i => { let t = ""; i++; while (i > 0) { const m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = Math.floor((i - 1) / 26); } return t; };
   function xlsxBuild(sheets) {
-    const sheetXml = sh => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>' +
+    const sheetXml = sh => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">' + (sh.pane !== undefined ? sh.pane : '<pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/>') + '</sheetView></sheetViews><cols>' +
       sh.w.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("") + "</cols><sheetData>" +
       sh.rows.map((row, ri) => `<row r="${ri + 1}">` + row.map((c, ci) => { const ref = colL(ci) + (ri + 1), st = c.s ? ` s="${c.s}"` : ""; return c.v === "" || c.v == null ? `<c r="${ref}"${st}/>` : typeof c.v === "number" ? `<c r="${ref}"${st}><v>${c.v}</v></c>` : `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(c.v)}</t></is></c>`; }).join("") + "</row>").join("") + "</sheetData></worksheet>";
     const fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
@@ -4271,7 +4355,7 @@ function insWho(t) {
     h += '<button type="button" class="ntf-fb" data-ntf="fb"><i class="bi bi-chat-dots"></i>Send feedback to HR</button>'; p.innerHTML = h; ntfPlace();
   }
   function ntfClose() { const p = $("ntfPop"); if (p) p.hidden = true; }
-  $("ntfBtn").onclick = async e => { e.stopPropagation(); const p = $("ntfPop"); if (!p.hidden) { ntfClose(); return; } p.hidden = false; ntfRender(); await ntfLoad(); try { if (typeof ensureResources === "function") ensureResources(false); } catch (_) {} try { if (!DSP.loaded) await dspLoad(true); } catch (_) {} if (!p.hidden) ntfRender(); };
+  $("ntfBtn").onclick = async e => { e.stopPropagation(); { const sp = $("setPop"); if (sp) sp.remove(); } const p = $("ntfPop"); if (!p.hidden) { ntfClose(); return; } p.hidden = false; ntfRender(); await ntfLoad(); try { if (typeof ensureResources === "function") ensureResources(false); } catch (_) {} try { if (!DSP.loaded) await dspLoad(true); } catch (_) {} if (!p.hidden) ntfRender(); };
   document.addEventListener("click", e => { const p = $("ntfPop"); if (!p || p.hidden) return; const it = e.target.closest("[data-ntf]"); if (it && p.contains(it)) { const v = it.dataset.ntf; if (v === "all") { const rd = ntfRd(); NTF.acts.forEach(x => rd.add(x.k)); ntfSave(rd); ntfRender(); ntfCount(); return; } if (v === "fb") { ntfClose(); dspOpenAs("feedback"); return; } const x = NTF.acts[+v]; if (x) { const rd = ntfRd(); rd.add(x.k); ntfSave(rd); ntfCount(); if (x.act) { ntfClose(); x.act(); } else ntfRender(); } return; } if (!e.target.closest("#ntfPop, #ntfBtn")) ntfClose(); });
   window.addEventListener("resize", ntfPlace); document.addEventListener("keydown", e => { if (e.key === "Escape") ntfClose(); });
   [2500, 6000, 12000].forEach(t => setTimeout(() => { try { if (!DSP.loaded) dspLoad(true); } catch (_) {} ntfLoad().then(ntfCount).catch(() => {}); }, t)); setInterval(() => { try { ntfCount(); } catch (_) {} }, 30000);
@@ -4798,11 +4882,11 @@ function mpMenu(btn) {
       en: { t: "Welcome to the new Leave Request Portal", s: "A quick tour of what matters most. It takes a minute.",
         n1: "<b>Timesheet replaces CESBook.</b> From now on, please check in on Timesheet every day.", n2: "<b>The SharePoint Dashboard is replaced by the Associate Care tab.</b> Perks and benefits now live there.", n3: "<b>More than the old app.</b> It only let you submit leave and view history. You can now also cancel approved requests.",
         st: "Get started", prog: "Getting started", hide: "Hide", later: "Maybe later", done: "Got it", all: "All set! You know the essentials.",
-        items: [["leave", "bi-calendar2-check", "Leave", "Check your balance, submit leave, and review or cancel requests."], ["pol", "bi-file-earmark-text", "Policies", "Read the leave policies."], ["hol", "bi-calendar-event", "Holidays & Events", "See upcoming holidays and company events."], ["dsp", "bi-flag", "Dispute / Feedback", "Report a leave balance issue or send feedback to HR."], ["ts", "bi-clock-history", "Timesheet: check in", "Check in every day. Approved leave and holidays appear automatically."], ["care", "bi-gift", "Associate Care", "Invoice, contacts, recruitment, perks, travel, insurance and office. Replaces the SharePoint Dashboard."], ["team", "bi-people-fill", "Team Space", "Directory, org chart and teams by group, role or location."], ["ntf", "bi-bell-fill", "Notifications", "Holidays (with days off), birthdays and updates for you."], ["fx", "bi-gear-fill", "Settings: turn off holiday effects", "Turn on Lite mode to stop the holiday animations. Dark mode is here too."]] },
+        items: [["leave", "bi-calendar2-check", "Leave", "Check your balance, submit leave, and review or cancel requests."], ["pol", "bi-file-earmark-text", "Policies", "Read the leave policies."], ["hol", "bi-calendar-event", "Holidays & Events", "See upcoming holidays and company events."], ["dsp", "bi-flag", "Dispute / Feedback", "Report a leave balance issue or send feedback to HR."], ["ts", "bi-clock-history", "Timesheet: check in", "Check in every day. Approved leave and holidays appear automatically."], ["care", "bi-gift", "Associate Care", "Refund process, contacts, business trips, recruitment and referral payouts, benefits, insurance and office."], ["team", "bi-people-fill", "Team Space", "Directory, org chart and teams by group, role or location."], ["ntf", "bi-bell-fill", "Notifications", "Holidays (with days off), birthdays and updates for you."], ["fx", "bi-gear-fill", "Settings: turn off holiday effects", "Turn on Lite mode to stop the holiday animations. Dark mode is here too."]] },
       vi: { t: "Chào mừng đến Leave Request Portal mới", s: "Điểm qua nhanh những điều quan trọng nhất, chỉ mất một phút.",
         n1: "<b>Timesheet thay thế CESBook.</b> Từ nay vui lòng check in trên Timesheet mỗi ngày.", n2: "<b>Dashboard SharePoint được thay bằng tab Associate Care.</b> Các quyền lợi và phúc lợi nằm ở đó.", n3: "<b>Nhiều hơn app cũ.</b> App cũ chỉ gửi đơn và xem lịch sử. Giờ bạn còn có thể huỷ đơn đã duyệt.",
         st: "Bắt đầu nhanh", prog: "Bắt đầu nhanh", hide: "Ẩn", later: "Để sau", done: "Đã hiểu", all: "Xong rồi! Bạn đã nắm các tính năng chính.",
-        items: [["leave", "bi-calendar2-check", "Nghỉ phép", "Xem số ngày còn lại, gửi đơn, xem và huỷ đơn."], ["pol", "bi-file-earmark-text", "Policies", "Xem chính sách nghỉ phép."], ["hol", "bi-calendar-event", "Holidays & Events", "Xem ngày lễ và sự kiện sắp tới."], ["dsp", "bi-flag", "Dispute / Feedback", "Báo sai số dư phép hoặc gửi góp ý cho HR."], ["ts", "bi-clock-history", "Timesheet: check in", "Check in mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["care", "bi-gift", "Associate Care", "Invoice, liên hệ, tuyển dụng, perks, travel, bảo hiểm và văn phòng. Thay Dashboard SharePoint."], ["team", "bi-people-fill", "Team Space", "Danh bạ, sơ đồ tổ chức, xem theo nhóm, vai trò hoặc địa điểm."], ["ntf", "bi-bell-fill", "Thông báo", "Ngày lễ (kèm số ngày nghỉ), sinh nhật và cập nhật dành cho bạn."], ["fx", "bi-gear-fill", "Settings: tắt hiệu ứng ngày lễ", "Bật Lite mode để tắt hiệu ứng ngày lễ. Dark mode cũng ở đây."]] }
+        items: [["leave", "bi-calendar2-check", "Nghỉ phép", "Xem số ngày còn lại, gửi đơn, xem và huỷ đơn."], ["pol", "bi-file-earmark-text", "Policies", "Xem chính sách nghỉ phép."], ["hol", "bi-calendar-event", "Holidays & Events", "Xem ngày lễ và sự kiện sắp tới."], ["dsp", "bi-flag", "Dispute / Feedback", "Báo sai số dư phép hoặc gửi góp ý cho HR."], ["ts", "bi-clock-history", "Timesheet: check in", "Check in mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["care", "bi-gift", "Associate Care", "Quy trình hoàn tiền, liên hệ, công tác, tuyển dụng & chi trả giới thiệu, phúc lợi, bảo hiểm, văn phòng"], ["team", "bi-people-fill", "Team Space", "Danh bạ, sơ đồ tổ chức, xem theo nhóm, vai trò hoặc địa điểm."], ["ntf", "bi-bell-fill", "Thông báo", "Ngày lễ (kèm số ngày nghỉ), sinh nhật và cập nhật dành cho bạn."], ["fx", "bi-gear-fill", "Settings: tắt hiệu ứng ngày lễ", "Bật Lite mode để tắt hiệu ứng ngày lễ. Dark mode cũng ở đây."]] }
     };
     const G = { lang: (typeof glang === "function" && glang() === "en") ? "en" : "vi", st: { done: {}, seen: false, hidden: false }, key: "" };
     const nk = () => "lrp-gs1:" + String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
@@ -4819,9 +4903,9 @@ function mpMenu(btn) {
     function paintCard() {
       let c = $("gsCard"); const ref = $("upc");
       if (G.st.hidden || !ref) { if (c) c.remove(); return; }
-      if (!c) { c = document.createElement("section"); c.id = "gsCard"; c.className = "glass panel"; ref.parentNode.insertBefore(c, ref); }
+      if (!c) { c = document.createElement("section"); c.id = "gsCard"; c.className = "glass panel"; const gr = ref.parentNode; gr.parentNode.insertBefore(c, gr); }
       const t = L(), n = nDone(), tot = t.items.length;
-      c.innerHTML = `<div class="gs-top"><i class="bi bi-rocket-takeoff-fill" style="color:var(--accent)"></i><b>${t.prog}</b><span class="gs-pg">${n}/${tot}</span><button type="button" class="gs-x" data-gsa="hide" title="${t.hide}" aria-label="${t.hide}"><i class="bi bi-x-lg"></i></button></div><div class="gs-bar"><i style="width:${Math.round(n / tot * 100)}%"></i></div><div class="gs-warn"><i class="bi bi-exclamation-triangle-fill" style="color:#f59e0b"></i> ${t.n1}<br>${t.n2}</div>${n === tot ? `<div class="gs-warn" style="background:color-mix(in srgb,var(--ok,#16a06a) 18%,transparent)">${t.all}</div>` : ""}${itemsHtml()}`;
+      c.innerHTML = `<div class="gs-top"><i class="bi bi-rocket-takeoff-fill" style="color:var(--accent)"></i><b>${t.prog}</b><span class="gs-pg">${n}/${tot}</span><button type="button" class="gs-x" data-gsa="hide" title="${t.hide}" aria-label="${t.hide}"><i class="bi bi-x-lg"></i></button></div><div class="gs-bar"><i style="width:${Math.round(n / tot * 100)}%"></i></div><div class="gs-warn"><i class="bi bi-exclamation-triangle-fill" style="color:#f59e0b"></i> ${t.n1}<br>${t.n2}</div>${n === tot ? `<div class="gs-warn" style="background:color-mix(in srgb,var(--ok,#16a06a) 18%,transparent)">${t.all}</div>` : ""}<div class="gs-list">${itemsHtml()}</div>`;
     }
     function openModal() { let m = $("gsModal"); if (!m) { m = document.createElement("div"); m.id = "gsModal"; m.className = "gs-bd"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.innerHTML = '<div class="gs-box"></div>'; document.body.appendChild(m); } paintModal(); m.classList.add("show"); G.st.seen = true; save(); }
     function closeModal() { const m = $("gsModal"); if (m) m.classList.remove("show"); }
@@ -4838,13 +4922,14 @@ function mpMenu(btn) {
       const it = t.closest("[data-gsi]"); if (it) { act(it.dataset.gsi); return; }
       const lg = t.closest("[data-gsl]"); if (lg) { G.lang = lg.dataset.gsl; try { localStorage.setItem("lrp-glang", G.lang); } catch (_) {} paintModal(); paintCard(); return; }
       const a = t.closest("[data-gsa]"); if (a) { const v = a.dataset.gsa; if (v === "hide") { G.st.hidden = true; save(); paintCard(); } else { closeModal(); } return; }
+      const fbr = t.closest("#setPop [data-fb]"); if (fbr) { const sp0 = $("setPop"); if (sp0) sp0.remove(); setTimeout(() => { try { dspOpenAs("feedback"); } catch (_) {} }, 50); return; }
       const o = t.closest("#setPop [data-gs]"); if (o) { const sp = $("setPop"); if (sp) sp.remove(); G.st.hidden = false; save(); paintCard(); openModal(); return; }
       const m = $("gsModal"); if (m && t === m) closeModal();
     }, true);
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
     (function admBadge(n) {
       const h = $("helloName"); let adm = false; try { adm = typeof isAdminUser === "function" && isAdminUser(); } catch (_) {}
-      if (adm && h && !document.getElementById("admBdg")) { const b = document.createElement("span"); b.id = "admBdg"; b.className = "adm-bdg"; b.setAttribute("data-tip", "You are an admin"); b.innerHTML = '<i class="bi bi-shield-fill-check"></i>Admin'; h.insertAdjacentElement("afterend", b); return; }
+      if (adm && h && !document.getElementById("admBdg")) { const b = document.createElement("i"); b.id = "admBdg"; b.className = "bi bi-shield-fill-check adm-bdg"; b.setAttribute("data-tip", "Admin"); b.setAttribute("aria-label", "Admin"); h.insertAdjacentElement("afterend", b); return; }
       if (!adm && (n || 0) < 40) setTimeout(() => admBadge((n || 0) + 1), 1500);
     })(0);
     let tries = 0;
@@ -4853,6 +4938,71 @@ function mpMenu(btn) {
       if (!ready && ++tries < 14) return setTimeout(init, 1500);
       load(); paintCard(); if (!G.st.seen) setTimeout(openModal, 600);
     })();
+  })();
+
+  /* ---- v1.26: admin-only export of the Team Space resource list (CSV) with a column picker ---- */
+  (function () {
+    const COLS = [
+      ["fullName", "Full name", "bi-person-fill"], ["firstName", "First name", "bi-person"], ["lastName", "Last name", "bi-person"], ["account", "Account", "bi-at"], ["email", "Email", "bi-envelope-fill"],
+      ["gender", "Gender", "bi-gender-ambiguous"], ["birthday", "Birthday", "bi-cake2-fill"], ["phone", "Phone", "bi-telephone-fill"], ["address", "Address", "bi-geo-alt-fill"], ["hometown", "Hometown", "bi-house-fill"], ["education", "Education", "bi-mortarboard-fill"],
+      ["status", "Status", "bi-activity"], ["contract", "Contract", "bi-file-earmark-text"], ["role", "Role", "bi-person-badge"], ["title", "Job title", "bi-briefcase-fill"], ["allocation", "Team / Allocation", "bi-diagram-3-fill"], ["seniority", "Seniority", "bi-bar-chart-fill"],
+      ["yearsExp", "Years of experience", "bi-hourglass-split"], ["analysis", "Analysis", "bi-graph-up"], ["onboard", "Onboard date", "bi-calendar-check"], ["endDate", "End date", "bi-calendar-x"], ["workingStart", "Working start", "bi-calendar-event"],
+      ["ces", "Time at CES", "bi-clock-history"], ["vegaCoach", "Report to", "bi-person-up"], ["bankName", "Bank name", "bi-bank"], ["bankAccount", "Bank account", "bi-credit-card-2-front-fill"]
+    ];
+    const BY = {}; COLS.forEach(c => BY[c[0]] = c);
+    const DEF = ["fullName", "account", "email", "title", "allocation", "status"];
+    const X = { sel: DEF.slice(), scope: "all" };
+    try { const j = JSON.parse(localStorage.getItem("lrp-rx") || "null"); if (j) { if (Array.isArray(j.sel)) X.sel = j.sel.filter(k => BY[k]); if (j.scope) X.scope = j.scope; } } catch (_) {}
+    const save = () => { try { localStorage.setItem("lrp-rx", JSON.stringify({ sel: X.sel, scope: X.scope })); } catch (_) {} };
+    const val = (r, k) => { if (k === "ces") return fmtYrs(cesOf(r)); const v = r[k]; return v === null || v === undefined ? "" : String(v); };
+    const exIc = () => (typeof ICON_MAP !== "undefined" && ICON_MAP.export_excel) ? `<img class="ts-ex-ic" data-ico="export_excel" alt="" src="${esc(ICON_MAP.export_excel)}" onerror="this.style.display='none'">` : '<i class="bi bi-file-earmark-excel-fill"></i>';
+    window.__rxIcon = () => { const b = $("rxOpen"); if (b) b.innerHTML = exIc() + "Export"; const h = document.querySelector("#rxModal .rx-hd .t"); if (h) h.outerHTML = '<span class="t">' + exIc() + "</span>"; };
+    const rows = () => (typeof RESOURCES === "undefined" ? [] : RESOURCES).filter(r => X.scope === "all" || isCurrent(r));
+    const cell = v => { v = String(v).replace(/\r?\n/g, " "); if (/^[=@\t\r]/.test(v) || /^[+-](?![\d\s().-]+$)/.test(v)) v = "'" + v; return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    function paint() {
+      const m = $("rxModal"); if (!m) return;
+      const avail = COLS.filter(c => !X.sel.includes(c[0]));
+      m.querySelector(".rx-box").innerHTML = `<div class="rx-hd"><span class="t">${exIc()}</span><h3>Export resources to Excel</h3><button type="button" class="rx-x" data-rx="close" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+        <div class="rx-sec">Available columns<span class="sp"></span><button type="button" class="rx-lnk" data-rx="all">Add all</button></div>
+        <div class="rx-area">${avail.length ? avail.map(c => `<button type="button" class="rx-chip" data-add="${c[0]}"><i class="bi bi-plus-circle-fill"></i>${c[1]}</button>`).join("") : '<span class="rx-empty">All columns are selected.</span>'}</div>
+        <div class="rx-sec">Selected columns (${X.sel.length})<span class="sp"></span><button type="button" class="rx-lnk" data-rx="clear">Clear</button><button type="button" class="rx-lnk" data-rx="reset">Reset</button></div>
+        <div class="rx-area">${X.sel.length ? X.sel.map((k, i) => `<span class="rx-chip sel"><i class="bi ${BY[k][2]}" style="color:var(--accent)"></i>${BY[k][1]}${i > 0 ? `<i class="bi bi-chevron-left mv" data-mv="${i}:-1" data-tip="Move left"></i>` : ""}${i < X.sel.length - 1 ? `<i class="bi bi-chevron-right mv" data-mv="${i}:1" data-tip="Move right"></i>` : ""}<i class="bi bi-x-circle-fill" data-rm="${k}" data-tip="Remove" style="cursor:pointer"></i></span>`).join("") : '<span class="rx-empty">Click a column above to add it.</span>'}</div>
+        <div class="rx-sec">Rows</div>
+        <div class="rx-seg"><button type="button" data-scope="all" class="${X.scope === "all" ? "on" : ""}">All (${(typeof RESOURCES === "undefined" ? [] : RESOURCES).length})</button><button type="button" data-scope="cur" class="${X.scope === "cur" ? "on" : ""}">Current only (${(typeof RESOURCES === "undefined" ? [] : RESOURCES).filter(isCurrent).length})</button></div>
+        <div class="rx-ft"><small>Excel file (.xlsx). Admins only.</small><button type="button" class="rx-btn" data-rx="close">Cancel</button><button type="button" class="rx-btn pri" data-rx="go" ${X.sel.length ? "" : "disabled"}>${exIc()}Export ${rows().length} rows</button></div>`;
+    }
+    async function openM() {
+      if (!isAdminUser()) return;
+      try { if (typeof ensureResources === "function") await ensureResources(); } catch (_) {}
+      let m = $("rxModal"); if (!m) { m = document.createElement("div"); m.id = "rxModal"; m.className = "rx-bd"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.innerHTML = '<div class="rx-box"></div>'; document.body.appendChild(m); }
+      paint(); m.classList.add("show");
+    }
+    const closeM = () => { const m = $("rxModal"); if (m) m.classList.remove("show"); };
+    function doExport() {
+      const list = rows(); if (!X.sel.length || !list.length) { toast("Nothing to export"); return; }
+      const hdr = X.sel.map(k => ({ v: BY[k][1], s: 1 })), body = list.map(r => X.sel.map(k => { const v = val(r, k); return { v: v, s: 8 }; }));
+      const w = X.sel.map(k => Math.min(40, Math.max(BY[k][1].length + 4, ...list.slice(0, 200).map(r => String(val(r, k)).length + 2), 10)));
+      const blob = xlsxBuild([{ name: "Resources", rows: [hdr].concat(body), w: w, pane: '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' }]), a = document.createElement("a"), d = new Date(), p2 = n => String(n).padStart(2, "0");
+      a.href = URL.createObjectURL(blob); a.download = "Resources_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + ".xlsx"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+      save(); toast("Exported " + list.length + " rows"); closeM();
+    }
+    document.addEventListener("click", e => {
+      const t = e.target; if (!t.closest) return;
+      if (t.closest("#rxOpen")) { openM(); return; }
+      const m = $("rxModal"); if (!m || !m.classList.contains("show")) return;
+      if (t === m) { closeM(); return; }
+      const ad = t.closest("[data-add]"); if (ad) { X.sel.push(ad.dataset.add); save(); paint(); return; }
+      const rm = t.closest("[data-rm]"); if (rm) { X.sel = X.sel.filter(k => k !== rm.dataset.rm); save(); paint(); return; }
+      const mv = t.closest("[data-mv]"); if (mv) { const [i, d] = mv.dataset.mv.split(":").map(Number), j = i + d; if (j >= 0 && j < X.sel.length) { const x = X.sel[i]; X.sel[i] = X.sel[j]; X.sel[j] = x; save(); paint(); } return; }
+      const sc = t.closest("[data-scope]"); if (sc) { X.scope = sc.dataset.scope; save(); paint(); return; }
+      const a = t.closest("[data-rx]"); if (a) { const v = a.dataset.rx; if (v === "close") closeM(); else if (v === "go") doExport(); else if (v === "all") { X.sel = COLS.map(c => c[0]); save(); paint(); } else if (v === "clear") { X.sel = []; save(); paint(); } else if (v === "reset") { X.sel = DEF.slice(); save(); paint(); } }
+    }, true);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+    (function btn(n) {
+      const bar = document.querySelector("#view-cesbook .res-head"); let adm = false; try { adm = isAdminUser(); } catch (_) {}
+      if (adm && bar && !$("rxOpen")) { const b = document.createElement("button"); b.type = "button"; b.id = "rxOpen"; b.className = "rx-open"; b.innerHTML = exIc() + "Export"; bar.appendChild(b); return; }
+      if (!adm && (n || 0) < 40) setTimeout(() => btn((n || 0) + 1), 1500);
+    })(0);
   })();
 
 </script>
