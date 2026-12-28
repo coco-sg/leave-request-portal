@@ -1282,6 +1282,7 @@
   .set-pop .ntf-fb { margin:8px 0 2px; width:100%; box-sizing:border-box; }
   html.lite .ubg, html.lite .hbg { display:none !important; }
   .ben-card.skc { display:flex; flex-direction:column; gap:10px; padding:18px 16px; cursor:default; }
+  @media (min-width:761px) { .top-header.navic .nav-btn span { display:none !important; } .top-header.navic .nav-btn i { font-size:20px !important; } .top-header.wxs .wx .wxt em { display:none; } .top-header.wxm .wx .wxt small { display:none; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1625,8 +1626,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.42";
-  const APP_BUILD = "2026-12-28l";
+  const APP_VERSION = "v1.43";
+  const APP_BUILD = "2026-12-28m";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -4803,15 +4804,16 @@ function mpMenu(btn) {
   }
   (function () {
     const hd = document.querySelector(".top-header"); if (!hd) return;
-    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1; }
+    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1 || n.getBoundingClientRect().top >= he.getBoundingClientRect().bottom - 2 || (n.firstElementChild && n.getBoundingClientRect().height > n.firstElementChild.getBoundingClientRect().height * 1.7); }
     function fit() {
-      hd.classList.remove("compact", "tight", "clip");
-      if (innerWidth > 760) return;
+      hd.classList.remove("compact", "tight", "clip", "navic", "wxs", "wxm");
+      if (innerWidth > 1280) return;
+      if (innerWidth > 760) { for (const c of ["navic", "wxs", "wxm"]) { if (!over()) break; hd.classList.add(c); } return; }
       if (over()) { hd.classList.add("compact"); if (over()) hd.classList.add("tight"); if (over()) hd.classList.add("clip"); }
     }
     window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
     hd.addEventListener("click", () => setTimeout(fit, 0));
-    new MutationObserver(fit).observe($("helloName"), { childList: true, characterData: true, subtree: true });
+    new MutationObserver(fit).observe($("helloName"), { childList: true, characterData: true, subtree: true }); { const wxe = $("wx"); if (wxe) new MutationObserver(fit).observe(wxe, { childList: true, attributes: true, subtree: true }); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     const hh = () => document.documentElement.style.setProperty("--hdr-h", hd.getBoundingClientRect().height + "px");
     window.addEventListener("resize", hh); hh(); setTimeout(hh, 400);

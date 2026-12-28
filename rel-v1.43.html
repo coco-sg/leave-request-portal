@@ -1140,7 +1140,7 @@
   #resRefresh .bt { } @media (max-width:640px) { #resRefresh .bt, .ov-lnk .bt { display:none; } #resRefresh, .ov-lnk { padding-left:11px; padding-right:11px; } }
   .res-head .ov-grp { display:inline-flex; gap:8px; align-items:center; flex-wrap:nowrap; } .ov-lnk { text-decoration:none; display:inline-flex; align-items:center; gap:6px; } .ov-lnk[hidden] { display:none !important; } .ov-lnk i { color:var(--accent); }
   .res-head.ovl-2 .ov-grp { order:-1; } .res-head.ovl-3 { flex-wrap:wrap; } .res-head.ovl-3 .ov-grp { flex-basis:100%; order:5; margin-top:6px; }
-  .wx { display:none; align-items:center; gap:6px; margin-left:10px; font-size:14px; font-weight:700; color:var(--muted); white-space:nowrap; } .wx i { color:var(--accent); font-size:17px; } .wx { gap:8px; margin-top:-10px; margin-bottom:-10px; } .wx > i { font-size:24px; } .wx .wxt { display:flex; flex-direction:column; line-height:1.05; gap:0; } .wx .wxt .wr { display:flex; align-items:baseline; gap:8px; } .wx .wxt b { font-size:17px; font-weight:800; color:var(--text); } .wx .wxt em { font-style:normal; font-size:11px; font-weight:600; } .wx .wxt small { font-size:10.5px; font-weight:500; opacity:.9; } @media (min-width:1001px) { .wx:not([hidden]) { display:inline-flex; } }
+  .wx { display:none; align-items:center; gap:6px; margin-left:10px; font-size:14px; font-weight:700; color:var(--muted); white-space:nowrap; } .wx i { color:var(--accent); font-size:17px; } .wx { gap:8px; margin-top:-10px; margin-bottom:-10px; } .wx > i { font-size:24px; } .wx .wxt { display:flex; flex-direction:column; line-height:1.05; gap:0; } .wx .wxt .wr { display:flex; align-items:baseline; gap:8px; } .wx .wxt b { font-size:17px; font-weight:800; color:var(--text); } .wx .wxt em { font-style:normal; font-size:11px; font-weight:600; } .wx .wxt small { font-size:10.5px; font-weight:500; opacity:.9; } @media (min-width:761px) { .wx:not([hidden]) { display:inline-flex; } } @media (min-width:761px) and (max-width:1000px) { .wx { margin-left:6px; gap:6px; } .wx .wxt em { display:none; } }
   .inv .inv-r > .inv-mst { display:inline-flex; align-items:center; gap:5px; flex:0 0 auto !important; width:auto !important; align-self:flex-start; font-size:13.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent); white-space:nowrap; }
   .ov-ic { width:16px; height:16px; object-fit:contain; } .ov-lnk:has(img.ov-ic[src]) .ov-fb, .ov-ic:not([src]) { display:none; }
   .wp-i { position:absolute; top:14px; right:14px; z-index:3; width:30px; height:30px; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; font-size:17px; display:grid; place-items:center; } .wp-i:hover { color:var(--accent); }
@@ -1280,6 +1280,9 @@
   .gs-pin .mn { position:absolute; left:74px; top:136px; width:150px; background:#fff; color:#111; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.45); padding:5px; font-size:12px; font-weight:700; } .gs-pin .mn div { padding:6px 8px; border-radius:7px; display:flex; align-items:center; gap:7px; color:#555; } .gs-pin .mn div.pn { background:color-mix(in srgb, var(--accent) 30%, #fff); color:#111; } .gs-pin .mn div.pn i { color:#c2410c; } .gs-pin .cur { position:absolute; left:46px; top:152px; font-size:20px; color:#fff; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)); transform:rotate(-20deg); }
   .gs-pin .body { flex:1; padding:40px 16px 12px; display:flex; flex-direction:column; gap:8px; } .gs-pin .body i.l { display:block; height:10px; border-radius:6px; background:#3d3e5a; } .gs-pin-cap { font-size:11px; color:var(--muted); text-align:center; margin-bottom:8px; } .gs-steps { margin:0 0 4px; padding-left:20px; font-size:13px; line-height:1.55; } .gs-steps b { font-weight:800; }
   .set-pop .ntf-fb { margin:8px 0 2px; width:100%; box-sizing:border-box; }
+  html.lite .ubg, html.lite .hbg { display:none !important; }
+  .ben-card.skc { display:flex; flex-direction:column; gap:10px; padding:18px 16px; cursor:default; }
+  @media (min-width:761px) { .top-header.navic .nav-btn span { display:none !important; } .top-header.navic .nav-btn i { font-size:20px !important; } .top-header.wxs .wx .wxt em { display:none; } .top-header.wxm .wx .wxt small { display:none; } }
 </style>
 </head>
 <body class="loading boot">
@@ -1457,7 +1460,7 @@
 
     <section id="view-benefits" class="view-section">
     <div class="ben-nav" id="benNav" hidden></div>
-    <div class="ben-grid" id="benGrid"><div class="skel" role="status" aria-label="Loading"><div class="sk tall"></div><div class="sk tall"></div><div class="sk tall"></div></div></div>
+    <div class="ben-grid" id="benGrid"><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:40%"></div><div class="sk tall" style="height:46px"></div><div class="sk" style="width:60%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:46%"></div><div class="sk tall" style="height:100px"></div><div class="sk" style="width:67%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:52%"></div><div class="sk tall" style="height:70px"></div><div class="sk" style="width:74%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:58%"></div><div class="sk tall" style="height:120px"></div><div class="sk" style="width:81%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:64%"></div><div class="sk tall" style="height:60px"></div><div class="sk" style="width:88%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:45%"></div><div class="sk tall" style="height:90px"></div><div class="sk" style="width:65%"></div></div></div>
   </section>
 
     <section id="view-lookback" class="view-section">
@@ -1623,8 +1626,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.38";
-  const APP_BUILD = "2026-12-28h";
+  const APP_VERSION = "v1.43";
+  const APP_BUILD = "2026-12-28m";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1787,18 +1790,19 @@
   })();
   const toggleTheme = () => { userChoseTheme = true; applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", !QP_THEME && !inTeams); };
   const isLite = () => { try { return localStorage.getItem("lrp-lite") === "1"; } catch (_) { return false; } };
+  const liteSync = () => { try { document.documentElement.classList.toggle("lite", isLite()); } catch (_) {} }; liteSync();
   const isPers = () => { try { return localStorage.getItem("lrp-pers") !== "0"; } catch (_) { return true; } };
   function setPaint() { const p = $("setPop"); if (!p) return; p.querySelector('[data-set="theme"]').classList.toggle("on", document.documentElement.getAttribute("data-theme") === "dark"); p.querySelector('[data-set="lite"]').classList.toggle("on", isLite()); p.querySelector('[data-set="pers"]').classList.toggle("on", isPers()); }
   $("themeBtn").onclick = e => {
     e.stopPropagation(); try { ntfClose(); } catch (_) {} const old = $("setPop"); if (old) { old.remove(); return; }
     const p = document.createElement("div"), r = $("themeBtn").getBoundingClientRect();
     p.id = "setPop"; p.className = "set-pop"; p.style.cssText = `top:${r.bottom + 8}px;right:${Math.max(8, innerWidth - r.right)}px`;
-    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-r" data-rl="1"><i class="bi bi-arrow-clockwise"></i><span>Reload app<small>Fetch the latest version of the portal</small></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<button type="button" class="ntf-fb" data-fb="1"><i class="bi bi-chat-dots"></i>Send feedback to HR</button><div class="set-v">Version ${APP_VERSION}</div>`;
+    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects or backgrounds</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-r" data-rl="1"><i class="bi bi-arrow-clockwise"></i><span>Reload app<small>Fetch the latest version of the portal</small></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<button type="button" class="ntf-fb" data-fb="1"><i class="bi bi-chat-dots"></i>Send feedback to HR</button><div class="set-v">Version ${APP_VERSION}</div>`;
     document.body.appendChild(p); setPaint(); if (isAdminUser()) pubFill(p);
   };
   document.addEventListener("click", e => {
     const r = e.target.closest && e.target.closest("#setPop [data-set]");
-    if (r) { if (r.dataset.set === "theme") toggleTheme(); else if (r.dataset.set === "pers") { try { localStorage.setItem("lrp-pers", isPers() ? "0" : "1"); } catch (_) {} try { updateHolBadge(); ntfCount(); } catch (_) {} } else { try { localStorage.setItem("lrp-lite", isLite() ? "0" : "1"); } catch (_) {} try { holFxStart(); } catch (_) {} } setPaint(); return; }
+    if (r) { if (r.dataset.set === "theme") toggleTheme(); else if (r.dataset.set === "pers") { try { localStorage.setItem("lrp-pers", isPers() ? "0" : "1"); } catch (_) {} try { updateHolBadge(); ntfCount(); } catch (_) {} } else { try { localStorage.setItem("lrp-lite", isLite() ? "0" : "1"); } catch (_) {} liteSync(); try { holFxStart(); } catch (_) {} } setPaint(); return; }
     if ($("setPop") && !e.target.closest("#setPop")) $("setPop").remove();
   });
   const ITEMS_TYPE = TYPES.map(t => ({ v:t.c, c:t.c, n:t.n, i:t.i }));
@@ -2205,7 +2209,7 @@
     cfgP && cfgP.then(m => { CFGM = m; }).catch(() => {});
     [["LINK_INDUSTRY_EXPERTS", "ovIe"], ["LINK_RETAIL_ALL", "ovRa"]].forEach(([k, id]) => cfg(k).then(v => { if (/^https:\/\//i.test(v)) { const a = $(id); if (a) { a.href = v; a.hidden = false; } } }).catch(() => { LASTERR = ""; }));
     { let L = ""; try { const q = new URLSearchParams(location.search).get("ovl"); if (q) localStorage.setItem("lrp-ovl", q); L = localStorage.getItem("lrp-ovl") || "1"; } catch (_) {} const h = document.querySelector(".res-head"); if (h) h.classList.add("ovl-" + L); }
-    if (matchMedia("(min-width:1001px)").matches) Promise.all([cfg("WEATHER_LAT").catch(() => ""), cfg("WEATHER_LON").catch(() => ""), cfg("WEATHER_CITY").catch(() => "")]).then(async ([la, lo, cn]) => { LASTERR = ""; let city = String(cn || "").trim(); if (!la || !lo) { la = "10.78"; lo = "106.70"; if (!city) city = "Ho Chi Minh City"; } const k = "lrp-wx2"; let c = null; try { c = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (_) {} const show = w => { const el = $("wx"); if (!el || !w) return; const x = w.code, dy = w.day !== 0, ic = x === 0 ? (dy ? "bi-sun-fill" : "bi-moon-stars-fill") : x <= 2 ? (dy ? "bi-cloud-sun-fill" : "bi-cloud-moon-fill") : x === 3 ? "bi-cloud-fill" : x <= 48 ? "bi-cloud-fog2-fill" : x <= 57 ? "bi-cloud-drizzle-fill" : x <= 67 ? "bi-cloud-rain-fill" : x <= 77 ? "bi-cloud-snow-fill" : x <= 82 ? "bi-cloud-rain-heavy-fill" : "bi-cloud-lightning-rain-fill"; const WN = c0 => c0 === 0 ? "Clear sky" : c0 === 1 ? "Mainly clear" : c0 === 2 ? "Partly cloudy" : c0 === 3 ? "Overcast" : c0 <= 48 ? "Fog" : c0 <= 57 ? "Drizzle" : c0 <= 67 ? "Rain" : c0 <= 77 ? "Snow" : c0 <= 82 ? "Rain showers" : c0 <= 86 ? "Snow showers" : "Thunderstorm"; el.innerHTML = `<i class="bi ${ic}"></i><span class="wxt"><span class="wr"><b>${Math.round(w.t)}\u00B0C</b>${w.hi != null ? `<em>H ${Math.round(w.hi)}\u00B0 \u00B7 L ${Math.round(w.lo)}\u00B0</em>` : ""}</span><small>${WN(x)}${w.n ? " \u00B7 " + esc(w.n) : ""}</small></span>`; el.hidden = false; }; if (!city && !(c && c.n)) { try { const g = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + encodeURIComponent(la) + "&longitude=" + encodeURIComponent(lo) + "&localityLanguage=en").then(r => r.json()); city = g.city || g.locality || ""; } catch (_) {} } if (c && Date.now() - c.at < 18e5 && (c.n || !city) && c.hi !== undefined) { show(c); return; } fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(la) + "&longitude=" + encodeURIComponent(lo) + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto").then(r => r.json()).then(j => { const w = { t: j.current.temperature_2m, code: j.current.weather_code, day: j.current.is_day, hi: j.daily && j.daily.temperature_2m_max ? j.daily.temperature_2m_max[0] : null, lo: j.daily && j.daily.temperature_2m_min ? j.daily.temperature_2m_min[0] : null, n: city, at: Date.now() }; try { sessionStorage.setItem(k, JSON.stringify(w)); } catch (_) {} show(w); }).catch(() => {}); }); cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
+    if (matchMedia("(min-width:761px)").matches) Promise.all([cfg("WEATHER_LAT").catch(() => ""), cfg("WEATHER_LON").catch(() => ""), cfg("WEATHER_CITY").catch(() => "")]).then(async ([la, lo, cn]) => { LASTERR = ""; let city = String(cn || "").trim(); if (!la || !lo) { la = "10.78"; lo = "106.70"; if (!city) city = "Ho Chi Minh City"; } const k = "lrp-wx2"; let c = null; try { c = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (_) {} const show = w => { const el = $("wx"); if (!el || !w) return; const x = w.code, dy = w.day !== 0, ic = x === 0 ? (dy ? "bi-sun-fill" : "bi-moon-stars-fill") : x <= 2 ? (dy ? "bi-cloud-sun-fill" : "bi-cloud-moon-fill") : x === 3 ? "bi-cloud-fill" : x <= 48 ? "bi-cloud-fog2-fill" : x <= 57 ? "bi-cloud-drizzle-fill" : x <= 67 ? "bi-cloud-rain-fill" : x <= 77 ? "bi-cloud-snow-fill" : x <= 82 ? "bi-cloud-rain-heavy-fill" : "bi-cloud-lightning-rain-fill"; const WN = c0 => c0 === 0 ? "Clear sky" : c0 === 1 ? "Mainly clear" : c0 === 2 ? "Partly cloudy" : c0 === 3 ? "Overcast" : c0 <= 48 ? "Fog" : c0 <= 57 ? "Drizzle" : c0 <= 67 ? "Rain" : c0 <= 77 ? "Snow" : c0 <= 82 ? "Rain showers" : c0 <= 86 ? "Snow showers" : "Thunderstorm"; el.innerHTML = `<i class="bi ${ic}"></i><span class="wxt"><span class="wr"><b>${Math.round(w.t)}\u00B0C</b>${w.hi != null ? `<em>H ${Math.round(w.hi)}\u00B0 \u00B7 L ${Math.round(w.lo)}\u00B0</em>` : ""}</span><small>${WN(x)}${w.n ? " \u00B7 " + esc(w.n) : ""}</small></span>`; el.hidden = false; }; if (!city && !(c && c.n)) { try { const g = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + encodeURIComponent(la) + "&longitude=" + encodeURIComponent(lo) + "&localityLanguage=en").then(r => r.json()); city = g.city || g.locality || ""; } catch (_) {} } if (c && Date.now() - c.at < 18e5 && (c.n || !city) && c.hi !== undefined) { show(c); return; } fetch("https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(la) + "&longitude=" + encodeURIComponent(lo) + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto").then(r => r.json()).then(j => { const w = { t: j.current.temperature_2m, code: j.current.weather_code, day: j.current.is_day, hi: j.daily && j.daily.temperature_2m_max ? j.daily.temperature_2m_max[0] : null, lo: j.daily && j.daily.temperature_2m_min ? j.daily.temperature_2m_min[0] : null, n: city, at: Date.now() }; try { sessionStorage.setItem(k, JSON.stringify(w)); } catch (_) {} show(w); }).catch(() => {}); }); cfg("CAREERS_URL").then(v => { if (/^https:\/\//i.test(v)) { CAREERS_URL = v; document.querySelectorAll(".rec-btn").forEach(a => { a.href = v; }); } }).catch(() => { LASTERR = ""; });
     const [tl, pk, ct, rn, ins, fl, iv] = await Promise.all([spListN("LIST_TRAVEL", "travel_visa").then(async l => { const rows = (await spAllItems(l)).sort((a, b) => Number(a.id) - Number(b.id)), ids = [...new Set(rows.map(x => (x.f || x.fields || {}).EmployeeLookupId).filter(Boolean))], mail = {};
       await Promise.all(ids.map(async id => { try { const u = await tsG("GET", "/sites/" + l.sid + "/lists/User%20Information%20List/items/" + id + "?$expand=fields($select=EMail)"); mail[id] = String((u.fields || {}).EMail || "").toLowerCase(); } catch (_) { LASTERR = ""; } }));
       return rows.map(x => { const f = x.f || x.fields || {}; return Object.assign({}, f, { _rid: x.id, _mail: mail[f.EmployeeLookupId] || String(f.Email || "").trim().toLowerCase() }); }); }), listObjs("LIST_BENEFITS", "benefits"), listObjs("LIST_CONTACTS", "contact_point"), listObjs("LIST_RENTAL", "office_rental"), listObjs("LIST_INSURANCES", "insurances"), listObjs("LIST_FLOWS", "flows"), listObjs("LIST_INVOICE", "invoice_info").catch(() => { LASTERR = ""; return []; })]);
@@ -3065,15 +3069,22 @@
     return msalApp;
   }
   const jwtExp = t => { try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).exp * 1000; } catch (_) { return Date.now() + 3e5; } };
-  async function getToken() {
-    if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token;
+  /* one sign-in popup at a time: concurrent requests used to open 2 popups that cancelled each other (stuck on Loading on tablets) */
+  let authQ = Promise.resolve(); const inter = fn => { const p = authQ.then(fn, fn); authQ = p.catch(() => {}); return p; };
+  let tokP = null, sitesP = null;
+  function getToken() {
+    if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return Promise.resolve(cached.token);
+    if (!tokP) tokP = getToken0().finally(() => { tokP = null; });
+    return tokP;
+  }
+  async function getToken0() {
     await teamsReady;
     const app = await getMsal();
     let token = null;
     if (inTeams) {
       try { token = (await app.ssoSilent({ scopes:SCOPES, loginHint })).accessToken; } catch (e) { console.warn("ssoSilent fail", e); }
-      if (!token) token = await microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint), width:600, height:535 });
-    } else token = (await app.loginPopup({ scopes:SCOPES })).accessToken;
+      if (!token) token = await inter(async () => { if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token; try { return (await app.ssoSilent({ scopes:SCOPES, loginHint })).accessToken; } catch (_) {} return microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint), width:600, height:535 }); });
+    } else token = await inter(async () => { if (cached.token && cached.exp - Date.now() > 5 * 60 * 1000) return cached.token; const a0 = app.getAllAccounts()[0]; if (a0) { try { return (await app.acquireTokenSilent({ scopes:SCOPES, account: a0 })).accessToken; } catch (_) {} } return (await app.loginPopup({ scopes:SCOPES })).accessToken; });
     cached = { token, exp: jwtExp(token) };
     fetchMe(token);
     return token;
@@ -3743,17 +3754,21 @@
   const p2 = n => String(n).padStart(2, "0"), ymd = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
   const tsKey = (email, d) => String(email).toLowerCase() + "|" + d;
   let sitesTok = { token: null, exp: 0 };
-  async function getSitesToken() {
-    if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return sitesTok.token;
+  function getSitesToken() {
+    if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return Promise.resolve(sitesTok.token);
+    if (!sitesP) sitesP = getSitesToken0().finally(() => { sitesP = null; });
+    return sitesP;
+  }
+  async function getSitesToken0() {
     await teamsReady;
     const app = await getMsal(); let token = null;
     if (inTeams) {
       try { token = (await app.ssoSilent({ scopes: TS_SCOPES, loginHint })).accessToken; } catch (e) { console.warn("ssoSilent(sites) fail", e); }
-      if (!token) token = await microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint) + "&scopes=" + encodeURIComponent(TS_SCOPES.join(",")), width: 600, height: 535 });
+      if (!token) token = await inter(async () => { if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return sitesTok.token; try { return (await app.ssoSilent({ scopes: TS_SCOPES, loginHint })).accessToken; } catch (_) {} return microsoftTeams.authentication.authenticate({ url: baseUrl() + "auth.html?loginHint=" + encodeURIComponent(loginHint) + "&scopes=" + encodeURIComponent(TS_SCOPES.join(",")), width: 600, height: 535 }); });
     } else {
       const acc = app.getAllAccounts()[0];
       try { if (acc) token = (await app.acquireTokenSilent({ scopes: TS_SCOPES, account: acc })).accessToken; } catch (_) {}
-      if (!token) token = (await app.loginPopup({ scopes: TS_SCOPES })).accessToken;
+      if (!token) token = await inter(async () => { if (sitesTok.token && sitesTok.exp - Date.now() > 5 * 60 * 1000) return sitesTok.token; const a1 = app.getAllAccounts()[0]; if (a1) { try { return (await app.acquireTokenSilent({ scopes: TS_SCOPES, account: a1 })).accessToken; } catch (_) {} } return (await app.loginPopup({ scopes: TS_SCOPES })).accessToken; });
     }
     sitesTok = { token, exp: jwtExp(token) }; return token;
   }
@@ -4789,15 +4804,16 @@ function mpMenu(btn) {
   }
   (function () {
     const hd = document.querySelector(".top-header"); if (!hd) return;
-    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1; }
+    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1 || n.getBoundingClientRect().top >= he.getBoundingClientRect().bottom - 2 || (n.firstElementChild && n.getBoundingClientRect().height > n.firstElementChild.getBoundingClientRect().height * 1.7); }
     function fit() {
-      hd.classList.remove("compact", "tight", "clip");
-      if (innerWidth > 760) return;
+      hd.classList.remove("compact", "tight", "clip", "navic", "wxs", "wxm");
+      if (innerWidth > 1280) return;
+      if (innerWidth > 760) { for (const c of ["navic", "wxs", "wxm"]) { if (!over()) break; hd.classList.add(c); } return; }
       if (over()) { hd.classList.add("compact"); if (over()) hd.classList.add("tight"); if (over()) hd.classList.add("clip"); }
     }
     window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
     hd.addEventListener("click", () => setTimeout(fit, 0));
-    new MutationObserver(fit).observe($("helloName"), { childList: true, characterData: true, subtree: true });
+    new MutationObserver(fit).observe($("helloName"), { childList: true, characterData: true, subtree: true }); { const wxe = $("wx"); if (wxe) new MutationObserver(fit).observe(wxe, { childList: true, attributes: true, subtree: true }); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     const hh = () => document.documentElement.style.setProperty("--hdr-h", hd.getBoundingClientRect().height + "px");
     window.addEventListener("resize", hh); hh(); setTimeout(hh, 400);
