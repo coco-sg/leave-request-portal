@@ -1056,6 +1056,19 @@
   .ms-guides { display:flex; flex-direction:column; gap:10px; margin-top:16px; } .ms-g { background:var(--input); border-radius:14px; padding:10px 14px; } .ms-gh { display:flex; align-items:center; gap:8px; font-size:13.5px; } .ms-gh img { width:22px; height:22px; object-fit:contain; } .ms-gh i { color:var(--accent); } .ms-gb { margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.5; }
 
   .adm-bdg { margin-left:6px; font-size:15px; color:var(--accent); vertical-align:middle; }
+  /* v1.26: admin export of Team Space resources with column picker */
+  .rx-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .rx-bd.show { display:flex; }
+  .rx-box { width:min(720px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:20px 22px 18px; animation:cnIn .22s ease both; }
+  .rx-hd { display:flex; align-items:center; gap:10px; } .rx-hd h3 { margin:0; font-size:18px; font-weight:800; } .rx-hd i.t { color:var(--accent); font-size:20px; } .rx-x { all:unset; cursor:pointer; margin-left:auto; padding:6px 8px; border-radius:10px; color:var(--muted); } .rx-x:hover { background:var(--input); }
+  .rx-sec { margin:14px 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; } .rx-sec .sp { flex:1; } .rx-lnk { all:unset; cursor:pointer; font-size:11px; font-weight:800; color:var(--accent); text-transform:none; letter-spacing:0; }
+  .rx-area { display:flex; flex-wrap:wrap; gap:6px; padding:10px; border-radius:14px; background:var(--input); min-height:46px; align-content:flex-start; }
+  .rx-chip { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; font-size:12.5px; font-weight:700; background:var(--glass); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,.18); transition:transform .12s, background .12s; } .rx-chip:hover { transform:translateY(-1px); background:var(--glass-strong); } .rx-chip i { font-size:12px; color:var(--accent); }
+  .rx-chip.sel { background:color-mix(in srgb, var(--accent) 22%, transparent); } .rx-chip.sel i { color:var(--muted); } .rx-chip .mv { opacity:.55; padding:0 2px; } .rx-chip .mv:hover { opacity:1; }
+  .rx-empty { font-size:12.5px; color:var(--muted); padding:6px 4px; }
+  .rx-seg { display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:var(--input); } .rx-seg button { all:unset; cursor:pointer; font-size:12px; font-weight:800; padding:6px 13px; border-radius:999px; color:var(--muted); } .rx-seg button.on { background:var(--accent); color:#111; }
+  .rx-ft { display:flex; align-items:center; gap:8px; margin-top:16px; } .rx-ft small { color:var(--muted); font-size:12px; flex:1; }
+  .rx-btn { all:unset; cursor:pointer; padding:9px 16px; border-radius:12px; font-size:13px; font-weight:800; background:var(--input); color:var(--text); display:inline-flex; align-items:center; gap:7px; } .rx-btn.pri { background:var(--accent); color:#111; } .rx-btn[disabled] { opacity:.45; pointer-events:none; }
+  .rx-open { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:800; background:var(--glass); color:var(--text); box-shadow:0 1px 6px rgba(0,0,0,.2); flex:none; } .rx-open i { color:var(--accent); } .rx-open:hover { background:var(--glass-strong); }
   /* v1.18: first-time welcome + "Getting started" checklist */
   .gs-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .gs-bd.show { display:flex; }
   .gs-box { width:min(580px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:22px 22px 18px; animation:cnIn .22s ease both; }
@@ -1595,7 +1608,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.25";
+  const APP_VERSION = "v1.26";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -4853,6 +4866,68 @@ function mpMenu(btn) {
       if (!ready && ++tries < 14) return setTimeout(init, 1500);
       load(); paintCard(); if (!G.st.seen) setTimeout(openModal, 600);
     })();
+  })();
+
+  /* ---- v1.26: admin-only export of the Team Space resource list (CSV) with a column picker ---- */
+  (function () {
+    const COLS = [
+      ["fullName", "Full name", "bi-person-fill"], ["firstName", "First name", "bi-person"], ["lastName", "Last name", "bi-person"], ["account", "Account", "bi-at"], ["email", "Email", "bi-envelope-fill"],
+      ["gender", "Gender", "bi-gender-ambiguous"], ["birthday", "Birthday", "bi-cake2-fill"], ["phone", "Phone", "bi-telephone-fill"], ["address", "Address", "bi-geo-alt-fill"], ["hometown", "Hometown", "bi-house-fill"], ["education", "Education", "bi-mortarboard-fill"],
+      ["status", "Status", "bi-activity"], ["contract", "Contract", "bi-file-earmark-text"], ["role", "Role", "bi-person-badge"], ["title", "Job title", "bi-briefcase-fill"], ["allocation", "Team / Allocation", "bi-diagram-3-fill"], ["seniority", "Seniority", "bi-bar-chart-fill"],
+      ["yearsExp", "Years of experience", "bi-hourglass-split"], ["analysis", "Analysis", "bi-graph-up"], ["onboard", "Onboard date", "bi-calendar-check"], ["endDate", "End date", "bi-calendar-x"], ["workingStart", "Working start", "bi-calendar-event"],
+      ["ces", "Time at CES", "bi-clock-history"], ["vegaCoach", "Report to", "bi-person-up"], ["bankName", "Bank name", "bi-bank"], ["bankAccount", "Bank account", "bi-credit-card-2-front-fill"]
+    ];
+    const BY = {}; COLS.forEach(c => BY[c[0]] = c);
+    const DEF = ["fullName", "account", "email", "title", "allocation", "status"];
+    const X = { sel: DEF.slice(), scope: "all" };
+    try { const j = JSON.parse(localStorage.getItem("lrp-rx") || "null"); if (j) { if (Array.isArray(j.sel)) X.sel = j.sel.filter(k => BY[k]); if (j.scope) X.scope = j.scope; } } catch (_) {}
+    const save = () => { try { localStorage.setItem("lrp-rx", JSON.stringify({ sel: X.sel, scope: X.scope })); } catch (_) {} };
+    const val = (r, k) => { if (k === "ces") return fmtYrs(cesOf(r)); const v = r[k]; return v === null || v === undefined ? "" : String(v); };
+    const rows = () => (typeof RESOURCES === "undefined" ? [] : RESOURCES).filter(r => X.scope === "all" || isCurrent(r));
+    const cell = v => { v = String(v).replace(/\r?\n/g, " "); if (/^[=@\t\r]/.test(v) || /^[+-](?![\d\s().-]+$)/.test(v)) v = "'" + v; return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    function paint() {
+      const m = $("rxModal"); if (!m) return;
+      const avail = COLS.filter(c => !X.sel.includes(c[0]));
+      m.querySelector(".rx-box").innerHTML = `<div class="rx-hd"><i class="bi bi-file-earmark-arrow-down-fill t"></i><h3>Export resources</h3><button type="button" class="rx-x" data-rx="close" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+        <div class="rx-sec">Available columns<span class="sp"></span><button type="button" class="rx-lnk" data-rx="all">Add all</button></div>
+        <div class="rx-area">${avail.length ? avail.map(c => `<button type="button" class="rx-chip" data-add="${c[0]}"><i class="bi bi-plus-circle-fill"></i>${c[1]}</button>`).join("") : '<span class="rx-empty">All columns are selected.</span>'}</div>
+        <div class="rx-sec">Selected columns (${X.sel.length})<span class="sp"></span><button type="button" class="rx-lnk" data-rx="clear">Clear</button><button type="button" class="rx-lnk" data-rx="reset">Reset</button></div>
+        <div class="rx-area">${X.sel.length ? X.sel.map((k, i) => `<span class="rx-chip sel"><i class="bi ${BY[k][2]}" style="color:var(--accent)"></i>${BY[k][1]}${i > 0 ? `<i class="bi bi-chevron-left mv" data-mv="${i}:-1" data-tip="Move left"></i>` : ""}${i < X.sel.length - 1 ? `<i class="bi bi-chevron-right mv" data-mv="${i}:1" data-tip="Move right"></i>` : ""}<i class="bi bi-x-circle-fill" data-rm="${k}" data-tip="Remove" style="cursor:pointer"></i></span>`).join("") : '<span class="rx-empty">Click a column above to add it.</span>'}</div>
+        <div class="rx-sec">Rows</div>
+        <div class="rx-seg"><button type="button" data-scope="all" class="${X.scope === "all" ? "on" : ""}">All (${(typeof RESOURCES === "undefined" ? [] : RESOURCES).length})</button><button type="button" data-scope="cur" class="${X.scope === "cur" ? "on" : ""}">Current only (${(typeof RESOURCES === "undefined" ? [] : RESOURCES).filter(isCurrent).length})</button></div>
+        <div class="rx-ft"><small>CSV file, opens in Excel. Admins only.</small><button type="button" class="rx-btn" data-rx="close">Cancel</button><button type="button" class="rx-btn pri" data-rx="go" ${X.sel.length ? "" : "disabled"}><i class="bi bi-download"></i>Export ${rows().length} rows</button></div>`;
+    }
+    async function openM() {
+      if (!isAdminUser()) return;
+      try { if (typeof ensureResources === "function") await ensureResources(); } catch (_) {}
+      let m = $("rxModal"); if (!m) { m = document.createElement("div"); m.id = "rxModal"; m.className = "rx-bd"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.innerHTML = '<div class="rx-box"></div>'; document.body.appendChild(m); }
+      paint(); m.classList.add("show");
+    }
+    const closeM = () => { const m = $("rxModal"); if (m) m.classList.remove("show"); };
+    function doExport() {
+      const list = rows(); if (!X.sel.length || !list.length) { toast("Nothing to export"); return; }
+      const lines = [X.sel.map(k => cell(BY[k][1])).join(",")].concat(list.map(r => X.sel.map(k => cell(val(r, k))).join(",")));
+      const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), a = document.createElement("a"), d = new Date(), p2 = n => String(n).padStart(2, "0");
+      a.href = URL.createObjectURL(blob); a.download = "resources_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      save(); toast("Exported " + list.length + " rows"); closeM();
+    }
+    document.addEventListener("click", e => {
+      const t = e.target; if (!t.closest) return;
+      if (t.closest("#rxOpen")) { openM(); return; }
+      const m = $("rxModal"); if (!m || !m.classList.contains("show")) return;
+      if (t === m) { closeM(); return; }
+      const ad = t.closest("[data-add]"); if (ad) { X.sel.push(ad.dataset.add); save(); paint(); return; }
+      const rm = t.closest("[data-rm]"); if (rm) { X.sel = X.sel.filter(k => k !== rm.dataset.rm); save(); paint(); return; }
+      const mv = t.closest("[data-mv]"); if (mv) { const [i, d] = mv.dataset.mv.split(":").map(Number), j = i + d; if (j >= 0 && j < X.sel.length) { const x = X.sel[i]; X.sel[i] = X.sel[j]; X.sel[j] = x; save(); paint(); } return; }
+      const sc = t.closest("[data-scope]"); if (sc) { X.scope = sc.dataset.scope; save(); paint(); return; }
+      const a = t.closest("[data-rx]"); if (a) { const v = a.dataset.rx; if (v === "close") closeM(); else if (v === "go") doExport(); else if (v === "all") { X.sel = COLS.map(c => c[0]); save(); paint(); } else if (v === "clear") { X.sel = []; save(); paint(); } else if (v === "reset") { X.sel = DEF.slice(); save(); paint(); } }
+    }, true);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+    (function btn(n) {
+      const bar = document.querySelector("#view-cesbook .res-head"); let adm = false; try { adm = isAdminUser(); } catch (_) {}
+      if (adm && bar && !$("rxOpen")) { const b = document.createElement("button"); b.type = "button"; b.id = "rxOpen"; b.className = "rx-open"; b.innerHTML = '<i class="bi bi-file-earmark-arrow-down-fill"></i>Export'; bar.appendChild(b); return; }
+      if (!adm && (n || 0) < 40) setTimeout(() => btn((n || 0) + 1), 1500);
+    })(0);
   })();
 
 </script>
