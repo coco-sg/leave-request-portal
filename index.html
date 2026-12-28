@@ -121,7 +121,7 @@
   .ptitle .ico { width:28px; height:28px; object-fit:contain; flex:none; }
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
-  .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; }
+  .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; margin-left:.3em; }
   .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
   .bal-footer { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1058,6 +1058,12 @@
 
   .adm-bdg { margin-left:6px; font-size:15px; color:var(--accent); vertical-align:middle; }
   .dsp-ac { text-align:right; white-space:nowrap; } .dsp-act { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:4px; padding:5px 8px; margin-left:3px; border-radius:9px; font-size:12px; font-weight:800; background:var(--input); color:var(--text); } .dsp-act:hover { background:var(--glass-strong); } .dsp-act.dng i { color:#ef4444; } .dsp-act.arm { background:#ef4444; color:#fff; } .dsp-act.arm i { color:#fff; } .dsp-act[disabled] { opacity:.5; }
+  /* v1.30: Manage data - compact bar buttons, auto width, check cells */
+  #admBody .adm-bar .btn, #benBody .adm-bar .btn { height:28px !important; min-height:0 !important; padding:0 10px !important; font-size:12px !important; gap:5px !important; border-radius:9px !important; } #admBody .adm-bar .btn.ico, #benBody .adm-bar .btn.ico { width:28px; padding:0 !important; } #admBody .adm-bar .btn i, #benBody .adm-bar .btn i { font-size:12px; }
+  .adm-t th { position:relative; } .adm-aw { all:unset; cursor:pointer; position:absolute; right:2px; top:50%; transform:translateY(-50%); width:20px; height:20px; border-radius:6px; display:none; align-items:center; justify-content:center; color:var(--muted); font-size:12px; } .adm-t th:hover .adm-aw, .adm-aw.on { display:inline-flex; } .adm-aw:hover { background:var(--input); color:var(--text); } .adm-aw.on { color:var(--accent); }
+  .adm-t td.aw-c { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } @media (max-width:900px) { .adm-aw { display:none !important; } }
+  .adm-ck { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:6px; background:var(--input); color:transparent; font-size:12px; vertical-align:middle; } .adm-ck.on { background:#14b8a6; color:#fff; }
+  .adm-t input[type=checkbox][data-live], .adm-t input[type=checkbox].adm-in { appearance:none; -webkit-appearance:none; width:18px; height:18px; border-radius:6px; background:var(--input); cursor:pointer; margin:0; vertical-align:middle; display:inline-grid; place-items:center; } .adm-t input[type=checkbox][data-live]:checked, .adm-t input[type=checkbox].adm-in:checked { background:#14b8a6; } .adm-t input[type=checkbox][data-live]:checked::after, .adm-t input[type=checkbox].adm-in:checked::after { content:"\2713"; color:#fff; font-size:12px; font-weight:800; line-height:1; }
   /* v1.26: admin export of Team Space resources with column picker */
   .rx-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .rx-bd.show { display:flex; }
   .rx-box { width:min(720px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:20px 22px 18px; animation:cnIn .22s ease both; }
@@ -1198,7 +1204,7 @@
   .icas-app.one { justify-content:center; } .icas-app.one .icas-img { max-width:100%; max-height:none; width:100%; height:auto; }
   .icas-ph { display:inline-flex; align-items:center; justify-content:center; min-width:84px; min-height:30px; padding:2px 8px; border:1px dashed #cbd5e1; border-radius:8px; font-size:11px; font-weight:700; color:#94a3b8; } .icas-qr .icas-ph { min-width:110px; min-height:110px; }
   .icas-pop.arr-r::after, .icas-pop.arr-l::after { content:""; position:absolute; top:calc(var(--ay, 40px) - 9px); width:18px; height:18px; background:#fff; transform:rotate(45deg); } .icas-pop.arr-r::after { right:-8px; } .icas-pop.arr-l::after { left:-8px; }
-  .adm-box { width:min(1280px, 100vw) !important; } #benModal.pane-edit .modal-box { width:min(1100px, 100vw) !important; max-width:100vw; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
+  .adm-box { width:min(1480px, 100vw) !important; } #benModal.pane-edit .modal-box { width:min(1100px, 100vw) !important; max-width:100vw; } #admModal .modal-body { overflow:auto; } .adm-bar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; } .adm-bar .ctl { min-width:200px; } .adm-n { font-size:12px; color:var(--muted); }
   .adm-wrap { overflow:visible; } .adm-fix { position:sticky; top:-18px; z-index:5; background:var(--pop); padding:18px 0 6px; margin-top:-18px; } #benBody .adm-fix { top:-18px; } .adm-t { width:100%; border-collapse:collapse; font-size:12.5px; } .adm-t th { text-align:left; font-size:11px; color:var(--muted); font-weight:800; padding:6px 8px; position:sticky; top:var(--fh, 0px); background:var(--pop); z-index:4; } .adm-t td { padding:6px 8px; border-top:1px solid var(--border); vertical-align:top; max-width:260px; overflow:hidden; text-overflow:ellipsis; } .adm-a { white-space:nowrap; text-align:right; } .adm-a .btn.ico { height:28px; padding:0 9px; gap:5px; } .adm-a .btn.danger { background:#ef4444; color:#fff; border-color:#ef4444; }
   .adm-form h5 { margin:0 0 10px; font-size:14px; } .adm-g { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px 14px; } .adm-f { display:flex; flex-direction:column; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted); } .adm-f.w { grid-column:1 / -1; } .adm-f.b { flex-direction:row; align-items:center; gap:8px; } .adm-f .ctl { width:100%; font-weight:500; color:var(--text); } .adm-act { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
   @media (max-width: 560px) { .ms-row, .ms-adhoc { flex-direction:column; gap:6px; } .ms-d, .ms-adhoc .k { width:auto; } }
@@ -1331,7 +1337,7 @@
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
                 <li data-tip="Annual leave quota for this year (base 12 days + seniority bonus)"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
-                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover<span class="xt"> from <span id="bRolY"></span></span>: <b id="bLast">-</b></li>
+                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover<span class="xt" id="bRolY"></span>: <b id="bLast">-</b></li>
                 <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b><span class="xt" id="bSoonBy"></span></li>
               </ul>
             </div>
@@ -1610,7 +1616,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.29";
+  const APP_VERSION = "v1.30";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1780,7 +1786,7 @@
     e.stopPropagation(); const old = $("setPop"); if (old) { old.remove(); return; }
     const p = document.createElement("div"), r = $("themeBtn").getBoundingClientRect();
     p.id = "setPop"; p.className = "set-pop"; p.style.cssText = `top:${r.bottom + 8}px;right:${Math.max(8, innerWidth - r.right)}px`;
-    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-v">Version ${APP_VERSION}</div>`;
+    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<div class="set-r" data-fb="1"><i class="bi bi-chat-dots"></i><span>Send feedback to HR<small>Report a problem or share an idea</small></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-v">Version ${APP_VERSION}</div>`;
     document.body.appendChild(p); setPaint(); if (isAdminUser()) pubFill(p);
   };
   document.addEventListener("click", e => {
@@ -2075,6 +2081,26 @@
   const admIcon = id => { const im = u => `<img class="ben-ic" alt="" src="${esc(u)}" onerror="this.outerHTML='<i class=&quot;bi bi-card-list&quot;></i>'">`, bi = c => `<i class="bi ${c}"></i>`;
     return ({ benefits: () => im(IC_PERK), contact_point: () => im(IC_CONTACT), insurances: () => im(IC_INS), office_rental: () => im(IC_WE), travel_visa: () => im(IC_TRAVEL),
       invoice_info: () => icoImg("invoice", "ben-ic", bi("bi-receipt")), flows: () => icoImg("milestones", "ben-ic", bi("bi-calendar-check-fill")), policies: () => icoImg("policies", "ben-ic", bi("bi-file-earmark-text")), referrals: () => icoImg("referral", "ben-ic", bi("bi-people-fill")), holidays: () => icoImg("holiday_events", "ben-ic", bi("bi-calendar-event-fill")), looking_back: () => `<b class="nav-yr">${esc(String((typeof LB !== "undefined" && LB.year) || new Date().getFullYear()))}</b>`, policies_note: () => bi("bi-journal-text"), notifications: () => bi("bi-bell-fill") }[id] || (() => bi("bi-card-list")))(); };
+  /* auto width: click the icon in a column header to fit it to its content (max 360px, longer text is cut with ...); click again to reset */
+  function admAutoW(body, ci, w, quiet) {
+    const t = body.querySelector(".adm-t"); if (!t) return; const th = t.querySelectorAll("thead th")[ci]; if (!th) return;
+    const rows = [...t.querySelectorAll("tbody tr")].filter(r => !r.querySelector("td.empty"));
+    if (w === undefined) {
+      let m = th.firstChild ? th.firstChild.textContent.length * 8 + 34 : 60;
+      rows.forEach(r => { const td = r.children[ci]; if (!td) return; const o = td.style.cssText, c0 = td.className; td.style.cssText = "white-space:nowrap;width:1px;max-width:none;overflow:visible"; td.classList.remove("aw-c"); m = Math.max(m, td.scrollWidth + 20); td.style.cssText = o; td.className = c0; });
+      w = Math.round(Math.min(360, Math.max(64, m)));
+    }
+    th.style.width = w + "px"; th.style.minWidth = w + "px"; th.style.maxWidth = w + "px"; th.classList.add("aw-on");
+    rows.forEach(r => { const td = r.children[ci]; if (td) { td.style.width = w + "px"; td.style.maxWidth = w + "px"; td.classList.add("aw-c"); if (!td.title && td.textContent.trim().length > 20) td.title = td.textContent.trim(); } });
+    const b = th.querySelector(".adm-aw"); if (b) b.classList.add("on");
+    return w;
+  }
+  function admAutoToggle(btn) {
+    const th = btn.closest("th"), ci = [...th.parentNode.children].indexOf(th), body = $(AM.pane || "admBody"), c = admCfg();
+    AM.cw = AM.cw || {}; AM.cw[c.id] = AM.cw[c.id] || {};
+    if (AM.cw[c.id][ci]) { delete AM.cw[c.id][ci]; admRender(); return; }
+    const w = admAutoW(body, ci); if (w) AM.cw[c.id][ci] = w;
+  }
   function admRender(loading) {
     try { if (AM.l === "looking_back" && typeof RESOURCES !== "undefined" && !RESOURCES.length && !AM.rsq && typeof ensureResources === "function") { AM.rsq = 1; Promise.resolve(ensureResources(false)).then(() => admRender()).catch(() => {}); } } catch (_) {}
     const body = $(AM.pane || "admBody"); if (!body) return; const c = admCfg();
@@ -2089,9 +2115,12 @@
     };
     const editRow = r => { const f = r ? r.f : {}; RID = r ? r.id : "new";
       return `<tr class="ed" data-id="${r ? r.id : ""}"><td>${c.p && isRef ? `<div class="dd adm-in adm-emp" id="admdd_emp${r ? r.id : 'new'}" data-f="@${c.p}" data-v="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}"></div>` : c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a">${all ? "" : `<button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>`}</td></tr>`; };
-    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : c.id === "looking_back" ? (() => { const w = lbWho(r.f); return w.av + `<b>${esc(admVal(["", "", "text"], r.f.Title))}</b>` + w.bd; })() : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : (c.id === "holidays" || c.id === "notifications") && CHST[x[0]] ? chBadge(x[0], r.f[x[0]]) : c.id === "holidays" && x[2] === "date" && r.f[x[0]] ? `<span class="nw"><i class="bi bi-calendar3" style="color:var(--muted);margin-right:6px"></i>${esc(admVal(x, r.f[x[0]]))}</span>` : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
-    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t t-${c.id}${ed || all ? " ed-on" : ""}"><thead><tr><th>${esc(c.t)}</th>${show.map(x => `<th>${esc(x[1])}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
+    const BL = {}; show.forEach(x => { if (x[2] === "bool") return; const vs = AM.rows.map(r => r.f[x[0]]).filter(v => v !== null && v !== undefined && String(v).trim() !== ""); BL[x[0]] = vs.length > 0 && vs.every(v => v === true || v === false || /^(true|false|yes|no)$/i.test(String(v).trim())); });
+    const isOn = v => v === true || /^(true|yes)$/i.test(String(v).trim());
+    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : c.id === "looking_back" ? (() => { const w = lbWho(r.f); return w.av + `<b>${esc(admVal(["", "", "text"], r.f.Title))}</b>` + w.bd; })() : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : BL[x[0]] ? `<span class="adm-ck${isOn(r.f[x[0]]) ? " on" : ""}" data-tip="${esc(String(r.f[x[0]] === undefined || r.f[x[0]] === null ? "" : r.f[x[0]]))}"><i class="bi bi-check-lg"></i></span>` : (c.id === "holidays" || c.id === "notifications") && CHST[x[0]] ? chBadge(x[0], r.f[x[0]]) : c.id === "holidays" && x[2] === "date" && r.f[x[0]] ? `<span class="nw"><i class="bi bi-calendar3" style="color:var(--muted);margin-right:6px"></i>${esc(admVal(x, r.f[x[0]]))}</span>` : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t t-${c.id}${ed || all ? " ed-on" : ""}"><thead><tr><th>${esc(c.t)}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>${show.map(x => `<th>${esc(x[1])}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
     { const hs = [...body.querySelectorAll(".adm-t thead th")].map(t => t.textContent.trim()); body.querySelectorAll(".adm-t tbody tr").forEach(tr => [...tr.children].forEach((td, k) => { td.setAttribute("data-label", hs[k] || ""); if (k > 0 && !td.classList.contains("adm-a") && (td.textContent.trim().length > 26 || td.querySelector("textarea"))) td.classList.add("lgc"); })); }
+    if (!ed && !all) { const W = (AM.cw || {})[c.id] || {}; Object.keys(W).forEach(k => admAutoW(body, Number(k), W[k], true)); }
     { const tl = body.querySelector(".adm-tiles"), on = tl && tl.querySelector(".adm-tile.on"); if (tl && on && tl.scrollWidth > tl.clientWidth) tl.scrollLeft = Math.max(0, on.offsetLeft - (tl.clientWidth - on.offsetWidth) / 2); }
     { const sd = body.querySelector("#admSubDD"); if (sd) { makeDD("admSubDD", ADM_LISTS.filter(x => !x.hide).map(x => ({ v: x.id, n: esc(x.name), h: admIcon(x.id) + " " + esc(x.name) })), c.id); sd.onchange = () => { AM.l = sd.value; admLoad(); }; } }
     { const fx = body.querySelector(".adm-fix"); if (fx) body.style.setProperty("--fh", (fx.offsetHeight - 18) + "px"); }
@@ -2143,6 +2172,7 @@
     if (e.target.closest("#closeAdm") || e.target === $("admModal")) { $("admModal").classList.remove("show"); try { if ($("travelModal").classList.contains("show")) renderTravel(); } catch (_) {} return; }
     if (e.target.closest("#panBack")) { panReset(true); return; }
     if (!e.target.closest("#admModal") && !(AM.pane && e.target.closest("#" + AM.pane))) return;
+    { const aw = e.target.closest(".adm-aw"); if (aw) { e.stopPropagation(); admAutoToggle(aw); return; } }
     if (e.target.closest("#admRefresh")) { admLoad(); return; }
     if (e.target.closest("#admEditAll")) { AM.edit = null; AM.all = true; admRender(); return; }
     if (e.target.closest("#admSaveAll")) { admSaveAll(); return; }
@@ -2786,11 +2816,10 @@
     const Y = new Date().getFullYear(), py = Y - 1, soon = Number(b.expiresSoon) || 0, now = new Date();
     if (ROLCAP.y !== py) { ROLCAP.y = py; ROLCAP.d = null; cfg("ROLLOVER_CAP_DATE_" + py).then(v => { const d = parseDate(String(v).trim().slice(0, 10)); ROLCAP.d = d && !isNaN(d) ? d : null; balLabels(); }).catch(() => { LASTERR = ""; }); }
     const def = now.getMonth() < 6 ? new Date(Y, 5, 30) : new Date(Y, 11, 31), by = ROLCAP.d || def;
-    $("bRolY").textContent = py;
-    $("bSoonBy").textContent = soon > 0 ? " by " + balFmtD(by) : "";
+    $("bSoonBy").textContent = soon > 0 ? "by " + balFmtD(by) : ""; $("bRolY").textContent = "from " + py;
     const li1 = $("bLast").closest("li"), li2 = $("bSoon").closest("li");
     li1.dataset.tip = "Unused PTO days carried over from " + py;
-    li2.dataset.tip = ROLCAP.d ? "Days from the " + py + " rollover that expire on " + balFmtD(ROLCAP.d) + " (set in the portal config for " + py + ")" : "Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year" + (soon > 0 ? ". Next date: " + balFmtD(def) : "");
+    li2.dataset.tip = ROLCAP.d ? "Days from the " + py + " rollover expire on " + balFmtD(ROLCAP.d) + " (portal config ROLLOVER_CAP_DATE_" + py + ")" : "Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year. Next date: " + balFmtD(def);
     balFit();
   }
   { let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { try { balFit(); } catch (_) {} }, 150); }); }
@@ -4887,6 +4916,7 @@ function mpMenu(btn) {
       const it = t.closest("[data-gsi]"); if (it) { act(it.dataset.gsi); return; }
       const lg = t.closest("[data-gsl]"); if (lg) { G.lang = lg.dataset.gsl; try { localStorage.setItem("lrp-glang", G.lang); } catch (_) {} paintModal(); paintCard(); return; }
       const a = t.closest("[data-gsa]"); if (a) { const v = a.dataset.gsa; if (v === "hide") { G.st.hidden = true; save(); paintCard(); } else { closeModal(); } return; }
+      const fbr = t.closest("#setPop [data-fb]"); if (fbr) { const sp0 = $("setPop"); if (sp0) sp0.remove(); setTimeout(() => { try { dspOpenAs("feedback"); } catch (_) {} }, 50); return; }
       const o = t.closest("#setPop [data-gs]"); if (o) { const sp = $("setPop"); if (sp) sp.remove(); G.st.hidden = false; save(); paintCard(); openModal(); return; }
       const m = $("gsModal"); if (m && t === m) closeModal();
     }, true);
