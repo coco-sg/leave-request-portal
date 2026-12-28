@@ -1055,6 +1055,7 @@
   .ins-tiles { margin-top:10px; } .ins-tiles .pk-ci { color:var(--accent); font-size:20px; }
   .ms-guides { display:flex; flex-direction:column; gap:10px; margin-top:16px; } .ms-g { background:var(--input); border-radius:14px; padding:10px 14px; } .ms-gh { display:flex; align-items:center; gap:8px; font-size:13.5px; } .ms-gh img { width:22px; height:22px; object-fit:contain; } .ms-gh i { color:var(--accent); } .ms-gb { margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.5; }
 
+  .adm-bdg { display:inline-flex; align-items:center; gap:4px; margin-left:8px; padding:2px 9px 2px 7px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.03em; background:color-mix(in srgb, var(--accent) 24%, transparent); color:var(--accent); vertical-align:middle; } .adm-bdg i { font-size:11px; }
   /* v1.18: first-time welcome + "Getting started" checklist */
   .gs-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .gs-bd.show { display:flex; }
   .gs-box { width:min(580px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:22px 22px 18px; animation:cnIn .22s ease both; }
@@ -1594,7 +1595,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.20";
+  const APP_VERSION = "v1.21";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -4797,11 +4798,11 @@ function mpMenu(btn) {
       en: { t: "Welcome to the new Leave Request Portal", s: "A quick tour of what matters most. It takes a minute.",
         n1: "<b>Timesheet replaces CESBook.</b> From now on, please check in on Timesheet every day.", n2: "<b>The SharePoint Dashboard is replaced by the Associate Care tab.</b> Perks and benefits now live there.", n3: "<b>More than the old app.</b> It only let you submit leave and view history. You can now also cancel approved requests.",
         st: "Get started", prog: "Getting started", hide: "Hide", later: "Maybe later", done: "Got it", all: "All set! You know the essentials.",
-        items: [["leave", "bi-calendar2-check", "Nghỉ phép", "Xem số ngày còn lại, gửi đơn, xem và huỷ đơn."], ["pol", "bi-file-earmark-text", "Policies", "Xem chính sách nghỉ phép."], ["hol", "bi-calendar-event", "Holidays & Events", "Xem ngày lễ và sự kiện sắp tới."], ["dsp", "bi-flag", "Dispute / Feedback", "Báo sai số dư phép hoặc gửi góp ý cho HR."], ["ts", "bi-clock-history", "Timesheet: check in", "Check in mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["care", "bi-gift", "Associate Care", "Invoice, liên hệ, tuyển dụng, perks, travel, bảo hiểm và văn phòng. Thay Dashboard SharePoint."], ["team", "bi-people-fill", "Team Space", "Danh bạ, sơ đồ tổ chức, xem theo nhóm, vai trò hoặc địa điểm."], ["ntf", "bi-bell-fill", "Thông báo", "Ngày lễ (kèm số ngày nghỉ), sinh nhật và cập nhật dành cho bạn."], ["fx", "bi-gear-fill", "Settings: tắt hiệu ứng ngày lễ", "Bật Lite mode để tắt hiệu ứng ngày lễ. Dark mode cũng ở đây."]] }
+        items: [["leave", "bi-calendar2-check", "Leave", "Check your balance, submit leave, and review or cancel requests."], ["pol", "bi-file-earmark-text", "Policies", "Read the leave policies."], ["hol", "bi-calendar-event", "Holidays & Events", "See upcoming holidays and company events."], ["dsp", "bi-flag", "Dispute / Feedback", "Report a leave balance issue or send feedback to HR."], ["ts", "bi-clock-history", "Timesheet: check in", "Check in every day. Approved leave and holidays appear automatically."], ["care", "bi-gift", "Associate Care", "Invoice, contacts, recruitment, perks, travel, insurance and office. Replaces the SharePoint Dashboard."], ["team", "bi-people-fill", "Team Space", "Directory, org chart and teams by group, role or location."], ["ntf", "bi-bell-fill", "Notifications", "Holidays (with days off), birthdays and updates for you."], ["fx", "bi-gear-fill", "Settings: turn off holiday effects", "Turn on Lite mode to stop the holiday animations. Dark mode is here too."]] },
       vi: { t: "Chào mừng đến Leave Request Portal mới", s: "Điểm qua nhanh những điều quan trọng nhất, chỉ mất một phút.",
         n1: "<b>Timesheet thay thế CESBook.</b> Từ nay vui lòng check in trên Timesheet mỗi ngày.", n2: "<b>Dashboard SharePoint được thay bằng tab Associate Care.</b> Các quyền lợi và phúc lợi nằm ở đó.", n3: "<b>Nhiều hơn app cũ.</b> App cũ chỉ gửi đơn và xem lịch sử. Giờ bạn còn có thể huỷ đơn đã duyệt.",
         st: "Bắt đầu nhanh", prog: "Bắt đầu nhanh", hide: "Ẩn", later: "Để sau", done: "Đã hiểu", all: "Xong rồi! Bạn đã nắm các tính năng chính.",
-        items: [["leave", "bi-send-fill", "Nghỉ phép: số dư, gửi đơn và lịch sử", "Xem số ngày còn lại, gửi đơn, xem và huỷ đơn."], ["ts", "bi-calendar2-check", "Timesheet: check in", "Check in mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["care", "bi-gift", "Associate Care", "Quyền lợi và phúc lợi, thay cho Dashboard SharePoint cũ."], ["team", "bi-people-fill", "Team Space", "Danh bạ, sơ đồ tổ chức, xem theo nhóm, vai trò hoặc địa điểm."], ["ntf", "bi-bell-fill", "Thông báo", "Ngày lễ (kèm số ngày nghỉ), thông báo và cập nhật dành cho bạn."]] }
+        items: [["leave", "bi-calendar2-check", "Nghỉ phép", "Xem số ngày còn lại, gửi đơn, xem và huỷ đơn."], ["pol", "bi-file-earmark-text", "Policies", "Xem chính sách nghỉ phép."], ["hol", "bi-calendar-event", "Holidays & Events", "Xem ngày lễ và sự kiện sắp tới."], ["dsp", "bi-flag", "Dispute / Feedback", "Báo sai số dư phép hoặc gửi góp ý cho HR."], ["ts", "bi-clock-history", "Timesheet: check in", "Check in mỗi ngày. Ngày nghỉ đã duyệt và ngày lễ tự hiện."], ["care", "bi-gift", "Associate Care", "Invoice, liên hệ, tuyển dụng, perks, travel, bảo hiểm và văn phòng. Thay Dashboard SharePoint."], ["team", "bi-people-fill", "Team Space", "Danh bạ, sơ đồ tổ chức, xem theo nhóm, vai trò hoặc địa điểm."], ["ntf", "bi-bell-fill", "Thông báo", "Ngày lễ (kèm số ngày nghỉ), sinh nhật và cập nhật dành cho bạn."], ["fx", "bi-gear-fill", "Settings: tắt hiệu ứng ngày lễ", "Bật Lite mode để tắt hiệu ứng ngày lễ. Dark mode cũng ở đây."]] }
     };
     const G = { lang: (typeof glang === "function" && glang() === "en") ? "en" : "vi", st: { done: {}, seen: false, hidden: false }, key: "" };
     const nk = () => "lrp-gs1:" + String((typeof me !== "undefined" && me.email) || loginHint || "").toLowerCase();
@@ -4841,6 +4842,11 @@ function mpMenu(btn) {
       const m = $("gsModal"); if (m && t === m) closeModal();
     }, true);
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    (function admBadge(n) {
+      const h = $("helloName"); let adm = false; try { adm = typeof isAdminUser === "function" && isAdminUser(); } catch (_) {}
+      if (adm && h && !document.getElementById("admBdg")) { const b = document.createElement("span"); b.id = "admBdg"; b.className = "adm-bdg"; b.setAttribute("data-tip", "You are an admin"); b.innerHTML = '<i class="bi bi-shield-fill-check"></i>Admin'; h.insertAdjacentElement("afterend", b); return; }
+      if (!adm && (n || 0) < 40) setTimeout(() => admBadge((n || 0) + 1), 1500);
+    })(0);
     let tries = 0;
     (function init() {
       const em = String((typeof me !== "undefined" && me.email) || loginHint || ""), ready = !!$("upc") && !!em;
