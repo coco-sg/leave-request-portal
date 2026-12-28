@@ -121,6 +121,7 @@
   .ptitle .ico { width:28px; height:28px; object-fit:contain; flex:none; }
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
+  .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; }
   .balrow li .ico { width:20px; height:20px; object-fit:contain; vertical-align:-5px; margin-right:6px; }
   .bal { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top: 6px; }
   .bal-footer { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1060,7 +1061,7 @@
   /* v1.26: admin export of Team Space resources with column picker */
   .rx-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .rx-bd.show { display:flex; }
   .rx-box { width:min(720px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:20px 22px 18px; animation:cnIn .22s ease both; }
-  .rx-hd { display:flex; align-items:center; gap:10px; } .rx-hd h3 { margin:0; font-size:18px; font-weight:800; } .rx-hd i.t { color:var(--accent); font-size:20px; } .rx-x { all:unset; cursor:pointer; margin-left:auto; padding:6px 8px; border-radius:10px; color:var(--muted); } .rx-x:hover { background:var(--input); }
+  .rx-hd { display:flex; align-items:center; gap:10px; } .rx-hd h3 { margin:0; font-size:18px; font-weight:800; } .rx-hd .t { color:var(--accent); font-size:20px; display:inline-flex; } .rx-hd .t img, .rx-open img, .rx-btn img { width:18px; height:18px; object-fit:contain; } .rx-x { all:unset; cursor:pointer; margin-left:auto; padding:6px 8px; border-radius:10px; color:var(--muted); } .rx-x:hover { background:var(--input); }
   .rx-sec { margin:14px 0 6px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; } .rx-sec .sp { flex:1; } .rx-lnk { all:unset; cursor:pointer; font-size:11px; font-weight:800; color:var(--accent); text-transform:none; letter-spacing:0; }
   .rx-area { display:flex; flex-wrap:wrap; gap:6px; padding:10px; border-radius:14px; background:var(--input); min-height:46px; align-content:flex-start; }
   .rx-chip { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; font-size:12.5px; font-weight:700; background:var(--glass); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,.18); transition:transform .12s, background .12s; } .rx-chip:hover { transform:translateY(-1px); background:var(--glass-strong); } .rx-chip i { font-size:12px; color:var(--accent); }
@@ -1330,8 +1331,8 @@
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
                 <li data-tip="Annual leave quota for this year (base 12 days + seniority bonus)"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
-                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover: <b id="bLast">-</b></li>
-                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b></li>
+                <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover<span class="xt"> from <span id="bRolY"></span></span>: <b id="bLast">-</b></li>
+                <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b><span class="xt" id="bSoonBy"></span></li>
               </ul>
             </div>
           </div>
@@ -1609,7 +1610,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.27";
+  const APP_VERSION = "v1.28";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2770,8 +2771,29 @@
     aa.dataset.tip = "Available: " + avail + (avail === 1 ? " day" : " days") + " (" + (100 - pct) + "%)";
     $("pctNum").textContent = pct + "%";
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
-    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b; try { createPick.repaint(); } catch (_) {}
+    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b; try { createPick.repaint(); } catch (_) {} try { balLabels(); } catch (_) {}
   }
+  /* Rollover / Expires soon: year + date. Date comes from portal_config ROLLOVER_CAP_DATE_<year-1> when present, otherwise the default rule. Extra text is dropped (hover only) when it would wrap. */
+  const ROLCAP = { y: 0, d: null };
+  const balFmtD = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  function balFit() {
+    const ul = document.querySelector(".balrow.avail ul"); if (!ul) return; ul.classList.remove("nox");
+    const lis = [...ul.children], base = Math.min(...lis.map(l => l.getBoundingClientRect().height).filter(h => h > 0));
+    if (lis.some(l => l.scrollWidth > l.clientWidth + 1 || (isFinite(base) && l.getBoundingClientRect().height > base + 6))) ul.classList.add("nox");
+  }
+  function balLabels() {
+    const b = window.__bal; if (!b || !$("bRolY")) return;
+    const Y = new Date().getFullYear(), py = Y - 1, soon = Number(b.expiresSoon) || 0, now = new Date();
+    if (ROLCAP.y !== py) { ROLCAP.y = py; ROLCAP.d = null; cfg("ROLLOVER_CAP_DATE_" + py).then(v => { const d = parseDate(String(v).trim().slice(0, 10)); ROLCAP.d = d && !isNaN(d) ? d : null; balLabels(); }).catch(() => { LASTERR = ""; }); }
+    const def = now.getMonth() < 6 ? new Date(Y, 5, 30) : new Date(Y, 11, 31), by = ROLCAP.d || def;
+    $("bRolY").textContent = py;
+    $("bSoonBy").textContent = soon > 0 ? " by " + balFmtD(by) : "";
+    const li1 = $("bLast").closest("li"), li2 = $("bSoon").closest("li");
+    li1.dataset.tip = "Unused PTO days carried over from " + py;
+    li2.dataset.tip = ROLCAP.d ? "Days from the " + py + " rollover that expire on " + balFmtD(ROLCAP.d) + " (set in the portal config for " + py + ")" : "Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year" + (soon > 0 ? ". Next date: " + balFmtD(def) : "");
+    balFit();
+  }
+  { let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { try { balFit(); } catch (_) {} }, 150); }); }
   let reqLimit = 15;
   function renderLegend() {
     $("legend").innerHTML = TYPES.map(t => `<div class="lg ${t.c === selectedHistoryType ? "sel" : ""}" data-c="${t.c}" data-tip="${esc(t.c + " - " + t.n)}"><i class="bi ${t.i}"></i><b>${t.c}</b></div>`).join("");
@@ -3063,6 +3085,7 @@
     setTimeout(() => { try { if (trvLoaded) renderBenefits(); } catch (_) {} }, 0);
     document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
     if (M.export_excel) { const b = $("tsExport"), i = b && b.querySelector("i.bi"); if (i) i.outerHTML = `<img class="ts-ex-ic" data-ico="export_excel" alt="" src="${esc(M.export_excel)}" onerror="this.style.display='none'">`; }
+    try { window.__rxIcon && window.__rxIcon(); } catch (_) {}
     if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
     try { renderAll(); } catch (_) {}
   }
@@ -3856,7 +3879,7 @@
   const xe = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
   const colL = i => { let t = ""; i++; while (i > 0) { const m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = Math.floor((i - 1) / 26); } return t; };
   function xlsxBuild(sheets) {
-    const sheetXml = sh => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>' +
+    const sheetXml = sh => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">' + (sh.pane !== undefined ? sh.pane : '<pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/>') + '</sheetView></sheetViews><cols>' +
       sh.w.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("") + "</cols><sheetData>" +
       sh.rows.map((row, ri) => `<row r="${ri + 1}">` + row.map((c, ci) => { const ref = colL(ci) + (ri + 1), st = c.s ? ` s="${c.s}"` : ""; return c.v === "" || c.v == null ? `<c r="${ref}"${st}/>` : typeof c.v === "number" ? `<c r="${ref}"${st}><v>${c.v}</v></c>` : `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(c.v)}</t></is></c>`; }).join("") + "</row>").join("") + "</sheetData></worksheet>";
     const fill = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
@@ -4896,19 +4919,21 @@ function mpMenu(btn) {
     try { const j = JSON.parse(localStorage.getItem("lrp-rx") || "null"); if (j) { if (Array.isArray(j.sel)) X.sel = j.sel.filter(k => BY[k]); if (j.scope) X.scope = j.scope; } } catch (_) {}
     const save = () => { try { localStorage.setItem("lrp-rx", JSON.stringify({ sel: X.sel, scope: X.scope })); } catch (_) {} };
     const val = (r, k) => { if (k === "ces") return fmtYrs(cesOf(r)); const v = r[k]; return v === null || v === undefined ? "" : String(v); };
+    const exIc = () => (typeof ICON_MAP !== "undefined" && ICON_MAP.export_excel) ? `<img class="ts-ex-ic" data-ico="export_excel" alt="" src="${esc(ICON_MAP.export_excel)}" onerror="this.style.display='none'">` : '<i class="bi bi-file-earmark-excel-fill"></i>';
+    window.__rxIcon = () => { const b = $("rxOpen"); if (b) b.innerHTML = exIc() + "Export"; const h = document.querySelector("#rxModal .rx-hd .t"); if (h) h.outerHTML = '<span class="t">' + exIc() + "</span>"; };
     const rows = () => (typeof RESOURCES === "undefined" ? [] : RESOURCES).filter(r => X.scope === "all" || isCurrent(r));
     const cell = v => { v = String(v).replace(/\r?\n/g, " "); if (/^[=@\t\r]/.test(v) || /^[+-](?![\d\s().-]+$)/.test(v)) v = "'" + v; return /[",;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     function paint() {
       const m = $("rxModal"); if (!m) return;
       const avail = COLS.filter(c => !X.sel.includes(c[0]));
-      m.querySelector(".rx-box").innerHTML = `<div class="rx-hd"><i class="bi bi-file-earmark-arrow-down-fill t"></i><h3>Export resources</h3><button type="button" class="rx-x" data-rx="close" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+      m.querySelector(".rx-box").innerHTML = `<div class="rx-hd"><span class="t">${exIc()}</span><h3>Export resources to Excel</h3><button type="button" class="rx-x" data-rx="close" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
         <div class="rx-sec">Available columns<span class="sp"></span><button type="button" class="rx-lnk" data-rx="all">Add all</button></div>
         <div class="rx-area">${avail.length ? avail.map(c => `<button type="button" class="rx-chip" data-add="${c[0]}"><i class="bi bi-plus-circle-fill"></i>${c[1]}</button>`).join("") : '<span class="rx-empty">All columns are selected.</span>'}</div>
         <div class="rx-sec">Selected columns (${X.sel.length})<span class="sp"></span><button type="button" class="rx-lnk" data-rx="clear">Clear</button><button type="button" class="rx-lnk" data-rx="reset">Reset</button></div>
         <div class="rx-area">${X.sel.length ? X.sel.map((k, i) => `<span class="rx-chip sel"><i class="bi ${BY[k][2]}" style="color:var(--accent)"></i>${BY[k][1]}${i > 0 ? `<i class="bi bi-chevron-left mv" data-mv="${i}:-1" data-tip="Move left"></i>` : ""}${i < X.sel.length - 1 ? `<i class="bi bi-chevron-right mv" data-mv="${i}:1" data-tip="Move right"></i>` : ""}<i class="bi bi-x-circle-fill" data-rm="${k}" data-tip="Remove" style="cursor:pointer"></i></span>`).join("") : '<span class="rx-empty">Click a column above to add it.</span>'}</div>
         <div class="rx-sec">Rows</div>
         <div class="rx-seg"><button type="button" data-scope="all" class="${X.scope === "all" ? "on" : ""}">All (${(typeof RESOURCES === "undefined" ? [] : RESOURCES).length})</button><button type="button" data-scope="cur" class="${X.scope === "cur" ? "on" : ""}">Current only (${(typeof RESOURCES === "undefined" ? [] : RESOURCES).filter(isCurrent).length})</button></div>
-        <div class="rx-ft"><small>CSV file, opens in Excel. Admins only.</small><button type="button" class="rx-btn" data-rx="close">Cancel</button><button type="button" class="rx-btn pri" data-rx="go" ${X.sel.length ? "" : "disabled"}><i class="bi bi-download"></i>Export ${rows().length} rows</button></div>`;
+        <div class="rx-ft"><small>Excel file (.xlsx). Admins only.</small><button type="button" class="rx-btn" data-rx="close">Cancel</button><button type="button" class="rx-btn pri" data-rx="go" ${X.sel.length ? "" : "disabled"}>${exIc()}Export ${rows().length} rows</button></div>`;
     }
     async function openM() {
       if (!isAdminUser()) return;
@@ -4919,9 +4944,10 @@ function mpMenu(btn) {
     const closeM = () => { const m = $("rxModal"); if (m) m.classList.remove("show"); };
     function doExport() {
       const list = rows(); if (!X.sel.length || !list.length) { toast("Nothing to export"); return; }
-      const lines = [X.sel.map(k => cell(BY[k][1])).join(",")].concat(list.map(r => X.sel.map(k => cell(val(r, k))).join(",")));
-      const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), a = document.createElement("a"), d = new Date(), p2 = n => String(n).padStart(2, "0");
-      a.href = URL.createObjectURL(blob); a.download = "resources_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      const hdr = X.sel.map(k => ({ v: BY[k][1], s: 1 })), body = list.map(r => X.sel.map(k => { const v = val(r, k); return { v: v, s: 8 }; }));
+      const w = X.sel.map(k => Math.min(40, Math.max(BY[k][1].length + 4, ...list.slice(0, 200).map(r => String(val(r, k)).length + 2), 10)));
+      const blob = xlsxBuild([{ name: "Resources", rows: [hdr].concat(body), w: w, pane: '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' }]), a = document.createElement("a"), d = new Date(), p2 = n => String(n).padStart(2, "0");
+      a.href = URL.createObjectURL(blob); a.download = "Resources_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + ".xlsx"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
       save(); toast("Exported " + list.length + " rows"); closeM();
     }
     document.addEventListener("click", e => {
@@ -4938,7 +4964,7 @@ function mpMenu(btn) {
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
     (function btn(n) {
       const bar = document.querySelector("#view-cesbook .res-head"); let adm = false; try { adm = isAdminUser(); } catch (_) {}
-      if (adm && bar && !$("rxOpen")) { const b = document.createElement("button"); b.type = "button"; b.id = "rxOpen"; b.className = "rx-open"; b.innerHTML = '<i class="bi bi-file-earmark-arrow-down-fill"></i>Export'; bar.appendChild(b); return; }
+      if (adm && bar && !$("rxOpen")) { const b = document.createElement("button"); b.type = "button"; b.id = "rxOpen"; b.className = "rx-open"; b.innerHTML = exIc() + "Export"; bar.appendChild(b); return; }
       if (!adm && (n || 0) < 40) setTimeout(() => btn((n || 0) + 1), 1500);
     })(0);
   })();
