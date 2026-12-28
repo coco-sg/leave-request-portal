@@ -1056,6 +1056,7 @@
   .ms-guides { display:flex; flex-direction:column; gap:10px; margin-top:16px; } .ms-g { background:var(--input); border-radius:14px; padding:10px 14px; } .ms-gh { display:flex; align-items:center; gap:8px; font-size:13.5px; } .ms-gh img { width:22px; height:22px; object-fit:contain; } .ms-gh i { color:var(--accent); } .ms-gb { margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.5; }
 
   .adm-bdg { margin-left:6px; font-size:15px; color:var(--accent); vertical-align:middle; }
+  .dsp-ac { text-align:right; white-space:nowrap; } .dsp-act { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:4px; padding:5px 8px; margin-left:3px; border-radius:9px; font-size:12px; font-weight:800; background:var(--input); color:var(--text); } .dsp-act:hover { background:var(--glass-strong); } .dsp-act.dng i { color:#ef4444; } .dsp-act.arm { background:#ef4444; color:#fff; } .dsp-act.arm i { color:#fff; } .dsp-act[disabled] { opacity:.5; }
   /* v1.26: admin export of Team Space resources with column picker */
   .rx-bd { position:fixed; inset:0; z-index:3100; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:14px; } .rx-bd.show { display:flex; }
   .rx-box { width:min(720px,100%); max-height:92vh; overflow:auto; background:var(--pop); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,.5); padding:20px 22px 18px; animation:cnIn .22s ease both; }
@@ -1608,7 +1609,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.26";
+  const APP_VERSION = "v1.27";
   const APP_BUILD = "2026-12-28a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2488,7 +2489,7 @@
   const dspClose = () => $("dspModal").classList.remove("show");
   /* Dispute tracking: SharePoint list "pto_disputes" (Title=email, Reason, Details, Balance, Status, Response, ResolvedOn) */
   const DSP = { items: [], loaded: false, err: false, busy: false };
-  const DSP_ST = { "Open": ["bi-hourglass-split", "open"], "In review": ["bi-search", "review"], "Resolved": ["bi-check-circle-fill", "done"], "Rejected": ["bi-x-circle-fill", "rej"] };
+  const DSP_ST = { "Open": ["bi-hourglass-split", "open"], "In review": ["bi-search", "review"], "Resolved": ["bi-check-circle-fill", "done"], "Rejected": ["bi-x-circle-fill", "rej"], "Cancelled": ["bi-slash-circle-fill", "rej"] };
   const wdFmt = s => { const d = parseDate(s); return d ? fmtDate(s) + " (" + d.toLocaleDateString("en-US", { weekday: "short" }) + ")" : "-"; };
   DSP.mode = "dispute";
   const dspOf = m => DSP.items.filter(x => (DSP_ITEMS[m] || []).some(i => i.v === x.reason));
@@ -2499,25 +2500,36 @@
     if (DSP.err) { el.innerHTML = '<div class="dsp-empty"><i class="bi bi-exclamation-circle"></i>Something went wrong. Please press Refresh.' + errSub() + '</div>'; return; }
     const mine = dspOf(DSP.mode); if (!mine.length) { el.innerHTML = `<div class="dsp-empty"><i class="bi bi-inbox"></i>No ${DSP.mode === "dispute" ? "disputes" : "feedback"} yet.</div>`; return; }
     const chip = st => { const m = DSP_ST[st] || DSP_ST.Open; return `<span class="dsp-st ${m[1]}"><i class="bi ${m[0]}"></i>${esc(st || "Open")}</span>`; };
-    el.innerHTML = '<table class="dsp-tbl"><thead><tr><th>Submitted</th><th>Reason</th><th>Details</th><th>Status</th><th>HR response</th><th>Updated</th></tr></thead><tbody>' + mine.map(x => `<tr class="r"><td class="nw" data-l="Submitted">${wdFmt(x.created)}</td><td data-l="Reason">${esc(x.reason)}</td><td data-l="Details"><div class="dsp-d">${esc(x.details)}</div></td><td data-l="Status">${chip(x.status)}</td><td data-l="HR response"><div class="dsp-d">${x.response ? esc(x.response) : '<span class="mut">Waiting for HR</span>'}</div></td><td class="nw" data-l="Updated">${x.status === "Open" ? '<span class="mut">-</span>' : wdFmt(x.resolvedOn || x.modified)}</td></tr>`).join("") + "</tbody></table>";
+    el.innerHTML = '<table class="dsp-tbl"><thead><tr><th>Submitted</th><th>Reason</th><th>Details</th><th>Status</th><th>HR response</th><th>Updated</th><th></th></tr></thead><tbody>' + mine.map(x => `<tr class="r"><td class="nw" data-l="Submitted">${wdFmt(x.created)}</td><td data-l="Reason">${esc(x.reason)}</td><td data-l="Details"><div class="dsp-d">${esc(x.details)}</div></td><td data-l="Status">${chip(x.status)}</td><td data-l="HR response"><div class="dsp-d">${x.response ? esc(x.response) : '<span class="mut">Waiting for HR</span>'}</div></td><td class="nw" data-l="Updated">${x.status === "Open" ? '<span class="mut">-</span>' : wdFmt(x.resolvedOn || x.modified)}</td><td class="nw dsp-ac" data-l="">${x.status === "Open" && x.id ? `<button type="button" class="dsp-act" data-dedit="${esc(x.id)}" data-tip="Edit"><i class="bi bi-pencil-fill"></i></button><button type="button" class="dsp-act dng" data-dcan="${esc(x.id)}" data-tip="Cancel request"><i class="bi bi-x-circle-fill"></i></button>` : ""}</td></tr>`).join("") + "</tbody></table>";
   }
   async function dspLoad(silent) {
     if (DSP.busy) return; DSP.busy = true; if (!silent) { DSP.err = false; dspRender(); }
     try {
       const l = await spList("LIST_PTO_DISPUTES"), em = String(me.email || "").toLowerCase().replace(/'/g, "''");
       const j = await tsG("GET", "/sites/" + l.sid + "/lists/" + l.lid + "/items?$expand=fields($select=Title,Reason,Details,Status,Response,ResolvedOn)&$top=100&$filter=" + encodeURIComponent("fields/Title eq '" + em + "'"));
-      DSP.items = (j.value || []).map(it => { const f = it.fields || {}; return { created: it.createdDateTime, modified: it.lastModifiedDateTime, reason: f.Reason || "", details: f.Details || "", status: f.Status || "Open", response: f.Response || "", resolvedOn: f.ResolvedOn || "" }; }).sort((a, b) => String(b.created).localeCompare(String(a.created)));
+      DSP.items = (j.value || []).map(it => { const f = it.fields || {}; return { id: it.id, created: it.createdDateTime, modified: it.lastModifiedDateTime, reason: f.Reason || "", details: f.Details || "", status: f.Status || "Open", response: f.Response || "", resolvedOn: f.ResolvedOn || "" }; }).sort((a, b) => String(b.created).localeCompare(String(a.created)));
       DSP.loaded = true; DSP.err = false;
     } catch (e) { console.warn("pto_disputes load", e); DSP.err = true; }
     DSP.busy = false; dspBadge(); dspRender();
   }
   const dspTab = t => { $("dspTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); $("dspNew").hidden = t !== "new"; $("dspMine").hidden = t !== "mine"; if (t === "mine") { dspRender(); dspLoad(false); } };
   $("dspTabs").onclick = e => { const b = e.target.closest("button[data-t]"); if (b) dspTab(b.dataset.t); };
-  $("dspList").onclick = e => { const r = e.target.closest("tr.r"); if (r) r.classList.toggle("open"); };
+  $("dspList").onclick = async e => {
+    const ed = e.target.closest("[data-dedit]"), cn = e.target.closest("[data-dcan]");
+    if (ed) { const x = DSP.items.find(i => String(i.id) === ed.dataset.dedit); if (!x || x.status !== "Open") return; DSP.editId = x.id; dspTab("new"); $("dspReason").value = x.reason; $("dspMsg").value = x.details; $("dspMsg").classList.remove("invalid"); $("dspSend").innerHTML = '<i class="bi bi-check2"></i>Save changes'; return; }
+    if (cn) {
+      if (cn.dataset.arm !== "1") { cn.dataset.arm = "1"; cn.classList.add("arm"); cn.innerHTML = '<i class="bi bi-x-circle-fill"></i>Sure?'; setTimeout(() => { if (cn.isConnected) { cn.dataset.arm = ""; cn.classList.remove("arm"); cn.innerHTML = '<i class="bi bi-x-circle-fill"></i>'; } }, 3500); return; }
+      cn.disabled = true;
+      try { const l = await spList("LIST_PTO_DISPUTES"); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + cn.dataset.dcan + "/fields", { Status: "Cancelled" }); toast("Request cancelled", true); await dspLoad(true); }
+      catch (er) { errNote("1887", er); cn.disabled = false; toast("", false); }
+      return;
+    }
+    const r = e.target.closest("tr.r"); if (r) r.classList.toggle("open");
+  };
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
   function dspOpenAs(mode) {
     DSP.mode = mode; $("dspModal").classList.toggle("fb", mode === "feedback"); const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
-    dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
+    DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
   $("dspOpen").onclick = () => dspOpenAs("dispute");
   $("dspCancel").onclick = dspClose; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
@@ -2527,6 +2539,7 @@
     const g = id => ($(id) ? $(id).textContent.trim() : ""), reason = $("dspReason").value;
     try {
       const balance = { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") }, l = await spList("LIST_PTO_DISPUTES");
+      if (DSP.editId) { await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + DSP.editId + "/fields", { Reason: reason, Details: msg }); DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspClose(); toast("Your request was updated", true); dspLoad(true); return; }
       const details = msg + (reason === "Portal bug or error" ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (LASTERR ? " | last error: " + LASTERR.slice(0, 300) : "") + "]" : "");
       await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: { Title: String(me.email || "").toLowerCase(), Reason: reason, Details: details, Balance: JSON.stringify(balance), Status: "Open" } });
       dspClose(); toast("Thanks, your feedback was sent to HR", true); confetti(); dspLoad(true);
