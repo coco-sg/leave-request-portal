@@ -1281,6 +1281,7 @@
   .gs-pin .body { flex:1; padding:40px 16px 12px; display:flex; flex-direction:column; gap:8px; } .gs-pin .body i.l { display:block; height:10px; border-radius:6px; background:#3d3e5a; } .gs-pin-cap { font-size:11px; color:var(--muted); text-align:center; margin-bottom:8px; } .gs-steps { margin:0 0 4px; padding-left:20px; font-size:13px; line-height:1.55; } .gs-steps b { font-weight:800; }
   .set-pop .ntf-fb { margin:8px 0 2px; width:100%; box-sizing:border-box; }
   html.lite .ubg, html.lite .hbg { display:none !important; }
+  .ben-card.skc { display:flex; flex-direction:column; gap:10px; padding:18px 16px; cursor:default; }
 </style>
 </head>
 <body class="loading boot">
@@ -1458,7 +1459,7 @@
 
     <section id="view-benefits" class="view-section">
     <div class="ben-nav" id="benNav" hidden></div>
-    <div class="ben-grid" id="benGrid"><div class="skel" role="status" aria-label="Loading"><div class="sk tall"></div><div class="sk tall"></div><div class="sk tall"></div></div></div>
+    <div class="ben-grid" id="benGrid"><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:40%"></div><div class="sk tall" style="height:46px"></div><div class="sk" style="width:60%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:46%"></div><div class="sk tall" style="height:100px"></div><div class="sk" style="width:67%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:52%"></div><div class="sk tall" style="height:70px"></div><div class="sk" style="width:74%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:58%"></div><div class="sk tall" style="height:120px"></div><div class="sk" style="width:81%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:64%"></div><div class="sk tall" style="height:60px"></div><div class="sk" style="width:88%"></div></div><div class="ben-card skel skc" role="status" aria-label="Loading"><div class="sk" style="width:45%"></div><div class="sk tall" style="height:90px"></div><div class="sk" style="width:65%"></div></div></div>
   </section>
 
     <section id="view-lookback" class="view-section">
@@ -1624,8 +1625,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.39";
-  const APP_BUILD = "2026-12-28i";
+  const APP_VERSION = "v1.40";
+  const APP_BUILD = "2026-12-28j";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
