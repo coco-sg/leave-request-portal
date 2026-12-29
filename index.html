@@ -119,8 +119,8 @@
   .title-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .ptitle { display:flex; align-items:center; gap:8px; font-size:16px; font-weight:700; margin:0; line-height:1.25; }
   .ptitle .ico { width:28px; height:28px; object-fit:contain; flex:none; }
-  .pend-bd { display:inline-flex; align-items:center; gap:6px; margin-left:10px; padding:3px 10px; border:0; border-radius:999px; background:rgba(245,158,11,.18); color:#b45309; font-family:inherit; font-weight:600; font-size:12px; line-height:1.4; cursor:pointer; vertical-align:middle; }
-  .pend-bd[hidden] { display:none !important; } .pend-bd:hover { background:rgba(245,158,11,.3); } .pend-bd i { font-size:12px; }
+  .pend-bd { display:inline-flex; align-items:center; gap:6px; margin-left:10px; padding:5px 12px; border:0; border-radius:999px; background:#f59e0b; color:#fff; font-family:inherit; font-weight:700; font-size:13px; line-height:1.3; cursor:pointer; vertical-align:middle; box-shadow:0 2px 8px rgba(245,158,11,.45); text-shadow:0 1px 1px rgba(120,53,15,.35); }
+  .pend-bd[hidden] { display:none !important; } .pend-bd:hover { background:#d97706; } .pend-bd i { font-size:13px; }
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
   .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; margin-left:.4em; } .balrow li b + .xt { margin-left:.5em; }
@@ -1641,7 +1641,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.70";
+  const APP_VERSION = "v1.71";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
