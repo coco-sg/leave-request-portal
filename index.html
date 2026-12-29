@@ -1626,8 +1626,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.45";
-  const APP_BUILD = "2026-12-29a";
+  const APP_VERSION = "v1.46";
+  const APP_BUILD = "2026-12-29b";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1933,9 +1933,9 @@
     if (wait && trvLoaded) return "";
     const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span></span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
-    const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.email].filter(Boolean).join("\n") : "";
-    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${INV && INV.tax ? `<div class="inv-r"><span class="inv-mst" data-tip="Tax code (MST)"><i class="bi bi-hash"></i>MST: ${esc(INV.tax)}</span></div>` : ""}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-envelope-fill", INV && INV.email)}${row("bi-telephone-fill", INV && INV.phone)}`;
-    const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>${INV.note ? `<div class="pk-note inv-note"><i class="bi bi-info-circle-fill"></i> ${fmtMultiline(INV.note)}</div>` : ""}`;
+    const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.email, INV.note].filter(Boolean).join("\n") : "";
+    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${INV && INV.tax ? `<div class="inv-r"><span class="inv-mst" data-tip="Tax code (MST)"><i class="bi bi-hash"></i>MST: ${esc(INV.tax)}</span></div>` : ""}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-envelope-fill", INV && INV.email)}${row("bi-telephone-fill", INV && INV.phone)}${row("bi-info-circle-fill", INV && INV.note)}`;
+    const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>`;
     return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? (() => { const g = MILE.filter(x => /guide/i.test(x.group) && x.note).map(x => x.name + "\n" + langNote(x.note, glang()).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")).join("\n\n"); return (g ? `<span class="dtl" id="msInfo" data-big="${esc(g)}"><i class="bi bi-info-circle-fill"></i></span>` : "") + '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>'; })() : ""}</h4>${inv}</div>`;
   }
   function recHtml() {
