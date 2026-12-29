@@ -1534,7 +1534,7 @@
   <div class="modal-box cn-box dsp-box">
     <div class="cn-ic"><i class="bi bi-flag-fill"></i></div>
     <h3 id="dspTitle">Feedback to HR</h3>
-    <div class="seg dsp-tabs" id="dspTabs"><button type="button" class="on" data-t="new"><i class="bi bi-pencil-square"></i>New feedback</button><button type="button" data-t="mine"><i class="bi bi-clock-history"></i><span id="dspMineLbl">My disputes</span><span class="dsp-cnt" id="dspCnt"></span></button></div>
+    <div class="seg dsp-tabs" id="dspTabs"><button type="button" class="on" data-t="new"><i class="bi bi-pencil-square"></i>New feedback</button><button type="button" data-t="mine"><i class="bi bi-clock-history"></i><span id="dspMineLbl">My disputes</span><span class="dsp-cnt" id="dspCnt"></span></button><button type="button" id="dspAdm" hidden><i class="bi bi-shield-check"></i>Review all</button></div>
     <div id="dspNew">
     <p class="cn-note" style="margin-top:10px" id="dspNote">Report a leave balance issue. HR will review it.</p>
     <div class="dsp-f"><label for="dspReason">Topic</label><div class="dd" id="dspReason"></div></div>
@@ -1637,8 +1637,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.60";
-  const APP_BUILD = "2026-12-29p";
+  const APP_VERSION = "v1.61";
+  const APP_BUILD = "2026-12-29q";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2594,6 +2594,7 @@
   }
   const dspTab = t => { $("dspTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); $("dspNew").hidden = t !== "new"; $("dspMine").hidden = t !== "mine"; if (t === "mine") { dspRender(); dspLoad(false); } };
   $("dspTabs").onclick = e => { const b = e.target.closest("button[data-t]"); if (b) dspTab(b.dataset.t); };
+  $("dspAdm").onclick = () => { dspClose(); AM.l = "pto_disputes"; admOpen(); }; /* v1.61: admin shortcut to review everyone's requests */
   $("dspList").onclick = async e => {
     const ed = e.target.closest("[data-dedit]"), cn = e.target.closest("[data-dcan]");
     if (ed) { const x = DSP.items.find(i => String(i.id) === ed.dataset.dedit); if (!x || x.status !== "Open") return; DSP.editId = x.id; dspTab("new"); $("dspReason").value = x.reason; $("dspMsg").value = x.details; $("dspMsg").classList.remove("invalid"); $("dspSend").innerHTML = '<i class="bi bi-check2"></i>Save changes'; return; }
@@ -2608,7 +2609,7 @@
   };
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
   function dspOpenAs(mode) {
-    DSP.mode = mode; $("dspModal").classList.toggle("fb", mode === "feedback"); const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
+    DSP.mode = mode; $("dspModal").classList.toggle("fb", mode === "feedback"); const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; $("dspAdm").hidden = !isAdminUser(); dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
     DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspCode").value = ""; $("dspCode").classList.remove("invalid"); $("dspReason").value = its[0].v; dspCodeUi(); $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
   /* v1.50: error code field (paste or pick a recent code) shown only for "Portal bug or error" */
