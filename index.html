@@ -1637,8 +1637,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.61";
-  const APP_BUILD = "2026-12-29q";
+  const APP_VERSION = "v1.62";
+  const APP_BUILD = "2026-12-29r";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2187,9 +2187,12 @@
     try {
       const l = await spListN(c.key, c.id);
       if (c.p) { const em = f["@" + c.p]; if (em) { f[c.p + "LookupId"] = await resUserId(l.sid, em); if (c.id === "referrals" && !f.ReferrerName) { const rr = resByEmail(String(em).toLowerCase()); if (rr) f.ReferrerName = rr.account || rr.name; } } delete f["@" + c.p]; }
-      if (AM.edit.id) { const out = {}; Object.keys(f).forEach(k => { out[k] = f[k]; }); await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out); }
+      let notApplied = [];
+      if (AM.edit.id) { const out = {}; Object.keys(f).forEach(k => { out[k] = f[k]; }); const rs = await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out);
+        /* v1.62: compare what SharePoint answered with what was sent, so a silently ignored save (e.g. content approval / permissions) is reported */
+        try { if (rs && typeof rs === "object" && Object.keys(rs).length) Object.keys(out).forEach(k => { const col = c.cols.find(x => x[0] === k); if (!col || col[2] === "date" || col[2] === "bool" || col[2] === "num" || out[k] === null) return; if (String(rs[k] == null ? "" : rs[k]).trim() !== String(out[k]).trim()) notApplied.push(col[1]); }); } catch (_) {} }
       else { const out = {}; Object.keys(f).forEach(k => { if (f[k] !== null) out[k] = f[k]; }); await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: out }); }
-      AM.busy = false; toast("Saved", true); admReload(c); if (AM.host) { tvFormClose(); return; } await admLoad();
+      AM.busy = false; if (notApplied.length) toast("Saved, but SharePoint did not apply: " + notApplied.join(", ") + ". Check the list settings (content approval / permissions).", false); else toast("Saved", true); admReload(c); if (AM.host) { tvFormClose(); return; } await admLoad();
     } catch (e) { AM.busy = false; errNote("adm save", e); toast(e && e.status === 403 ? "You do not have permission to edit this list" : "", false); admBusy(); }
   }
   async function admSaveAll() {
