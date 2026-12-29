@@ -1628,8 +1628,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.48";
-  const APP_BUILD = "2026-12-29d";
+  const APP_VERSION = "v1.49";
+  const APP_BUILD = "2026-12-29e";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -3057,6 +3057,8 @@
       const ctx = await microsoftTeams.app.getContext();
       inTeams = true; loginHint = ctx.user?.loginHint || ctx.user?.userPrincipalName || "";
       setUser(ctx.user?.displayName || "", loginHint);
+      /* v1.49: Teams deep link (subEntityId / subPageId = leave | timesheet | cesbook | benefits) opens that tab inside the pinned app */
+      try { const sp = String((ctx.page && (ctx.page.subPageId || ctx.page.id)) || ""); if (/^(leave|timesheet|cesbook|benefits)$/i.test(sp)) [400, 1800].forEach(t => setTimeout(() => { const b = document.querySelector('.nav-btn[data-nav="' + sp.toLowerCase() + '"]'); if (b) b.click(); }, t)); } catch (_) {}
       if (!userChoseTheme && ctx.app?.theme) applyTheme(themeFor(ctx.app.theme), false);
       microsoftTeams.app.registerOnThemeChangeHandler(th => { userChoseTheme = false; applyTheme(themeFor(th), false); });
     } catch (e) { inTeams = false; }
