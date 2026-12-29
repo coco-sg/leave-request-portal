@@ -1441,7 +1441,7 @@
 
             <section class="glass panel span-all" id="secReq">
         <div class="phead">
-          <h2 class="ptitle"><img data-ico="requests" class="ico" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span><button type="button" class="pend-bd" id="pendBd" hidden data-tip="Open the Approvals app on Teams (tab Sent)"><i class="bi bi-hourglass-split"></i><span id="pendTx"></span><i class="bi bi-box-arrow-up-right"></i></button></h2>
+          <h2 class="ptitle"><img data-ico="requests" class="ico" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span><button type="button" class="pend-bd" id="pendBd" hidden data-tip="Requests waiting for your approval - open the Approvals app on Teams (tab Received)"><i class="bi bi-hourglass-split"></i><span id="pendTx"></span><i class="bi bi-box-arrow-up-right"></i></button></h2>
           <div class="filters"><div class="fgrp"><div class="dd compact" id="fType"></div><div class="langtog qtog" id="qType"><button type="button" data-v="PTO"><i class="bi bi-sun"></i>PTO only</button></div></div><div class="fgrp"><div class="dd compact" id="fStatus"></div><div class="langtog qtog" id="qStat"><button type="button" data-v="approved"><i class="bi bi-check-circle"></i><span class="lf">Approved only</span><span class="ls">Approved</span></button></div></div></div>
         </div>
         <div class="tablewrap"><table>
@@ -1641,7 +1641,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.68";
+  const APP_VERSION = "v1.69";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1707,6 +1707,18 @@
     return /^https?:\/\//i.test(s) ? s : "";
   };
   let CFGM = {}; /* portal_config cache, filled after first cfg() load - used by [text](@KEY) links */
+  /* v1.69: managers - count of requests waiting for MY approval (Approver = me, Status waiting, own requests and Split rows excluded). Silent when the list cannot be read. */
+  async function mgrPendLoad() {
+    const pb = $("pendBd"); if (!pb) return;
+    try {
+      const email = await ptoEmail(); await ptoIds(); const m = await ptoMap("req"), out = [];
+      const sc = m.Status || "Status", ac = m.Approver || "Approver", so = m.Source || "Source", nm = String(me.name || "").trim().toLowerCase();
+      let url = "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields&$top=500&$filter=" + encodeURIComponent("fields/" + sc + " eq 'Waiting for Approval'");
+      for (let n = 0; url && n < 6; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
+      const mine = out.filter(f => { const a = String(f[ac] || "").toLowerCase(); if (!a) return false; if (String(f.Title || "").toLowerCase() === email) return false; if (/split/i.test(String((f[so] && f[so].Value) || f[so] || ""))) return false; return a.includes(email) || (nm && a === nm); }).length;
+      pb.hidden = !mine; $("pendTx").textContent = mine + (mine === 1 ? " request" : " requests") + " waiting for your approval";
+    } catch (_) { LASTERR = ""; pb.hidden = true; }
+  }
   /* v1.68: badge next to History Requests -> opens the Approvals app on Teams (link can be overridden with portal_config key APPROVALS_LINK) */
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#pendBd"); if (!b) return; const u = (CFGM && CFGM.APPROVALS_LINK) || "https://teams.microsoft.com/l/app/7c316234-ded0-4f95-8a83-8453d0876592"; try { if (window.microsoftTeams && microsoftTeams.app && microsoftTeams.app.openLink) { microsoftTeams.app.openLink(u).catch(() => window.open(u, "_blank", "noopener")); return; } } catch (_) {} window.open(u, "_blank", "noopener"); });
   const linkify = h => h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => { const url = u.charAt(0) === "@" ? (CFGM[u.slice(1)] || "") : u.replace(/&amp;/g, "&"); return /^https:\/\//i.test(url) ? `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t; });
@@ -3056,7 +3068,6 @@
     const all = REQUESTS.filter(r => (!ft || r.type === ft) && (!fs || statusCat(String(r.status || "")) === fs))
       .sort((a, b) => (SRANK[statusCat(String(a.status || ""))] - SRANK[statusCat(String(b.status || ""))]) || (skey(b) - skey(a)) || (ckey(b) - ckey(a)));
     const rows = all.slice(0, reqLimit); RQ_MORE = all.length > reqLimit;
-    { const pn = REQUESTS.filter(r => statusCat(String(r.status || "")) === "pending").length, pb = $("pendBd"); if (pb) { pb.hidden = !pn; $("pendTx").textContent = pn + " waiting for approval"; } }
     $("pCount").textContent = "( " + all.length + (all.length !== REQUESTS.length ? " / " + REQUESTS.length : "") + " )";
     const SINFO = { pending: ["Waiting for Approval", "bi-clock-fill", "#f59e0b"], approved: ["Approved", "bi-check-circle-fill", "#22c55e"], rejected: ["Rejected", "bi-x-circle-fill", "#ef4444"], canceled: ["Cancelled", "bi-x-circle-fill", "#8b8f98"] };
     const gcount = {}; all.forEach(r => { const k = statusCat(String(r.status || "")); gcount[k] = (gcount[k] || 0) + 1; });
@@ -3339,7 +3350,7 @@
     applyData(j, true); setLoading(false);
     await Promise.race([hp, new Promise(r => setTimeout(r, 1500))]);
     renderTable(); rq.classList.remove("req-wait");
-    bgPrefetch();
+    bgPrefetch(); mgrPendLoad();
   }
   $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; b.classList.add("busy"); try { await refresh(false); } catch (e) { errNote("2465", e); toast("", false, () => $("refresh").click()); } finally { b.disabled = false; b.classList.remove("busy"); } };
   $("submit").onclick = async () => {
