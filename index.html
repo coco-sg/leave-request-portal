@@ -1637,8 +1637,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.59";
-  const APP_BUILD = "2026-12-29o";
+  const APP_VERSION = "v1.60";
+  const APP_BUILD = "2026-12-29p";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1821,7 +1821,7 @@
   document.addEventListener("click", e => {
     const r = e.target.closest && e.target.closest("#setPop [data-set]");
     if (r) { if (r.dataset.set === "theme") toggleTheme(); else if (r.dataset.set === "pers") { try { localStorage.setItem("lrp-pers", isPers() ? "0" : "1"); } catch (_) {} try { updateHolBadge(); ntfCount(); } catch (_) {} } else { try { localStorage.setItem("lrp-lite", isLite() ? "0" : "1"); } catch (_) {} liteSync(); try { holFxStart(); } catch (_) {} } setPaint(); return; }
-    if ($("setPop") && !e.target.closest("#setPop")) $("setPop").remove();
+    if ($("setPop") && !(e.composedPath ? e.composedPath().includes($("setPop")) : e.target.closest("#setPop"))) $("setPop").remove(); /* v1.60: a dropdown item re-renders its menu, so e.target is already detached when this runs */
   });
   const ITEMS_TYPE = TYPES.map(t => ({ v:t.c, c:t.c, n:t.n, i:t.i }));
   const ITEMS_FTYPE = [{ v:"", c:"", n:"All types", i:"bi-grid" }].concat(ITEMS_TYPE);
