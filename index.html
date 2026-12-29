@@ -1639,8 +1639,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.66";
-  const APP_BUILD = "2026-12-29v";
+  const APP_VERSION = "v1.67";
+  const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2195,7 +2195,17 @@
       if (AM.edit.id) { const out = {}, row0 = AM.rows.find(r => String(r.id) === String(AM.edit.id)); /* v1.65: send only the columns that changed */
         Object.keys(f).forEach(k => { const col = c.cols.find(x => x[0] === k), o = row0 && row0.f ? row0.f[k] : undefined, norm = v => v === null || v === undefined ? "" : (col && col[2] === "date" ? String(v).slice(0, 10) : String(v).trim()); if (norm(o) !== norm(f[k])) out[k] = f[k]; });
         if (!Object.keys(out).length) { AM.busy = false; AM.edit = null; toast("No changes", true); await admLoad(); return; }
-        const rs = await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out);
+        const purl = "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", cn = ks => ks.map(k => { const col = c.cols.find(x => x[0] === k); return col ? col[1] : k; }).join(", "); let rs;
+        try { rs = await tsG("PATCH", purl, out); }
+        catch (pe) {
+          const ks = Object.keys(out); if (!(pe && pe.status === 403 && ks.length > 1)) throw pe;
+          /* v1.67: a 403 on a multi-column save: retry column by column to find which one SharePoint refuses, and keep the ones that are allowed */
+          const okK = [], noK = [];
+          for (const k of ks) { try { await tsG("PATCH", purl, { [k]: out[k] }); okK.push(k); } catch (e2) { if (e2 && e2.status === 403) noK.push(k); else throw e2; } }
+          if (noK.length && !okK.length) throw pe;
+          if (noK.length) { AM.busy = false; AM.edit = null; toast("Saved: " + cn(okK) + ". SharePoint refused: " + cn(noK), false); admReload(c); await admLoad(); return; }
+          rs = null;
+        }
         /* v1.62: compare what SharePoint answered with what was sent, so a silently ignored save (e.g. content approval / permissions) is reported */
         try { if (rs && typeof rs === "object" && Object.keys(rs).length) Object.keys(out).forEach(k => { const col = c.cols.find(x => x[0] === k); if (!col || col[2] === "date" || col[2] === "bool" || col[2] === "num" || out[k] === null) return; if (String(rs[k] == null ? "" : rs[k]).trim() !== String(out[k]).trim()) notApplied.push(col[1]); }); } catch (_) {} }
       else { const out = {}; Object.keys(f).forEach(k => { if (f[k] !== null) out[k] = f[k]; }); await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: out }); }
