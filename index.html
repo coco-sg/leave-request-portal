@@ -1639,8 +1639,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.64";
-  const APP_BUILD = "2026-12-29t";
+  const APP_VERSION = "v1.65";
+  const APP_BUILD = "2026-12-29u";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1771,7 +1771,7 @@
     t.className = ok ? "ok" : "err";
     t.querySelector("i").className = "bi " + (ok ? "bi-check-circle" : "bi-exclamation-octagon");
     const gen = !ok && !raw && !msg; /* v1.57: only an empty message means "unexpected error"; a written message (e.g. "You can only edit your own row") is shown as is */
-    let dt = ""; if (gen) { const full = detail || LASTERR || "no detail captured", c = errCode(full); dt = errCodeHtml(c, "small") + (errAdm() ? `<small class="errd">${esc(String(full + "  [" + APP_VERSION + "]").slice(0, 400))}</small>` : ""); }
+    let dt = ""; if (!ok && !raw && msg && /permission/i.test(msg) && errAdm() && LASTERR) dt = `<small class="errd">${esc(String(LASTERR).slice(0, 360))}</small>`; if (gen) { const full = detail || LASTERR || "no detail captured", c = errCode(full); dt = errCodeHtml(c, "small") + (errAdm() ? `<small class="errd">${esc(String(full + "  [" + APP_VERSION + "]").slice(0, 400))}</small>` : ""); }
     t.querySelector("span").innerHTML = esc(gen ? "Something went wrong. Please try again." : msg) + dt;
     toastRetry = !ok && retry ? retry : null; rb.hidden = !toastRetry;
     requestAnimationFrame(() => t.classList.add("show"));
@@ -2192,7 +2192,10 @@
       const l = await spListN(c.key, c.id);
       if (c.p) { const em = f["@" + c.p]; if (em) { f[c.p + "LookupId"] = await resUserId(l.sid, em); if (c.id === "referrals" && !f.ReferrerName) { const rr = resByEmail(String(em).toLowerCase()); if (rr) f.ReferrerName = rr.account || rr.name; } } delete f["@" + c.p]; }
       let notApplied = [];
-      if (AM.edit.id) { const out = {}; Object.keys(f).forEach(k => { out[k] = f[k]; }); const rs = await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out);
+      if (AM.edit.id) { const out = {}, row0 = AM.rows.find(r => String(r.id) === String(AM.edit.id)); /* v1.65: send only the columns that changed */
+        Object.keys(f).forEach(k => { const col = c.cols.find(x => x[0] === k), o = row0 && row0.f ? row0.f[k] : undefined, norm = v => v === null || v === undefined ? "" : (col && col[2] === "date" ? String(v).slice(0, 10) : String(v).trim()); if (norm(o) !== norm(f[k])) out[k] = f[k]; });
+        if (!Object.keys(out).length) { AM.busy = false; AM.edit = null; toast("No changes", true); await admLoad(); return; }
+        const rs = await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + AM.edit.id + "/fields", out);
         /* v1.62: compare what SharePoint answered with what was sent, so a silently ignored save (e.g. content approval / permissions) is reported */
         try { if (rs && typeof rs === "object" && Object.keys(rs).length) Object.keys(out).forEach(k => { const col = c.cols.find(x => x[0] === k); if (!col || col[2] === "date" || col[2] === "bool" || col[2] === "num" || out[k] === null) return; if (String(rs[k] == null ? "" : rs[k]).trim() !== String(out[k]).trim()) notApplied.push(col[1]); }); } catch (_) {} }
       else { const out = {}; Object.keys(f).forEach(k => { if (f[k] !== null) out[k] = f[k]; }); await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: out }); }
