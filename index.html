@@ -1632,8 +1632,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.52";
-  const APP_BUILD = "2026-12-29h";
+  const APP_VERSION = "v1.53";
+  const APP_BUILD = "2026-12-29i";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2124,7 +2124,7 @@
     const w = admAutoW(body, ci); if (w) AM.cw[c.id][ci] = w;
   }
   /* default column widths (px, index 0 = first column) for lists whose first column is too long; auto-width button still overrides */
-  const DCW = { contact_point: { 0: 170 }, insurances: { 0: 170, 6: 220 }, referrals: { 0: 160 }, notifications: { 0: 200 }, looking_back: { 0: 230 }, holidays: { 0: 200 }, flows: { 0: 180 }, policies: { 0: 230 }, invoice_info: { 3: 300 } };
+  const DCW = { benefits: { 4: 180 }, contact_point: { 0: 130 }, insurances: { 0: 170, 6: 220 }, referrals: { 0: 120 }, notifications: { 0: 140 }, looking_back: { 0: 230 }, holidays: { 0: 140 }, flows: { 0: 180 }, policies: { 0: 230 }, invoice_info: { 3: 300 } };
   /* Office rental: total of the extra fee columns (membership + monthly extra membership + monthly extra parking) */
   const EX_F = ["ExtraMembershipFee", "MonthlyExtraMembershipFee", "MonthlyExtraParkingFee"], exNum = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isNaN(n) ? 0 : n; };
   const exTot = f => { const t = EX_F.reduce((a, k) => a + exNum(f[k]), 0); return t ? `<b data-tip="Extra membership fee + Monthly extra membership fee + Monthly extra parking fee">${esc(t.toLocaleString("en-US", { maximumFractionDigits: 2 }))}</b>` : "-"; };
