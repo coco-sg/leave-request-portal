@@ -1259,6 +1259,8 @@
   .btn.busy { pointer-events:none; } .btn.busy > i { animation:spin .8s linear infinite; }
   #resDetail.saving, #resTable.saving { position:relative; } #resDetail.saving::after, #resTable.saving::before { content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:3px solid color-mix(in srgb, var(--accent) 25%, transparent); border-top-color:var(--accent); animation:spin .8s linear infinite; z-index:60; }
   @media (max-width:340px){ .res-detail .assoc.hasbank:not(:has(.rd-in)){grid-template-columns:1fr!important} }
+  img[data-ico]:not([src]) { visibility:hidden; }
+  .ico-fb { font-size:20px; line-height:1; opacity:.9; flex:none; margin-right:6px; vertical-align:-3px; } .ptitle .ico-fb, .title-block .ico-fb { font-size:26px; } .hello .ico-fb { font-size:20px; }
   .errd { display:block; margin-top:4px; font-size:11px; line-height:1.35; opacity:.8; word-break:break-word; font-weight:400; text-align:left; white-space:pre-wrap; }
   #submit.blocked { opacity:.45; filter:grayscale(.4); cursor:not-allowed; }
   .ovrow { display:flex; align-items:flex-start; gap:7px; margin:2px 2px 0; font-size:12.5px; font-weight:700; line-height:1.35; color:#d97706; } .ovrow[hidden] { display:none; } .ovrow i { margin-top:1px; }
@@ -1626,8 +1628,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.47";
-  const APP_BUILD = "2026-12-29c";
+  const APP_VERSION = "v1.48";
+  const APP_BUILD = "2026-12-29d";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1747,13 +1749,18 @@
   /* v222: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
   let LASTERR = "";
   const errNote = (what, e) => { LASTERR = what + " -> " + (e && e.status ? e.status + " " : "") + (e && e.code ? e.code + ": " : "") + ((e && e.message) || String(e)); try { console.warn("[err]", LASTERR); } catch (_) {} };
-  const errSub = () => LASTERR ? `<div class="errd">${esc(LASTERR)}</div>` : "";
+  /* v1.48: end users only see a short error code (tap to copy); the full detail stays in the console and is shown to admins only */
+  const ERRMAP = {};
+  function errCode(d) { d = String(d || LASTERR || "unknown"); const m = d.match(/\b([45]\d\d)\b/), st = m ? m[1] : (/network|fetch|failed to/i.test(d) ? "NET" : "000"); let h = 0; for (let i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) >>> 0; const c = "E" + st + "-" + h.toString(36).toUpperCase().slice(-4).padStart(4, "0"); ERRMAP[c] = d; try { console.warn("[err " + c + "]", d); } catch (_) {} return c; }
+  const errAdm = () => { try { return !!(typeof isAdminUser === "function" && isAdminUser()); } catch (_) { return false; } };
+  const errCodeHtml = (c, tag) => `<${tag} class="errd" data-copy="${c}" style="cursor:pointer">Error code: ${c} (tap to copy)</${tag}>`;
+  const errSub = () => { if (!LASTERR) return ""; const c = errCode(LASTERR); return errCodeHtml(c, "div") + (errAdm() ? `<div class="errd">${esc(LASTERR)}</div>` : ""); };
   function toast(msg, ok, retry, raw, detail) {
     const t = $("toast"), rb = $("toastRetry");
     t.className = ok ? "ok" : "err";
     t.querySelector("i").className = "bi " + (ok ? "bi-check-circle" : "bi-exclamation-octagon");
-    const dt = ok || raw ? "" : ((detail || LASTERR || "no detail captured") + "  [" + APP_VERSION + "]");
-    t.querySelector("span").innerHTML = esc(ok || raw ? msg : "Something went wrong. Please try again.") + (dt ? `<small class="errd">${esc(String(dt).slice(0, 400))}</small>` : "");
+    let dt = ""; if (!ok && !raw) { const full = detail || LASTERR || "no detail captured", c = errCode(full); dt = errCodeHtml(c, "small") + (errAdm() ? `<small class="errd">${esc(String(full + "  [" + APP_VERSION + "]").slice(0, 400))}</small>` : ""); }
+    t.querySelector("span").innerHTML = esc(ok || raw ? msg : "Something went wrong. Please try again.") + dt;
     toastRetry = !ok && retry ? retry : null; rb.hidden = !toastRetry;
     requestAnimationFrame(() => t.classList.add("show"));
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ok ? 4000 : (dt ? 20000 : 9000));
@@ -2587,7 +2594,7 @@
     try {
       const balance = { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") }, l = await spList("LIST_PTO_DISPUTES");
       if (DSP.editId) { await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + DSP.editId + "/fields", { Reason: reason, Details: msg }); DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; b.disabled = false; b.classList.remove("busy"); toast("Your request was updated", true); await dspLoad(true); dspTab("mine"); return; }
-      const details = msg + (reason === "Portal bug or error" ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (LASTERR ? " | last error: " + LASTERR.slice(0, 300) : "") + "]" : "");
+      const details = msg + (reason === "Portal bug or error" ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (LASTERR ? " | code: " + errCode(LASTERR) + " | last error: " + LASTERR.slice(0, 300) : "") + "]" : "");
       await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: { Title: String(me.email || "").toLowerCase(), Reason: reason, Details: details, Balance: JSON.stringify(balance), Status: "Open" } });
       dspClose(); toast("Thanks, your feedback was sent to HR", true); confetti(); dspLoad(true);
     } catch (e) { errNote("1886", e); b.disabled = false; b.classList.remove("busy"); toast("", false, () => $("dspSend").click()); }
@@ -3127,12 +3134,21 @@
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   let bgDone = false;
   /* v222: icons are configured in a SharePoint list (portal_config LIST_APP_ICONS): Title = key, Url = image link. Keys: logo balance taken expired rollover expiring create history requests travel flag_vn flag_us wework insurance perks contact */
+  const ICO_FB = { logo: "bi-calendar2-check", balance: "bi-wallet2", taken: "bi-check2-circle", expired: "bi-hourglass-bottom", rollover: "bi-arrow-repeat", expiring: "bi-alarm", create: "bi-send", history: "bi-clock-history", requests: "bi-list-check", travel: "bi-airplane" };
+  /* v1.48: when the icon list cannot be loaded (e.g. on the web), show built-in Bootstrap icons instead of empty boxes, then retry */
+  function icoFallback() { document.querySelectorAll("img[data-ico]").forEach(el => { if (el.getAttribute("src") || (el.nextElementSibling && el.nextElementSibling.classList.contains("ico-fb"))) return; const c = ICO_FB[el.dataset.ico]; el.style.display = "none"; if (!c) return; const i = document.createElement("i"); i.className = "bi " + c + " ico-fb"; el.insertAdjacentElement("afterend", i); }); }
+  let icoTry = 0;
   async function applyIcons() {
-    let l; try { l = await spList("LIST_APP_ICONS"); } catch (_) { return; }
+    let ok = false; try { ok = await applyIcons0(); } catch (e) { console.warn("icons", e); }
+    if (ok) { document.querySelectorAll(".ico-fb").forEach(e => e.remove()); document.querySelectorAll("img[data-ico]").forEach(e => { if (e.getAttribute("src")) { e.style.display = ""; e.style.visibility = ""; } }); icoFallback(); return; }
+    icoFallback(); if (++icoTry < 4) setTimeout(() => applyIcons().catch(() => {}), 4000 * icoTry);
+  }
+  async function applyIcons0() {
+    let l; try { l = await spList("LIST_APP_ICONS"); } catch (_) { return false; }
     const out = []; let url = "/sites/" + l.sid + "/lists/" + l.lid + "/items?$expand=fields&$top=200";
     for (let n = 0; url && n < 5; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
     const M = {}; out.forEach(f => { const k = String(f.Title || "").trim().toLowerCase(), v0 = f.Url ?? f.URL ?? f.Link ?? f.Icon ?? f.IconUrl ?? f.Image ?? "", v = String(v0 && typeof v0 === "object" ? (v0.Url || v0.url || "") : v0).trim(); if (k && /^https:\/\//i.test(v)) M[k] = v; });
-    if (!Object.keys(M).length) return;
+    if (!Object.keys(M).length) return false;
     ICON_MAP = M;
     setTimeout(() => { try { if (trvLoaded) renderBenefits(); } catch (_) {} }, 0);
     document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
@@ -3140,6 +3156,7 @@
     try { window.__rxIcon && window.__rxIcon(); } catch (_) {}
     if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
     try { renderAll(); } catch (_) {}
+    return true;
   }
   function bgPrefetch() {
     if (bgDone) return; bgDone = true;
@@ -3799,7 +3816,7 @@
     if (!silent) { TS.loaded = false; TS.err = ""; tsRender(); }
     const wantTeam = !silent || Date.now() - (TS.teamAt || 0) > 120000 || TS.teamMk !== mk; if (wantTeam) { TS.teamAt = Date.now(); TS.teamMk = mk; tsLoadTeam(); }
     try { const m = await tsFetchMonth(); if (mk !== ymd(TS.month)) return; TS.cells = m; TS.loaded = true; TS.err = ""; }
-    catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = "Something went wrong." + (LASTERR ? "\n" + LASTERR : ""); } }
+    catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = "Something went wrong." + (LASTERR ? "\nError code: " + errCode(LASTERR) + " (tap Retry, or send this code to HR)" + (errAdm() ? "\n" + LASTERR : "") : ""); } }
     tsRender();
   }
   const sameSt = (a, b) => (!a && !b) || (a && b && a.status === b.status && (a.note || "") === (b.note || ""));
