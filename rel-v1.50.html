@@ -1259,6 +1259,9 @@
   .btn.busy { pointer-events:none; } .btn.busy > i { animation:spin .8s linear infinite; }
   #resDetail.saving, #resTable.saving { position:relative; } #resDetail.saving::after, #resTable.saving::before { content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:3px solid color-mix(in srgb, var(--accent) 25%, transparent); border-top-color:var(--accent); animation:spin .8s linear infinite; z-index:60; }
   @media (max-width:340px){ .res-detail .assoc.hasbank:not(:has(.rd-in)){grid-template-columns:1fr!important} }
+  img[data-ico]:not([src]) { visibility:hidden; }
+  .ico-fb { font-size:20px; line-height:1; opacity:.9; flex:none; margin-right:6px; vertical-align:-3px; } .ptitle .ico-fb, .title-block .ico-fb { font-size:26px; } .hello .ico-fb { font-size:20px; }
+  #dspNew.hc { height:min(66vh,470px); } .dsp-opt { font-weight:400; opacity:.7; } .dsp-codes { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .dsp-codes:empty { display:none; } .dsp-cc { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; border:0; background:var(--input); color:var(--text); font:inherit; font-size:12px; font-weight:600; cursor:pointer; } .dsp-cc.on { background:var(--accent); color:var(--on-accent); } .dsp-cc i { font-size:12px; }
   .errd { display:block; margin-top:4px; font-size:11px; line-height:1.35; opacity:.8; word-break:break-word; font-weight:400; text-align:left; white-space:pre-wrap; }
   #submit.blocked { opacity:.45; filter:grayscale(.4); cursor:not-allowed; }
   .ovrow { display:flex; align-items:flex-start; gap:7px; margin:2px 2px 0; font-size:12.5px; font-weight:700; line-height:1.35; color:#d97706; } .ovrow[hidden] { display:none; } .ovrow i { margin-top:1px; }
@@ -1529,6 +1532,7 @@
     <p class="cn-note" style="margin-top:10px" id="dspNote">Report a leave balance issue. HR will review it.</p>
     <div class="dsp-f"><label for="dspReason">Topic</label><div class="dd" id="dspReason"></div></div>
     <div class="dsp-f"><label for="dspMsg">Details</label><textarea class="ctl" id="dspMsg" maxlength="1000" placeholder="e.g. I took 2 days in March but the balance shows 3, or: the Submit button does nothing"></textarea></div>
+    <div class="dsp-f" id="dspCodeF" hidden><label for="dspCode">Error code <span class="dsp-opt">(optional)</span></label><input class="ctl" id="dspCode" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Paste the code here, e.g. E403-7K2F"><div class="dsp-codes" id="dspCodes"></div></div>
     <div class="cn-act"><button type="button" class="btn" id="dspCancel">Cancel</button><button type="button" class="btn primary" id="dspSend"><i class="bi bi-send"></i>Send</button></div>
     </div>
     <div id="dspMine" hidden>
@@ -1626,8 +1630,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.45";
-  const APP_BUILD = "2026-12-29a";
+  const APP_VERSION = "v1.50";
+  const APP_BUILD = "2026-12-29f";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1747,13 +1751,18 @@
   /* v222: error details are shown again (last Graph/flow failure, or the JS error) so problems can be debugged on screen */
   let LASTERR = "";
   const errNote = (what, e) => { LASTERR = what + " -> " + (e && e.status ? e.status + " " : "") + (e && e.code ? e.code + ": " : "") + ((e && e.message) || String(e)); try { console.warn("[err]", LASTERR); } catch (_) {} };
-  const errSub = () => LASTERR ? `<div class="errd">${esc(LASTERR)}</div>` : "";
+  /* v1.48: end users only see a short error code (tap to copy); the full detail stays in the console and is shown to admins only */
+  const ERRMAP = {};
+  function errCode(d) { d = String(d || LASTERR || "unknown"); const m = d.match(/\b([45]\d\d)\b/), st = m ? m[1] : (/network|fetch|failed to/i.test(d) ? "NET" : "000"); let h = 0; for (let i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) >>> 0; const c = "E" + st + "-" + h.toString(36).toUpperCase().slice(-4).padStart(4, "0"); ERRMAP[c] = d; try { console.warn("[err " + c + "]", d); } catch (_) {} return c; }
+  const errAdm = () => { try { return !!(typeof isAdminUser === "function" && isAdminUser()); } catch (_) { return false; } };
+  const errCodeHtml = (c, tag) => `<${tag} class="errd" data-copy="${c}" style="cursor:pointer">Error code: ${c} (tap to copy)</${tag}>`;
+  const errSub = () => { if (!LASTERR) return ""; const c = errCode(LASTERR); return errCodeHtml(c, "div") + (errAdm() ? `<div class="errd">${esc(LASTERR)}</div>` : ""); };
   function toast(msg, ok, retry, raw, detail) {
     const t = $("toast"), rb = $("toastRetry");
     t.className = ok ? "ok" : "err";
     t.querySelector("i").className = "bi " + (ok ? "bi-check-circle" : "bi-exclamation-octagon");
-    const dt = ok || raw ? "" : ((detail || LASTERR || "no detail captured") + "  [" + APP_VERSION + "]");
-    t.querySelector("span").innerHTML = esc(ok || raw ? msg : "Something went wrong. Please try again.") + (dt ? `<small class="errd">${esc(String(dt).slice(0, 400))}</small>` : "");
+    let dt = ""; if (!ok && !raw) { const full = detail || LASTERR || "no detail captured", c = errCode(full); dt = errCodeHtml(c, "small") + (errAdm() ? `<small class="errd">${esc(String(full + "  [" + APP_VERSION + "]").slice(0, 400))}</small>` : ""); }
+    t.querySelector("span").innerHTML = esc(ok || raw ? msg : "Something went wrong. Please try again.") + dt;
     toastRetry = !ok && retry ? retry : null; rb.hidden = !toastRetry;
     requestAnimationFrame(() => t.classList.add("show"));
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ok ? 4000 : (dt ? 20000 : 9000));
@@ -1933,9 +1942,9 @@
     if (wait && trvLoaded) return "";
     const it = (ic, v, b) => v ? `<span class="inv-i${b ? " b" : ""}"><i class="bi ${ic}"></i><span>${esc(v)}</span></span>` : "";
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
-    const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.email].filter(Boolean).join("\n") : "";
-    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${INV && INV.tax ? `<div class="inv-r"><span class="inv-mst" data-tip="Tax code (MST)"><i class="bi bi-hash"></i>MST: ${esc(INV.tax)}</span></div>` : ""}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-envelope-fill", INV && INV.email)}${row("bi-telephone-fill", INV && INV.phone)}`;
-    const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>${INV.note ? `<div class="pk-note inv-note"><i class="bi bi-info-circle-fill"></i> ${fmtMultiline(INV.note)}</div>` : ""}`;
+    const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.email, INV.note].filter(Boolean).join("\n") : "";
+    const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${INV && INV.tax ? `<div class="inv-r"><span class="inv-mst" data-tip="Tax code (MST)"><i class="bi bi-hash"></i>MST: ${esc(INV.tax)}</span></div>` : ""}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-envelope-fill", INV && INV.email)}${row("bi-telephone-fill", INV && INV.phone)}${row("bi-info-circle-fill", INV && INV.note)}`;
+    const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>`;
     return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? (() => { const g = MILE.filter(x => /guide/i.test(x.group) && x.note).map(x => x.name + "\n" + langNote(x.note, glang()).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")).join("\n\n"); return (g ? `<span class="dtl" id="msInfo" data-big="${esc(g)}"><i class="bi bi-info-circle-fill"></i></span>` : "") + '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>'; })() : ""}</h4>${inv}</div>`;
   }
   function recHtml() {
@@ -2576,18 +2585,32 @@
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
   function dspOpenAs(mode) {
     DSP.mode = mode; $("dspModal").classList.toggle("fb", mode === "feedback"); const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
-    DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
+    DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspCode").value = ""; $("dspCode").classList.remove("invalid"); $("dspReason").value = its[0].v; dspCodeUi(); $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
+  /* v1.50: error code field (paste or pick a recent code) shown only for "Portal bug or error" */
+  const CODE_RE = /^E(\d{3}|NET)-[0-9A-Z]{4}$/;
+  function dspCodeUi() {
+    const show = DSP.mode === "feedback" && $("dspReason").value === "Portal bug or error"; $("dspCodeF").hidden = !show; $("dspNew").classList.toggle("hc", show); if (!show) return;
+    try { if (LASTERR) errCode(LASTERR); } catch (_) {}
+    const cur = ($("dspCode").value || "").trim().toUpperCase(), ks = Object.keys(ERRMAP).slice(-5).reverse();
+    $("dspCodes").innerHTML = ks.map(k => `<button type="button" class="dsp-cc ${k === cur ? "on" : ""}" data-c="${k}"><i class="bi bi-bug"></i>${k}</button>`).join("");
+  }
+  $("dspCodes").onclick = e => { const b = e.target.closest(".dsp-cc"); if (!b) return; $("dspCode").value = $("dspCode").value.trim().toUpperCase() === b.dataset.c ? "" : b.dataset.c; $("dspCode").classList.remove("invalid"); dspCodeUi(); };
+  $("dspCode").addEventListener("input", () => { const el = $("dspCode"), v = el.value.toUpperCase().replace(/[^0-9A-Z-]/g, ""); if (v !== el.value) el.value = v; el.classList.remove("invalid"); dspCodeUi(); });
+  $("dspCode").addEventListener("paste", e => { try { const t = ((e.clipboardData || window.clipboardData).getData("text") || "").toUpperCase(), m = t.match(/E(?:\d{3}|NET)-[0-9A-Z]{4}/); if (m) { e.preventDefault(); $("dspCode").value = m[0]; dspCodeUi(); } } catch (_) {} });
+  $("dspReason").addEventListener("change", dspCodeUi);
   $("dspOpen").onclick = () => dspOpenAs("dispute");
   $("dspCancel").onclick = () => { if (DSP.editId) { DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; dspTab("mine"); } else dspClose(); }; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
   $("dspSend").onclick = async () => {
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
+    { const pc0 = ($("dspCode").value || "").trim().toUpperCase(); if (!$("dspCodeF").hidden && pc0 && !CODE_RE.test(pc0)) { $("dspCode").classList.add("invalid"); $("dspCode").focus(); return toast("Error code looks like E403-7K2F", false, null, 1); } }
     const b = $("dspSend"); b.disabled = true; b.classList.add("busy");
     const g = id => ($(id) ? $(id).textContent.trim() : ""), reason = $("dspReason").value;
     try {
       const balance = { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") }, l = await spList("LIST_PTO_DISPUTES");
       if (DSP.editId) { await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + DSP.editId + "/fields", { Reason: reason, Details: msg }); DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; b.disabled = false; b.classList.remove("busy"); toast("Your request was updated", true); await dspLoad(true); dspTab("mine"); return; }
-      const details = msg + (reason === "Portal bug or error" ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (LASTERR ? " | last error: " + LASTERR.slice(0, 300) : "") + "]" : "");
+      const pc = ($("dspCode").value || "").trim().toUpperCase(), isBug = reason === "Portal bug or error", cd = isBug && pc ? pc : (isBug && LASTERR ? errCode(LASTERR) : ""), cdd = cd ? (ERRMAP[cd] || (LASTERR && errCode(LASTERR) === cd ? LASTERR : "")) : "";
+      const details = msg + (isBug ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (cd ? " | code: " + cd + (cdd ? " | last error: " + cdd.slice(0, 300) : "") : "") + "]" : "");
       await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: { Title: String(me.email || "").toLowerCase(), Reason: reason, Details: details, Balance: JSON.stringify(balance), Status: "Open" } });
       dspClose(); toast("Thanks, your feedback was sent to HR", true); confetti(); dspLoad(true);
     } catch (e) { errNote("1886", e); b.disabled = false; b.classList.remove("busy"); toast("", false, () => $("dspSend").click()); }
@@ -3050,6 +3073,8 @@
       const ctx = await microsoftTeams.app.getContext();
       inTeams = true; loginHint = ctx.user?.loginHint || ctx.user?.userPrincipalName || "";
       setUser(ctx.user?.displayName || "", loginHint);
+      /* v1.49: Teams deep link (subEntityId / subPageId = leave | timesheet | cesbook | benefits) opens that tab inside the pinned app */
+      try { const sp = String((ctx.page && (ctx.page.subPageId || ctx.page.id)) || ""); if (/^(leave|timesheet|cesbook|benefits)$/i.test(sp)) [400, 1800].forEach(t => setTimeout(() => { const b = document.querySelector('.nav-btn[data-nav="' + sp.toLowerCase() + '"]'); if (b) b.click(); }, t)); } catch (_) {}
       if (!userChoseTheme && ctx.app?.theme) applyTheme(themeFor(ctx.app.theme), false);
       microsoftTeams.app.registerOnThemeChangeHandler(th => { userChoseTheme = false; applyTheme(themeFor(th), false); });
     } catch (e) { inTeams = false; }
@@ -3127,12 +3152,21 @@
   async function refresh(silent) { setLoading(true); try { await refresh0(silent); } finally { setLoading(false); } }
   let bgDone = false;
   /* v222: icons are configured in a SharePoint list (portal_config LIST_APP_ICONS): Title = key, Url = image link. Keys: logo balance taken expired rollover expiring create history requests travel flag_vn flag_us wework insurance perks contact */
+  const ICO_FB = { logo: "bi-calendar2-check", balance: "bi-wallet2", taken: "bi-check2-circle", expired: "bi-hourglass-bottom", rollover: "bi-arrow-repeat", expiring: "bi-alarm", create: "bi-send", history: "bi-clock-history", requests: "bi-list-check", travel: "bi-airplane" };
+  /* v1.48: when the icon list cannot be loaded (e.g. on the web), show built-in Bootstrap icons instead of empty boxes, then retry */
+  function icoFallback() { document.querySelectorAll("img[data-ico]").forEach(el => { if (el.getAttribute("src") || (el.nextElementSibling && el.nextElementSibling.classList.contains("ico-fb"))) return; const c = ICO_FB[el.dataset.ico]; el.style.display = "none"; if (!c) return; const i = document.createElement("i"); i.className = "bi " + c + " ico-fb"; el.insertAdjacentElement("afterend", i); }); }
+  let icoTry = 0;
   async function applyIcons() {
-    let l; try { l = await spList("LIST_APP_ICONS"); } catch (_) { return; }
+    let ok = false; try { ok = await applyIcons0(); } catch (e) { console.warn("icons", e); }
+    if (ok) { document.querySelectorAll(".ico-fb").forEach(e => e.remove()); document.querySelectorAll("img[data-ico]").forEach(e => { if (e.getAttribute("src")) { e.style.display = ""; e.style.visibility = ""; } }); icoFallback(); return; }
+    icoFallback(); if (++icoTry < 4) setTimeout(() => applyIcons().catch(() => {}), 4000 * icoTry);
+  }
+  async function applyIcons0() {
+    let l; try { l = await spList("LIST_APP_ICONS"); } catch (_) { return false; }
     const out = []; let url = "/sites/" + l.sid + "/lists/" + l.lid + "/items?$expand=fields&$top=200";
     for (let n = 0; url && n < 5; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
     const M = {}; out.forEach(f => { const k = String(f.Title || "").trim().toLowerCase(), v0 = f.Url ?? f.URL ?? f.Link ?? f.Icon ?? f.IconUrl ?? f.Image ?? "", v = String(v0 && typeof v0 === "object" ? (v0.Url || v0.url || "") : v0).trim(); if (k && /^https:\/\//i.test(v)) M[k] = v; });
-    if (!Object.keys(M).length) return;
+    if (!Object.keys(M).length) return false;
     ICON_MAP = M;
     setTimeout(() => { try { if (trvLoaded) renderBenefits(); } catch (_) {} }, 0);
     document.querySelectorAll("[data-ico]").forEach(el => { const v = M[el.dataset.ico]; if (v) el.src = v; });
@@ -3140,6 +3174,7 @@
     try { window.__rxIcon && window.__rxIcon(); } catch (_) {}
     if (M.flag_vn) FLAG_VN = M.flag_vn; if (M.flag_us) FLAG_US = M.flag_us; if (M.wework) IC_WE = M.wework; if (M.insurance) IC_INS = M.insurance; if (M.travel) IC_TRAVEL = M.travel; if (M.perks) IC_PERK = M.perks; if (M.contact) IC_CONTACT = M.contact;
     try { renderAll(); } catch (_) {}
+    return true;
   }
   function bgPrefetch() {
     if (bgDone) return; bgDone = true;
@@ -3799,7 +3834,7 @@
     if (!silent) { TS.loaded = false; TS.err = ""; tsRender(); }
     const wantTeam = !silent || Date.now() - (TS.teamAt || 0) > 120000 || TS.teamMk !== mk; if (wantTeam) { TS.teamAt = Date.now(); TS.teamMk = mk; tsLoadTeam(); }
     try { const m = await tsFetchMonth(); if (mk !== ymd(TS.month)) return; TS.cells = m; TS.loaded = true; TS.err = ""; }
-    catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = "Something went wrong." + (LASTERR ? "\n" + LASTERR : ""); } }
+    catch (e) { console.warn("office_days load", e); if (!silent || !TS.loaded) { TS.err = "Something went wrong." + (LASTERR ? "\nError code: " + errCode(LASTERR) + " (tap Retry, or send this code to HR)" + (errAdm() ? "\n" + LASTERR : "") : ""); } }
     tsRender();
   }
   const sameSt = (a, b) => (!a && !b) || (a && b && a.status === b.status && (a.note || "") === (b.note || ""));
@@ -4823,6 +4858,8 @@ function mpMenu(btn) {
   (function () {
     const ft = $("appFoot"); if (ft) ft.textContent = "Leave Request Portal " + APP_VERSION + " (build " + APP_BUILD + ")";
     function navTo(t) { const b = document.querySelector('.nav-btn[data-nav="' + t + '"]'); if (b) b.click(); }
+    /* v1.47: deep link, e.g. index.html?tab=timesheet opens that tab (leave | timesheet | cesbook | benefits) */
+    try { const dl = new URLSearchParams(location.search).get("tab"); if (dl && /^[a-z]+$/i.test(dl)) { setTimeout(() => navTo(dl.toLowerCase()), 400); setTimeout(() => navTo(dl.toLowerCase()), 1800); } } catch (_) {}
     function goEl(t, id) { navTo(t); let n = 0; const go = () => { const el = $(id); if (!el) { if (++n < 20) setTimeout(go, 150); return; } const hd = document.querySelector(".top-header"); const y = el.getBoundingClientRect().top + window.scrollY - (hd ? hd.getBoundingClientRect().height : 60) - 40; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }; setTimeout(go, 120); }
     const IDX = [
       ["Pages", "Leave Request", "bi-calendar2-check", () => navTo("leave"), "leave request pto"],

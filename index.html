@@ -1261,6 +1261,7 @@
   @media (max-width:340px){ .res-detail .assoc.hasbank:not(:has(.rd-in)){grid-template-columns:1fr!important} }
   img[data-ico]:not([src]) { visibility:hidden; }
   .ico-fb { font-size:20px; line-height:1; opacity:.9; flex:none; margin-right:6px; vertical-align:-3px; } .ptitle .ico-fb, .title-block .ico-fb { font-size:26px; } .hello .ico-fb { font-size:20px; }
+  #dspNew.hc { height:min(66vh,470px); } .dsp-opt { font-weight:400; opacity:.7; } .dsp-codes { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .dsp-codes:empty { display:none; } .dsp-cc { display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; border:0; background:var(--input); color:var(--text); font:inherit; font-size:12px; font-weight:600; cursor:pointer; } .dsp-cc.on { background:var(--accent); color:var(--on-accent); } .dsp-cc i { font-size:12px; }
   .errd { display:block; margin-top:4px; font-size:11px; line-height:1.35; opacity:.8; word-break:break-word; font-weight:400; text-align:left; white-space:pre-wrap; }
   #submit.blocked { opacity:.45; filter:grayscale(.4); cursor:not-allowed; }
   .ovrow { display:flex; align-items:flex-start; gap:7px; margin:2px 2px 0; font-size:12.5px; font-weight:700; line-height:1.35; color:#d97706; } .ovrow[hidden] { display:none; } .ovrow i { margin-top:1px; }
@@ -1531,6 +1532,7 @@
     <p class="cn-note" style="margin-top:10px" id="dspNote">Report a leave balance issue. HR will review it.</p>
     <div class="dsp-f"><label for="dspReason">Topic</label><div class="dd" id="dspReason"></div></div>
     <div class="dsp-f"><label for="dspMsg">Details</label><textarea class="ctl" id="dspMsg" maxlength="1000" placeholder="e.g. I took 2 days in March but the balance shows 3, or: the Submit button does nothing"></textarea></div>
+    <div class="dsp-f" id="dspCodeF" hidden><label for="dspCode">Error code <span class="dsp-opt">(optional)</span></label><input class="ctl" id="dspCode" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Paste the code here, e.g. E403-7K2F"><div class="dsp-codes" id="dspCodes"></div></div>
     <div class="cn-act"><button type="button" class="btn" id="dspCancel">Cancel</button><button type="button" class="btn primary" id="dspSend"><i class="bi bi-send"></i>Send</button></div>
     </div>
     <div id="dspMine" hidden>
@@ -1628,8 +1630,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.49";
-  const APP_BUILD = "2026-12-29e";
+  const APP_VERSION = "v1.50";
+  const APP_BUILD = "2026-12-29f";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2583,18 +2585,32 @@
   $("dspRef").onclick = () => dspLoad(false); $("dspClose2").onclick = dspClose;
   function dspOpenAs(mode) {
     DSP.mode = mode; $("dspModal").classList.toggle("fb", mode === "feedback"); const its = DSP_ITEMS[mode]; makeDD("dspReason", its, its[0].v); $("dspMineLbl").textContent = mode === "dispute" ? "My disputes" : "My feedback"; $("dspNote").textContent = mode === "dispute" ? "Report a leave balance issue. HR will review it." : "Report a problem with the portal or share an idea. We will review it."; $("dspMsg").placeholder = mode === "dispute" ? "e.g. I took 2 days in March but the balance shows 3" : "Describe the problem or your idea"; dspBadge(); $("dspTitle").textContent = mode === "dispute" ? "Dispute to HR" : "Feedback to HR";
-    DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspReason").value = its[0].v; $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
+    DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; dspTab("new"); $("dspMsg").value = ""; $("dspCode").value = ""; $("dspCode").classList.remove("invalid"); $("dspReason").value = its[0].v; dspCodeUi(); $("dspMsg").classList.remove("invalid"); $("dspSend").disabled = false; $("dspSend").classList.remove("busy"); $("dspModal").classList.add("show"); dspLoad(true);
   }
+  /* v1.50: error code field (paste or pick a recent code) shown only for "Portal bug or error" */
+  const CODE_RE = /^E(\d{3}|NET)-[0-9A-Z]{4}$/;
+  function dspCodeUi() {
+    const show = DSP.mode === "feedback" && $("dspReason").value === "Portal bug or error"; $("dspCodeF").hidden = !show; $("dspNew").classList.toggle("hc", show); if (!show) return;
+    try { if (LASTERR) errCode(LASTERR); } catch (_) {}
+    const cur = ($("dspCode").value || "").trim().toUpperCase(), ks = Object.keys(ERRMAP).slice(-5).reverse();
+    $("dspCodes").innerHTML = ks.map(k => `<button type="button" class="dsp-cc ${k === cur ? "on" : ""}" data-c="${k}"><i class="bi bi-bug"></i>${k}</button>`).join("");
+  }
+  $("dspCodes").onclick = e => { const b = e.target.closest(".dsp-cc"); if (!b) return; $("dspCode").value = $("dspCode").value.trim().toUpperCase() === b.dataset.c ? "" : b.dataset.c; $("dspCode").classList.remove("invalid"); dspCodeUi(); };
+  $("dspCode").addEventListener("input", () => { const el = $("dspCode"), v = el.value.toUpperCase().replace(/[^0-9A-Z-]/g, ""); if (v !== el.value) el.value = v; el.classList.remove("invalid"); dspCodeUi(); });
+  $("dspCode").addEventListener("paste", e => { try { const t = ((e.clipboardData || window.clipboardData).getData("text") || "").toUpperCase(), m = t.match(/E(?:\d{3}|NET)-[0-9A-Z]{4}/); if (m) { e.preventDefault(); $("dspCode").value = m[0]; dspCodeUi(); } } catch (_) {} });
+  $("dspReason").addEventListener("change", dspCodeUi);
   $("dspOpen").onclick = () => dspOpenAs("dispute");
   $("dspCancel").onclick = () => { if (DSP.editId) { DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; dspTab("mine"); } else dspClose(); }; $("dspModal").addEventListener("click", e => { if (e.target === $("dspModal")) dspClose(); });
   $("dspSend").onclick = async () => {
     const msg = $("dspMsg").value.trim(); if (!msg) { $("dspMsg").classList.add("invalid"); $("dspMsg").focus(); return toast("Details are required", false, null, 1); }
+    { const pc0 = ($("dspCode").value || "").trim().toUpperCase(); if (!$("dspCodeF").hidden && pc0 && !CODE_RE.test(pc0)) { $("dspCode").classList.add("invalid"); $("dspCode").focus(); return toast("Error code looks like E403-7K2F", false, null, 1); } }
     const b = $("dspSend"); b.disabled = true; b.classList.add("busy");
     const g = id => ($(id) ? $(id).textContent.trim() : ""), reason = $("dspReason").value;
     try {
       const balance = { used: g("bUsed"), taken: g("bTaken"), expired: g("bExp"), available: g("bAvail"), quota: g("bQuota"), rollover: g("bLast"), expiresSoon: g("bSoon") }, l = await spList("LIST_PTO_DISPUTES");
       if (DSP.editId) { await tsG("PATCH", "/sites/" + l.sid + "/lists/" + l.lid + "/items/" + DSP.editId + "/fields", { Reason: reason, Details: msg }); DSP.editId = null; $("dspSend").innerHTML = '<i class="bi bi-send"></i>Send'; $("dspMsg").value = ""; b.disabled = false; b.classList.remove("busy"); toast("Your request was updated", true); await dspLoad(true); dspTab("mine"); return; }
-      const details = msg + (reason === "Portal bug or error" ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (LASTERR ? " | code: " + errCode(LASTERR) + " | last error: " + LASTERR.slice(0, 300) : "") + "]" : "");
+      const pc = ($("dspCode").value || "").trim().toUpperCase(), isBug = reason === "Portal bug or error", cd = isBug && pc ? pc : (isBug && LASTERR ? errCode(LASTERR) : ""), cdd = cd ? (ERRMAP[cd] || (LASTERR && errCode(LASTERR) === cd ? LASTERR : "")) : "";
+      const details = msg + (isBug ? "\n\n[Portal " + APP_VERSION + " | " + (navigator.userAgent || "").slice(0, 120) + (cd ? " | code: " + cd + (cdd ? " | last error: " + cdd.slice(0, 300) : "") : "") + "]" : "");
       await tsG("POST", "/sites/" + l.sid + "/lists/" + l.lid + "/items", { fields: { Title: String(me.email || "").toLowerCase(), Reason: reason, Details: details, Balance: JSON.stringify(balance), Status: "Open" } });
       dspClose(); toast("Thanks, your feedback was sent to HR", true); confetti(); dspLoad(true);
     } catch (e) { errNote("1886", e); b.disabled = false; b.classList.remove("busy"); toast("", false, () => $("dspSend").click()); }
