@@ -1626,8 +1626,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.44";
-  const APP_BUILD = "2026-12-28n";
+  const APP_VERSION = "v1.45";
+  const APP_BUILD = "2026-12-29a";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1935,7 +1935,7 @@
     const row = (ic, v, b) => v ? `<div class="inv-r">${it(ic, v, b)}</div>` : "";
     const all = INV ? [INV.name, INV.tax ? "MST: " + INV.tax : "", INV.address, INV.email].filter(Boolean).join("\n") : "";
     const qr = icoSrc("invoice_qr"), invT = `<div class="inv-n">${icoImg("company_logo", "inv-logo", "")}<span>${esc(INV ? INV.name || "" : "")}</span></div>`, invL = `${INV && INV.tax ? `<div class="inv-r"><span class="inv-mst" data-tip="Tax code (MST)"><i class="bi bi-hash"></i>MST: ${esc(INV.tax)}</span></div>` : ""}${row("bi-geo-alt-fill", INV && INV.address)}${row("bi-envelope-fill", INV && INV.email)}${row("bi-telephone-fill", INV && INV.phone)}`;
-    const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>`;
+    const inv = wait ? skel("lines", 3) : !INV ? "" : `${invT}<div class="inv-wrap"><div class="inv-l">${invL}</div>${qr ? `<button type="button" class="inv-q" data-zoom="1"><img data-ico="invoice_qr" alt="QR" src="${esc(qr)}" onerror="this.parentNode.style.display='none'"><span><i class="bi bi-zoom-in"></i> Click to zoom</span></button>` : ""}</div>${INV.note ? `<div class="pk-note inv-note"><i class="bi bi-info-circle-fill"></i> ${fmtMultiline(INV.note)}</div>` : ""}`;
     return `<div class="ben-card static inv" id="invCard"><h4>${icoImg("invoice", "ben-ic", '<i class="bi bi-receipt"></i>')}Invoice Information${all ? `<i class="bi bi-copy cpb" role="button" tabindex="0" data-copy="${esc(all)}" data-tip="Copy all"></i>` : ""}${edB("invoice_info")}${mileLoaded ? (() => { const g = MILE.filter(x => /guide/i.test(x.group) && x.note).map(x => x.name + "\n" + langNote(x.note, glang()).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")).join("\n\n"); return (g ? `<span class="dtl" id="msInfo" data-big="${esc(g)}"><i class="bi bi-info-circle-fill"></i></span>` : "") + '<span class="dtl" id="msBtn" data-tip="Monthly Expense"><i class="bi bi-calendar-check-fill"></i></span>'; })() : ""}</h4>${inv}</div>`;
   }
   function recHtml() {
@@ -2080,7 +2080,7 @@
     { id: "notifications", key: "LIST_NOTIFICATIONS", name: "Notifications", t: "Title", cols: [["Message", "Message", "multi", 1], ["Type", "Type", "choice", 1, ["Info", "Warning", "Event", "Feature", "Banner"]], ["StartDate", "Start", "date", 1], ["EndDate", "End", "date", 1], ["Url", "Link URL", "text"]] },
     { id: "looking_back", key: "LIST_LOOKING_BACK", name: "Looking back", t: "Title (bold part)", rl: "lb", cols: [["EventDate", "Date", "date", 1], ["Detail", "Detail", "multi", 1], ["Icon", "Icon (app_icons key or image URL)", "text"], ["Done", "Done", "bool", 1], ["People", "People (account/email per line)", "multi"], ["SubText", "Sub text", "text"], ["Media", "Media URLs (image / mp4 / YouTube, one per line)", "multi"], ["ReadMore", "Read more", "multi"], ["Url", "Link URL", "text"], ["LinkText", "Link text", "text"]] },
     { id: "holidays", key: "LIST_HOLIDAYS", name: "Holidays & Events", t: "Name", rl: "hol", cols: [["Date", "Date", "date", 1], ["HolidayType", "Type", "choice", 1, ["Holiday", "Event", "Meeting", "Visitor"]], ["Location", "Location", "choice", 1, ["Vietnam", "US", "Global", "Japan", "India"]], ["Photo", "Photo (image URL)", "multi"], ["Description", "Description", "multi"], ["Note", "Note", "multi"], ["DaysOff", "Days off", "num", 1], ["Reminder", "Reminder", "date", 1], ["Effect", "Effect", "multi"]] },
-    { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1]] },
+    { id: "invoice_info", key: "LIST_INVOICE", name: "Invoice", t: "Company name", rl: "trv", cols: [["TaxCode", "Tax code (MST)", "text", 1], ["Address", "Address", "multi", 1], ["Phone", "Phone", "text", 1], ["Email", "Email", "text", 1], ["Note", "Note", "multi", 1]] },
     { id: "flows", ic: "Icon", key: "LIST_FLOWS", name: "Monthly Expense", t: "Item", rl: "trv", cols: [["Note", "Note (shown for items with *)", "multi"], ["SortOrder", "Sort order", "num", 1], ["Schedule", "Schedule", "text", 1], ["GroupKey", "Group (monthly / ad_hoc)", "text", 1], ["Icon", "Icon (image URL)", "text"]] },
     { id: "policies", key: "LIST_POLICIES", name: "Policies", t: "Request name (EN)", rl: "pol", cols: [["SortOrder", "Sort order", "num", 1], ["NameVI", "Name (VI)", "text"], ["Allowed", "Allowed", "text", 1], ["Emphasis", "Emphasis", "bool"], ["GroupKey", "Group", "text", 1], ["Priority", "Priority", "bool"], ["IsNew", "New", "bool"]] },
     { id: "policies_note", hide: true, key: "LIST_POLICIES_NOTE", name: "Policy notes", t: "Key (section-order)", rl: "pol", cols: [["SectionId", "Section", "text", 1], ["SortOrder", "Sort order", "num", 1], ["BlockType", "Block type", "text", 1], ["TitleVI", "Title (VI)", "text"], ["TitleEN", "Title (EN)", "text"], ["Col1VI", "Col 1 (VI)", "text"], ["Col1EN", "Col 1 (EN)", "text"], ["Col2VI", "Col 2 (VI)", "text"], ["Col2EN", "Col 2 (EN)", "text"], ["TextVI", "Text (VI)", "multi"], ["TextEN", "Text (EN)", "multi"], ["Url", "Link URL", "multi"], ["Tone", "Tone", "text"], ["IconUrl", "Icon URL", "multi"]] }
@@ -2221,7 +2221,7 @@
       return Object.assign({}, f, { _name: String(f.Title || r.FullName || e.split("@")[0] || "").trim(), _sen: r.Seniority, _a: c.a, _t: !st || /reject/i.test(st) || !hasNo ? "" : c.t, _r: !st || st === "-" || !hasNo ? "" : c.r });
     });
     return {
-      invoice: iv.map(f => ({ name: f.Title, tax: f.TaxCode, address: f.Address, phone: f.Phone, email: f.Email })),
+      invoice: iv.map(f => ({ name: f.Title, tax: f.TaxCode, address: f.Address, phone: f.Phone, email: f.Email, note: f.Note })),
       milestones: fl.map(f => ({ note: f.Note, name: f.Title, sort: f.SortOrder, schedule: f.Schedule, group: f.GroupKey, icon: f.Icon })),
       trips: t.map(f => ({ RowId: f._rid, Trip: LST_D(f.Trip), No: f.No, Name: f._name, Email: f._mail, Seniority: f._sen, ApplyTimes: f._a, TraveledTimes: f._t, RejectedTimes: f._r, Status: f.Status, Completed: f.Completed })),
       perks: pk.map(f => ({ perk: f.Title, amount: f.Amount, notes: f.Notes, url: f.Url, linkText: f.LinkText, icon: f.PerkIcon, card: f.Card, SortID: f.SortID })),
