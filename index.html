@@ -1626,8 +1626,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.46";
-  const APP_BUILD = "2026-12-29b";
+  const APP_VERSION = "v1.47";
+  const APP_BUILD = "2026-12-29c";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -4823,6 +4823,8 @@ function mpMenu(btn) {
   (function () {
     const ft = $("appFoot"); if (ft) ft.textContent = "Leave Request Portal " + APP_VERSION + " (build " + APP_BUILD + ")";
     function navTo(t) { const b = document.querySelector('.nav-btn[data-nav="' + t + '"]'); if (b) b.click(); }
+    /* v1.47: deep link, e.g. index.html?tab=timesheet opens that tab (leave | timesheet | cesbook | benefits) */
+    try { const dl = new URLSearchParams(location.search).get("tab"); if (dl && /^[a-z]+$/i.test(dl)) { setTimeout(() => navTo(dl.toLowerCase()), 400); setTimeout(() => navTo(dl.toLowerCase()), 1800); } } catch (_) {}
     function goEl(t, id) { navTo(t); let n = 0; const go = () => { const el = $(id); if (!el) { if (++n < 20) setTimeout(go, 150); return; } const hd = document.querySelector(".top-header"); const y = el.getBoundingClientRect().top + window.scrollY - (hd ? hd.getBoundingClientRect().height : 60) - 40; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }; setTimeout(go, 120); }
     const IDX = [
       ["Pages", "Leave Request", "bi-calendar2-check", () => navTo("leave"), "leave request pto"],
