@@ -1027,6 +1027,7 @@
   .ts-ex-ic { width:18px; height:18px; object-fit:contain; }
   .pk-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; margin:6px 0; }
   .pk-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:12px 8px; border-radius:14px; background:var(--input); border:1px solid var(--border); overflow:hidden; outline:none; }
+  .mi { position:relative; display:block; width:48px; height:48px; } .ct-ic .mi { width:100%; height:100%; } .mi img, .pk-ci .mi img, .ct-ic .mi img, .ben-card.static .ct-ic .mi img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transform:scale(.55) rotate(-10deg); transition:opacity .45s ease, transform .55s cubic-bezier(.34,1.56,.64,1); } .mi img.on { opacity:1; transform:none; } html.lite .mi img:not(:first-child) { display:none; } html.lite .mi img:first-child { opacity:1; transform:none; }
   .pk-ci img { width:48px; height:48px; object-fit:contain; } .pk-ct { font-size:12.5px; font-weight:700; line-height:1.25; } .pk-ca { font-size:13px; font-weight:800; color:var(--accent); }
   .pk-hov { position:absolute; inset:0; padding:8px; background:color-mix(in srgb, var(--pop) 94%, transparent); font-size:11.5px; line-height:1.35; display:flex; flex-direction:column; justify-content:center; gap:3px; opacity:0; transition:opacity .15s; overflow:auto; } .pk-card:hover .pk-hov, .pk-card:focus .pk-hov { opacity:1; }
   #travelModal .tv-trip { padding:5px 0; }
@@ -1631,8 +1632,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.51";
-  const APP_BUILD = "2026-12-29g";
+  const APP_VERSION = "v1.52";
+  const APP_BUILD = "2026-12-29h";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -4419,7 +4420,22 @@ function insWho(t) {
   function ensureBenefits(force, silent) {
     ensureTravel(force, silent);
   }
-  const iconHtml = v => { const u = imgSrc(v); return u ? `<img alt="" src="${esc(u)}" onerror="this.remove()">` : esc(v || ""); };
+  /* v1.52: PerkIcon may hold several image links separated by "|" or a new line; they cycle with a pop/fade animation (static in Lite mode or reduced motion) */
+  const iconHtml = v => {
+    const parts = String(v ?? "").split(/[|\n]+/).map(imgSrc).filter(Boolean);
+    if (parts.length > 1) return `<span class="mi">${parts.map((u, i) => `<img${i ? "" : ' class="on"'} alt="" src="${esc(u)}" onerror="this.remove()">`).join("")}</span>`;
+    const u = imgSrc(parts.length ? parts[0] : v); return u ? `<img alt="" src="${esc(u)}" onerror="this.remove()">` : esc(v || "");
+  };
+  setInterval(() => {
+    try {
+      if (document.hidden || isLite() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.querySelectorAll(".mi").forEach((el, k) => {
+        const im = el.children; if (im.length < 2) return; let c = 0; for (let i = 0; i < im.length; i++) if (im[i].classList.contains("on")) c = i;
+        if ((el._t = (el._t || 0) + 1) % (1 + (k % 2)) !== 0) return; /* alternate cards tick at different speeds so they are not in sync */
+        im[c].classList.remove("on"); im[(c + 1) % im.length].classList.add("on");
+      });
+    } catch (_) {}
+  }, 1600);
   function linkNote(note, url, lt) {
     const lines = String(note || "").split(/<br\s*\/?>|\n/), a = t => benLink(url, t);
     if (!url) return lines.map(esc).join("<br>");
