@@ -1064,6 +1064,7 @@
   /* v1.30: Manage data - compact bar buttons, auto width, check cells */
   #admBody .adm-bar .btn, #benBody .adm-bar .btn { height:28px !important; min-height:0 !important; padding:0 10px !important; font-size:12px !important; gap:5px !important; border-radius:9px !important; } #admBody .adm-bar .btn.ico, #benBody .adm-bar .btn.ico { width:28px; padding:0 !important; } #admBody .adm-bar .btn i, #benBody .adm-bar .btn i { font-size:12px; }
   .adm-t th { position:relative; } .adm-aw { all:unset; cursor:pointer; position:absolute; right:2px; top:50%; transform:translateY(-50%); width:20px; height:20px; border-radius:6px; display:none; align-items:center; justify-content:center; color:var(--muted); font-size:12px; } .adm-t th:hover .adm-aw, .adm-aw.on { display:inline-flex; } .adm-aw:hover { background:var(--input); color:var(--text); } .adm-aw.on { color:var(--accent); }
+  @media (min-width:901px) { #admBody .adm-t th.adm-a, #admBody .adm-t td.adm-a, #benBody .adm-t th.adm-a, #benBody .adm-t td.adm-a { width:92px !important; min-width:92px; max-width:92px; overflow:visible !important; white-space:nowrap; } } /* v1.63: the save / cancel buttons were squeezed and clipped in wide tables */
   .adm-t tr.adm-mh td { padding:14px 10px 6px !important; background:transparent !important; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--accent); overflow:visible !important; white-space:nowrap; } .adm-t tr.adm-mh td i { margin-right:7px; } .adm-t tr.adm-mh td span { margin-left:8px; padding:1px 8px; border-radius:999px; background:var(--input); color:var(--muted); font-size:10.5px; } .adm-t tbody tr.adm-mh:hover td { background:transparent !important; } #admYrDD { width:130px; flex:none; margin-left:8px; } #admYrDD .ddbtn { height:30px; padding-top:0; padding-bottom:0; font-size:12px; }
   .adm-t td.aw-c { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } @media (max-width:900px) { .adm-aw { display:none !important; } }
   .adm-ck { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:6px; background:var(--input); color:transparent; font-size:12px; vertical-align:middle; } .adm-ck.on { background:#14b8a6; color:#fff; }
@@ -1637,8 +1638,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.62";
-  const APP_BUILD = "2026-12-29r";
+  const APP_VERSION = "v1.63";
+  const APP_BUILD = "2026-12-29s";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2165,7 +2166,7 @@
     let lastM = "";
     const mh = r => { if (!isHol) return ""; const k = String((r.f && r.f.Date) || "").slice(0, 7); if (k === lastM) return ""; lastM = k; const n = VR.filter(x => String(x.f.Date || "").slice(0, 7) === k).length, mi = parseInt(k.slice(5, 7), 10); return `<tr class="adm-mh"><td colspan="${NCOL}"><i class="bi bi-calendar-month-fill"></i>${/^\d{4}-\d{2}$/.test(k) ? MON[mi - 1] + " " + k.slice(0, 4) : "No date"}<span>${n}</span></td></tr>`; };
     const tr = VR.map(r => mh(r) + (all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : c.id === "looking_back" ? (() => { const w = lbWho(r.f); return w.av + `<b>${esc(admVal(["", "", "text"], r.f.Title))}</b>` + w.bd; })() : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : BL[x[0]] ? `<span class="adm-ck${isOn(r.f[x[0]]) ? " on" : ""}" data-tip="${esc(String(r.f[x[0]] === undefined || r.f[x[0]] === null ? "" : r.f[x[0]]))}"><i class="bi bi-check-lg"></i></span>` : (c.id === "holidays" || c.id === "notifications" || c.id === "pto_disputes") && CHST[x[0]] ? chBadge(x[0], r.f[x[0]]) : c.id === "holidays" && x[2] === "date" && r.f[x[0]] ? `<span class="nw"><i class="bi bi-calendar3" style="color:var(--muted);margin-right:6px"></i>${esc(admVal(x, r.f[x[0]]))}</span>` : x[2] === "calc" ? exTot(r.f) : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`)).join("");
-    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t t-${c.id}${ed || all ? " ed-on" : ""}"><thead><tr><th>${esc(c.t)}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>${show.map(x => `<th>${esc(x[1])}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
+    body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t t-${c.id}${ed || all ? " ed-on" : ""}"><thead><tr><th>${esc(c.t)}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>${show.map(x => `<th>${esc(x[1])}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>`).join("")}<th class="adm-a"></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
     { const hs = [...body.querySelectorAll(".adm-t thead th")].map(t => t.textContent.trim()); body.querySelectorAll(".adm-t tbody tr").forEach(tr => [...tr.children].forEach((td, k) => { td.setAttribute("data-label", hs[k] || ""); if (k > 0 && !td.classList.contains("adm-a") && (td.textContent.trim().length > 26 || td.querySelector("textarea"))) td.classList.add("lgc"); })); }
     if (!ed && !all) { const W = Object.assign({}, DCW[c.id] || {}, (AM.cw || {})[c.id] || {}); Object.keys(W).forEach(k => admAutoW(body, Number(k), W[k], true)); }
     { const tl = body.querySelector(".adm-tiles"), on = tl && tl.querySelector(".adm-tile.on"); if (tl && on && tl.scrollWidth > tl.clientWidth) tl.scrollLeft = Math.max(0, on.offsetLeft - (tl.clientWidth - on.offsetWidth) / 2); }
@@ -2178,12 +2179,14 @@
   function admReload(c) { if (c.id === "referrals") { refLoaded = false; return; } if (c.id === "holidays") { try { loadHolidays(true).then(updateHolBadge).catch(() => {}); } catch (_) {} return; } if (c.id === "looking_back") { LB.loaded = false; if ($("view-lookback").classList.contains("active")) lbEnter(); return; } try { if (c.rl === "pol") loadPolicies(true).then(() => { try { renderPoliciesModal(); } catch (_) {} }).catch(() => {}); else ensureTravel(true, true); } catch (_) {} }
   const admBusy = () => { if (AM.host) { const b = $("tvfSave"); if (b) b.disabled = AM.busy; } else admRender(); };
   async function admSave() {
-    if (!isAdminUser() || AM.busy) return; const c = admCfg(), f = {}; let bad = "";
+    if (!isAdminUser()) { toast("Only admins can save changes here", false); return; }
+    if (AM.busy && Date.now() - (AM.busyAt || 0) < 25000) { toast("Still saving, please wait a moment", false); return; } /* v1.63: never ignore a click silently; a stuck save frees itself after 25s */
+    const c = admCfg(), f = {}; let bad = "";
     document.querySelectorAll("#" + (AM.host || AM.pane || "admBody") + " .adm-in").forEach(el => { const k = el.dataset.f, col = c.cols.find(x => x[0] === k), ty = col ? col[2] : "text";
       if (ty === "bool") f[k] = el.checked; else if (ty === "num") f[k] = el.value === "" ? null : Number(el.value); else if (ty === "date") f[k] = el.value ? el.value + "T12:00:00Z" : null; else f[k] = el.value.trim() === "" ? null : el.value.trim(); });
     if (c.p && !c.opt) { if (!f["@" + c.p]) bad = c.t; } else if (!f.Title) bad = c.t; if (bad) { toast("Please fill in: " + bad, false); return; }
     if (c.id === "pto_disputes" && /^(Resolved|Rejected)$/.test(f.Status || "") && !f.ResolvedOn) f.ResolvedOn = new Date().toISOString().slice(0, 10) + "T12:00:00Z"; /* v1.59: stamp the resolve date */
-    AM.busy = true; admBusy();
+    AM.busy = true; AM.busyAt = Date.now(); admBusy();
     try {
       const l = await spListN(c.key, c.id);
       if (c.p) { const em = f["@" + c.p]; if (em) { f[c.p + "LookupId"] = await resUserId(l.sid, em); if (c.id === "referrals" && !f.ReferrerName) { const rr = resByEmail(String(em).toLowerCase()); if (rr) f.ReferrerName = rr.account || rr.name; } } delete f["@" + c.p]; }
@@ -3840,9 +3843,9 @@
   async function tsG(method, path, body) {
     const t = await getSitesToken();
     const what = method + " " + decodeURIComponent(String(path).replace(/^https:\/\/graph\.microsoft\.com\/v1\.0/, "")).replace(/\$expand=fields[^&]*/, "").slice(0, 170);
-    let r; try { r = await fetch(path.startsWith("http") ? path : "https://graph.microsoft.com/v1.0" + path, { method, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json", Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly" }, body: body ? JSON.stringify(body) : undefined }); } catch (e) { errNote(what, e); throw e; }
-    if (r.status === 204) return {};
-    const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
+    let r; const ac = new AbortController(), tmo = setTimeout(() => ac.abort(), 45000); try { r = await fetch(path.startsWith("http") ? path : "https://graph.microsoft.com/v1.0" + path, { signal: ac.signal, method, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json", Prefer: "HonorNonIndexedQueriesWarningMayFailRandomly" }, body: body ? JSON.stringify(body) : undefined }); } catch (e) { clearTimeout(tmo); errNote(what, e); throw e; }
+    if (r.status === 204) { clearTimeout(tmo); return {}; }
+    const txt = await r.text(); clearTimeout(tmo); let j = {}; try { j = JSON.parse(txt); } catch (_) {}
     if (!r.ok) { const e = new Error((j.error && j.error.message) || ("HTTP " + r.status)); e.status = r.status; e.code = j.error && j.error.code; errNote(what, e); throw e; }
     return j;
   }
