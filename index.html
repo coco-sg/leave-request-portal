@@ -1152,6 +1152,7 @@
   .wp-pop { position:fixed; z-index:7000; width:min(440px, 92vw); overflow-y:auto; overscroll-behavior:contain; background:var(--pop); color:var(--text); border-radius:16px; padding:10px 16px 14px; box-shadow:0 18px 56px rgba(0,0,0,.45); } .wp-pop[hidden] { display:none; } .wp-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px; border-bottom:1px solid var(--border); position:sticky; top:-10px; background:var(--pop); z-index:1; padding-top:10px; margin-top:-10px; } .wp-top b { display:inline-flex; align-items:center; gap:8px; font-size:15px; } .wp-top b i.bi-info-circle-fill { color:var(--accent); } .wp-sc { overflow:visible; }
   #wpModal .modal-hd { justify-content:center; position:relative; } #wpModal .modal-hd h3 { margin:0 auto; } #wpModal .modal-hd > div { position:static; } #wpModal #closeWP { position:absolute; right:14px; top:50%; transform:translateY(-50%); } #wpModal #wpLang { position:absolute; left:14px; top:50%; transform:translateY(-50%); }
   .wp-r { padding:4px 0 !important; font-size:13.5px !important; gap:10px; line-height:1.35; } .wp-r .wp-ic { width:24px !important; height:24px !important; } .wp-h { margin:14px 0 4px !important; font-size:15.5px !important; } .wp-h .wp-ic { width:40px !important; height:40px !important; }
+  .nav-btn[hidden] { display:none !important; }
   #navLB[hidden] { display:none !important; }
   #navLB { position:relative; overflow:hidden; } #navLB .nav-yr { animation:lbPulse 2s ease-out infinite; } @keyframes lbPulse { 0% { box-shadow:0 0 0 0 rgba(236,72,153,.65); } 70%, 100% { box-shadow:0 0 0 7px rgba(236,72,153,0); } } @media (prefers-reduced-motion:reduce) { #navLB .nav-yr { animation:none; } } .adm-tile .nav-yr { margin:0; }
   @media (min-width:901px) { #admBody .adm-t.t-holidays, #benBody .adm-t.t-holidays { table-layout:auto; min-width:1100px; } .adm-t.t-holidays th:nth-child(1) { min-width:320px; } .adm-t.t-holidays th:nth-child(2), .adm-t.t-holidays th:nth-child(3), .adm-t.t-holidays th:nth-child(4), .adm-t.t-holidays th:nth-child(5) { min-width:135px; } }
@@ -1636,8 +1637,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.57";
-  const APP_BUILD = "2026-12-29m";
+  const APP_VERSION = "v1.58";
+  const APP_BUILD = "2026-12-29n";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -1780,6 +1781,7 @@
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const target = btn.dataset.nav;
+      if (typeof featOk === "function" && !featOk(target)) { toast("This feature is not available right now", false); return; }
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".view-section").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
       if (target === "cesbook" && typeof ensureResources === "function") ensureResources(false);
@@ -1813,8 +1815,8 @@
     e.stopPropagation(); try { ntfClose(); } catch (_) {} const old = $("setPop"); if (old) { old.remove(); return; }
     const p = document.createElement("div"), r = $("themeBtn").getBoundingClientRect();
     p.id = "setPop"; p.className = "set-pop"; p.style.cssText = `top:${r.bottom + 8}px;right:${Math.max(8, innerWidth - r.right)}px`;
-    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects or backgrounds</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-r" data-rl="1"><i class="bi bi-arrow-clockwise"></i><span>Reload app<small>Fetch the latest version of the portal</small></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div>` : ""}<button type="button" class="ntf-fb" data-fb="1"><i class="bi bi-chat-dots"></i>Send feedback to HR</button><div class="set-v">Version ${APP_VERSION}</div>`;
-    document.body.appendChild(p); setPaint(); if (isAdminUser()) pubFill(p);
+    p.innerHTML = `<h6>Settings</h6><div class="set-r" data-set="theme" role="switch" tabindex="0"><i class="bi bi-moon-stars-fill"></i><span>Dark mode<small>Switch dark / light theme</small></span><span class="set-sw"></span></div><div class="set-r" data-set="lite" role="switch" tabindex="0"><i class="bi bi-lightning-charge-fill"></i><span>Lite mode<small>No holiday effects or backgrounds</small></span><span class="set-sw"></span></div><div class="set-r" data-set="pers" role="switch" tabindex="0"><i class="bi bi-cake2-fill"></i><span>Birthdays &amp; anniversaries<small>Show in the banner and notifications</small></span><span class="set-sw"></span></div><div class="set-r" data-gs="open"><i class="bi bi-rocket-takeoff"></i><span>Welcome guide<small>What is new and how to get started</small></span></div><div class="set-r" data-rl="1"><i class="bi bi-arrow-clockwise"></i><span>Reload app<small>Fetch the latest version of the portal</small></span></div>${isAdminUser() ? `<div class="set-r" id="pubRow"><i class="bi bi-rocket-takeoff-fill"></i><span>Public version<small>Loading...</small></span><div class="dd compact adm-in" id="pubSel" style="min-width:128px"></div></div><div class="set-r" id="featRow" style="flex-wrap:wrap;cursor:default"><i class="bi bi-toggles"></i><span>Features<small>Loading...</small></span><div style="width:100%;display:flex;gap:8px;align-items:center"><div class="dd compact adm-in" id="featSel" style="flex:1;min-width:0"></div><div class="seg" id="featSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div></div>` : ""}<button type="button" class="ntf-fb" data-fb="1"><i class="bi bi-chat-dots"></i>Send feedback to HR</button><div class="set-v">Version ${APP_VERSION}</div>`;
+    document.body.appendChild(p); setPaint(); if (isAdminUser()) { pubFill(p); featFill(p); }
   };
   document.addEventListener("click", e => {
     const r = e.target.closest && e.target.closest("#setPop [data-set]");
@@ -3152,6 +3154,7 @@
       .catch(e => { cfgP = null; throw e; });
     return cfgP.then(m => { if (!m[key]) throw new Error("portal_config key missing: " + key); return m[key]; });
   }
+  const cfgAll = () => { cfg("PUBLIC_VERSION").catch(() => { LASTERR = ""; }); return cfgP || Promise.resolve({}); };
   /* v222: every list name comes from portal_config (LIST_*); only the site + portal_config itself are bootstrapped in code */
   let spSiteP = null; const spListC = {};
   function spSite() { return spSiteP || (spSiteP = tsG("GET", "/sites/" + TS_HOST + ":" + TS_SITE + "?$select=id").then(r => r.id).catch(e => { spSiteP = null; throw e; })); }
@@ -4348,6 +4351,27 @@ function insWho(t) {
     location.replace(u + location.search + location.hash);
   }
   setTimeout(() => pubGate(0), 1500);
+  /* v1.58: admin feature switches. portal_config key FEATURE_<KEY> = on / off. Admins always see everything. */
+  const FEATS = [{ k: "LOOKING_BACK", n: "Looking back", i: "bi-rewind-btn-fill", def: false }, { k: "TIMESHEET", n: "Timesheet", i: "bi-clock-history", def: true, nav: "timesheet" }, { k: "TEAM_SPACE", n: "Team Space", i: "bi-people-fill", def: true, nav: "cesbook" }, { k: "ASSOCIATE_CARE", n: "Associate Care", i: "bi-gift", def: true, nav: "benefits" }], FEAT = {};
+  const featOn = f => f.k === "LOOKING_BACK" ? LB.on : (FEAT[f.k] === undefined ? f.def : FEAT[f.k]);
+  const featOk = nav => { const f = FEATS.find(x => x.nav === nav); return !f || featOn(f) || isAdminUser(); };
+  function featApply() { FEATS.forEach(f => { if (!f.nav) return; const b = document.querySelector('.nav-btn[data-nav="' + f.nav + '"]'); if (b) b.hidden = !(featOn(f) || isAdminUser()); }); lbGate(); }
+  function featLoad() { return cfgAll().then(m => { FEATS.forEach(f => { const v = m["FEATURE_" + f.k]; if (v === undefined) return; const on = /^(on|true|1|yes)$/i.test(String(v).trim()); if (f.k === "LOOKING_BACK") LB.on = on; else FEAT[f.k] = on; }); featApply(); }).catch(() => { LASTERR = ""; }); }
+  [1200, 3000, 7500].forEach(t => setTimeout(featLoad, t));
+  async function featSave(f, on) {
+    const base = "/sites/" + TS_HOST + ":" + TS_SITE + ":/lists/" + encodeURIComponent(CFG_LIST) + "/items", key = "FEATURE_" + f.k;
+    const j = await tsG("GET", base + "?$expand=fields($select=Title,Value)&$top=200"), it = (j.value || []).find(x => x.fields && String(x.fields.Title).trim() === key);
+    if (it) await tsG("PATCH", base + "/" + it.id + "/fields", { Value: on ? "on" : "off" }); else await tsG("POST", base, { fields: { Title: key, Value: on ? "on" : "off" } });
+    cfgP = null; if (f.k === "LOOKING_BACK") LB.on = on; else FEAT[f.k] = on; featApply();
+  }
+  function featFill(p) {
+    const row = p && p.querySelector("#featRow"); if (!row) return; let cur = row.dataset.cur || FEATS[0].k;
+    const items = () => FEATS.map(f => ({ v: f.k, n: f.n + (featOn(f) ? " (On)" : " (Off)"), i: f.i, col: featOn(f) ? "#14b8a6" : "#ef4444" })), seg = row.querySelector("#featSeg"), dd = row.querySelector("#featSel");
+    const paint = () => { const f = FEATS.find(x => x.k === cur), on = featOn(f); seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === on)); row.querySelector("small").textContent = on ? f.n + " is visible to everyone" : f.n + " is hidden from users (admins still see it)"; };
+    const mk = () => { makeDD("featSel", items(), cur); dd.onchange = () => { cur = dd.value; row.dataset.cur = cur; paint(); }; paint(); };
+    seg.onclick = async e => { const b = e.target.closest("button[data-v]"); if (!b) return; const f = FEATS.find(x => x.k === cur), on = b.dataset.v === "1"; if (on === featOn(f)) return; seg.style.pointerEvents = "none"; try { await featSave(f, on); toast(f.n + ": " + (on ? "On" : "Off"), true); } catch (err) { errNote("feature", err); toast("Could not save the feature switch"); } seg.style.pointerEvents = ""; mk(); };
+    mk();
+  }
   async function pubSave(v) {
     const base = "/sites/" + TS_HOST + ":" + TS_SITE + ":/lists/" + encodeURIComponent(CFG_LIST) + "/items";
     const j = await tsG("GET", base + "?$expand=fields($select=Title,Value)&$top=200"), it = (j.value || []).find(x => x.fields && String(x.fields.Title).trim() === "PUBLIC_VERSION");
