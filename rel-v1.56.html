@@ -920,10 +920,12 @@
   @media (max-width: 760px) { .nav-btn.active, .nav-btn.active:hover { font-size:12.5px !important; } .nav-btn.active span { font-size:12.5px !important; } }
   .nav-btn.active, .nav-btn.active:hover { color: var(--accent) !important; }
   @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) { .nav-btn.active span, .top-header .nav-btn span { display:none !important; } .nav-btn i { font-size:20px !important; } }
+  /* v1.55: same fit steps for 761-1280px windows (Teams side-by-side), so the bell / search / settings icons never drop to a second row */
+  @media (min-width: 761px) { .top-header.compact .nav-btn.active span { display:none !important; } .top-header.clip { flex-wrap:nowrap; } .top-header.clip .hello { flex:1 1 0 !important; min-width:0; overflow:hidden; } .top-header.clip .hello b { flex:0 1 auto !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap; min-width:0; } .top-header.tight .hello .hey, .top-header.tight .hello .ex { display:none !important; } .top-header.wxh .wx { display:none !important; } }
   @media (max-width: 760px) {
     .top-header.compact .nav-btn.active span { display:none !important; }
     .top-header.clip .hello { flex:1 1 0 !important; min-width:0; overflow:hidden; } .top-header.clip .hello b { flex:0 1 auto !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap; min-width:0; }
-    .top-header.tight .hello .hey, .top-header.tight .hello .ex { display:none !important; }
+    .top-header.tight .hello .hey, .top-header.tight .hello .ex { display:none !important; } .top-header.clip { flex-wrap:nowrap; }
   }
   .ben-nav button, .res-tab { color: color-mix(in srgb, var(--text) 45%, transparent) !important; }
   .ben-nav button.on, .res-tab.on { color: var(--text) !important; font-weight:800 !important; }
@@ -1027,6 +1029,7 @@
   .ts-ex-ic { width:18px; height:18px; object-fit:contain; }
   .pk-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; margin:6px 0; }
   .pk-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:12px 8px; border-radius:14px; background:var(--input); border:1px solid var(--border); overflow:hidden; outline:none; }
+  .mi { position:relative; display:block; width:48px; height:48px; } .ct-ic .mi { width:100%; height:100%; } .mi img, .pk-ci .mi img, .ct-ic .mi img, .ben-card.static .ct-ic .mi img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transform:scale(.55) rotate(-10deg); transition:opacity .45s ease, transform .55s cubic-bezier(.34,1.56,.64,1); } .mi img.on { opacity:1; transform:none; } html.lite .mi img:not(:first-child) { display:none; } html.lite .mi img:first-child { opacity:1; transform:none; }
   .pk-ci img { width:48px; height:48px; object-fit:contain; } .pk-ct { font-size:12.5px; font-weight:700; line-height:1.25; } .pk-ca { font-size:13px; font-weight:800; color:var(--accent); }
   .pk-hov { position:absolute; inset:0; padding:8px; background:color-mix(in srgb, var(--pop) 94%, transparent); font-size:11.5px; line-height:1.35; display:flex; flex-direction:column; justify-content:center; gap:3px; opacity:0; transition:opacity .15s; overflow:auto; } .pk-card:hover .pk-hov, .pk-card:focus .pk-hov { opacity:1; }
   #travelModal .tv-trip { padding:5px 0; }
@@ -1061,6 +1064,7 @@
   /* v1.30: Manage data - compact bar buttons, auto width, check cells */
   #admBody .adm-bar .btn, #benBody .adm-bar .btn { height:28px !important; min-height:0 !important; padding:0 10px !important; font-size:12px !important; gap:5px !important; border-radius:9px !important; } #admBody .adm-bar .btn.ico, #benBody .adm-bar .btn.ico { width:28px; padding:0 !important; } #admBody .adm-bar .btn i, #benBody .adm-bar .btn i { font-size:12px; }
   .adm-t th { position:relative; } .adm-aw { all:unset; cursor:pointer; position:absolute; right:2px; top:50%; transform:translateY(-50%); width:20px; height:20px; border-radius:6px; display:none; align-items:center; justify-content:center; color:var(--muted); font-size:12px; } .adm-t th:hover .adm-aw, .adm-aw.on { display:inline-flex; } .adm-aw:hover { background:var(--input); color:var(--text); } .adm-aw.on { color:var(--accent); }
+  .adm-t tr.adm-mh td { padding:14px 10px 6px !important; background:transparent !important; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--accent); overflow:visible !important; white-space:nowrap; } .adm-t tr.adm-mh td i { margin-right:7px; } .adm-t tr.adm-mh td span { margin-left:8px; padding:1px 8px; border-radius:999px; background:var(--input); color:var(--muted); font-size:10.5px; } .adm-t tbody tr.adm-mh:hover td { background:transparent !important; } #admYrDD { width:130px; flex:none; margin-left:8px; } #admYrDD .ddbtn { height:30px; padding-top:0; padding-bottom:0; font-size:12px; }
   .adm-t td.aw-c { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } @media (max-width:900px) { .adm-aw { display:none !important; } }
   .adm-ck { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:6px; background:var(--input); color:transparent; font-size:12px; vertical-align:middle; } .adm-ck.on { background:#14b8a6; color:#fff; }
   .adm-t input[type=checkbox][data-live], .adm-t input[type=checkbox].adm-in { appearance:none; -webkit-appearance:none; width:18px; height:18px; border-radius:6px; background:var(--input); cursor:pointer; margin:0; vertical-align:middle; display:inline-grid; place-items:center; } .adm-t input[type=checkbox][data-live]:checked, .adm-t input[type=checkbox].adm-in:checked { background:#14b8a6; } .adm-t input[type=checkbox][data-live]:checked::after, .adm-t input[type=checkbox].adm-in:checked::after { content:"\2713"; color:#fff; font-size:12px; font-weight:800; line-height:1; }
@@ -1631,8 +1635,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.51";
-  const APP_BUILD = "2026-12-29g";
+  const APP_VERSION = "v1.56";
+  const APP_BUILD = "2026-12-29l";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2105,7 +2109,7 @@
   /* auto width: click the icon in a column header to fit it to its content (max 360px, longer text is cut with ...); click again to reset */
   function admAutoW(body, ci, w, quiet) {
     const t = body.querySelector(".adm-t"); if (!t) return; const th = t.querySelectorAll("thead th")[ci]; if (!th) return;
-    const rows = [...t.querySelectorAll("tbody tr")].filter(r => !r.querySelector("td.empty"));
+    const rows = [...t.querySelectorAll("tbody tr")].filter(r => !r.querySelector("td.empty") && !r.classList.contains("adm-mh"));
     if (w === undefined) {
       let m = th.firstChild ? th.firstChild.textContent.length * 8 + 34 : 60;
       rows.forEach(r => { const td = r.children[ci]; if (!td) return; const o = td.style.cssText, c0 = td.className; td.style.cssText = "white-space:nowrap;width:1px;max-width:none;overflow:visible"; td.classList.remove("aw-c"); m = Math.max(m, td.scrollWidth + 20); td.style.cssText = o; td.className = c0; });
@@ -2123,14 +2127,15 @@
     const w = admAutoW(body, ci); if (w) AM.cw[c.id][ci] = w;
   }
   /* default column widths (px, index 0 = first column) for lists whose first column is too long; auto-width button still overrides */
-  const DCW = { contact_point: { 0: 170 }, insurances: { 0: 170, 6: 220 }, referrals: { 0: 160 }, notifications: { 0: 200 }, looking_back: { 0: 230 }, holidays: { 0: 200 }, flows: { 0: 180 }, policies: { 0: 230 }, invoice_info: { 3: 300 } };
+  const DCW = { benefits: { 4: 180 }, contact_point: { 0: 130 }, insurances: { 0: 170, 6: 220 }, referrals: { 0: 120 }, notifications: { 0: 140 }, looking_back: { 0: 230 }, holidays: { 0: 140 }, flows: { 0: 180 }, policies: { 0: 230 }, invoice_info: { 3: 300 } };
   /* Office rental: total of the extra fee columns (membership + monthly extra membership + monthly extra parking) */
   const EX_F = ["ExtraMembershipFee", "MonthlyExtraMembershipFee", "MonthlyExtraParkingFee"], exNum = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isNaN(n) ? 0 : n; };
   const exTot = f => { const t = EX_F.reduce((a, k) => a + exNum(f[k]), 0); return t ? `<b data-tip="Extra membership fee + Monthly extra membership fee + Monthly extra parking fee">${esc(t.toLocaleString("en-US", { maximumFractionDigits: 2 }))}</b>` : "-"; };
   function admRender(loading) {
     try { if (AM.l === "looking_back" && typeof RESOURCES !== "undefined" && !RESOURCES.length && !AM.rsq && typeof ensureResources === "function") { AM.rsq = 1; Promise.resolve(ensureResources(false)).then(() => admRender()).catch(() => {}); } } catch (_) {}
     const body = $(AM.pane || "admBody"); if (!body) return; const c = admCfg();
-    const sel = '<div class="adm-fix">' + (AM.pane ? "" : '<div class="adm-sub"><div class="dd" id="admSubDD"></div></div>') + (AM.pane ? "" : `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}" aria-label="${esc(x.name)}" data-tip="${esc(x.name)}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>`) + `<div class="adm-bar">${AM.pane ? '<button type="button" class="btn" id="panBack" aria-label="Back"><i class="bi bi-arrow-left"></i>Back</button>' : `<b>${esc(c.name)}</b>`}<span class="adm-n">${loading ? "Loading..." : AM.rows.length + " rows"}</span><span style="flex:1"></span>${AM.all ? `<button type="button" class="btn" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i>Cancel</button><button type="button" class="btn primary" id="admSaveAll" aria-label="Save all"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save all</button>` : `<button type="button" class="btn" id="admEditAll" aria-label="Edit all"${loading || !AM.rows.length ? " disabled" : ""}><i class="bi bi-pencil-fill"></i>Edit all</button><button type="button" class="btn primary" id="admAdd" aria-label="Add"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button><button type="button" class="btn ico" id="admRefresh" data-tip="Refresh" aria-label="Refresh"${loading ? " disabled" : ""}><i class="bi bi-arrow-clockwise"></i></button>`}</div></div>`;
+    if (c.id === "holidays") { const ys = [...new Set(AM.rows.map(r => String((r.f && r.f.Date) || "").slice(0, 4)).filter(y => /^\d{4}$/.test(y)))]; if (AM.yr === undefined || (AM.yr && !ys.includes(AM.yr))) AM.yr = ys.includes(String(new Date().getFullYear())) ? String(new Date().getFullYear()) : ""; }
+    const sel = '<div class="adm-fix">' + (AM.pane ? "" : '<div class="adm-sub"><div class="dd" id="admSubDD"></div></div>') + (AM.pane ? "" : `<div class="adm-tiles">${ADM_LISTS.filter(x => !x.hide).map(x => `<button type="button" class="adm-tile${x.id === c.id ? " on" : ""}" data-l="${x.id}" aria-label="${esc(x.name)}" data-tip="${esc(x.name)}">${admIcon(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>`) + `<div class="adm-bar">${AM.pane ? '<button type="button" class="btn" id="panBack" aria-label="Back"><i class="bi bi-arrow-left"></i>Back</button>' : `<b>${esc(c.name)}</b>`}<span class="adm-n">${loading ? "Loading..." : (c.id === "holidays" && AM.yr ? AM.rows.filter(r => String(r.f.Date || "").slice(0, 4) === AM.yr).length + " of " + AM.rows.length : AM.rows.length) + " rows"}</span>${c.id === "holidays" && !loading ? '<div class="dd" id="admYrDD"></div>' : ""}<span style="flex:1"></span>${AM.all ? `<button type="button" class="btn" id="admCancel" aria-label="Cancel"><i class="bi bi-x-lg"></i>Cancel</button><button type="button" class="btn primary" id="admSaveAll" aria-label="Save all"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i>Save all</button>` : `<button type="button" class="btn" id="admEditAll" aria-label="Edit all"${loading || !AM.rows.length ? " disabled" : ""}><i class="bi bi-pencil-fill"></i>Edit all</button><button type="button" class="btn primary" id="admAdd" aria-label="Add"${loading ? " disabled" : ""}><i class="bi bi-plus-lg"></i>Add</button><button type="button" class="btn ico" id="admRefresh" data-tip="Refresh" aria-label="Refresh"${loading ? " disabled" : ""}><i class="bi bi-arrow-clockwise"></i></button>`}</div></div>`;
     const ed = AM.edit, all = AM.all, show = (ed || all) ? c.cols.filter(x => x[2] !== "calc") : c.cols.filter(x => x[3]), ICO = { Row: "bi-list-ul", Card: "bi-grid-fill" }, isRef = c.id === "referrals", OPT_ST = { "Paid-off": ["bi-cash-coin", "#14b8a6"], Waiting: ["bi-clock-fill", "#f59e0b"], Passed: ["bi-check-circle-fill", "#14b8a6"], Failed: ["bi-x-circle-fill", "#ef4444"], Declined: ["bi-x-circle-fill", "#ef4444"], Withdraw: ["bi-x-circle-fill", "#ef4444"], Quit: ["bi-x-circle-fill", "#ef4444"] }, optSt = x => OPT_ST[x] || (/^passed/i.test(x) ? ["bi-hourglass-split", "#f59e0b"] : /^failed/i.test(x) ? ["bi-x-circle-fill", "#ef4444"] : null);
     const CHST = { Type: { Info: ["bi-info-circle-fill", "#3b82f6"], Warning: ["bi-exclamation-triangle-fill", "#f59e0b"], Event: ["bi-calendar-event-fill", "#14b8a6"], Feature: ["bi-stars", "#a78bfa"], Banner: ["bi-megaphone-fill", "#ec4899"] }, HolidayType: { Holiday: ["bi-stars", "#14b8a6"], Event: ["bi-calendar-event-fill", "#f59e0b"], Meeting: ["bi-camera-video-fill", "#3b82f6"], Visitor: ["bi-person-badge-fill", "#a78bfa"] }, Location: { Vietnam: ["bi-geo-alt-fill", "#ef4444"], US: ["bi-geo-alt-fill", "#3b82f6"], Global: ["bi-globe2", "#14b8a6"], Japan: ["bi-geo-alt-fill", "#f472b6"], India: ["bi-geo-alt-fill", "#f59e0b"] } }, chSt = (f, x) => ((c.id === "holidays" || c.id === "notifications") && CHST[f] && CHST[f][x]) || null, locIc = x => { const k = { Vietnam: "flag_vn", US: "flag_us" }[x], st = (CHST.Location || {})[x] || ["bi-geo-alt-fill", "#9ca3af"], fb = `<i class="bi ${st[0]}" style="color:${st[1]}"></i>`; return k ? icoImg(k, "fl", fb).replace("<img ", '<img style="width:16px;height:16px;object-fit:contain;vertical-align:-3px" ') : fb; }, chBadge = (f, v) => { const st = chSt(f, v); if (v && f === "Location" && c.id === "holidays") return `<span class="rf-b" style="color:var(--text);background:var(--input)">${locIc(v)}${esc(v)}</span>`; return v ? (st ? `<span class="rf-b" style="color:${st[1]};background:color-mix(in srgb, ${st[1]} 14%, transparent)"><i class="bi ${st[0]}"></i>${esc(v)}</span>` : esc(v)) : ""; };
     let RID = ""; const cell = (f, ty, opts, v) => {
@@ -2143,11 +2148,23 @@
       return `<tr class="ed" data-id="${r ? r.id : ""}"><td>${c.p && isRef ? `<div class="dd adm-in adm-emp" id="admdd_emp${r ? r.id : 'new'}" data-f="@${c.p}" data-v="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}"></div>` : c.p ? `<input class="ctl adm-in" data-f="@${c.p}" type="text" placeholder="Employee email" value="${esc(r ? (AM.mail[f[c.p + "LookupId"]] || "") : "")}">` : `<input class="ctl adm-in" data-f="Title" type="text" placeholder="${esc(c.t)}" value="${esc(f.Title || "")}">`}</td>${show.map(x => `<td>${cell(x[0], x[2], x[4], f[x[0]])}</td>`).join("")}<td class="adm-a">${all ? "" : `<button type="button" class="btn ico primary" id="admSave" aria-label="Save"${AM.busy ? " disabled" : ""}><i class="bi bi-check-lg"></i></button><button type="button" class="btn ico" id="admCancel" aria-label="Cancel" aria-label="Cancel"><i class="bi bi-x-lg"></i></button>`}</td></tr>`; };
     const BL = {}; show.forEach(x => { if (x[2] === "bool") return; const vs = AM.rows.map(r => r.f[x[0]]).filter(v => v !== null && v !== undefined && String(v).trim() !== ""); BL[x[0]] = vs.length > 0 && vs.every(v => v === true || v === false || /^(true|false|yes|no)$/i.test(String(v).trim())); });
     const isOn = v => v === true || /^(true|yes)$/i.test(String(v).trim());
-    const tr = AM.rows.map(r => all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : c.id === "looking_back" ? (() => { const w = lbWho(r.f); return w.av + `<b>${esc(admVal(["", "", "text"], r.f.Title))}</b>` + w.bd; })() : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : BL[x[0]] ? `<span class="adm-ck${isOn(r.f[x[0]]) ? " on" : ""}" data-tip="${esc(String(r.f[x[0]] === undefined || r.f[x[0]] === null ? "" : r.f[x[0]]))}"><i class="bi bi-check-lg"></i></span>` : (c.id === "holidays" || c.id === "notifications") && CHST[x[0]] ? chBadge(x[0], r.f[x[0]]) : c.id === "holidays" && x[2] === "date" && r.f[x[0]] ? `<span class="nw"><i class="bi bi-calendar3" style="color:var(--muted);margin-right:6px"></i>${esc(admVal(x, r.f[x[0]]))}</span>` : x[2] === "calc" ? exTot(r.f) : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`).join("");
+    /* v1.53: Holidays in Manage data: year filter + grouped by month */
+    const isHol = c.id === "holidays", dY = r => String((r.f && r.f.Date) || "").slice(0, 4);
+    let VR = AM.rows, YRS = [];
+    if (isHol) {
+      YRS = [...new Set(AM.rows.map(dY).filter(y => /^\d{4}$/.test(y)))].sort().reverse();
+      if (AM.yr === undefined || (AM.yr && !YRS.includes(AM.yr))) AM.yr = YRS.includes(String(new Date().getFullYear())) ? String(new Date().getFullYear()) : "";
+      VR = AM.rows.filter(r => !AM.yr || dY(r) === AM.yr).slice().sort((x, y) => String(x.f.Date || "9999").localeCompare(String(y.f.Date || "9999")) || Number(x.id) - Number(y.id));
+    }
+    const NCOL = 2 + show.length, MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    let lastM = "";
+    const mh = r => { if (!isHol) return ""; const k = String((r.f && r.f.Date) || "").slice(0, 7); if (k === lastM) return ""; lastM = k; const n = VR.filter(x => String(x.f.Date || "").slice(0, 7) === k).length, mi = parseInt(k.slice(5, 7), 10); return `<tr class="adm-mh"><td colspan="${NCOL}"><i class="bi bi-calendar-month-fill"></i>${/^\d{4}-\d{2}$/.test(k) ? MON[mi - 1] + " " + k.slice(0, 4) : "No date"}<span>${n}</span></td></tr>`; };
+    const tr = VR.map(r => mh(r) + (all || (ed && String(ed.id) === String(r.id)) ? editRow(r) : `<tr data-id="${r.id}"><td>${c.ic && r.f[c.ic] ? `<span class="adm-ic">${mediaHtml(r.f[c.ic], "adm-ico", "")}</span>` : ""}${isRef ? `<span class="rf-who">${refAv(r.f.ReferrerName)}${esc(r.f.ReferrerName || AM.mail[r.f[c.p + "LookupId"]] || "-")}</span>` : c.id === "looking_back" ? (() => { const w = lbWho(r.f); return w.av + `<b>${esc(admVal(["", "", "text"], r.f.Title))}</b>` + w.bd; })() : `<b>${esc(c.p ? (AM.mail[r.f[c.p + "LookupId"]] || r.f.Email || "") : admVal(["", "", "text"], r.f.Title))}</b>`}</td>${show.map(x => `<td>${x[2] === "bool" ? `<input type="checkbox" data-live="${x[0]}"${r.f[x[0]] ? " checked" : ""}>` : BL[x[0]] ? `<span class="adm-ck${isOn(r.f[x[0]]) ? " on" : ""}" data-tip="${esc(String(r.f[x[0]] === undefined || r.f[x[0]] === null ? "" : r.f[x[0]]))}"><i class="bi bi-check-lg"></i></span>` : (c.id === "holidays" || c.id === "notifications") && CHST[x[0]] ? chBadge(x[0], r.f[x[0]]) : c.id === "holidays" && x[2] === "date" && r.f[x[0]] ? `<span class="nw"><i class="bi bi-calendar3" style="color:var(--muted);margin-right:6px"></i>${esc(admVal(x, r.f[x[0]]))}</span>` : x[2] === "calc" ? exTot(r.f) : isRef && x[0] === "Result" ? resBadge(r.f.Result) : isRef && x[0] === "BonusStatus" ? bonBadge(r.f.BonusStatus, r.f.BonusDate) : isRef && x[0] === "Title" ? `<b>${esc(r.f.Title || "")}</b>` : esc(admVal(x, r.f[x[0]]))}</td>`).join("")}<td class="adm-a"><button type="button" class="btn ico" data-a="edit" aria-label="Edit"><i class="bi bi-pencil-fill"></i></button>${String(AM.del) === String(r.id) ? '<button type="button" class="btn ico danger" data-a="del2" aria-label="Confirm delete"><i class="bi bi-trash3-fill"></i>Confirm</button>' : '<button type="button" class="btn ico" data-a="del" aria-label="Delete"><i class="bi bi-trash3"></i></button>'}</td></tr>`)).join("");
     body.innerHTML = sel + `<div class="adm-wrap"><table class="adm-t t-${c.id}${ed || all ? " ed-on" : ""}"><thead><tr><th>${esc(c.t)}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>${show.map(x => `<th>${esc(x[1])}${ed || all ? "" : '<button type="button" class="adm-aw" data-tip="Auto width" aria-label="Auto width"><i class="bi bi-arrows-expand-vertical" style="transform:rotate(90deg)"></i></button>'}</th>`).join("")}<th></th></tr></thead><tbody>${ed && !ed.id ? editRow(null) : ""}${tr || (ed ? "" : '<tr><td colspan="9" class="empty">No rows</td></tr>')}</tbody></table></div>`;
     { const hs = [...body.querySelectorAll(".adm-t thead th")].map(t => t.textContent.trim()); body.querySelectorAll(".adm-t tbody tr").forEach(tr => [...tr.children].forEach((td, k) => { td.setAttribute("data-label", hs[k] || ""); if (k > 0 && !td.classList.contains("adm-a") && (td.textContent.trim().length > 26 || td.querySelector("textarea"))) td.classList.add("lgc"); })); }
     if (!ed && !all) { const W = Object.assign({}, DCW[c.id] || {}, (AM.cw || {})[c.id] || {}); Object.keys(W).forEach(k => admAutoW(body, Number(k), W[k], true)); }
     { const tl = body.querySelector(".adm-tiles"), on = tl && tl.querySelector(".adm-tile.on"); if (tl && on && tl.scrollWidth > tl.clientWidth) tl.scrollLeft = Math.max(0, on.offsetLeft - (tl.clientWidth - on.offsetWidth) / 2); }
+    { const yd = body.querySelector("#admYrDD"); if (yd) { makeDD("admYrDD", [{ v: "", n: "All years", i: "bi-calendar3" }].concat(YRS.map(y => ({ v: y, n: y, i: "bi-calendar-event" }))), AM.yr || ""); yd.onchange = () => { AM.yr = yd.value; admRender(); }; } }
     { const sd = body.querySelector("#admSubDD"); if (sd) { makeDD("admSubDD", ADM_LISTS.filter(x => !x.hide).map(x => ({ v: x.id, n: esc(x.name), h: admIcon(x.id) + " " + esc(x.name) })), c.id); sd.onchange = () => { AM.l = sd.value; admLoad(); }; } }
     { const fx = body.querySelector(".adm-fix"); if (fx) body.style.setProperty("--fh", (fx.offsetHeight - 18) + "px"); }
     body.querySelectorAll(".adm-dd").forEach(el => { const o = JSON.parse(el.dataset.o || "[]"); makeDD(el.id, [{ v: "", n: "-", i: "bi-dash-lg" }].concat(o.map(x => { const st = isRef ? optSt(x) : chSt(el.dataset.f, x); return c.id === "holidays" && el.dataset.f === "Location" ? { v: x, n: esc(x), h: locIc(x) + " " + esc(x) } : { v: x, n: esc(x), i: st ? st[0] : (ICO[x] || "bi-tag"), col: st ? st[1] : "" }; })), el.dataset.v || ""); });
@@ -2773,7 +2790,8 @@
     const rs = createPick.S.rs, re = createPick.S.re;
     if (rs) {
       const a = parseISO(rs), b = parseISO(re || rs), n = workdays(a, b);
-      when = rs === (re || rs) ? "on " + fmtDate(rs) : "from " + fmtDate(rs) + " to " + fmtDate(re);
+      const dn = x => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][parseISO(x).getDay()] + ", " + fmtDate(x); /* v1.56: weekday in the auto-filled message */
+      when = rs === (re || rs) ? "on " + dn(rs) : "from " + dn(rs) + " to " + dn(re || rs);
       wd = n + (n === 1 ? " working day" : " working days");
     }
     return BODY[t].replace("{when}", when).replace("{wd}", wd) + " Thank you for your consideration.";
@@ -4419,7 +4437,22 @@ function insWho(t) {
   function ensureBenefits(force, silent) {
     ensureTravel(force, silent);
   }
-  const iconHtml = v => { const u = imgSrc(v); return u ? `<img alt="" src="${esc(u)}" onerror="this.remove()">` : esc(v || ""); };
+  /* v1.52: PerkIcon may hold several image links separated by "|" or a new line; they cycle with a pop/fade animation (static in Lite mode or reduced motion) */
+  const iconHtml = v => {
+    const parts = String(v ?? "").split(/[|\n]+/).map(imgSrc).filter(Boolean);
+    if (parts.length > 1) return `<span class="mi">${parts.map((u, i) => `<img${i ? "" : ' class="on"'} alt="" src="${esc(u)}" onerror="this.remove()">`).join("")}</span>`;
+    const u = imgSrc(parts.length ? parts[0] : v); return u ? `<img alt="" src="${esc(u)}" onerror="this.remove()">` : esc(v || "");
+  };
+  setInterval(() => {
+    try {
+      if (document.hidden || isLite() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.querySelectorAll(".mi").forEach((el, k) => {
+        const im = el.children; if (im.length < 2) return; let c = 0; for (let i = 0; i < im.length; i++) if (im[i].classList.contains("on")) c = i;
+        if ((el._t = (el._t || 0) + 1) % (1 + (k % 2)) !== 0) return; /* alternate cards tick at different speeds so they are not in sync */
+        im[c].classList.remove("on"); im[(c + 1) % im.length].classList.add("on");
+      });
+    } catch (_) {}
+  }, 1600);
   function linkNote(note, url, lt) {
     const lines = String(note || "").split(/<br\s*\/?>|\n/), a = t => benLink(url, t);
     if (!url) return lines.map(esc).join("<br>");
@@ -4840,12 +4873,11 @@ function mpMenu(btn) {
   }
   (function () {
     const hd = document.querySelector(".top-header"); if (!hd) return;
-    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1 || n.getBoundingClientRect().top >= he.getBoundingClientRect().bottom - 2 || (n.firstElementChild && n.getBoundingClientRect().height > n.firstElementChild.getBoundingClientRect().height * 1.7); }
+    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1 || n.getBoundingClientRect().top >= he.getBoundingClientRect().bottom - 2 || (n.firstElementChild && n.getBoundingClientRect().height > n.firstElementChild.getBoundingClientRect().height * 1.7) || (() => { const tb = $("themeBtn"); return !!tb && tb.getBoundingClientRect().top >= n.getBoundingClientRect().bottom - 2; })(); }
     function fit() {
       hd.classList.remove("compact", "tight", "clip", "navic", "wxs", "wxm", "wxh");
       if (innerWidth > 1280) return;
       { const we = $("wx"), st = (we && !we.hidden) ? (innerWidth > 760 ? ["navic", "wxs", "wxm", "wxh"] : ["wxs", "wxm", "wxh"]) : (innerWidth > 760 ? ["navic"] : []); for (const c of st) { if (!over()) break; hd.classList.add(c); } }
-      if (innerWidth > 760) return;
       if (over()) { hd.classList.add("compact"); if (over()) hd.classList.add("tight"); if (over()) hd.classList.add("clip"); }
     }
     window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);

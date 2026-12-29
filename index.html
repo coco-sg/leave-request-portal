@@ -1635,8 +1635,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.55";
-  const APP_BUILD = "2026-12-29k";
+  const APP_VERSION = "v1.56";
+  const APP_BUILD = "2026-12-29l";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -2790,7 +2790,8 @@
     const rs = createPick.S.rs, re = createPick.S.re;
     if (rs) {
       const a = parseISO(rs), b = parseISO(re || rs), n = workdays(a, b);
-      when = rs === (re || rs) ? "on " + fmtDate(rs) : "from " + fmtDate(rs) + " to " + fmtDate(re);
+      const dn = x => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][parseISO(x).getDay()] + ", " + fmtDate(x); /* v1.56: weekday in the auto-filled message */
+      when = rs === (re || rs) ? "on " + dn(rs) : "from " + dn(rs) + " to " + dn(re || rs);
       wd = n + (n === 1 ? " working day" : " working days");
     }
     return BODY[t].replace("{when}", when).replace("{wd}", wd) + " Thank you for your consideration.";
