@@ -1641,7 +1641,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.69";
+  const APP_VERSION = "v1.70";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1707,15 +1707,19 @@
     return /^https?:\/\//i.test(s) ? s : "";
   };
   let CFGM = {}; /* portal_config cache, filled after first cfg() load - used by [text](@KEY) links */
-  /* v1.69: managers - count of requests waiting for MY approval (Approver = me, Status waiting, own requests and Split rows excluded). Silent when the list cannot be read. */
+  /* v1.70: managers - requests waiting for MY approval. The Approver column of pto_requests is only filled when somebody decides, so the assigned approvers come from pto_approvers (Title = employee email or "default", Approver = person(s)). Own requests and Split rows are excluded. Silent when a list cannot be read. */
   async function mgrPendLoad() {
     const pb = $("pendBd"); if (!pb) return;
     try {
-      const email = await ptoEmail(); await ptoIds(); const m = await ptoMap("req"), out = [];
-      const sc = m.Status || "Status", ac = m.Approver || "Approver", so = m.Source || "Source", nm = String(me.name || "").trim().toLowerCase();
-      let url = "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields&$top=500&$filter=" + encodeURIComponent("fields/" + sc + " eq 'Waiting for Approval'");
-      for (let n = 0; url && n < 6; n++) { const j = await tsG("GET", url); (j.value || []).forEach(it => out.push(it.fields || {})); url = j["@odata.nextLink"] || ""; }
-      const mine = out.filter(f => { const a = String(f[ac] || "").toLowerCase(); if (!a) return false; if (String(f.Title || "").toLowerCase() === email) return false; if (/split/i.test(String((f[so] && f[so].Value) || f[so] || ""))) return false; return a.includes(email) || (nm && a === nm); }).length;
+      const email = await ptoEmail(); await ptoIds(); const m = await ptoMap("req"), nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(), nm = nz(me.name);
+      const isMe = v => { if (v == null) return false; if (Array.isArray(v)) return v.some(isMe); if (typeof v === "object") return isMe(v.Email || v.email || v.EMail) || isMe(v.LookupValue || v.Title || v.displayName); const t = nz(v); return !!t && (t === email || t.includes(email) || (!!nm && t === nm)); };
+      const sc = m.Status || "Status", so = m.Source || "Source";
+      const al = await spListN("LIST_PTO_APPROVERS", "pto_approvers"), amap = {};
+      let u1 = "/sites/" + al.sid + "/lists/" + al.lid + "/items?$expand=fields&$top=999";
+      for (let n = 0; u1 && n < 5; n++) { const j = await tsG("GET", u1); (j.value || []).forEach(it => { const f = it.fields || {}, k = Object.keys(f).find(x => /^approver$/i.test(x)); amap[nz(f.Title)] = k ? f[k] : null; }); u1 = j["@odata.nextLink"] || ""; }
+      const out = []; let u2 = "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields&$top=500&$filter=" + encodeURIComponent("fields/" + sc + " eq 'Waiting for Approval'");
+      for (let n = 0; u2 && n < 6; n++) { const j = await tsG("GET", u2); (j.value || []).forEach(it => out.push(it.fields || {})); u2 = j["@odata.nextLink"] || ""; }
+      const mine = out.filter(f => { const emp = nz(f.Title); if (!emp || emp === email) return false; if (/split/i.test(String((f[so] && f[so].Value) || f[so] || ""))) return false; return isMe(emp in amap ? amap[emp] : amap["default"]); }).length;
       pb.hidden = !mine; $("pendTx").textContent = mine + (mine === 1 ? " request" : " requests") + " waiting for your approval";
     } catch (_) { LASTERR = ""; pb.hidden = true; }
   }
