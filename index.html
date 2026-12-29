@@ -920,10 +920,12 @@
   @media (max-width: 760px) { .nav-btn.active, .nav-btn.active:hover { font-size:12.5px !important; } .nav-btn.active span { font-size:12.5px !important; } }
   .nav-btn.active, .nav-btn.active:hover { color: var(--accent) !important; }
   @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) { .nav-btn.active span, .top-header .nav-btn span { display:none !important; } .nav-btn i { font-size:20px !important; } }
+  /* v1.55: same fit steps for 761-1280px windows (Teams side-by-side), so the bell / search / settings icons never drop to a second row */
+  @media (min-width: 761px) { .top-header.compact .nav-btn.active span { display:none !important; } .top-header.clip { flex-wrap:nowrap; } .top-header.clip .hello { flex:1 1 0 !important; min-width:0; overflow:hidden; } .top-header.clip .hello b { flex:0 1 auto !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap; min-width:0; } .top-header.tight .hello .hey, .top-header.tight .hello .ex { display:none !important; } .top-header.wxh .wx { display:none !important; } }
   @media (max-width: 760px) {
     .top-header.compact .nav-btn.active span { display:none !important; }
     .top-header.clip .hello { flex:1 1 0 !important; min-width:0; overflow:hidden; } .top-header.clip .hello b { flex:0 1 auto !important; overflow:hidden !important; text-overflow:ellipsis !important; white-space:nowrap; min-width:0; }
-    .top-header.tight .hello .hey, .top-header.tight .hello .ex { display:none !important; }
+    .top-header.tight .hello .hey, .top-header.tight .hello .ex { display:none !important; } .top-header.clip { flex-wrap:nowrap; }
   }
   .ben-nav button, .res-tab { color: color-mix(in srgb, var(--text) 45%, transparent) !important; }
   .ben-nav button.on, .res-tab.on { color: var(--text) !important; font-weight:800 !important; }
@@ -1633,8 +1635,8 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.54";
-  const APP_BUILD = "2026-12-29j";
+  const APP_VERSION = "v1.55";
+  const APP_BUILD = "2026-12-29k";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
   const SCOPES       = ["User.Read"];
@@ -4870,12 +4872,11 @@ function mpMenu(btn) {
   }
   (function () {
     const hd = document.querySelector(".top-header"); if (!hd) return;
-    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1 || n.getBoundingClientRect().top >= he.getBoundingClientRect().bottom - 2 || (n.firstElementChild && n.getBoundingClientRect().height > n.firstElementChild.getBoundingClientRect().height * 1.7); }
+    function over() { const n = hd.querySelector(".nav-group"), he = hd.querySelector(".hello"); return hd.scrollWidth > hd.clientWidth + 1 || n.scrollWidth > n.clientWidth + 1 || he.getBoundingClientRect().right > n.getBoundingClientRect().left + 1 || n.getBoundingClientRect().top >= he.getBoundingClientRect().bottom - 2 || (n.firstElementChild && n.getBoundingClientRect().height > n.firstElementChild.getBoundingClientRect().height * 1.7) || (() => { const tb = $("themeBtn"); return !!tb && tb.getBoundingClientRect().top >= n.getBoundingClientRect().bottom - 2; })(); }
     function fit() {
       hd.classList.remove("compact", "tight", "clip", "navic", "wxs", "wxm", "wxh");
       if (innerWidth > 1280) return;
       { const we = $("wx"), st = (we && !we.hidden) ? (innerWidth > 760 ? ["navic", "wxs", "wxm", "wxh"] : ["wxs", "wxm", "wxh"]) : (innerWidth > 760 ? ["navic"] : []); for (const c of st) { if (!over()) break; hd.classList.add(c); } }
-      if (innerWidth > 760) return;
       if (over()) { hd.classList.add("compact"); if (over()) hd.classList.add("tight"); if (over()) hd.classList.add("clip"); }
     }
     window.addEventListener("resize", fit); window.addEventListener("orientationchange", fit);
