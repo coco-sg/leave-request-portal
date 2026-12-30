@@ -1641,7 +1641,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.76";
+  const APP_VERSION = "v1.77";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1726,8 +1726,10 @@
       pb.hidden = !mine; $("pendTx").textContent = mine + (mine === 1 ? " request" : " requests") + " waiting for your approval";
     } catch (_) { LASTERR = ""; pb.hidden = true; }
   }
+  /* v1.76: Reload app always goes back to index.html with a cache-busting parameter, so a newer release (or the newest public version for everyone) is picked up even when the current page is an old rel-vNNN.html or a cached copy */
+  function reloadApp() { try { const q = new URLSearchParams(location.search); q.set("_r", Date.now()); location.replace(location.origin + location.pathname.replace(/[^/]*$/, "") + "index.html?" + q.toString() + location.hash); } catch (_) { location.reload(); } }
   /* v1.73/1.75: Ctrl/Cmd+R = "Reload app" in Settings (Teams may swallow the browser shortcut) */
-  document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === "r") { e.preventDefault(); location.reload(); } });
+  document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === "r") { e.preventDefault(); reloadApp(); } });
   /* v1.68: badge next to History Requests -> opens the Approvals app on Teams (link can be overridden with portal_config key APPROVALS_LINK) */
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#pendBd, [data-appr]"); if (!b) return; const u = (CFGM && CFGM.APPROVALS_LINK) || "https://teams.microsoft.com/l/app/7c316234-ded0-4f95-8a83-8453d0876592"; try { if (window.microsoftTeams && microsoftTeams.app && microsoftTeams.app.openLink) { microsoftTeams.app.openLink(u).catch(() => window.open(u, "_blank", "noopener")); return; } } catch (_) {} window.open(u, "_blank", "noopener"); });
   const linkify = h => h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => { const url = u.charAt(0) === "@" ? (CFGM[u.slice(1)] || "") : u.replace(/&amp;/g, "&"); return /^https:\/\//i.test(url) ? `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t; });
@@ -5102,7 +5104,7 @@ function mpMenu(btn) {
       const t = e.target; if (!t.closest) return;
       const it = t.closest("[data-gsi]"); if (it) { act(it.dataset.gsi); return; }
       if (t.closest("[data-gsp]") || t === $("gsPin")) { closePin(); return; }
-      if (t.closest("#setPop [data-rl]")) { location.reload(); return; }
+      if (t.closest("#setPop [data-rl]")) { reloadApp(); return; }
       const lg = t.closest("[data-gsl]"); if (lg) { G.lang = lg.dataset.gsl; try { localStorage.setItem("lrp-glang", G.lang); } catch (_) {} paintModal(); paintCard(); { const pm = $("gsPin"); if (pm && pm.classList.contains("show")) pm.querySelector(".gs-box").innerHTML = pinHtml(); } return; }
       const a = t.closest("[data-gsa]"); if (a) { const v = a.dataset.gsa; if (v === "hide") { G.st.hidden = true; save(); paintCard(); } else { closeModal(); } return; }
       const fbr = t.closest("#setPop [data-fb]"); if (fbr) { const sp0 = $("setPop"); if (sp0) sp0.remove(); setTimeout(() => { try { dspOpenAs("feedback"); } catch (_) {} }, 50); return; }
