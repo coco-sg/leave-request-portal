@@ -119,6 +119,8 @@
   .title-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .ptitle { display:flex; align-items:center; gap:8px; font-size:16px; font-weight:700; margin:0; line-height:1.25; }
   .ptitle .ico { width:28px; height:28px; object-fit:contain; flex:none; }
+  .pend-bd { display:inline-flex; align-items:center; gap:6px; margin-left:10px; padding:5px 12px; border:0; border-radius:999px; background:#f59e0b; color:#fff; font-family:inherit; font-weight:700; font-size:13px; line-height:1.3; cursor:pointer; vertical-align:middle; box-shadow:0 2px 8px rgba(245,158,11,.45); text-shadow:0 1px 1px rgba(120,53,15,.35); }
+  #cnApp[hidden] { display:none !important; } .pend-bd[hidden] { display:none !important; } .pend-bd:hover { background:#d97706; } .pend-bd i { font-size:13px; }
   .ptitle .count { color: var(--muted); font-weight:600; font-size:14px; }
   .note { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
   .balrow ul.nox .xt { display:none; } .balrow li .xt { white-space:nowrap; margin-left:.4em; } .balrow li b + .xt { margin-left:.5em; }
@@ -1439,7 +1441,7 @@
 
             <section class="glass panel span-all" id="secReq">
         <div class="phead">
-          <h2 class="ptitle"><img data-ico="requests" class="ico" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span></h2>
+          <h2 class="ptitle"><img data-ico="requests" class="ico" alt="" onerror="this.style.visibility='hidden'">History Requests <span class="count" id="pCount">( 0 )</span><button type="button" class="pend-bd" id="pendBd" hidden data-tip="Requests waiting for your approval - open the Approvals app on Teams (tab Received)"><i class="bi bi-hourglass-split"></i><span id="pendTx"></span><i class="bi bi-box-arrow-up-right"></i></button></h2>
           <div class="filters"><div class="fgrp"><div class="dd compact" id="fType"></div><div class="langtog qtog" id="qType"><button type="button" data-v="PTO"><i class="bi bi-sun"></i>PTO only</button></div></div><div class="fgrp"><div class="dd compact" id="fStatus"></div><div class="langtog qtog" id="qStat"><button type="button" data-v="approved"><i class="bi bi-check-circle"></i><span class="lf">Approved only</span><span class="ls">Approved</span></button></div></div></div>
         </div>
         <div class="tablewrap"><table>
@@ -1520,7 +1522,7 @@
     <div class="cn-sum" id="cnSum"></div>
     <p class="cn-note">The request will be marked as <b>Cancelled</b>. This cannot be undone from here.</p>
     <div class="cn-mock" id="cnMock" hidden></div>
-    <div class="cn-act"><button type="button" class="btn" id="cnKeep">Keep it</button><button type="button" class="btn danger" id="cnYes"><i class="bi bi-x-circle"></i>Yes, cancel request</button></div>
+    <div class="cn-act"><button type="button" class="btn primary" id="cnApp" data-appr hidden><i class="bi bi-box-arrow-up-right"></i>Open Approvals</button><button type="button" class="btn" id="cnKeep">Keep it</button><button type="button" class="btn danger" id="cnYes"><i class="bi bi-x-circle"></i>Yes, cancel request</button></div>
   </div>
 </div>
 <div class="modal-backdrop" id="tsCfModal" role="alertdialog" aria-modal="true" aria-labelledby="tsCfTitle">
@@ -1639,7 +1641,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.67";
+  const APP_VERSION = "v1.72";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -1705,6 +1707,27 @@
     return /^https?:\/\//i.test(s) ? s : "";
   };
   let CFGM = {}; /* portal_config cache, filled after first cfg() load - used by [text](@KEY) links */
+  /* v1.70: managers - requests waiting for MY approval. The Approver column of pto_requests is only filled when somebody decides, so the assigned approvers come from pto_approvers (Title = employee email or "default", Approver = person(s)). Own requests and Split rows are excluded. Silent when a list cannot be read. */
+  async function mgrPendLoad() {
+    const pb = $("pendBd"); if (!pb) return;
+    try {
+      const email = await ptoEmail(); await ptoIds(); const m = await ptoMap("req"), nz = x => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(), nm = nz(me.name);
+      /* person entries may come as {LookupId, LookupValue, Email}, as plain text, or only as ApproverLookupId: match on email, my SharePoint id (AuthorLookupId of my own request) or name (word order and accents ignored) */
+      let myId = ""; try { const j0 = await tsG("GET", "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields&$top=1&$filter=" + encodeURIComponent("fields/Title eq '" + ptoQ(email) + "'")); const f0 = ((j0.value || [])[0] || {}).fields || {}; myId = String(f0.AuthorLookupId || ""); } catch (_) {}
+      const tk = x => nz(x).replace(/đ/g, "d").split(/[^a-z0-9@.]+/).filter(Boolean).sort().join(" "), mt = tk(me.name);
+      const isMe = v => { if (v == null || v === "") return false; if (Array.isArray(v)) return v.some(isMe); if (typeof v === "object") return (v.LookupId != null && myId && String(v.LookupId) === myId) || isMe(v.Email || v.email || v.EMail) || isMe(v.LookupValue || v.Title || v.displayName); const t = nz(v); return t === email || t.includes(email) || (!!mt && tk(v) === mt) || (!!myId && /^\d+$/.test(t) && t === myId); };
+      const sc = m.Status || "Status", so = m.Source || "Source";
+      const al = await spListN("LIST_PTO_APPROVERS", "pto_approvers"), amap = {};
+      let u1 = "/sites/" + al.sid + "/lists/" + al.lid + "/items?$expand=fields&$top=999";
+      for (let n = 0; u1 && n < 5; n++) { const j = await tsG("GET", u1); (j.value || []).forEach(it => { const f = it.fields || {}, k = Object.keys(f).find(x => /^approver$/i.test(x)), kid = Object.keys(f).find(x => /^approver.*lookupid$/i.test(x)); amap[nz(f.Title)] = [k ? f[k] : null, kid ? f[kid] : null]; }); u1 = j["@odata.nextLink"] || ""; }
+      const out = []; let u2 = "/sites/" + PTO.sid + "/lists/" + PTO.rid + "/items?$expand=fields&$top=500&$filter=" + encodeURIComponent("fields/" + sc + " eq 'Waiting for Approval'");
+      for (let n = 0; u2 && n < 6; n++) { const j = await tsG("GET", u2); (j.value || []).forEach(it => out.push(it.fields || {})); u2 = j["@odata.nextLink"] || ""; }
+      const mine = out.filter(f => { const emp = nz(f.Title); if (!emp || emp === email) return false; if (/split/i.test(String((f[so] && f[so].Value) || f[so] || ""))) return false; return isMe(emp in amap ? amap[emp] : amap["default"]); }).length;
+      pb.hidden = !mine; $("pendTx").textContent = mine + (mine === 1 ? " request" : " requests") + " waiting for your approval";
+    } catch (_) { LASTERR = ""; pb.hidden = true; }
+  }
+  /* v1.68: badge next to History Requests -> opens the Approvals app on Teams (link can be overridden with portal_config key APPROVALS_LINK) */
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#pendBd, [data-appr]"); if (!b) return; const u = (CFGM && CFGM.APPROVALS_LINK) || "https://teams.microsoft.com/l/app/7c316234-ded0-4f95-8a83-8453d0876592"; try { if (window.microsoftTeams && microsoftTeams.app && microsoftTeams.app.openLink) { microsoftTeams.app.openLink(u).catch(() => window.open(u, "_blank", "noopener")); return; } } catch (_) {} window.open(u, "_blank", "noopener"); });
   const linkify = h => h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => { const url = u.charAt(0) === "@" ? (CFGM[u.slice(1)] || "") : u.replace(/&amp;/g, "&"); return /^https:\/\//i.test(url) ? `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t; });
   const fmtMultiline = s => String(s ?? "").split(/<br\s*\/?>|\r?\n/i).map(line => linkify(esc(line))).join("<br>");
   /* notes with [VI] / [EN] marker lines -> {vi, en}; no markers -> null */
@@ -3029,7 +3052,7 @@
           <div class="cn-st"><div class="cn-sh"><i>2</i><span>Open the request, click <b>More actions</b></span></div><div class="cn-ms"><div class="cn-app"><span class="cn-ai"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Approvals</div><div class="cn-ttl"><small>Requested</small>${ttl}</div><div class="cn-sk"></div><div class="cn-sk s"></div><div class="cn-bar"><span class="cn-btn cn-hl">More actions &#9662;</span><span class="cn-btn dim cn-pill"></span><span class="cn-btn dim cn-pill"></span></div></div></div>
           <div class="cn-st"><div class="cn-sh"><i>3</i><span>Choose <b>Cancel approval</b></span></div><div class="cn-ms"><div class="cn-app"><span class="cn-ai"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Approvals</div><div class="cn-ttl"><small>Requested</small>${ttl}</div><div class="cn-bar"><span class="cn-btn">More actions &#9662;</span></div><div class="cn-menu"><div class="cn-hl">Cancel approval</div><div class="sk"></div></div></div></div>
         </div><div class="cn-cap">Illustration only - the Approvals app may look slightly different on your device.</div>`; } }
-    $("cnYes").hidden = pd; $("cnYes").style.display = pd ? "none" : ""; $("cnKeep").textContent = pd ? "Got it" : "Keep it";
+    $("cnApp").hidden = !pd; $("cnYes").hidden = pd; $("cnYes").style.display = pd ? "none" : ""; $("cnKeep").textContent = pd ? "Got it" : "Keep it";
     $("cnYes").disabled = false; $("cnYes").classList.remove("busy"); $("cancelModal").classList.add("show");
   }
   const closeCancel = () => { $("cancelModal").classList.remove("show"); cnReq = null; };
@@ -3334,7 +3357,7 @@
     applyData(j, true); setLoading(false);
     await Promise.race([hp, new Promise(r => setTimeout(r, 1500))]);
     renderTable(); rq.classList.remove("req-wait");
-    bgPrefetch();
+    bgPrefetch(); mgrPendLoad();
   }
   $("refresh").onclick = async () => { const b = $("refresh"); b.disabled = true; b.classList.add("busy"); try { await refresh(false); } catch (e) { errNote("2465", e); toast("", false, () => $("refresh").click()); } finally { b.disabled = false; b.classList.remove("busy"); } };
   $("submit").onclick = async () => {
