@@ -1362,7 +1362,7 @@
             <div class="balrow avail">
               <div class="hd"><span class="lbl">Available</span><span class="big" id="bAvail">-</span></div>
               <ul>
-                <li data-tip="Annual leave quota for this year (base 12 days + seniority bonus)"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
+                <li data-tip="Total PTO days for this year: base 12 days + seniority bonus + carry-over from last year"><i class="bi bi-bookmark-star-fill qi"></i>Quota: <b id="bQuota">-</b></li>
                 <li data-tip="Unused PTO days carried over from the previous year"><img data-ico="rollover" class="ico" alt="" onerror="this.style.visibility='hidden'">Rollover<span class="xt" id="bRolY"></span>: <b id="bLast">-</b></li>
                 <li data-tip="Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year"><img data-ico="expiring" class="ico" alt="" onerror="this.style.visibility='hidden'">Expires soon: <b id="bSoon">-</b><span class="xt" id="bSoonBy"></span></li>
               </ul>
@@ -1643,7 +1643,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.81";
+  const APP_VERSION = "v1.82";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2923,7 +2923,7 @@
     aa.dataset.tip = "Available: " + avail + (avail === 1 ? " day" : " days") + " (" + (100 - pct) + "%)";
     $("pctNum").textContent = pct + "%";
     $("bUsed").textContent = b.used ?? "-"; $("bTaken").textContent = b.taken ?? "-"; $("bExp").textContent = b.expired ?? "-";
-    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b; try { createPick.repaint(); } catch (_) {} try { balLabels(); } catch (_) {}
+    $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota == null || b.quota === "" ? "-" : Math.round((Number(b.quota) + (Number(b.lastYear) || 0)) * 10) / 10; window.__bal = b; try { createPick.repaint(); } catch (_) {} try { balLabels(); } catch (_) {}
   }
   /* Rollover / Expires soon: year + date. Date comes from portal_config ROLLOVER_CAP_DATE_<year-1> when present, otherwise the default rule. Extra text is dropped (hover only) when it would wrap. */
   const ROLCAP = { y: 0, d: null, p: null };
