@@ -1641,7 +1641,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.77";
+  const APP_VERSION = "v1.78";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2924,7 +2924,7 @@
     $("bAvail").textContent = b.available ?? "-"; $("bLast").textContent = b.lastYear ?? "-"; $("bSoon").textContent = b.expiresSoon ?? "-"; $("bQuota").textContent = b.quota ?? "-"; window.__bal = b; try { createPick.repaint(); } catch (_) {} try { balLabels(); } catch (_) {}
   }
   /* Rollover / Expires soon: year + date. Date comes from portal_config ROLLOVER_CAP_DATE_<year-1> when present, otherwise the default rule. Extra text is dropped (hover only) when it would wrap. */
-  const ROLCAP = { y: 0, d: null };
+  const ROLCAP = { y: 0, d: null, p: null };
   const balFmtD = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   function balFit() {
     const ul = document.querySelector(".balrow.avail ul"); if (!ul) return; ul.classList.remove("nox");
@@ -2933,13 +2933,34 @@
   }
   function balLabels() {
     const b = window.__bal; if (!b || !$("bRolY")) return;
-    const Y = new Date().getFullYear(), py = Y - 1, soon = Number(b.expiresSoon) || 0, now = new Date();
-    if (ROLCAP.y !== Y) { ROLCAP.y = Y; ROLCAP.d = null; cfg("ROLLOVER_CAP_DATE_" + Y).then(v => { const d = parseDate(String(v).trim().slice(0, 10)); ROLCAP.d = d && !isNaN(d) ? d : null; balLabels(); }).catch(() => { LASTERR = ""; }); }
-    const def = now.getMonth() < 6 ? new Date(Y, 5, 30) : new Date(Y, 11, 31), ext = ROLCAP.d && now.getMonth() >= 6 ? ROLCAP.d : null, by = ext || def;
+    const Y = new Date().getFullYear(), py = Y - 1, now = new Date(), co = Number(b.lastYear) || 0;
+    let soon = Number(b.expiresSoon) || 0;
+    const rd = v => { const d = parseDate(String(v).trim().slice(0, 10)); return d && !isNaN(d) ? d : null; };
+    if (ROLCAP.y !== Y) {
+      ROLCAP.y = Y; ROLCAP.d = null; ROLCAP.p = null;
+      cfg("ROLLOVER_CAP_DATE_" + Y).then(v => { ROLCAP.d = rd(v); balLabels(); }).catch(() => { LASTERR = ""; });
+      cfg("ROLLOVER_CAP_DATE_" + py).then(v => { ROLCAP.p = rd(v); balLabels(); }).catch(() => { LASTERR = ""; });
+    }
+    const h1 = now.getMonth() < 6, jun = new Date(Y, 5, 30), def = h1 ? jun : new Date(Y, 11, 31);
+    /* key of last year (e.g. 2026 = Feb 28, 2027): carry-over above 5 days expires on that date, the rest by Jun 30 */
+    const pk = ROLCAP.p && h1 && now <= new Date(ROLCAP.p.getFullYear(), ROLCAP.p.getMonth(), ROLCAP.p.getDate(), 23, 59, 59) ? ROLCAP.p : null;
+    const ext = !h1 && ROLCAP.d ? ROLCAP.d : null;
+    let by = ext || def, tip;
+    if (pk && co > 5) {
+      soon = Math.round((co - 5) * 10) / 10; by = pk;
+      tip = "Carry-over above the 5-day rollover limit expires on " + balFmtD(pk) + "; the remaining carry-over expires on " + balFmtD(jun);
+    } else if (ext) {
+      tip = "Days above the 5-day rollover limit are extended and expire on " + balFmtD(ext) + " instead of " + balFmtD(def);
+    } else if (h1) {
+      tip = "Unused carry-over from " + py + " expires on " + balFmtD(def);
+    } else {
+      tip = "Days above the 5-day rollover limit expire on " + balFmtD(def);
+    }
+    $("bSoon").textContent = soon;
     $("bSoonBy").textContent = soon > 0 ? "by " + balFmtD(by) : ""; $("bRolY").textContent = "from " + py;
     const li1 = $("bLast").closest("li"), li2 = $("bSoon").closest("li");
     li1.dataset.tip = "Unused PTO days carried over from " + py;
-    li2.dataset.tip = ext ? "Days above the 5-day rollover limit are extended and expire on " + balFmtD(ext) + " instead of " + balFmtD(def) + "" : "Days about to expire: unused carry-over at the end of June, then days above the 5-day rollover limit at the end of the year. Next date: " + balFmtD(def);
+    li2.dataset.tip = tip;
     balFit();
   }
   { let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { try { balFit(); } catch (_) {} }, 150); }); }
