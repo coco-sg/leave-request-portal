@@ -1297,7 +1297,7 @@
   html.lite .ubg, html.lite .hbg { display:none !important; }
   .ben-card.skc { display:flex; flex-direction:column; gap:10px; padding:18px 16px; cursor:default; }
   @media (min-width:340px) { .top-header.navic .nav-btn span { display:none !important; } .top-header.navic .nav-btn i { font-size:20px !important; } .top-header.wxs .wx .wxt em { display:none; } .top-header.wxm .wx .wxt small { display:none; } }
-  .ptr { position:fixed; left:50%; top:0; z-index:9000; width:44px; height:44px; margin-left:-22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--text); background:color-mix(in srgb, var(--pop) 55%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 6px 18px rgba(0,0,0,.22); opacity:0; pointer-events:none; transform:translateY(-50px); will-change:transform,opacity; }
+  .ptr { position:fixed; left:50%; top:0; z-index:9000; width:34px; height:34px; margin-left:-17px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; line-height:1; color:var(--text); background:color-mix(in srgb, var(--pop) 55%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 6px 18px rgba(0,0,0,.22); opacity:0; pointer-events:none; transform:translateY(-40px); will-change:transform,opacity; }
   .ptr.go { transition:transform .2s, opacity .2s; } .ptr.spin i { animation:ptrSpin .7s linear infinite; } @keyframes ptrSpin { to { transform:rotate(360deg); } }
 </style>
 </head>
@@ -1643,7 +1643,7 @@
     else for (let i = 0; i < (n || 4); i++) h += `<div class="sk" style="width:${w[i % 8]}%"></div>`;
     return `<div class="skel${kind === "lines" || !kind ? " sm" : ""}" role="status" aria-label="Loading">${h}</div>`;
   };
-  const APP_VERSION = "v1.80";
+  const APP_VERSION = "v1.81";
   const APP_BUILD = "2026-12-29w";
   const CLIENT_ID    = "7eaa2be2-fd45-4810-ae77-45ebb1620d0d";
   const TENANT_ID    = "c9c37d5c-8928-4048-8f05-a310ab8cc441";
@@ -2951,6 +2951,9 @@
     if (pk && co > 5) {
       soon = Math.round((co - 5) * 10) / 10; by = pk;
       tip = "Carry-over above the 5-day rollover limit expires on " + balFmtD(pk) + "; the remaining carry-over expires on " + balFmtD(jun);
+    } else if (h1) {
+      soon = Math.max(0, Math.round((co - (Number(b.h1used) || 0)) * 10) / 10);
+      tip = "Unused carry-over from " + py + " expires on " + balFmtD(def);
     } else if (ext) {
       tip = "Days above the 5-day rollover limit are extended and expire on " + balFmtD(ext) + " instead of " + balFmtD(def);
     } else if (h1) {
@@ -3341,7 +3344,7 @@
     const num = v => v !== undefined && v !== null && v !== "" && isFinite(+v), q = +f.Quota || 0, co = +f.CarryOver || 0, tk = +f.SumPtoTaken || 0, p1 = +f.PtoFirstHalf || 0, ex = +f.Expired || 0, now = new Date();
     const av = num(f.Remaining) ? +f.Remaining : q + co - tk - ex;
     const soon = num(f.ExpiringSoon) ? +f.ExpiringSoon : (now.getMonth() < 6 ? Math.max(0, co - p1) : Math.max(0, av - 5));
-    return { used: r1(tk + ex), taken: r1(tk), expired: r1(ex), available: r1(av), quota: r1(q), lastYear: r1(co), expiresSoon: r1(soon) };
+    return { used: r1(tk + ex), taken: r1(tk), expired: r1(ex), available: r1(av), quota: r1(q), lastYear: r1(co), expiresSoon: r1(soon), h1used: r1(p1) };
   }
   async function ptoRead() {
     const email = await ptoEmail();
@@ -5222,7 +5225,7 @@ function mpMenu(btn) {
     const el = document.createElement("div"); el.className = "ptr"; el.innerHTML = '<i class="bi bi-arrow-clockwise"></i>'; document.body.appendChild(el);
     let y0 = 0, d = 0, on = false; const TH = 70;
     const atTop = t => { if (window.scrollY > 0 || document.documentElement.scrollTop > 0) return false; for (let n = t; n && n !== document.body && n.nodeType === 1; n = n.parentElement) { if (n.scrollTop > 0) return false; } return true; };
-    const set = (h, go) => { el.classList.toggle("go", !!go); el.style.opacity = Math.min(1, h / TH); el.style.transform = "translateY(" + (h - 50 + 14) + "px) rotate(" + (h * 3) + "deg)"; };
+    const set = (h, go) => { el.classList.toggle("go", !!go); el.style.opacity = Math.min(1, h / TH); el.style.transform = "translateY(" + (h - 40 + 14) + "px) rotate(" + (h * 3) + "deg)"; };
     document.addEventListener("touchstart", e => { on = false; d = 0; if (e.touches.length !== 1 || !atTop(e.target)) return; y0 = e.touches[0].clientY; on = true; }, { passive: true });
     document.addEventListener("touchmove", e => { if (!on) return; d = e.touches[0].clientY - y0; if (d <= 0) { d = 0; set(0); return; } if (!atTop(e.target)) { on = false; set(0, true); return; } set(Math.min(d * .5, 100)); }, { passive: true });
     document.addEventListener("touchend", () => { if (!on) return; on = false; if (d * .5 >= TH) { el.classList.add("spin"); set(TH, true); setTimeout(reloadApp, 250); } else set(0, true); d = 0; }, { passive: true });
